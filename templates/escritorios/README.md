@@ -4,12 +4,15 @@ Categoria dos escritórios de profissionais com conselho de classe: advocacia (O
 
 - **Ortiva Premium**: Ortiva Contabilidade (marca de demonstração), em Curitiba. Premium de 5 páginas: início, o escritório, profissionais, serviços (com simulador de regime e agendamento) e conteúdos. Referência enviada pelo cliente (site Nexo feito no Figma Make: tinta verde-petróleo, lima elétrica, títulos enormes, painel financeiro), refeita com marca, textos e composição próprios. Detalhes na seção da Ortiva, no fim.
 - **Cotavia Premium**: Cotavia Consultoria (marca de demonstração), em Belo Horizonte. Premium de 5 páginas: início, a consultoria, equipe, soluções (com simulador pessoa física x empresa e agendamento) e conteúdos. Planejamento tributário, consultoria empresarial e pacotes para MEI, microempresas e profissionais liberais. Referências enviadas pelo cliente (midfalconi.com e a página de consultoria de gestão: fundo escuro com linhas de relevo, montanha e cume, números, sinais, método em etapas), refeitas com marca, textos e composição próprios. Detalhes na seção da Cotavia, no fim.
+- **Vilela Standard Atendimento**: a mesma Vilela Rocha Advocacia, em página única (o "Standard 1" do briefing), com desenho próprio. Foco em quem atende (cada advogado com a OAB e o link para conferir no CNA), nos canais de contato e no primeiro atendimento. Referências enviadas pelo cliente (sites de advogados com fundo marinho ou verde e detalhes dourados, áreas em mosaico de fotos, "como funciona" em cartões com setas), refeitas com marca, textos e composição próprios. Detalhes na seção dele, no fim.
 - **Vilela Standard**: Vilela Rocha Advocacia (marca de demonstração), em Salvador. Standard de 4 páginas (o "Standard 2" do briefing): início, o escritório e a equipe, áreas de atuação e conteúdos. Desenho a partir de referências enviadas pelo cliente (site da ABS Advocacia: marinho, névoa e lima pálida, arcos, equipe em abas e blog filtrado), refeito com marca, textos e composição próprios.
 
 | Pasta | O que é |
 |---|---|
 | `_build-vilela-standard/` | Código-fonte e conteúdo (`content.js`, `icons.js`, `style.css`, `app.js`, `build.js`, `gerar-mapa.js`, `preparar-imagens.js`, fotos e créditos) |
 | `standard/vilela-standard/` | **Site pronto**, com `404.html`, `sitemap.xml` e `robots.txt` |
+| `_build-vilela-standard-atendimento/` | Código-fonte da página única (`content.js`, `style.css`, `app.js`, `build.js`); marca, equipe, áreas, políticas, fotos, ícones e mapa vêm do `_build-vilela-standard/` |
+| `standard/vilela-standard-atendimento/` | **Site pronto**, com `404.html`, `sitemap.xml` e `robots.txt` |
 | `_build-ortiva-premium/` | Código-fonte e conteúdo da Ortiva (mesmos arquivos do Vilela) |
 | `premium/ortiva-premium/` | **Site pronto** da Ortiva, com `404.html`, `sitemap.xml` e `robots.txt` |
 | `_build-cotavia-premium/` | Código-fonte e conteúdo da Cotavia (os mesmos arquivos, mais `videos.js` e `img/video/`) |
@@ -19,6 +22,7 @@ Categoria dos escritórios de profissionais com conselho de classe: advocacia (O
 
 ```bash
 node templates/escritorios/_build-vilela-standard/build.js
+node templates/escritorios/_build-vilela-standard-atendimento/build.js   # rodar de novo quando o Vilela Standard mudar marca, equipe ou fotos
 node templates/escritorios/_build-ortiva-premium/build.js
 node templates/escritorios/_build-cotavia-premium/build.js
 ```
@@ -160,3 +164,24 @@ NODE_PATH=<pasta com node_modules> node gerar-mapa.js ameixa img/mapa_savassi.we
 ```
 
 O `videos.js` emenda os clipes passando pelo escuro, porque assim funciona até com ffmpeg antigo, sem o filtro `xfade`.
+
+## Vilela Standard Atendimento: Vilela Rocha Advocacia em página única
+
+Mesmo escritório do Vilela Standard, para o cliente comparar os dois desenhos com a mesma marca. O `content.js` importa marca, equipe, áreas, condições, políticas, depoimentos, galeria e FAQ do `_build-vilela-standard/content.js` e acrescenta só o que é desta página: capa, faixa de compromissos, canais de contato, o que a pessoa leva da primeira reunião, o que levar e uma pergunta a mais no FAQ. Fotos, mapa, ícones e emblema também vêm de lá; o build copia só as fotos usadas.
+
+Verde-toga `#10261E`, papel `#F5F0E6` e latão `#C99A5B` (texto em latão escuro `#85592A` sobre o papel, por contraste); fontes Gloock (títulos) e Albert Sans. O desenho da página é o **arco**, das janelas coloniais de Salvador e do arco de portal do emblema: emoldura os retratos, o carrossel e os depoimentos, marca as listas, aparece sob o item atual do menu e na trama de fundo da capa, e o preenchimento dos botões sobe como uma porta em arco se abrindo. Sem biblioteca: tudo em `app.js`.
+
+### Seções, na ordem
+
+- **Capa**: título que sobe palavra por palavra e uma **fachada de quatro janelas em arco** com os advogados, cada um com nome e OAB (clicar leva ao perfil); responsável técnica e registro da sociedade; faixa com advogado de referência, presencial ou vídeo, linguagem clara e registro conferível.
+- **Áreas de atuação**: mosaico de fotos; a área escolhida mostra os **serviços em cards** (para quem, o que inclui, primeira reunião de 50 minutos, o que levar, honorários por proposta e "Agendar sobre este assunto"), mais o quadro "Outras áreas do Direito" e as condições que valem para todos.
+- **Advogados**: retrato em arco, cargo, **OAB com o link "Consultar no CNA"** (cna.oab.org.br), áreas, frase, dias de atendimento, formação e trajetória (abre e fecha) e "Agendar com".
+- **Primeiro atendimento** (bloco escuro): quatro etapas ligadas por setas, o que a pessoa sai sabendo da primeira reunião, o que levar e os três compromissos (sem promessa de resultado, sigilo, honorários por escrito).
+- **Agendamento**: área, advogado (só quem atende a área), formato, dia (dias de agenda de cada um) e horário, com resumo ao lado e envio pelo WhatsApp. "Agendar com" e "Agendar sobre este assunto" chegam já preenchidos; o canal Videochamada marca o formato.
+- **Canais de contato**: WhatsApp, telefone, e-mail, escritório e videochamada, cada um com para que serve e o prazo de resposta; horário com "Aberto agora" e o aviso de urgência.
+- **O escritório**: números da estrutura, **carrossel** (setas, barras, arrastar, pausa com o mouse) e **galeria por categoria** com foto ampliada.
+- **Depoimentos** só sobre o atendimento (`depoimentos.mostrar` no content.js do Vilela Standard), **políticas** em abas (atendimento, honorários, confidencialidade, agendamento e cancelamento, casos sensíveis), **Instagram**, **dúvidas** e **contato** com consentimento LGPD, aviso de sigilo e protocolo na tela.
+- **Rodapé**: advogados com OAB, áreas, canais, horário, mapa padrão do OpenStreetMap, "Onde atendemos", razão social, CNPJ fictício, registro da sociedade, responsável técnica e os links legais (termos de prestação de serviço, termos de uso, privacidade, políticas e preferências de cookies).
+- **404**: o zero é um arco de porta com a balança oscilando dentro. "Esta porta não leva a nenhuma sala."
+
+Tema claro e escuro com a balança de `_comum/tema-balanca.js` (lateral no computador, topo no celular e no tablet), chave `vilela-at-tema`; cookies em `vilela-at-cookies`. Padrão claro. As regras da OAB e os dados de demonstração são os do Vilela Standard, descritos acima.

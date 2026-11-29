@@ -1,0 +1,45 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada | Vilela Rocha Advocacia</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/emblema.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
+<script>try{var t=new URLSearchParams(location.search).get("tema")||localStorage.getItem("vilela-at-tema");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t;}catch(e){}</script>
+<style>
+:root { --fundo: #FAFAF8; --tinta: #111112; --texto: #3F3F42; --latao: #C6A15B; --toga: #0D0D0E; --linha: rgba(17,17,18,.16); color-scheme: light; }
+[data-tema="escuro"] { --fundo: #0A0A0B; --tinta: #F5F3EE; --texto: #C9C7C2; --linha: rgba(245,243,238,.16); color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; background: var(--fundo); color: var(--texto); font: 400 17px/1.6 "Albert Sans", Arial, sans-serif; text-align: center; }
+main { max-width: 560px; }
+.num { display: flex; align-items: flex-end; justify-content: center; gap: 10px; font: 400 clamp(110px, 26vw, 180px)/.9 "Gloock", Georgia, serif; color: var(--tinta); }
+.arco { position: relative; width: .78em; height: .78em; border: 3px solid var(--latao); border-radius: 50%; align-self: center; display: grid; place-items: center; }
+.arco svg { width: 62%; color: var(--tinta); overflow: visible; }
+.trav { transform-origin: 32px 28px; animation: pende 3.2s ease-in-out infinite; }
+.prato-e, .prato-d { animation: contra 3.2s ease-in-out infinite; }
+.prato-e { transform-origin: 16px 28px; } .prato-d { transform-origin: 48px 28px; }
+@keyframes pende { 0%, 100% { transform: rotate(-14deg); } 50% { transform: rotate(14deg); } }
+@keyframes contra { 0%, 100% { transform: rotate(14deg); } 50% { transform: rotate(-14deg); } }
+h1 { font: 400 clamp(30px, 5vw, 42px)/1.15 "Gloock", Georgia, serif; color: var(--tinta); margin: 26px 0 10px; }
+p { margin: 0 auto 28px; max-width: 44ch; }
+.btns { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+a { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 22px; border-radius: 3px; text-decoration: none; font-weight: 600; }
+.a1 { background: var(--latao); color: #0D0D0E; } .a2 { border: 1px solid var(--linha); color: var(--tinta); }
+a:hover { background: var(--toga); color: #F5F3EE; border-color: var(--toga); }
+@media (max-width: 480px) { .btns { grid-auto-flow: row; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .trav, .prato-e, .prato-d { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="num" aria-label="404"><span>4</span><span class="arco"><svg viewBox="0 0 64 48" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M32 6v40M22 46h20"/><g class="trav"><path d="M16 28h32"/><g class="prato-e"><path d="M16 28l-6 12M16 28l6 12M8.5 40a7.5 4 0 0 0 15 0Z"/></g><g class="prato-d"><path d="M48 28l-6 12M48 28l6 12M40.5 40a7.5 4 0 0 0 15 0Z"/></g></g></svg></span><span>4</span></p>
+  <h1>Esta porta não leva a nenhuma sala.</h1>
+  <p>O endereço não existe ou mudou de lugar. Volte ao início para falar com os advogados ou chame a equipe no WhatsApp.</p>
+  <div class="btns"><a class="a1" href="/">Voltar ao início</a><a class="a2" href="https://wa.me/5571900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Vilela%20Rocha%20Advocacia%20e%20gostaria%20de%20marcar%20o%20primeiro%20atendimento." target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+</main>
+</body>
+</html>

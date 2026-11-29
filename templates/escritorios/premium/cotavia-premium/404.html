@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="claro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada | Cotavia Consultoria</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/emblema.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Funnel+Display:wght@600&family=Funnel+Sans:wght@400;600&family=Spline+Sans+Mono:wght@400&display=swap" rel="stylesheet">
+<script>try{var t=new URLSearchParams(location.search).get("tema")||localStorage.getItem("cotavia-tema");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t;}catch(e){}</script>
+<style>
+:root { --fundo: #F6F1EA; --tinta: #1C1320; --texto: #4A3F4A; --vinho: #8A1F45; --aurora: #E8836A; --linha: rgba(28,19,32,.16); color-scheme: light; }
+[data-tema="escuro"] { --fundo: #120C14; --tinta: #F3ECE6; --texto: #C9BCC2; --vinho: #F09A7E; --linha: rgba(243,236,230,.18); color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; background: var(--fundo); color: var(--texto); font: 400 17px/1.6 "Funnel Sans", Arial, sans-serif; text-align: center; overflow: hidden; }
+body::before { content: ""; position: fixed; inset: -20%; z-index: -1; opacity: .5; background: repeating-radial-gradient(ellipse 60% 44% at 50% 62%, transparent 0 26px, var(--linha) 27px 28px); animation: deriva 14s ease-in-out infinite alternate; }
+@keyframes deriva { to { transform: translate(-3%, 2%) scale(1.06); } }
+main { max-width: 620px; }
+.num { display: flex; align-items: center; justify-content: center; gap: .08em; font: 600 clamp(110px, 26vw, 200px)/.9 "Funnel Display", Arial, sans-serif; letter-spacing: -.05em; color: var(--tinta); }
+.zero { width: .9em; height: .75em; }
+.zero svg { width: 100%; height: 100%; overflow: visible; color: var(--tinta); }
+.c { fill: none; stroke: currentColor; stroke-width: 2.4; stroke-linecap: round; stroke-dasharray: 90; animation: traca 3.2s ease-in-out infinite; }
+.c2 { animation-delay: .25s; } .c3 { animation-delay: .5s; }
+@keyframes traca { 0% { stroke-dashoffset: 90; } 40%, 70% { stroke-dashoffset: 0; } 100% { stroke-dashoffset: -90; } }
+.marco { fill: var(--aurora); animation: pisca 1.6s ease-in-out infinite; transform-origin: 24px 7px; }
+@keyframes pisca { 50% { opacity: .25; transform: scale(.8); } }
+.mono { font: 400 13px/1.4 "Spline Sans Mono", monospace; letter-spacing: .1em; text-transform: uppercase; margin: 24px 0 8px; }
+h1 { font: 600 clamp(28px, 5vw, 42px)/1.08 "Funnel Display", Arial, sans-serif; letter-spacing: -.03em; color: var(--tinta); margin-bottom: 12px; }
+p { margin: 0 auto 28px; max-width: 46ch; }
+.btns { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+a { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 22px; border-radius: 14px; text-decoration: none; font-weight: 600; transition: background-color .3s, color .3s; }
+.a1 { background: var(--tinta); color: var(--fundo); } .a2 { border: 1.5px solid var(--linha); color: var(--tinta); }
+a:hover { background: var(--vinho); color: #fff; border-color: var(--vinho); }
+@media (max-width: 480px) { .btns { grid-auto-flow: row; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .c, .marco, body::before { animation: none; } .c { stroke-dasharray: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="num" aria-label="404"><span>4</span><span class="zero"><svg viewBox="0 0 48 40" aria-hidden="true"><path class="c c1" d="M3 36.5C6 25 12.5 17.5 21 15.5c8.5-2 17 2.5 21.5 9.5 1.8 2.8 2.8 6.2 3 11.5"/><path class="c c2" d="M11 36.5c2-7.5 6.5-12.5 12.5-13.3 6.2-.8 11.5 3.5 13 13.3"/><path class="c c3" d="M19.5 36.5c.9-4 2.8-6.2 5-6.4 2.4-.2 4.2 2.2 5 6.4"/><path class="marco" d="M24 2.5l5.2 8.6H18.8Z"/></svg></span><span>4</span></p>
+  <p class="mono">Fora da trilha</p>
+  <h1>Esta trilha não leva a lugar nenhum.</h1>
+  <p>O endereço não existe ou mudou de lugar. Volte ao início para retomar a rota ou fale com a equipe.</p>
+  <div class="btns"><a class="a1" href="/">Voltar ao início</a><a class="a2" href="https://wa.me/5531900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Cotavia%20Consultoria." target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+</main>
+</body>
+</html>

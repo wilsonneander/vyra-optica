@@ -1,8 +1,9 @@
 # Escritórios
 
-Categoria dos escritórios de profissionais com conselho de classe: advocacia (OAB) e contabilidade (CRC). Aberta em 2026-11-27 com o primeiro modelo de advocacia; o primeiro de contabilidade veio no mesmo dia.
+Categoria dos escritórios de profissionais com conselho de classe: advocacia (OAB), contabilidade (CRC) e consultoria e planejamento (CRC e CRA). Aberta em 2026-11-27 com o primeiro modelo de advocacia; o primeiro de contabilidade veio no mesmo dia.
 
 - **Ortiva Premium**: Ortiva Contabilidade (marca de demonstração), em Curitiba. Premium de 5 páginas: início, o escritório, profissionais, serviços (com simulador de regime e agendamento) e conteúdos. Referência enviada pelo cliente (site Nexo feito no Figma Make: tinta verde-petróleo, lima elétrica, títulos enormes, painel financeiro), refeita com marca, textos e composição próprios. Detalhes na seção da Ortiva, no fim.
+- **Cotavia Premium**: Cotavia Consultoria (marca de demonstração), em Belo Horizonte. Premium de 5 páginas: início, a consultoria, equipe, soluções (com simulador pessoa física x empresa e agendamento) e conteúdos. Planejamento tributário, consultoria empresarial e pacotes para MEI, microempresas e profissionais liberais. Referências enviadas pelo cliente (midfalconi.com e a página de consultoria de gestão: fundo escuro com linhas de relevo, montanha e cume, números, sinais, método em etapas), refeitas com marca, textos e composição próprios. Detalhes na seção da Cotavia, no fim.
 - **Vilela Standard**: Vilela Rocha Advocacia (marca de demonstração), em Salvador. Standard de 4 páginas (o "Standard 2" do briefing): início, o escritório e a equipe, áreas de atuação e conteúdos. Desenho a partir de referências enviadas pelo cliente (site da ABS Advocacia: marinho, névoa e lima pálida, arcos, equipe em abas e blog filtrado), refeito com marca, textos e composição próprios.
 
 | Pasta | O que é |
@@ -11,12 +12,15 @@ Categoria dos escritórios de profissionais com conselho de classe: advocacia (O
 | `standard/vilela-standard/` | **Site pronto**, com `404.html`, `sitemap.xml` e `robots.txt` |
 | `_build-ortiva-premium/` | Código-fonte e conteúdo da Ortiva (mesmos arquivos do Vilela) |
 | `premium/ortiva-premium/` | **Site pronto** da Ortiva, com `404.html`, `sitemap.xml` e `robots.txt` |
+| `_build-cotavia-premium/` | Código-fonte e conteúdo da Cotavia (os mesmos arquivos, mais `videos.js` e `img/video/`) |
+| `premium/cotavia-premium/` | **Site pronto** da Cotavia, com `404.html`, `sitemap.xml` e `robots.txt` |
 
 ## Gerar
 
 ```bash
 node templates/escritorios/_build-vilela-standard/build.js
 node templates/escritorios/_build-ortiva-premium/build.js
+node templates/escritorios/_build-cotavia-premium/build.js
 ```
 
 Fotos e mapa só precisam ser refeitos se mudarem (sharp instalado fora do projeto):
@@ -96,3 +100,63 @@ Também: registro da organização contábil e da responsável técnica no rodap
 ### Dados de demonstração
 
 Marca, profissionais, números de CRC, registro da organização contábil, endereço (Av. do Batel, Curitiba), telefones, e-mail, domínio, perfis, depoimentos e o CNPJ `00.000.000/0001-00` são fictícios e estão marcados com `[EXEMPLO]` no `content.js`. Os artigos citam regras vigentes em novembro de 2026 (reforma tributária, limite do MEI, Lei 15.270/2025): revisar antes de usar com um cliente. Fotos do Unsplash, com crédito em `_build-ortiva-premium/img/creditos.json` e no rodapé; os retratos são de banco de imagens e não são contadores reais. Fotos e mapa se refazem como no Vilela (`preparar-imagens.js` e `gerar-mapa.js petroleo img/mapa_batel.webp`).
+
+## Cotavia Premium: Cotavia Consultoria
+
+O nome junta **cota**, a altura de cada curva de nível num mapa topográfico, e **via**, o caminho: planejar é saber em que altura a empresa está e subir um degrau de cada vez. As curvas de nível são o desenho da marca: no emblema (três curvas que se fecham para o alto e o marco do cume), no fundo das capas, do menu e do rodapé, no carregando, no altímetro e na 404. Belo Horizonte foi escolhida por ser cercada de serra (a cota final do altímetro, 1.390 m, é a da Serra do Curral).
+
+Fontes Funnel Display (títulos), Funnel Sans (texto) e Spline Sans Mono (cotas, números e apoio). Sem biblioteca: tudo em `app.js`.
+
+### Paleta semântica
+
+Base: noite ameixa `#160F19`, papel quente `#F6F1EA`, vinho `#8A1F45` (a marca) e aurora `#E8836A` (a luz do nascer na serra, nos botões e destaques sobre o escuro). Cada cor de apoio tem um significado e só aparece com ele, nos dois temas (cada uma tem versão clara para fundo escuro):
+
+| Cor | Significa | Onde aparece |
+|---|---|---|
+| Verde `--rumo` | no rumo, em dia, começo | MEI, zona "No rumo" do medidor, menor estimativa do simulador, mensagem de envio |
+| Âmbar `--alerta` | imposto, prazo, atenção | Planejamento tributário, zona "Atenção", política de planejamento tributário em destaque |
+| Rubi `--risco` | risco, erro | zona "Hora de planejar", campo inválido |
+| Vinho `--enfase` | gestão, a marca | Consultoria empresarial |
+| Azul `--info` | estrutura e rotina | Microempresas |
+| Terracota `--c-aurora` | quem trabalha por conta própria | Profissionais liberais |
+
+No HTML, `data-cor="rumo|alerta|marca|info|aurora"` liga a variável `--c` do bloco (fichas, filtros, atalhos, pacotes, artigos).
+
+### Páginas
+
+- **Início** (`index.html`): capa com **vídeo** da crista sobre as nuvens e **curvas de nível vivas** por cima (o mouse levanta um morro e as linhas se curvam em volta dele), números que contam; faixa aurora que corre no sentido da rolagem; **teste de sinais** (seis sinais marcáveis e um medidor que sobe do verde ao rubi e sugere a frente por onde começar, com o link já preenchido para o agendamento); **cinco frentes em escada**, cartas empilhadas que se abrem em degraus com a rolagem, cada uma na cor da frente e com os preços; **a rota**, montanha em 3D feita de curvas de nível (canvas), que gira com o mouse, com a trilha que sobe até o cume conforme a rolagem e os quatro acampamentos do método (diagnóstico, plano, execução, revisão); **vídeo da equipe** que se abre com a rolagem, com os compromissos; **pacotes em perfil de serra** (MEI Essencial, Micro Rotina e Liberal PJ); chamada do simulador; **equipe na cordada** (fotos em degraus ligadas por uma corda que se desenha); **relatos** que trocam por máscara circular; conteúdos em colagem; chamada final com **vídeo do cume**; contato.
+- **A consultoria** (`consultoria.html`): frase que acende palavra por palavra, quem somos, valores em degraus, **carrossel**, **galeria por categoria** com foto ampliada, Belo Horizonte vista da serra com paralaxe, **Instagram** e **políticas** em abas (planejamento tributário em destaque âmbar).
+- **Equipe** (`equipe.html`): perfil de cada consultor (registro no CRC, CRA ou Corecon, frentes, formação, desde quando, dias de atendimento, "Agendar com"), com foto que inclina com o mouse.
+- **Soluções** (`solucoes.html`): **serviços por frente** com filtro (para quem, o que inclui, duração, valor "a partir de", cobrança, responsável), **condições** (pagamento, cancelamento, remarcação e atraso, garantia, primeira conversa), **simulador pessoa física x empresa**, **agendamento** (frente, consultor, formato, dia e horários livres, fecha no WhatsApp), **FAQ** e contato. Aceita `#mei` (abre filtrado), `?prof=daniel#agendar` e `?seg=mei&servico=...#agendar` (vindo dos pacotes e do teste de sinais).
+- **Conteúdos** (`conteudos.html`): filtro por frente, destaque, "Ver mais", artigo em janela com autor, registro, data e aviso de conteúdo informativo, e a carta mensal.
+- **404**: o zero é o emblema com as curvas se desenhando e o marco piscando. "Esta trilha não leva a lugar nenhum."
+
+### Camada Premium
+
+Carregando (uma vez por visita, `cotavia-cg`): as curvas se desenham de fora para dentro, o marco pousa, o nome sobe letra a letra, o altímetro conta até 1.390 m e a tela se fecha num círculo em direção ao cume. Cortina entre páginas (`cotavia-troca`): um morro aurora cresce de baixo e se põe no alto da página seguinte. **Altímetro** fixo na lateral (computador largo): a página inteira é uma subida de 820 a 1.390 m. Cursor próprio (anel duplo e o marco do cume; palavras "Ver", "Girar", "Arrastar", "Ler", "Ampliar"), botões com **onda** que sobe como água enchendo um vale e texto que rola, magnéticos (`data-magnetic`), fotos que se abrem por uma elipse (um morro surgindo), títulos palavra por palavra e **rolagem com direção** (`--p` e `--q`). Vídeos tocam só quando estão na tela. Com `prefers-reduced-motion`, tudo parado: a capa usa o pôster do vídeo e a montanha aparece com a trilha completa.
+
+### Tema claro e escuro
+
+Botão novo em `templates/_comum/tema-bussola.js`: uma bússola cuja agulha aponta para o sol ou para a lua e chega com mola (na lateral fica em pé; tocar no tema atual faz a agulha tremer). Reaproveita o script do `<head>` e os desenhos do `tema-balanca.js` e os botões compactos do `tema-prumo.js`. No celular e no tablet vai para o menu. Guarda em `localStorage` (`cotavia-tema`); padrão claro. Capas, rota, simulador, rodapé e chamadas ficam escuros nos dois temas; no escuro o mapa é invertido por filtro.
+
+### Simulador pessoa física x empresa
+
+Para profissionais liberais. Receita e despesas do mês: como pessoa física, INSS de 20% até o teto e IR pela tabela mensal sobre a receita menos o livro-caixa e o INSS, com a redução da Lei 15.270/2025; como empresa, Simples Anexo III com pró-labore de 28% (Fator R), INSS de 11% e IR sobre o pró-labore. Soma a contabilidade de cada pacote e mostra a alíquota do Anexo V sem o Fator R. Premissas na página, sem a palavra economia, nada sai do navegador. **Os valores de referência ficam em `referencias` no `content.js` e precisam ser revistos a cada ano**: o teto do INSS e o salário mínimo estão com os valores de 2025, marcados com [REVISAR].
+
+### Preços e regras do CFC (validar na revisão jurídica)
+
+Ao contrário da Ortiva, este modelo **mostra preços** ("a partir de" e pacotes mensais), porque o pedido era de pacotes para MEI, microempresas e liberais. O Código de Ética Profissional do Contador (NBC PG 01) veda o aviltamento de honorários e a promessa de resultado, não a divulgação de preço; ainda assim os valores são de exemplo e passam pela revisão do cliente. O planejamento tributário aparece sempre como "dentro da lei", com premissas por escrito e sem promessa de economia; depoimentos só sobre o atendimento (`depoimentos.mostrar` no `content.js`); registro de cada profissional nos perfis, no agendamento e nos artigos.
+
+### Dados de demonstração
+
+Marca, consultores, registros (CRC-MG, CRA-MG, Corecon-MG), endereço (Rua Pernambuco, Savassi), telefones, e-mail, domínio, perfis, preços, depoimentos e o CNPJ `00.000.000/0001-00` são fictícios e estão marcados com `[EXEMPLO]` no `content.js`. O nome foi buscado na web antes de ser fixado (nenhuma consultoria com esse nome; `cotavia.com.br` livre). Os artigos citam regras vigentes em novembro de 2026: revisar antes de usar com um cliente. Fotos do Unsplash (os cinco retratos são da mesma sessão de fotos e não são consultores reais) e vídeos do Mixkit, com crédito em `_build-cotavia-premium/img/creditos.json` e no rodapé.
+
+Fotos, vídeos e mapa só precisam ser refeitos se mudarem:
+
+```bash
+NODE_PATH=<pasta com node_modules> node preparar-imagens.js <pasta com os jpg do Unsplash>   # dentro de _build-cotavia-premium/
+FFMPEG=<caminho do ffmpeg> CLIPES=<pasta com os mp4 do Mixkit> node videos.js
+NODE_PATH=<pasta com node_modules> node gerar-mapa.js ameixa img/mapa_savassi.webp            # apagar a pasta tiles/ depois
+```
+
+O `videos.js` emenda os clipes passando pelo escuro, porque assim funciona até com ffmpeg antigo, sem o filtro `xfade`.

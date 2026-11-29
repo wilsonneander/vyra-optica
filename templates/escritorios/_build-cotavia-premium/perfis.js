@@ -1,0 +1,243 @@
+// Textos que mudam conforme os ramos ligados no content.js.
+// Perfil "consultoria": consultoria e/ou contabilidade (a Cotavia de sempre, com pacotes e preços "a partir de").
+// Perfil "advocacia": só advocacia, com a marca de sociedade de advogados e as regras da OAB
+// (Provimento 205/2021 e Código de Ética): sem preços, sem gratuidade anunciada, sem promessa de resultado e sem depoimentos.
+// Cada texto recebe x = { M, n: { frentes, pessoas }, qt(n, fem, singular, plural), cap(s), tem: { consultoria, contabilidade, liberais, pacotes }, profissoes }.
+
+const consultoria = (x) => {
+  const oQue = [x.tem.consultoria && 'planejamento tributário, consultoria empresarial', x.tem.contabilidade && 'pacotes para MEI, microempresas e profissionais liberais'].filter(Boolean).join(' e ');
+  return {
+    termos: { frente: 'frente', frentes: 'frentes', pessoa: 'consultor', pessoas: 'consultores', Pessoa: 'Consultor' },
+    paginaSobre: 'A consultoria',
+    waOla: `Olá! Vim pelo site da ${x.M.completo}.`,
+    waFlutua: `Olá! Vim pelo site da ${x.M.completo} e quero conversar com um consultor.`,
+    waProf: `Olá! Vim pelo site da ${x.M.completo} e quero saber com qual consultor devo falar.`,
+    cta: 'Diagnóstico sem custo',
+    ctaFinal: 'Agendar diagnóstico',
+    logoSub: x.tem.consultoria ? 'Consultoria e planejamento' : 'Contabilidade',
+    capaApoio: `${x.tem.consultoria ? 'Consultoria e planejamento' : 'Contabilidade'} em ${x.M.cidade} desde ${x.M.desde}`,
+    capaTit: ['Planeje a subida.', '<em>Cota por cota.</em>'],
+    capaSub: `${x.cap(oQue)}. Cada passo com dono, prazo e a conta à vista.`,
+    sinaisTit: 'Qual destes sinais <em>já apareceu por aí?</em>',
+    sinaisTxt: 'Marque os que você reconhece. O medidor mostra se a empresa está no rumo ou se é hora de planejar, e por qual frente começar.',
+    medidor: { rumo: 'Nenhum sinal marcado. Mesmo assim, uma revisão por ano mantém a rota.', alerta: 'Vale olhar antes que pesem no caixa.' },
+    frentesTit: `${x.cap(x.qt(x.n.frentes, true, 'frente', 'frentes'))}, <em>uma subida em degraus.</em>`,
+    frentesTxt: 'Cada frente tem uma cor, um consultor responsável e preço claro. Comece pela que está pesando mais hoje.',
+    rotaTit: 'Quatro acampamentos <em>até o cume.</em>',
+    filmeTit: 'Do quadro de metas <em>à reunião do mês.</em>',
+    cordTit: `${x.cap(x.qt(x.n.pessoas, false, 'consultor', 'consultores'))} <em>na mesma corda.</em>`,
+    cordTxt: `${x.cap(x.profissoes)}, cada um responsável por uma frente e todos olhando a mesma rota.`,
+    depoTit: 'O que os clientes contam <em>do caminho.</em>',
+    chTit: 'Mapas para <em>decidir melhor.</em>',
+    chTxt: 'Reforma tributária, MEI, Fator R e rotina de gestão explicados pela equipe, com data e em linguagem simples.',
+    finalTit: 'O cume é seu. <em>A rota, a gente traça junto.</em>',
+    contatoTit: 'Conte onde a empresa está. <em>A gente responde em 1 dia útil.</em>',
+    contatoTxt: 'Diga o assunto e o melhor canal. Documentos e números ficam para a conversa e para o portal, protegidos pelo sigilo profissional.',
+    msgExemplo: 'Ex.: sou MEI, estou perto do limite e quero saber como virar microempresa',
+    artAviso: 'Conteúdo informativo, com as regras vigentes na data de publicação. Não substitui a orientação para o seu caso.',
+    rodFrase: `${x.cap(oQue)}. Uma cota de cada vez.`,
+    rodAviso: `${x.tem.consultoria ? 'Planejamento tributário dentro da lei, assinado por contador com registro no CRC-MG, conforme o Código de Ética Profissional do Contador (NBC PG 01). ' : 'Serviços contábeis assinados por contador com registro no CRC-MG, conforme o Código de Ética Profissional do Contador (NBC PG 01). '}Nenhum estudo promete economia${x.tem.liberais ? '; simulações são estimativas e não substituem o diagnóstico' : ''}. Preços "a partir de" podem mudar conforme o volume de cada empresa.`,
+    polLink: 'Pagamento, cancelamento e garantia',
+    ondeTxt: `Na ${x.M.bairro}, entre a Praça da Liberdade e a Serra do Curral. Por vídeo e pelo portal do cliente, em todo o Brasil.`,
+    legais: null, // usa os textos de sempre do build.js
+    consCapa: ['Gente que lê mapa', '<em>antes de subir.</em>'],
+    consSub: `${x.tem.consultoria ? 'Consultoria e planejamento' : 'Contabilidade'} na ${x.M.bairro}, em ${x.M.cidade}, desde ${x.M.desde}. ${x.cap(x.qt(x.n.pessoas, false, 'consultor', 'consultores'))}, ${x.qt(x.n.frentes, true, 'frente', 'frentes')} e um jeito de trabalhar: a conta à vista antes de cada passo.`,
+    fraseMarca: 'Cotavia junta cota, a altura de cada curva de nível num mapa, e via, o caminho. Planejar é isso: saber em que altura a empresa está, escolher a rota e subir um degrau de cada vez, sem atalho perigoso.',
+    sobre: [
+      `A ${x.M.completo} nasceu em ${x.M.desde}, quando Beatriz Arantes deixou a auditoria para atender de perto empresas pequenas e médias de ${x.M.cidade}.${x.tem.consultoria ? ' Henrique Valadares chegou em 2015 e trouxe a consultoria de gestão.' : ''}`,
+      `Hoje atendemos ${[x.tem.contabilidade && 'MEIs, microempresas, profissionais liberais', x.tem.consultoria && 'empresas em crescimento'].filter(Boolean).join(' e ')}, com ${[x.tem.contabilidade && 'pacotes mensais para a rotina', x.tem.consultoria && 'projetos para as decisões grandes'].filter(Boolean).join(' e ')}.`,
+      x.tem.consultoria ? 'O planejamento tributário é assinado por contadores com registro no CRC-MG; a consultoria de gestão, por administrador com registro no CRA-MG.' : 'Os serviços contábeis são assinados por contadores com registro no CRC-MG.',
+    ],
+    valores: [
+      ['rumo', 'Conta à vista', 'Toda recomendação vem com as premissas, os números e a data da lei usada.'],
+      ['alerta', 'Antes do prazo', 'Guias com 5 dias de folga, aviso de limite com meses de antecedência, calendário sempre à vista.'],
+      ['marca', 'Sem atalho', 'Planejamento só com o que a lei permite. Se a rota é arriscada, a gente diz não.'],
+    ],
+    bhTxt: 'Portal do cliente, assinatura eletrônica e reuniões por vídeo: a mesma rotina e o mesmo consultor de referência para quem está longe.',
+    instaTxt: 'Fator R em cartões, dúvidas de MEI, bastidores das oficinas e o calendário do mês.',
+    polTit: 'Preço, prazo, cancelamento <em>e o que a gente não faz.</em>',
+    equipeCapa: [`${x.cap(x.qt(x.n.pessoas, false, 'consultor', 'consultores'))}.`, '<em>Uma frente para cada um.</em>'],
+    equipeSub: `${x.cap(x.profissoes)}. Escolha pelo assunto ou pela pessoa e marque direto na agenda de quem vai atender.`,
+    solCapa: [`${x.cap(x.qt(x.n.frentes, true, 'frente', 'frentes'))}.`, '<em>Escolha por onde subir.</em>'],
+    solSub: 'O que inclui cada serviço, para quem é, quanto tempo leva e quanto custa. Pacotes com preço fixo e projetos com proposta por escrito.',
+    condLista: null, // usa as condições de sempre (pagamento, cancelamento, remarcação, garantia, primeira conversa)
+    condDestaque: x.tem.consultoria ? '<b>Planejamento tributário:</b> só com o que a lei permite, com premissas por escrito e sem promessa de economia.' : '<b>Rotina contábil:</b> guias com 5 dias de folga e sem promessa de economia.',
+    condNota: 'Valores de exemplo, "a partir de". O preço final depende do volume de notas, funcionários e atividades.',
+    agTit: 'Marque a primeira conversa. <em>São 30 minutos, sem custo.</em>',
+    agSigilo: 'Não envie documentos nem números da empresa aqui. O consultor vê tudo na conversa, sob sigilo profissional.',
+    blogCapa: ['Mapas para decidir', '<em>em linguagem simples.</em>'],
+    blogSub: 'Reforma tributária, MEI, Fator R, pessoa física ou empresa e rotina de gestão. Textos da equipe, com a data e as regras vigentes quando foram escritos.',
+    newsTxt: 'Prazos do mês seguinte e mudanças na lei explicadas pela equipe. Sem ofertas de serviço.',
+    titulo: `${x.M.completo} | ${x.tem.consultoria ? 'Consultoria e planejamento' : 'Contabilidade'} em ${x.M.cidade}`,
+    desc: `${x.M.completo}: ${oQue} em ${x.M.cidade}, ${x.M.uf}, e por vídeo.`,
+    descCons: `Conheça a ${x.M.completo}, o escritório na ${x.M.bairro} e as políticas de preço, cancelamento e planejamento tributário.`,
+    descEq: `Os consultores da ${x.M.completo}, com registro profissional, frentes de atuação e agenda.`,
+    descSol: `Serviços por frente com preço e duração${x.tem.liberais ? ', simulador de pessoa física ou empresa' : ''}, agendamento da primeira conversa e dúvidas frequentes.`,
+    descBlog: `Reforma tributária, MEI, Fator R e gestão explicados pela equipe da ${x.M.completo}.`,
+  };
+};
+
+const advocacia = (x) => ({
+  termos: { frente: 'área', frentes: 'áreas', pessoa: 'advogado', pessoas: 'advogados', Pessoa: 'Advogado' },
+  paginaSobre: 'O escritório',
+  waOla: `Olá! Vim pelo site do ${x.M.completo}.`,
+  waFlutua: `Olá! Vim pelo site do ${x.M.completo} e gostaria de marcar uma conversa.`,
+  waProf: `Olá! Vim pelo site do ${x.M.completo} e quero saber com qual advogado devo falar.`,
+  cta: 'Agendar conversa',
+  ctaFinal: 'Agendar conversa',
+  logoSub: 'Advogados',
+  capaApoio: `Advocacia empresarial em ${x.M.cidade} desde ${x.M.desde}`,
+  capaTit: ['Decida a rota.', '<em>Com o direito à vista.</em>'],
+  capaSub: 'Direito tributário, empresarial e trabalhista para empresas e seus sócios. Cada passo explicado por escrito, com chances e riscos, sem promessa de resultado.',
+  sinaisTit: 'Algum destes assuntos <em>está na sua mesa?</em>',
+  sinaisTxt: 'Marque os que você reconhece. O medidor mostra se dá para esperar ou se vale conversar logo, e qual área olha o assunto.',
+  medidor: { rumo: 'Nenhum assunto marcado. Mesmo assim, revisar os contratos uma vez por ano mantém a rota.', alerta: 'Vale conversar antes que virem um problema.' },
+  sinais: [
+    ['Chegou um auto de infração', 'A Receita, o estado ou o município cobra um tributo com multa e o prazo de defesa já está correndo.', 'tributario-adv'],
+    ['Os sócios pensam diferente', 'Ninguém escreveu o que acontece se um sócio quiser sair ou se a família entrar na empresa.', 'empresarial-adv'],
+    ['Contrato assinado sem leitura', 'Os contratos com clientes e fornecedores vêm prontos da outra parte e ninguém revisa.', 'empresarial-adv'],
+    ['Imposto pago a mais?', 'Alguém comentou que a empresa pode ter pago tributo indevido nos últimos anos.', 'tributario-adv'],
+    ['Desligamento à vista', 'Você precisa desligar alguém e não sabe quais documentos e prazos cuidar.', 'trabalhista-adv'],
+    ['Chegou uma reclamação trabalhista', 'A empresa foi citada e a audiência já tem data.', 'trabalhista-adv'],
+  ],
+  frentesTit: `${x.cap(x.qt(x.n.frentes, true, 'área', 'áreas'))}, <em>um escritório só.</em>`,
+  frentesTxt: 'Cada área tem uma cor e um advogado responsável, com inscrição na OAB/MG. Honorários sempre em proposta por escrito.',
+  rotaTit: 'Quatro etapas <em>até a decisão.</em>',
+  rota: [
+    { nome: 'Conversa inicial', cota: 'cota 820', texto: 'Você conta o assunto em linhas gerais. O advogado explica como o escritório trabalha e o que precisa ver.', prazo: '30 minutos, por vídeo ou na Savassi' },
+    { nome: 'Análise', cota: 'cota 1.040', texto: 'O advogado da área lê os documentos e estuda os caminhos possíveis, com chances e riscos.', prazo: 'Até 5 dias úteis' },
+    { nome: 'Proposta por escrito', cota: 'cota 1.260', texto: 'Escopo, etapas, riscos e honorários no papel, antes de qualquer assinatura.', prazo: 'Contrato de honorários' },
+    { nome: 'Acompanhamento', cota: 'cota 1.390', texto: 'Peças, reuniões e negociações conduzidas pelo responsável, com notícia de cada andamento por escrito.', prazo: 'Até o fim do assunto' },
+  ],
+  filmeTit: 'Do primeiro documento <em>à decisão do cliente.</em>',
+  compromissos: [
+    { titulo: 'Sem promessa de resultado', texto: 'Explicamos chances e riscos por escrito. O resultado depende das provas, da lei e de quem decide.' },
+    { titulo: 'Honorários por escrito', texto: 'Proposta e contrato antes de começar, sem valores divulgados fora da reunião.' },
+    { titulo: 'Resposta em 1 dia útil', texto: 'Com o nome de quem respondeu e o prazo do próximo passo.' },
+  ],
+  cordTit: `${x.cap(x.qt(x.n.pessoas, false, 'advogado', 'advogados'))} <em>na mesma corda.</em>`,
+  cordTxt: 'Cada um responsável por uma área, com inscrição na OAB/MG, e todos olhando a mesma rota.',
+  depoTit: '',
+  chTit: 'Mapas para <em>decidir melhor.</em>',
+  chTxt: 'Autuações, sócios, contratos e relações de trabalho explicados pela equipe, com data e em linguagem simples.',
+  finalTit: 'A decisão é sua. <em>A rota, a gente explica.</em>',
+  contatoTit: 'Conte o assunto em poucas linhas. <em>A gente responde em 1 dia útil.</em>',
+  contatoTxt: 'Diga o tema e o melhor canal. Documentos e detalhes ficam para a reunião, protegidos pelo sigilo profissional.',
+  msgExemplo: 'Ex.: recebemos um auto de infração do estado e queremos entender o prazo',
+  artAviso: 'Conteúdo informativo, com as regras vigentes na data de publicação. Não substitui a orientação de um advogado para o seu caso.',
+  rodFrase: 'Advocacia empresarial para quem quer decidir com o direito explicado. Uma etapa de cada vez.',
+  rodAviso: 'Site informativo, conforme o Código de Ética e Disciplina da OAB e o Provimento 205/2021. Não divulga valores de honorários, não promete resultados e não oferece serviços a quem não os procurou.',
+  polLink: 'Atendimento, honorários e sigilo',
+  ondeTxt: `Na ${x.M.bairro}, entre a Praça da Liberdade e a Serra do Curral. Por vídeo e com processo eletrônico, em todo o Brasil.`,
+  legais: {
+    servico: `
+    <p>Estes termos resumem como o ${x.M.razao} presta serviços advocatícios. O que vale para cada cliente é o contrato de honorários assinado, que prevalece sobre este resumo.</p>
+    <h3>Contratação</h3><p>O trabalho começa depois da primeira análise, da proposta por escrito e do contrato de honorários assinado pelas duas partes. O contrato descreve o escopo, os honorários e o advogado responsável, com a inscrição na OAB.</p>
+    <h3>Obrigação de meio</h3><p>A advocacia é obrigação de meio: o escritório atua com técnica e zelo, mas o resultado depende das provas, da lei e da decisão de terceiros. Nenhum parecer é garantia de resultado.</p>
+    <h3>Documentos e prazos</h3><p>O cliente entrega os documentos pedidos dentro do prazo combinado. Prazos processuais são acompanhados pelo escritório, que avisa por escrito o que depende do cliente.</p>
+    <h3>Sigilo</h3><p>O escritório guarda sigilo sobre tudo o que souber em razão do trabalho, conforme o Estatuto da Advocacia, o Código de Ética e Disciplina da OAB e a LGPD.</p>
+    <h3>Encerramento</h3><p>O cliente pode revogar o mandato e o advogado pode renunciar a ele, nas formas da lei. Os documentos do cliente são devolvidos ao fim do trabalho.</p>`,
+    uso: `
+    <p>Ao usar este site, você concorda com estes termos. O site do ${x.M.completo} tem caráter informativo e segue o Código de Ética e Disciplina da OAB e o Provimento 205/2021.</p>
+    <h3>Conteúdo informativo</h3><p>Os conteúdos explicam temas jurídicos de forma geral e não substituem a orientação para o seu caso. As regras e a jurisprudência mudam: confira a data de cada texto.</p>
+    <h3>Teste de assuntos</h3><p>O teste da página inicial só indica qual área olha cada assunto. Não é orientação jurídica nem avaliação do seu caso.</p>
+    <h3>Formulários</h3><p>Use os formulários só para dizer o assunto e combinar o contato. Não envie documentos, senhas ou dados bancários por eles.</p>
+    <h3>Propriedade</h3><p>Textos, marca e imagens pertencem ao escritório ou aos autores indicados nos créditos. A reprodução dos conteúdos é permitida com citação da fonte.</p>
+    <h3>Links externos</h3><p>Links para outros sites, como mapas e redes sociais, abrem em nova aba e seguem as regras desses serviços.</p>`,
+    sigilo: 'o sigilo profissional do advogado',
+    coleta: 'As respostas do teste de assuntos ficam só no seu navegador e não são enviadas.',
+    guarda: 'Dados de clientes são guardados pelo tempo exigido pela lei e pelos prazos de responsabilidade profissional.',
+  },
+  consCapa: ['Gente que lê o mapa', '<em>antes de escolher a rota.</em>'],
+  consSub: `Advocacia empresarial na ${x.M.bairro}, em ${x.M.cidade}, desde ${x.M.desde}. ${x.cap(x.qt(x.n.pessoas, false, 'advogado', 'advogados'))}, ${x.qt(x.n.frentes, true, 'área', 'áreas')} e um jeito de trabalhar: explicar antes de agir.`,
+  fraseMarca: 'Nosso desenho são as curvas de nível, as linhas que mostram a altura do terreno num mapa. Antes de qualquer decisão, a gente mostra o terreno inteiro: onde a empresa está, os caminhos possíveis e onde estão os riscos.',
+  sobre: [
+    `O ${x.M.completo} nasceu em ${x.M.desde}, quando Renata Quintão deixou o jurídico de uma mineradora para atender de perto empresas pequenas e médias de ${x.M.cidade}. Tiago Ferraz chegou em 2014 e trouxe o direito tributário.`,
+    'Atendemos empresas e seus sócios em direito tributário, empresarial e trabalhista, com um advogado de referência para cada cliente.',
+    'A sociedade é registrada na OAB/MG, e cada advogado atua com a própria inscrição, que pode ser conferida no Cadastro Nacional dos Advogados.',
+  ],
+  valores: [
+    ['rumo', 'Direito à vista', 'Todo parecer vem com os fundamentos, os riscos e a data da lei usada.'],
+    ['alerta', 'Antes do prazo', 'Prazos acompanhados com folga e aviso antes de cada etapa importante.'],
+    ['marca', 'Sem promessa', 'Chances e riscos por escrito. Se o caminho é arriscado, a gente diz.'],
+  ],
+  bhTxt: 'Processo eletrônico, assinatura digital e reuniões por vídeo: o mesmo advogado de referência para quem está longe.',
+  instaTxt: 'Direito explicado em poucas linhas, datas importantes e bastidores do escritório.',
+  polTit: 'Atendimento, honorários <em>e o que a gente não faz.</em>',
+  equipeCapa: [`${x.cap(x.qt(x.n.pessoas, false, 'advogado', 'advogados'))}.`, '<em>Uma área para cada um.</em>'],
+  equipeSub: 'Todos com inscrição ativa na OAB/MG, que pode ser conferida no Cadastro Nacional dos Advogados. Escolha pelo assunto ou pela pessoa e marque direto na agenda.',
+  solCapa: [`${x.cap(x.qt(x.n.frentes, true, 'área', 'áreas'))}.`, '<em>Escolha por onde começar.</em>'],
+  solSub: 'O que inclui cada serviço, para quem é e quanto tempo costuma levar. Honorários sempre em proposta por escrito, depois da primeira análise.',
+  condLista: [
+    ['doc', 'Honorários.', 'Proposta por escrito depois da primeira análise, considerando a complexidade e o tempo de cada assunto. Custas e despesas do processo são informadas antes.'],
+    ['relogio', 'Remarcação e atraso.', 'Reuniões remarcadas sem custo até 24 horas antes. Atrasos de até 15 minutos mantêm o horário.'],
+    ['escudo', 'Sigilo.', 'Tudo o que você conta é protegido pelo sigilo profissional do Estatuto da Advocacia, mesmo que não haja contratação.'],
+    ['video', 'Primeira conversa.', '30 minutos por vídeo ou na Savassi, para entender o assunto e explicar como o escritório trabalha.'],
+  ],
+  condDestaque: '<b>Sem promessa de resultado:</b> a advocacia é obrigação de meio, e cada parecer traz chances e riscos por escrito.',
+  condNota: 'O site não divulga valores de honorários, conforme o Código de Ética e Disciplina da OAB.',
+  agTit: 'Marque a primeira conversa <em>com o advogado da área.</em>',
+  agSigilo: 'Não envie documentos nem detalhes do caso aqui. O advogado vê tudo na reunião, sob sigilo profissional.',
+  blogCapa: ['Direito explicado', '<em>em linguagem simples.</em>'],
+  blogSub: 'Autuações, sócios, contratos e relações de trabalho. Textos da equipe, com a data e as regras vigentes quando foram escritos.',
+  newsTxt: 'Mudanças na legislação e nos tribunais explicadas pela equipe. Sem ofertas de serviço.',
+  titulo: `${x.M.completo} | Advocacia empresarial em ${x.M.cidade}`,
+  desc: `${x.M.completo}: direito tributário, empresarial e trabalhista para empresas em ${x.M.cidade}, ${x.M.uf}, e por vídeo.`,
+  descCons: `Conheça o ${x.M.completo}, o escritório na ${x.M.bairro} e as políticas de atendimento, honorários e sigilo.`,
+  descEq: `Os advogados do ${x.M.completo}, com inscrição na OAB/MG, áreas de atuação e agenda.`,
+  descSol: 'Áreas de atuação e serviços, agendamento da primeira conversa e dúvidas frequentes.',
+  descBlog: `Autuações, sócios, contratos e relações de trabalho explicados pela equipe do ${x.M.completo}.`,
+  // listas próprias do perfil jurídico
+  numeros: [
+    { valor: x.M.desde, texto: 'na Savassi, em Belo Horizonte', ano: true },
+    { valor: x.n.frentes, texto: 'áreas, com um advogado responsável por cada uma' },
+    { valor: 30, texto: 'minutos de primeira conversa' },
+    { valor: 1, texto: 'dia útil para responder qualquer pedido' },
+  ],
+  politicas: [
+    { id: 'atendimento', titulo: 'Atendimento', itens: ['Primeira conversa de 30 minutos, por vídeo ou na Savassi.', 'Todo cliente tem um advogado de referência, com nome e inscrição na OAB informados no contrato.', 'Pedidos respondidos em até 1 dia útil. Assuntos com prazo processual curto recebem prioridade.', 'Não enviamos mensagens oferecendo serviços a quem não nos procurou.'] },
+    { id: 'honorarios', titulo: 'Honorários', itens: ['Honorários definidos em proposta por escrito, depois da primeira análise, e formalizados em contrato.', 'O valor considera a complexidade, o tempo previsto e a tabela de honorários da OAB/MG como referência.', 'Custas, perícias e despesas do processo são informadas antes e pagas pelo cliente.', 'O site não divulga valores, conforme o Código de Ética e Disciplina da OAB.'] },
+    { id: 'cancelamento', titulo: 'Agendamento e cancelamento', itens: ['Reuniões remarcadas sem custo até 24 horas antes.', 'Atrasos de até 15 minutos mantêm o horário; depois disso, a conversa é remarcada.', 'Videochamadas recebem o link no WhatsApp ou no e-mail na véspera.'] },
+    { id: 'conflito', titulo: 'Conflito de interesses', destaque: true, itens: ['Antes de aceitar cada assunto, o escritório confere se já atende a outra parte.', 'Se houver conflito, o escritório recusa e explica o motivo, sem pedir detalhes do caso.', 'Nenhum advogado atua contra cliente atual do escritório.'] },
+    { id: 'sigilo', titulo: 'Sigilo e dados', itens: ['Sigilo profissional sobre tudo o que soubermos em razão do trabalho, conforme o Estatuto da Advocacia e o Código de Ética.', 'Documentos em pastas com acesso restrito à equipe do seu assunto.', 'Dados pessoais tratados conforme a LGPD.', 'Ao fim do trabalho, os documentos do cliente são devolvidos.'] },
+  ],
+  faq: [
+    ['Como é a primeira conversa?', 'São 30 minutos por vídeo ou na Savassi para entender o assunto e explicar como o escritório trabalha. Se fizer sentido seguir, você recebe a proposta por escrito.'],
+    ['Quanto custam os honorários?', 'Depende da complexidade e do tempo de cada assunto. Os honorários vêm em proposta por escrito depois da primeira análise. O site não divulga valores, como pede o Código de Ética da OAB.'],
+    ['Vocês garantem o resultado?', 'Não. A advocacia é obrigação de meio: explicamos chances e riscos por escrito, mas o resultado depende das provas, da lei e de quem decide.'],
+    ['Posso conferir a inscrição dos advogados?', 'Sim. Cada advogado informa o número da inscrição na OAB/MG, e você pode conferir no Cadastro Nacional dos Advogados, no site da OAB.'],
+    ['Vocês atendem fora de Belo Horizonte?', 'Sim. Com processo eletrônico, assinatura digital e reuniões por vídeo, atendemos empresas de todo o Brasil.'],
+    ['Vocês trabalham junto com o meu contador?', 'Sim, quando o assunto pede. Decisões tributárias e societárias costumam precisar do contador e do advogado juntos, cada um na sua função.'],
+    ['Recebi uma intimação. E agora?', 'Não espere: ligue ou mande mensagem com a data em que recebeu. Prazos processuais correm mesmo antes da primeira reunião.'],
+  ],
+  depoimentos: { mostrar: false, aviso: '', itens: [] }, // depoimentos de clientes ficam fora na advocacia (sigilo e Provimento 205/2021)
+  carrossel: [
+    { foto: 'escritorio-vidro', legenda: 'A sala da Savassi, com as salas de reunião de vidro' },
+    { foto: 'escritorio-reuniao', legenda: 'Sala de reunião, com vídeo para quem está longe' },
+    { foto: 'reuniao-mesa', legenda: 'Reunião com os sócios de um cliente' },
+    { foto: 'escritorio-sala', legenda: 'Estações de trabalho da equipe' },
+    { foto: 'escritorio-canto', legenda: 'Canto de leitura e estudo dos casos' },
+  ],
+  galeria: [
+    { foto: 'escritorio-sala', cat: 'Escritório', legenda: 'Estações de trabalho' },
+    { foto: 'escritorio-mesa', cat: 'Escritório', legenda: 'Sala de reunião pequena' },
+    { foto: 'escritorio-estacao', cat: 'Escritório', legenda: 'Mesa de atendimento' },
+    { foto: 'escritorio-canto', cat: 'Escritório', legenda: 'Canto de leitura' },
+    { foto: 'estrategia-roda', cat: 'Reuniões', legenda: 'Reunião com o time do cliente' },
+    { foto: 'recepcao-telefone', cat: 'Reuniões', legenda: 'Atendimento no dia a dia' },
+    { foto: 'reuniao-mesa', cat: 'Reuniões', legenda: 'Reunião com os sócios' },
+    { foto: 'bh-cidade', cat: 'Belo Horizonte', legenda: 'A cidade vista da serra' },
+    { foto: 'bh-praca', cat: 'Belo Horizonte', legenda: 'Praça da Liberdade, a dez minutos a pé' },
+    { foto: 'bh-horizonte', cat: 'Belo Horizonte', legenda: 'Belo Horizonte no fim da tarde' },
+  ],
+  instagram: [
+    { foto: 'trib-papeis', texto: 'O que é um auto de infração?' },
+    { foto: 'estrategia-roda', texto: 'Acordo de sócios em 5 pontos' },
+    { foto: 'escritorio-reuniao', texto: 'Bastidores do escritório' },
+    { foto: 'bh-serra', texto: 'Por que curvas de nível?' },
+    { foto: 'recepcao-telefone', texto: 'Banco de horas: o que diz a lei' },
+    { foto: 'trib-guia', texto: 'Checklist antes de assinar um contrato' },
+  ],
+});
+
+module.exports = { consultoria, advocacia };

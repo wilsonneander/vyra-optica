@@ -9,6 +9,8 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const raiz = document.documentElement;
   const D = JSON.parse($('#ct-dados').textContent);
+  const TM = D.termos || { frente: "frente", pessoa: "consultor", Pessoa: "Consultor" };
+  const MED = D.medidor || { rumo: "Nenhum sinal marcado.", alerta: "" };
   const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const comMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   // cursor próprio e magnetismo só no computador: na prévia de celular com mouse ficam desligados
@@ -501,8 +503,8 @@
       const marcados = $$('[aria-pressed="true"]', lista);
       const n = marcados.length;
       const [nome, cor, texto] = n === 0
-        ? ['No rumo', 'rumo', 'Nenhum sinal marcado. Mesmo assim, uma revisão por ano mantém a rota.']
-        : n <= 2 ? ['Atenção', 'alerta', `${n === 1 ? 'Um sinal' : 'Dois sinais'} no caminho. Vale olhar antes que pesem no caixa.`]
+        ? ['No rumo', 'rumo', MED.rumo]
+        : n <= 2 ? ['Atenção', 'alerta', `${n === 1 ? 'Um sinal' : 'Dois sinais'} no caminho. ${MED.alerta}`]
           : ['Hora de planejar', 'risco', `${n} sinais ao mesmo tempo. Uma conversa de 30 minutos já mostra por onde começar.`];
       med.style.setProperty('--nivel', (n / D.sinais).toFixed(3));
       med.style.setProperty('--cor-med', `var(--${cor})`);
@@ -873,14 +875,14 @@
       profsBox.innerHTML = lista2.map((p) => `<label><input type="radio" name="prof" value="${p.id}" required><span><img src="${p.foto}" alt="" width="44" height="44"><span>${p.nome}<small>${p.registro}</small></span></span></label>`).join('');
       escolha.prof = null;
       const auto = lista2.length === 1 ? lista2[0].id : lista2.find((p) => p.id === pedidoProf)?.id;
-      if (auto) { $(`input[value="${auto}"]`, profsBox).checked = true; escolheProf(auto); } else { resumo('prof', 'Escolha o consultor'); montaDias(); }
+      if (auto) { $(`input[value="${auto}"]`, profsBox).checked = true; escolheProf(auto); } else { resumo('prof', `Escolha o ${TM.pessoa}`); montaDias(); }
     };
     const escolheProf = (id) => { escolha.prof = id; resumo('prof', D.equipe.find((p) => p.id === id).nome); montaDias(); };
     const montaDias = () => {
       escolha.dia = null; escolha.hora = null;
       resumo('quando', 'Escolha dia e horário');
       horasBox.innerHTML = '<p class="ag-dica">Escolha o dia.</p>';
-      if (!escolha.prof) { diasBox.innerHTML = '<p class="ag-dica">Escolha o consultor para ver os dias livres.</p>'; return; }
+      if (!escolha.prof) { diasBox.innerHTML = `<p class="ag-dica">Escolha o ${TM.pessoa} para ver os dias livres.</p>`; return; }
       const p = D.equipe.find((x) => x.id === escolha.prof);
       const dias = [];
       for (let i = 1; dias.length < 10 && i < 40; i++) {
@@ -954,7 +956,7 @@
       const msg = $('[data-msg]', ag);
       msg.classList.remove('ok');
       const ruim = valida(ag);
-      if (!escolha.seg || !escolha.prof) { msg.textContent = 'Escolha a frente e o consultor.'; return; }
+      if (!escolha.seg || !escolha.prof) { msg.textContent = `Escolha a ${TM.frente} e o ${TM.pessoa}.`; return; }
       if (!escolha.dia || escolha.hora === null) { msg.textContent = 'Escolha o dia e o horário da conversa.'; return; }
       if (ruim) return erro(ag, ruim);
       const f = new FormData(ag);
@@ -962,7 +964,7 @@
       const texto = [
         `Olá! Gostaria de marcar a primeira conversa pelo site da ${D.marca}.`,
         `Assunto: ${segNome(escolha.seg)}${f.get('servico') ? ` (${f.get('servico')})` : ''}`,
-        `Consultor: ${p.nome}`,
+        `${TM.Pessoa}: ${p.nome}`,
         `Formato: ${f.get('formato')}`,
         `Quando: ${quandoTexto()}`,
         `Nome: ${f.get('nome')}`,

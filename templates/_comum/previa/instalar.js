@@ -39,6 +39,7 @@ const TEMAS = {
   'templates/provedor-internet/_apresentacao': { fundo: '#1E1512', texto: '#FFF8F4', apoio: '#A8968D', acento: '#FF5A1F', sobre: '#FFFFFF' },
   'templates/barbearia/_vitrine': { fundo: '#121110', texto: '#F4F1EC', apoio: '#A59E96', acento: '#E9A46B', sobre: '#1A1206' },
   'templates/clinicas/_vitrine': { fundo: '#FFFFFF', texto: '#1F1D1A', apoio: '#67615A', acento: '#3E7F78', sobre: '#FFFFFF', cena: '#F6F4F0', claro: true },
+  'templates/escritorios/_vitrine': { fundo: '#FFFFFF', texto: '#15191C', apoio: '#5F635F', acento: '#8A1F45', sobre: '#FFFFFF', cena: '#F3F1EC', claro: true },
   'templates/saloes/_vitrine': { fundo: '#FFFFFF', texto: '#2A211D', apoio: '#6E645C', acento: '#A9512F', sobre: '#FFFFFF', cena: '#F7F2EB', claro: true },
   'templates/restaurante/_apresentacao': { fundo: '#1B1714', texto: '#F4EFE1', apoio: '#A99E90', acento: '#CA603C', sobre: '#FFFFFF' },
   'templates/restaurante/_modelos': { fundo: '#1B1714', texto: '#F4EFE1', apoio: '#A99E90', acento: '#CA603C', sobre: '#FFFFFF' },

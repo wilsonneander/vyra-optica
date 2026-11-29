@@ -1,7 +1,7 @@
 // Gera o Vilela Standard Atendimento (advocacia, página única) em templates/escritorios/standard/vilela-standard-atendimento/.
 // Uso: node templates/escritorios/_build-vilela-standard-atendimento/build.js
-// Mesma marca do Vilela Standard (Vilela Rocha Advocacia), com desenho próprio: verde-toga, papel e latão,
-// retratos em arcos de fachada. Foco em quem atende (com a OAB de cada um), canais de contato e primeiro atendimento.
+// Mesma marca do Vilela Standard (Vilela Rocha Advocacia), com desenho próprio: preto, branco e dourado,
+// retratos em lâminas na capa e com cantoneiras douradas na equipe. Foco em quem atende (com a OAB de cada um), canais de contato e primeiro atendimento.
 // Fotos, mapa, ícones e emblema vêm do _build-vilela-standard; textos no content.js.
 const fs = require('fs');
 const path = require('path');
@@ -13,8 +13,8 @@ const M = C.marca;
 const BASE = path.join(__dirname, '..', '_build-vilela-standard');
 const SAIDA = path.join(__dirname, '..', 'standard', 'vilela-standard-atendimento');
 const PREFIXO = 'vilela-at'; // chaves do navegador: vilela-at-tema e vilela-at-cookies
-const COR_CLARO = '#F5F0E6';
-const COR_ESCURO = '#0C1A15';
+const COR_CLARO = '#FAFAF8';
+const COR_ESCURO = '#0A0A0B';
 const MAPA = 'mapa_caminho-das-arvores.webp';
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -39,8 +39,8 @@ const usadas = new Set([
 ]);
 const creditos = JSON.parse(fs.readFileSync(path.join(BASE, 'img', 'creditos.json'), 'utf8')).filter((c) => usadas.has(c.arq));
 
-// pequeno arco da marca, usado como marcador (não é ícone em caixinha)
-const ARCO = '<svg class="arco-ic" viewBox="0 0 20 24" fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" aria-hidden="true"><path d="M3 23V11a7 7 0 0 1 14 0v12"/><path d="M7 23v-9a3 3 0 0 1 6 0v9"/></svg>';
+// o § dourado, usado como marcador de lista (não é ícone em caixinha)
+const ARCO = '<span class="para-ic" aria-hidden="true">§</span>';
 const btn = (href, txt, cls = 'btn-latao', extra = '') => `<a class="btn ${cls}" href="${href}"${extra}><span>${txt}</span>${I.dir}</a>`;
 const cabecalho = (apoio, id, titulo, texto = '') => `<div class="sec-cab" data-rev>
       <p class="apoio">${apoio}</p>
@@ -98,7 +98,7 @@ const topo = `<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 </header>
 ${T.balanca('tema-lado', 'claro')}`;
 
-// ---------- capa: fachada de arcos com os advogados ----------
+// ---------- capa: os advogados em lâminas que se abrem ----------
 const capa = `<section class="capa" id="inicio" aria-labelledby="capa-tit">
   <div class="capa-in">
     <div class="capa-txt">
@@ -111,6 +111,7 @@ const capa = `<section class="capa" id="inicio" aria-labelledby="capa-tit">
     <div class="fachada" aria-label="Advogados do escritório">
       ${C.equipe.map((p, i) => `<a class="porta" href="#adv-${p.id}" style="--i:${i}">
         <span class="porta-arco"><img src="${foto(p.foto)}" alt="${p.nome}" width="880" height="1100"${i > 1 ? ' loading="lazy"' : ''}></span>
+        <span class="porta-lombada" aria-hidden="true">${p.nome}</span>
         <span class="porta-placa"><b>${p.nome}</b><small>${p.oab}</small></span>
       </a>`).join('')}
     </div>
@@ -169,13 +170,13 @@ const secAreas = `<section class="areas" id="areas" aria-labelledby="areas-tit">
   </div>
 </section>`;
 
-// ---------- advogados: retrato em arco, OAB conferível, dias de atendimento ----------
+// ---------- advogados: retrato com cantoneiras e selo da OAB, OAB conferível, dias de atendimento ----------
 const secAdvogados = `<section class="advogados" id="advogados" aria-labelledby="adv-tit">
   <div class="sec-in">
     ${cabecalho('Quem atende', 'adv-tit', 'Os advogados, com nome e registro na OAB.', `Cada cliente tem um advogado de referência, que conduz a reunião e acompanha o caso. A inscrição de qualquer um pode ser conferida no <a href="${C.cna}" target="_blank" rel="noopener">Cadastro Nacional dos Advogados</a>.`)}
     <div class="adv-grade">
       ${C.equipe.map((p, i) => `<article class="adv" id="adv-${p.id}" data-rev style="--d:${i * 80}ms">
-        <div class="adv-arco"><img src="${foto(p.foto)}" alt="Retrato de ${p.nome}" width="880" height="1100" loading="lazy"></div>
+        <div class="adv-arco"><div class="adv-foto"><img src="${foto(p.foto)}" alt="Retrato de ${p.nome}" width="880" height="1100" loading="lazy"></div><span class="adv-selo" aria-hidden="true">${p.oab}</span></div>
         <div class="adv-txt">
           <p class="adv-cargo">${p.cargo}${p.nome === M.responsavel.split(',')[0] ? ', responsável técnica' : ''}</p>
           <h3>${p.nome}</h3>
@@ -581,13 +582,13 @@ const pagina404 = `<!doctype html>
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
 ${T.head(`${PREFIXO}-tema`)}
 <style>
-:root { --fundo: #F5F0E6; --tinta: #13241D; --texto: #45514A; --latao: #C99A5B; --toga: #10261E; --linha: rgba(19,36,29,.16); color-scheme: light; }
-[data-tema="escuro"] { --fundo: #0C1A15; --tinta: #F1EADC; --texto: #C3C9C2; --linha: rgba(241,234,220,.16); color-scheme: dark; }
+:root { --fundo: #FAFAF8; --tinta: #111112; --texto: #3F3F42; --latao: #C6A15B; --toga: #0D0D0E; --linha: rgba(17,17,18,.16); color-scheme: light; }
+[data-tema="escuro"] { --fundo: #0A0A0B; --tinta: #F5F3EE; --texto: #C9C7C2; --linha: rgba(245,243,238,.16); color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; }
 body { min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; background: var(--fundo); color: var(--texto); font: 400 17px/1.6 "Albert Sans", Arial, sans-serif; text-align: center; }
 main { max-width: 560px; }
 .num { display: flex; align-items: flex-end; justify-content: center; gap: 10px; font: 400 clamp(110px, 26vw, 180px)/.9 "Gloock", Georgia, serif; color: var(--tinta); }
-.arco { position: relative; width: .62em; height: .84em; border: 3px solid var(--latao); border-bottom: 0; border-radius: 50% 50% 0 0 / 37% 37% 0 0; display: grid; place-items: center; }
+.arco { position: relative; width: .78em; height: .78em; border: 3px solid var(--latao); border-radius: 50%; align-self: center; display: grid; place-items: center; }
 .arco svg { width: 62%; color: var(--tinta); overflow: visible; }
 .trav { transform-origin: 32px 28px; animation: pende 3.2s ease-in-out infinite; }
 .prato-e, .prato-d { animation: contra 3.2s ease-in-out infinite; }
@@ -597,9 +598,9 @@ main { max-width: 560px; }
 h1 { font: 400 clamp(30px, 5vw, 42px)/1.15 "Gloock", Georgia, serif; color: var(--tinta); margin: 26px 0 10px; }
 p { margin: 0 auto 28px; max-width: 44ch; }
 .btns { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
-a { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 22px; border-radius: 10px; text-decoration: none; font-weight: 600; }
-.a1 { background: var(--latao); color: #10261E; } .a2 { border: 1px solid var(--linha); color: var(--tinta); }
-a:hover { background: var(--toga); color: #F1EADC; border-color: var(--toga); }
+a { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 22px; border-radius: 3px; text-decoration: none; font-weight: 600; }
+.a1 { background: var(--latao); color: #0D0D0E; } .a2 { border: 1px solid var(--linha); color: var(--tinta); }
+a:hover { background: var(--toga); color: #F5F3EE; border-color: var(--toga); }
 @media (max-width: 480px) { .btns { grid-auto-flow: row; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .trav, .prato-e, .prato-d { animation: none; } }
 </style>
@@ -622,7 +623,7 @@ for (const f of fs.readdirSync(SAIDA)) fs.rmSync(path.join(SAIDA, f), { recursiv
 fs.mkdirSync(path.join(SAIDA, 'assets', 'img', 'fotos'), { recursive: true });
 for (const nome of usadas) fs.copyFileSync(path.join(BASE, 'img', 'fotos', `${nome}.webp`), path.join(SAIDA, 'assets', 'img', 'fotos', `${nome}.webp`));
 fs.copyFileSync(path.join(BASE, 'img', MAPA), path.join(SAIDA, 'assets', 'img', MAPA));
-fs.writeFileSync(path.join(SAIDA, 'assets', 'img', 'emblema.svg'), emblema().replace('class="emblema "', 'xmlns="http://www.w3.org/2000/svg"').replace(/currentColor/g, '#10261E'));
+fs.writeFileSync(path.join(SAIDA, 'assets', 'img', 'emblema.svg'), emblema().replace('class="emblema "', 'xmlns="http://www.w3.org/2000/svg"').replace(/currentColor/g, '#0D0D0E'));
 fs.writeFileSync(path.join(SAIDA, 'assets', 'style.css'), fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8') + T.css);
 fs.writeFileSync(path.join(SAIDA, 'assets', 'app.js'), fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8') + T.js(`${PREFIXO}-tema`, COR_CLARO, COR_ESCURO));
 fs.writeFileSync(path.join(SAIDA, 'index.html'), pagina);

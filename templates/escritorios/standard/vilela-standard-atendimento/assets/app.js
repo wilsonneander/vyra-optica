@@ -407,7 +407,7 @@
   let fim;
   const marca = () => {
     document.querySelectorAll('[data-tema-ir]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.temaIr === raiz.dataset.tema)));
-    if (meta) meta.content = raiz.dataset.tema === 'claro' ? '#F5F0E6' : '#0C1A15';
+    if (meta) meta.content = raiz.dataset.tema === 'claro' ? '#FAFAF8' : '#0A0A0B';
   };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-tema-ir]');

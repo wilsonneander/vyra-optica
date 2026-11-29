@@ -11,13 +11,13 @@
 <link href="https://fonts.googleapis.com/css2?family=Albert+Sans:wght@400;500;600&family=Gloock&display=swap" rel="stylesheet">
 <script>try{var t=new URLSearchParams(location.search).get("tema")||localStorage.getItem("vilela-at-tema");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t;}catch(e){}</script>
 <style>
-:root { --fundo: #F5F0E6; --tinta: #13241D; --texto: #45514A; --latao: #C99A5B; --toga: #10261E; --linha: rgba(19,36,29,.16); color-scheme: light; }
-[data-tema="escuro"] { --fundo: #0C1A15; --tinta: #F1EADC; --texto: #C3C9C2; --linha: rgba(241,234,220,.16); color-scheme: dark; }
+:root { --fundo: #FAFAF8; --tinta: #111112; --texto: #3F3F42; --latao: #C6A15B; --toga: #0D0D0E; --linha: rgba(17,17,18,.16); color-scheme: light; }
+[data-tema="escuro"] { --fundo: #0A0A0B; --tinta: #F5F3EE; --texto: #C9C7C2; --linha: rgba(245,243,238,.16); color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; }
 body { min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; background: var(--fundo); color: var(--texto); font: 400 17px/1.6 "Albert Sans", Arial, sans-serif; text-align: center; }
 main { max-width: 560px; }
 .num { display: flex; align-items: flex-end; justify-content: center; gap: 10px; font: 400 clamp(110px, 26vw, 180px)/.9 "Gloock", Georgia, serif; color: var(--tinta); }
-.arco { position: relative; width: .62em; height: .84em; border: 3px solid var(--latao); border-bottom: 0; border-radius: 50% 50% 0 0 / 37% 37% 0 0; display: grid; place-items: center; }
+.arco { position: relative; width: .78em; height: .78em; border: 3px solid var(--latao); border-radius: 50%; align-self: center; display: grid; place-items: center; }
 .arco svg { width: 62%; color: var(--tinta); overflow: visible; }
 .trav { transform-origin: 32px 28px; animation: pende 3.2s ease-in-out infinite; }
 .prato-e, .prato-d { animation: contra 3.2s ease-in-out infinite; }
@@ -27,9 +27,9 @@ main { max-width: 560px; }
 h1 { font: 400 clamp(30px, 5vw, 42px)/1.15 "Gloock", Georgia, serif; color: var(--tinta); margin: 26px 0 10px; }
 p { margin: 0 auto 28px; max-width: 44ch; }
 .btns { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
-a { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 22px; border-radius: 10px; text-decoration: none; font-weight: 600; }
-.a1 { background: var(--latao); color: #10261E; } .a2 { border: 1px solid var(--linha); color: var(--tinta); }
-a:hover { background: var(--toga); color: #F1EADC; border-color: var(--toga); }
+a { display: inline-flex; align-items: center; justify-content: center; height: 50px; padding: 0 22px; border-radius: 3px; text-decoration: none; font-weight: 600; }
+.a1 { background: var(--latao); color: #0D0D0E; } .a2 { border: 1px solid var(--linha); color: var(--tinta); }
+a:hover { background: var(--toga); color: #F5F3EE; border-color: var(--toga); }
 @media (max-width: 480px) { .btns { grid-auto-flow: row; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .trav, .prato-e, .prato-d { animation: none; } }
 </style>

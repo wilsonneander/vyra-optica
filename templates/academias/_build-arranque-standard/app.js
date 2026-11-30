@@ -53,16 +53,15 @@
   marcaSecao();
 
   // ---------- capa: carrossel de 3 slides ----------
-  // troca sozinho a cada DUR, com abas (barra de progresso), setas, teclado, arraste e botão de pausa.
-  // Passar o mouse ou focar dentro pausa; com movimento reduzido, nada troca sozinho.
+  // troca sozinho a cada DUR; quem quiser troca pelas abas (com a barra de progresso), pelo teclado ou arrastando.
+  // Com o foco do teclado dentro da capa a troca espera; com movimento reduzido, nada troca sozinho.
   const capa = $('[data-capa]');
   const slides = $$('.slide', capa);
   const abas = $$('[data-ir]', capa);
-  const pausaBtn = $('[data-pausa]', capa);
   const DUR = 6500;
-  let atual = 0, timer, pausadoPeloUsuario = parado, segurando = false;
+  let atual = 0, timer, segurando = false;
   capa.style.setProperty('--dur', `${DUR}ms`);
-  const rodando = () => !pausadoPeloUsuario && !segurando;
+  const rodando = () => !parado && !segurando;
   const agenda = () => {
     clearTimeout(timer);
     capa.classList.toggle('parado', !rodando());
@@ -94,17 +93,8 @@
     });
     agenda();
   };
-  $('[data-ant]', capa).addEventListener('click', () => vai(atual - 1, -1));
-  $('[data-prox]', capa).addEventListener('click', () => vai(atual + 1, 1));
   abas.forEach((b) => b.addEventListener('click', () => vai(Number(b.dataset.ir))));
-  pausaBtn.addEventListener('click', () => {
-    pausadoPeloUsuario = !pausadoPeloUsuario;
-    pausaBtn.setAttribute('aria-label', pausadoPeloUsuario ? 'Retomar a troca automática' : 'Pausar a troca automática');
-    agenda();
-  });
   const segura = (sim) => { segurando = sim; agenda(); };
-  capa.addEventListener('mouseenter', () => segura(true));
-  capa.addEventListener('mouseleave', () => segura(false));
   capa.addEventListener('focusin', () => segura(true));
   capa.addEventListener('focusout', (e) => { if (!capa.contains(e.relatedTarget)) segura(false); });
   capa.addEventListener('keydown', (e) => {
@@ -123,7 +113,6 @@
   });
   // a capa só troca sozinha enquanto aparece na tela
   new IntersectionObserver(([en]) => { if (en.isIntersecting) agenda(); else clearTimeout(timer); }).observe(capa);
-  if (parado) pausaBtn.setAttribute('aria-label', 'Retomar a troca automática');
   vai(0);
 
   // ---------- campanha: contagem até o fim; fora das datas, o slide mostra o texto de matrícula ----------

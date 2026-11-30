@@ -25,8 +25,6 @@ const I = {
   mais: svg('<path d="M12 5v14M5 12h14"/>'),
   fechar: svg('<path d="M6 6l12 12M18 6 6 18"/>'),
   menu: svg('<path d="M4 7h16M4 12h16M4 17h10"/>'),
-  pausa: svg('<path d="M9 6v12M15 6v12"/>'),
-  play: svg('<path d="M8 5.5v13l10-6.5z"/>'),
   pino: svg('<path d="M12 21s-6.5-5.6-6.5-11a6.5 6.5 0 0 1 13 0c0 5.4-6.5 11-6.5 11Z"/><circle cx="12" cy="10" r="2.3"/>'),
   rota: svg('<path d="M5 19 19 5M19 5h-6.5M19 5v6.5"/><circle cx="5" cy="19" r="1.6"/>'),
   relogio: svg('<circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/>'),

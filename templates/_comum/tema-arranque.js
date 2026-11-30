@@ -6,6 +6,7 @@
 // Uso no build:
 //   const T = require('../../_comum/tema-arranque');
 //   T.rack('tema-lado', 'claro')            → markup (classe extra de posição e tema padrão do modelo)
+//   T.rack('tema-menu', 'claro', true)      → versão deitada e baixa, para o menu do celular (o quadrado corre de lado)
 //   T.head('chave-do-localStorage')         → <script> do <head>, aplica o tema salvo antes de pintar
 //   T.js('chave', '#corClaro', '#corEscuro') → script da troca (vai no fim do app.js)
 //   T.css                                   → estilos (vão no fim do style.css); cores de --tema-cor, --tema-fundo e --tema-barra
@@ -14,7 +15,7 @@
 const SOL = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="3.8"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M5.6 18.4l1.6-1.6M16.8 7.2l1.6-1.6"/></svg>';
 const LUA = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round" aria-hidden="true"><path d="M15.4 4a8 8 0 1 0 4.8 11.4A6.6 6.6 0 0 1 15.4 4Z"/></svg>';
 
-const rack = (onde, padrao) => `<div class="tema-rack ${onde}" role="group" aria-label="Tema do site">
+const rack = (onde, padrao, deitado = false) => `<div class="tema-rack ${onde}${deitado ? ' tr-deitado' : ''}" role="group" aria-label="Tema do site">
   <span class="tr-montante" aria-hidden="true"></span>
   <span class="tr-barra" aria-hidden="true"><i></i></span>
   <button type="button" class="tr-lado tr-claro" data-tema-ir="claro" aria-label="Tema claro" aria-pressed="${padrao === 'claro'}">${SOL}</button>
@@ -76,6 +77,14 @@ const css = `
 .tr-lado:hover { opacity: 1; }
 .tr-lado:hover svg { scale: 1.12; }
 .tr-lado:focus-visible { outline: 2px solid var(--tema-cor); outline-offset: -4px; border-radius: 6px; }
+/* deitado (menu do celular): sol à esquerda, lua à direita, o quadrado azul corre de lado, sem barra nem anilhas */
+.tema-rack.tr-deitado { --tr-l: 84px; --tr-a: 42px; width: var(--tr-l); height: var(--tr-a); }
+.tr-deitado .tr-montante, .tr-deitado .tr-barra::before, .tr-deitado .tr-barra i { display: none; }
+.tr-deitado .tr-barra { left: 4px; top: 4px; width: calc(var(--tr-a) - 8px); height: calc(var(--tr-a) - 8px); }
+[data-tema="escuro"] .tr-deitado .tr-barra { translate: calc(var(--tr-l) - var(--tr-a)) 0; }
+.tr-deitado .tr-lado { top: 0; bottom: auto; width: var(--tr-a); height: var(--tr-a); }
+.tr-deitado .tr-claro { left: 0; } .tr-deitado .tr-escuro { left: auto; right: 0; }
+.tr-deitado .tr-lado svg { width: 17px; height: 17px; }
 /* toque no lado em que a barra já está: a barra treme, como peso segurado no limite */
 @keyframes trTreme { 0%, 100% { rotate: 0deg; } 25% { rotate: -4deg; } 50% { rotate: 3deg; } 75% { rotate: -2deg; } }
 .tr-treme .tr-barra { animation: trTreme .45s ease; }

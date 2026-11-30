@@ -127,7 +127,7 @@ ${aviso}
   <div class="menu-cel" id="menu-cel" hidden>
     <nav aria-label="Menu do celular">${NAV.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}<a href="#experimental">Aula experimental</a><a href="#contato">Contato</a></nav>
     ${btn('#planos', 'Matricule-se já', 'btn-azul menu-cta')}
-    <div class="menu-tema"><span>Tema claro ou escuro</span>${T.rack('tema-menu', 'claro')}</div>
+    <div class="menu-tema"><span>Tema claro ou escuro</span>${T.rack('tema-menu', 'claro', true)}</div>
   </div>
 </header>
 ${T.rack('tema-lado', 'claro')}`;
@@ -193,11 +193,6 @@ const capa = `<section class="capa" id="inicio" aria-roledescription="carrossel"
   <div class="capa-ctrl">
     <div class="capa-abas" role="group" aria-label="Escolha o destaque">
       ${SLIDES.map((s, i) => `<button type="button" data-ir="${i}" aria-controls="slide-${s.id}" aria-current="${i === 0}"><span>${s.aba}</span><i aria-hidden="true"></i></button>`).join('')}
-    </div>
-    <div class="capa-setas">
-      <button type="button" class="capa-pausa" data-pausa aria-label="Pausar a troca automática">${I.pausa}${I.play}</button>
-      <button type="button" data-ant aria-label="Destaque anterior">${I.esq}</button>
-      <button type="button" data-prox aria-label="Próximo destaque">${I.dir}</button>
     </div>
   </div>
 </section>`;

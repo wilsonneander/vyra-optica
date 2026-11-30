@@ -1,5 +1,6 @@
-// Gera o Cotavia Premium (consultoria e planejamento) em templates/escritorios/premium/cotavia-premium/.
-// Uso: node templates/escritorios/_build-cotavia-premium/build.js
+// Gera o Cotavia Premium (consultoria, contabilidade ou advocacia) em templates/escritorios/premium/cotavia-premium/.
+// Uso: node templates/escritorios/_build-cotavia-premium/build.js [--ramos=consultoria,contabilidade|advocacia] [--saida=<pasta>]
+// Os ramos ligados ficam no content.js (ramos); --ramos troca a escolha só nesta execução. Textos por perfil no perfis.js.
 // Páginas: index.html (início), consultoria.html (quem somos, galeria e políticas), equipe.html (os consultores),
 // solucoes.html (serviços por frente, simulador pessoa física x empresa, agendamento e dúvidas), conteudos.html e 404.html.
 // Textos e dados ficam no content.js; interações no app.js; o botão de tema vem de templates/_comum/tema-bussola.js.
@@ -8,13 +9,60 @@ const path = require('path');
 const C = require('./content');
 const { I, emblema, marco } = require('./icons');
 const T = require('../../_comum/tema-bussola');
+const PERFIS = require('./perfis');
 
-const M = C.marca;
-const SAIDA = path.join(__dirname, '..', 'premium', 'cotavia-premium');
+// ---------- ramos ligados: filtra frentes, equipe, sinais e artigos e escolhe o perfil de textos ----------
+const arg = (nome) => (process.argv.find((a) => a.startsWith(`--${nome}=`)) || '').split('=')[1];
+if (arg('ramos')) {
+  const lista = arg('ramos').split(',');
+  for (const nome of lista) if (!C.ramos[nome]) { console.error(`Ramo desconhecido: ${nome}. Use: ${Object.keys(C.ramos).join(', ')}`); process.exit(1); }
+  for (const nome of Object.keys(C.ramos)) C.ramos[nome].ativo = lista.includes(nome);
+}
+const ATIVOS = Object.keys(C.ramos).filter((nome) => C.ramos[nome].ativo);
+if (!ATIVOS.length) { console.error('Ligue pelo menos um ramo em content.js (ramos).'); process.exit(1); }
+const ADV = C.ramos.advocacia.ativo;
+if (ADV && ATIVOS.length > 1) {
+  console.error('A advocacia só pode ficar ligada sozinha: o Código de Ética da OAB (art. 40, IV) proíbe anunciar a advocacia junto com outra atividade. Desligue os outros ramos ou faça um site separado.');
+  process.exit(1);
+}
+const FOTOS_EQUIPE = C.equipe.map((p) => p.foto);
+C.segmentos = C.segmentos.filter((s) => C.ramos[s.ramo].ativo);
+const LIGADAS = new Set(C.segmentos.map((s) => s.id));
+C.equipe = C.equipe.filter((p) => p.segmentos.some((s) => LIGADAS.has(s))).map((p) => ({ ...p, segmentos: p.segmentos.filter((s) => LIGADAS.has(s)) }));
+C.artigos = C.artigos.filter((a) => LIGADAS.has(a.segmento) && C.equipe.some((p) => p.id === a.autor));
+// retratos de quem ficou de fora não vão para o site nem para os créditos
+const FORA = new Set(FOTOS_EQUIPE.filter((f) => !C.equipe.some((p) => p.foto === f)));
+const TEM = { consultoria: C.ramos.consultoria.ativo, contabilidade: C.ramos.contabilidade.ativo, liberais: LIGADAS.has('liberais') };
+TEM.pacotes = C.segmentos.some((s) => s.servicos.some((x) => x.pacote));
+
+const M = ADV ? { ...C.marca, ...C.marcaAdvocacia }
+  : { ...C.marca, descritor: TEM.consultoria ? 'Consultoria' : 'Contabilidade', responsavelRotulo: 'Responsável técnica' };
+if (!ADV) M.completo = `${M.nome} ${M.descritor}`;
+const NUM_M = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze'];
+const NUM_F = ['zero', 'uma', 'duas', ...NUM_M.slice(3)];
+// profissões da equipe ligada, pelo conselho de cada registro (texto da equipe)
+const PROF = { CRC: ['contador', 'contadores'], CRA: ['administrador', 'administradores'], CORECON: ['economista', 'economistas'], OAB: ['advogado', 'advogados'] };
+const contaProf = {};
+for (const p of C.equipe) { const k = p.registro.split(/[-/ ]/)[0]; contaProf[k] = (contaProf[k] || 0) + 1; }
+const listaPt = (l) => (l.length > 1 ? `${l.slice(0, -1).join(', ')} e ${l.at(-1)}` : l[0] || '');
+const profissoes = listaPt(Object.entries(contaProf).map(([k, n]) => (n === 1 ? `um ${PROF[k][0]}` : PROF[k][1])));
+const X = PERFIS[ADV ? 'advocacia' : 'consultoria']({
+  M, tem: TEM, profissoes,
+  n: { frentes: C.segmentos.length, pessoas: C.equipe.length },
+  qt: (n, fem, um, varios) => `${(fem ? NUM_F : NUM_M)[n] || n} ${n === 1 ? um : varios}`,
+  cap: (s) => s.charAt(0).toUpperCase() + s.slice(1),
+});
+// listas que o perfil jurídico substitui; no outro perfil os sinais seguem as frentes ligadas e os números são contados
+for (const k of ['rota', 'compromissos', 'politicas', 'faq', 'depoimentos', 'carrossel', 'galeria', 'instagram']) if (X[k]) C[k] = X[k];
+C.sinais = (X.sinais || C.sinais).filter(([, , seg]) => LIGADAS.has(seg));
+C.numeros = X.numeros || C.numeros.map((n) => (n.conta ? { ...n, valor: { frentes: C.segmentos.length }[n.conta] } : n));
+const TM = X.termos;
+
+const SAIDA = arg('saida') ? path.resolve(arg('saida')) : path.join(__dirname, '..', 'premium', 'cotavia-premium');
 const TEMA_CHAVE = 'cotavia-tema';
 const COR_CLARO = '#F6F1EA';
 const COR_ESCURO = '#120C14';
-const creditos = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'creditos.json'), 'utf8'));
+const creditos = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'creditos.json'), 'utf8')).filter((c) => !FORA.has(c.arq));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (msg) => `https://wa.me/${M.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -27,10 +75,12 @@ const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sáb
 const dataBR = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 const primeiro = (nome) => nome.split(' ')[0];
 const quem = (segId) => C.equipe.filter((p) => p.segmentos.includes(segId));
-const WA_OLA = 'Olá! Vim pelo site da Cotavia Consultoria.';
+const WA_OLA = X.waOla;
 const pacotes = C.segmentos.flatMap((s) => s.servicos.filter((x) => x.pacote).map((x) => ({ ...x, seg: s })));
 // custo mensal dos pacotes de profissional liberal, usado no simulador (um só lugar para o preço: content.js)
-const precoDe = (nome) => Number(sg.liberais.servicos.find((x) => x.nome === nome).valor.replace(/\D/g, ''));
+const precoDe = (nome) => (TEM.liberais ? Number(sg.liberais.servicos.find((x) => x.nome === nome).valor.replace(/\D/g, '')) : 0);
+// valor de cada serviço: na advocacia não aparece (honorários só em proposta por escrito)
+const valorDe = (x, curto) => (x.valor ? (curto ? x.valor.replace(' por mês', '/mês') : x.valor) : (curto ? 'proposta' : 'Proposta por escrito'));
 
 // botão da marca: uma onda da cor de fundo sobe no hover, como água enchendo um vale, e o texto rola
 const corpoBtn = (txt, ic = I.dir) => `<span class="btn-onda" aria-hidden="true"></span><span class="btn-txt" data-txt="${esc(txt)}"><span>${txt}</span></span>${ic}`;
@@ -44,7 +94,7 @@ const relevo = (cls, modo = 'parado') => `<canvas class="relevo ${cls}" data-rel
 // ---------- partes comuns ----------
 const PAGINAS = [
   ['index.html', 'Início'],
-  ['consultoria.html', 'A consultoria'],
+  ['consultoria.html', X.paginaSobre],
   ['equipe.html', 'Equipe'],
   ['solucoes.html', 'Soluções'],
   ['conteudos.html', 'Conteúdos'],
@@ -80,13 +130,13 @@ const carregando = `<div class="carregando" aria-hidden="true">
   ${relevo('relevo-cg')}
   <div class="cg-centro">
     ${emblema('cg-emblema')}
-    <p class="cg-nome">${'cotavia'.split('').map((l, i) => `<span style="--i:${i}">${l}</span>`).join('')}</p>
+    <p class="cg-nome">${M.nome.toLowerCase().split('').map((l, i) => `<span style="--i:${i}">${l}</span>`).join('')}</p>
   </div>
   <p class="cg-rodape"><span>Traçando a rota</span><span class="cg-alt"><b data-cg-num>0</b> m</span></p>
 </div>
 <div class="cortina" aria-hidden="true">${emblema('cortina-emblema')}</div>`;
 
-const logo = (cls = '') => `<a class="logo ${cls}" href="index.html" aria-label="${M.completo}, início">${emblema()}<span class="logo-txt"><b>cotavia</b><small>Consultoria e planejamento</small></span></a>`;
+const logo = (cls = '') => `<a class="logo ${cls}" href="index.html" aria-label="${M.completo}, início">${emblema()}<span class="logo-txt"><b>${M.nome.toLowerCase()}</b><small>${X.logoSub}</small></span></a>`;
 
 // altímetro fixo na lateral (computador): a página inteira é uma subida de 820 m a 1.390 m
 const altimetro = `<div class="altimetro" aria-hidden="true" data-altimetro>
@@ -102,13 +152,13 @@ const topo = (pagina) => {
   <div class="topo-in">
     ${logo()}
     <nav class="nav" aria-label="Principal">${links}</nav>
-    ${btn('solucoes.html#agendar', 'Diagnóstico sem custo', 'btn-aurora topo-cta')}
+    ${btn('solucoes.html#agendar', X.cta, 'btn-aurora topo-cta')}
     <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu-cel" aria-label="Abrir menu"><span class="mb-linhas" aria-hidden="true"><i></i><i></i><i></i></span></button>
   </div>
   <div class="menu-cel" id="menu-cel" inert>
     ${relevo('relevo-menu')}
     <nav aria-label="Menu do celular">${links}</nav>
-    ${btn('solucoes.html#agendar', 'Diagnóstico sem custo')}
+    ${btn('solucoes.html#agendar', X.cta)}
     <div class="menu-tema"><span>Tema</span>${T.compacto('claro')}</div>
   </div>
 </header>
@@ -122,12 +172,12 @@ const rodape = `<footer class="rodape">
     <div class="rod-topo">
       <div class="rod-marca">
         ${logo('logo-grande')}
-        <p class="rod-frase">Planejamento tributário, consultoria empresarial e pacotes para quem está começando ou crescendo. Uma cota de cada vez.</p>
+        <p class="rod-frase">${X.rodFrase}</p>
         <div class="redes"><a href="${M.instagram}" target="_blank" rel="noopener" aria-label="Instagram ${M.instagramUser}">${I.insta}</a><a href="${M.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${I.linkedin}</a><a href="${wa(WA_OLA)}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.whats}</a></div>
       </div>
       <div class="rod-cols">
-        <div><h3>Consultoria</h3><ul><li><a href="consultoria.html">Quem somos</a></li><li><a href="equipe.html">Equipe</a></li><li><a href="consultoria.html#politicas">Políticas</a></li><li><a href="conteudos.html">Conteúdos</a></li><li><a href="solucoes.html#duvidas">Dúvidas</a></li></ul></div>
-        <div><h3>Soluções</h3><ul>${C.segmentos.map((s) => `<li><a href="solucoes.html#${s.id}">${s.nome}</a></li>`).join('')}<li><a href="solucoes.html#simulador">Pessoa física ou PJ</a></li></ul></div>
+        <div><h3>${ADV ? 'Escritório' : 'Consultoria'}</h3><ul><li><a href="consultoria.html">Quem somos</a></li><li><a href="equipe.html">Equipe</a></li><li><a href="consultoria.html#politicas">Políticas</a></li><li><a href="conteudos.html">Conteúdos</a></li><li><a href="solucoes.html#duvidas">Dúvidas</a></li></ul></div>
+        <div><h3>Soluções</h3><ul>${C.segmentos.map((s) => `<li><a href="solucoes.html#${s.id}">${s.nome}</a></li>`).join('')}${TEM.liberais ? '<li><a href="solucoes.html#simulador">Pessoa física ou PJ</a></li>' : ''}</ul></div>
         <div><h3>Canais de atendimento</h3><ul class="rod-canais">
           <li>${I.fone}<a href="tel:${M.telefoneLink}">${M.telefone}</a></li>
           <li>${I.whats}<a href="${wa(WA_OLA)}" target="_blank" rel="noopener">WhatsApp ${M.whatsappTexto}</a></li>
@@ -149,27 +199,27 @@ const rodape = `<footer class="rodape">
       </div>
       <div class="onde">
         <h2>Onde atendemos</h2>
-        <p>Na ${M.bairro}, entre a Praça da Liberdade e a Serra do Curral. Por vídeo e pelo portal do cliente, em todo o Brasil.</p>
+        <p>${X.ondeTxt}</p>
         <ul class="cidades" data-iguais>${C.cidades.map((c) => `<li>${c}</li>`).join('')}</ul>
       </div>
     </div>
     <div class="rod-legal">
-      <p><b>${M.razao}</b>, CNPJ ${M.cnpj}. ${M.registroEmpresa}. Responsável técnica: ${M.responsavel}.<br>${endereco}, CEP ${M.cep}. ${M.telefone}. ${M.email}.</p>
+      <p><b>${M.razao}</b>, CNPJ ${M.cnpj}. ${M.registroEmpresa}. ${M.responsavelRotulo}: ${M.responsavel}.<br>${endereco}, CEP ${M.cep}. ${M.telefone}. ${M.email}.</p>
       <ul class="rod-links">
         <li><button type="button" class="link" data-legal="servico">Termos de prestação de serviço</button></li>
         <li><button type="button" class="link" data-legal="uso">Termos de uso</button></li>
         <li><button type="button" class="link" data-legal="privacidade">Política de privacidade</button></li>
-        <li><a href="consultoria.html#politicas">Pagamento, cancelamento e garantia</a></li>
+        <li><a href="consultoria.html#politicas">${X.polLink}</a></li>
         <li><button type="button" class="link" data-cookies>Preferências de cookies</button></li>
       </ul>
-      <p class="rod-aviso">Planejamento tributário dentro da lei, assinado por contador com registro no CRC-MG, conforme o Código de Ética Profissional do Contador (NBC PG 01). Nenhum estudo promete economia; simulações são estimativas e não substituem o diagnóstico. Preços "a partir de" podem mudar conforme o volume de cada empresa.</p>
+      <p class="rod-aviso">${X.rodAviso}</p>
       <p>© <span data-ano>2026</span> ${M.completo}.</p>
       <details class="creditos"><summary>Créditos das imagens e vídeos</summary><ul>${creditos.map((c) => `<li>${c.arq}: <a href="${c.url}" target="_blank" rel="noopener">${esc(c.autor)}</a>, ${c.fonte}</li>`).join('')}<li>Vídeos: <a href="https://mixkit.co/" target="_blank" rel="noopener">Mixkit</a>, licença livre</li><li>Mapa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></li></ul></details>
     </div>
   </div>
-  <p class="rod-gigante" aria-hidden="true">cotavia</p>
+  <p class="rod-gigante" aria-hidden="true">${M.nome.toLowerCase()}</p>
 </footer>
-<a class="whats-flutua" href="${wa('Olá! Vim pelo site da Cotavia Consultoria e quero conversar com um consultor.')}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" data-magnetic>${I.whats}<span>WhatsApp</span></a>
+<a class="whats-flutua" href="${wa(X.waFlutua)}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" data-magnetic>${I.whats}<span>WhatsApp</span></a>
 <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
   <p>Guardamos no seu navegador o tema escolhido e esta preferência. A medição de visitas só é ligada se você aceitar. <button type="button" class="link" data-legal="privacidade">Saiba mais</button></p>
   <div class="ck-btns" data-iguais><button type="button" class="btn btn-tinta" data-ck="todos">${corpoBtn('Aceitar todos', '')}</button><button type="button" class="btn btn-linha" data-ck="essenciais">${corpoBtn('Só os essenciais', '')}</button></div>
@@ -177,7 +227,7 @@ const rodape = `<footer class="rodape">
 
 // ---------- janelas legais (todas as páginas) ----------
 const LEGAIS = {
-  servico: ['Termos de prestação de serviço', `
+  servico: ['Termos de prestação de serviço', X.legais ? X.legais.servico : `
     <p>Estes termos resumem como a ${M.razao} presta serviços de consultoria, planejamento tributário e rotina contábil. O que vale para cada cliente é o contrato assinado, que prevalece sobre este resumo.</p>
     <h3>Contratação</h3><p>Pacotes mensais começam com a adesão e o contrato assinado. Projetos começam com a proposta por escrito aceita, com escopo, prazo, entregas e valor. Cada frente tem um consultor responsável, com o registro profissional indicado no contrato.</p>
     <h3>Responsabilidade técnica</h3><p>Os serviços contábeis e o planejamento tributário seguem as Normas Brasileiras de Contabilidade e são assinados por contador com registro no CRC-MG. O valor dos tributos depende da lei e das informações do cliente: nenhum estudo ou simulação é garantia de economia.</p>
@@ -185,20 +235,20 @@ const LEGAIS = {
     <h3>Pagamento e cancelamento</h3><p>Mensalidades vencem no dia 10. Pacotes não têm fidelidade e podem ser cancelados com 30 dias de aviso, sem multa. Em projetos, o cancelamento cobra apenas as etapas entregues.</p>
     <h3>Sigilo</h3><p>O escritório guarda sigilo sobre tudo o que souber em razão do trabalho, conforme o Código de Ética Profissional do Contador (NBC PG 01) e a LGPD.</p>
     <h3>Encerramento</h3><p>Ao fim do contrato, o escritório entrega a documentação e as informações necessárias ao novo responsável.</p>`],
-  uso: ['Termos de uso', `
+  uso: ['Termos de uso', X.legais ? X.legais.uso : `
     <p>Ao usar este site, você concorda com estes termos. O site da ${M.completo} tem caráter informativo.</p>
     <h3>Conteúdo informativo</h3><p>Os conteúdos explicam temas tributários e de gestão de forma geral e não substituem a orientação para o seu caso. As regras mudam com frequência: confira a data de cada texto.</p>
-    <h3>Simulador e sinais</h3><p>O simulador de pessoa física ou empresa e o teste de sinais usam premissas simplificadas e números que você informa. O resultado é uma estimativa para comparação, não uma recomendação nem uma promessa de economia.</p>
+    <h3>${TEM.liberais ? 'Simulador e sinais' : 'Teste de sinais'}</h3><p>${TEM.liberais ? 'O simulador de pessoa física ou empresa e o teste de sinais usam' : 'O teste de sinais usa'} premissas simplificadas e números que você informa. O resultado é uma estimativa para comparação, não uma recomendação nem uma promessa de economia.</p>
     <h3>Preços</h3><p>Os valores "a partir de" valem para empresas com volume padrão de notas, funcionários e atividades, e podem mudar depois do diagnóstico. O valor final fica na proposta ou no contrato.</p>
     <h3>Formulários</h3><p>Use os formulários só para dizer o assunto e combinar o contato. Não envie documentos, senhas ou dados bancários por eles.</p>
     <h3>Propriedade</h3><p>Textos, marca e imagens pertencem à consultoria ou aos autores indicados nos créditos. A reprodução dos conteúdos é permitida com citação da fonte.</p>
     <h3>Links externos</h3><p>Links para outros sites, como mapas e redes sociais, abrem em nova aba e seguem as regras desses serviços.</p>`],
   privacidade: ['Política de privacidade', `
-    <p>A ${M.razao}, CNPJ ${M.cnpj}, é a controladora dos dados enviados por este site e os trata conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018) e o sigilo profissional.</p>
-    <h3>Dados que coletamos</h3><p>Nome, e-mail, telefone ou WhatsApp, empresa, assunto e a mensagem que você escrever nos formulários de contato, de agendamento e da carta mensal. Os números digitados no simulador e as respostas do teste de sinais ficam só no seu navegador e não são enviados.</p>
+    <p>A ${M.razao}, CNPJ ${M.cnpj}, é a controladora dos dados enviados por este site e os trata conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018) e ${X.legais ? X.legais.sigilo : 'o sigilo profissional'}.</p>
+    <h3>Dados que coletamos</h3><p>Nome, e-mail, telefone ou WhatsApp, empresa, assunto e a mensagem que você escrever nos formulários de contato, de agendamento e da carta mensal. ${X.legais ? X.legais.coleta : (TEM.liberais ? 'Os números digitados no simulador e as respostas do teste de sinais ficam só no seu navegador e não são enviados.' : 'As respostas do teste de sinais ficam só no seu navegador e não são enviadas.')}</p>
     <h3>Para que usamos</h3><p>Só para responder ao seu pedido, marcar a conversa e, se você pedir, enviar a carta mensal por e-mail. Não vendemos nem compartilhamos dados para publicidade.</p>
     <h3>Confidencialidade</h3><p>Os dados enviados são tratados como confidenciais e acessados apenas pela equipe que vai atender você.</p>
-    <h3>Por quanto tempo guardamos</h3><p>Pedidos que não viram contratação são apagados em até 6 meses. Dados de clientes são guardados pelo tempo exigido pela lei fiscal e trabalhista.</p>
+    <h3>Por quanto tempo guardamos</h3><p>Pedidos que não viram contratação são apagados em até 6 meses. ${X.legais ? X.legais.guarda : 'Dados de clientes são guardados pelo tempo exigido pela lei fiscal e trabalhista.'}</p>
     <h3>Seus direitos</h3><p>Você pode pedir acesso, correção, portabilidade ou exclusão dos seus dados, e retirar o consentimento, pelo e-mail ${M.email}. Encarregada de dados: ${M.responsavel.split(',')[0]}.</p>
     <h3>Cookies e armazenamento</h3><p>O site guarda no seu navegador: a escolha de cookies (cotavia-cookies), o tema claro ou escuro (cotavia-tema) e marcações temporárias da visita (abertura e passagem entre páginas). A medição de visitas, quando existir, só é ligada depois de "Aceitar todos". Não usamos cookies de publicidade. Você pode mudar a escolha em "Preferências de cookies", no rodapé.</p>`],
 };
@@ -220,8 +270,10 @@ const dados = {
   equipe: C.equipe.map(({ id, nome, registro, segmentos, agenda, foto: f }) => ({ id, nome, registro, segmentos, agenda, foto: foto(f) })),
   segmentos: C.segmentos.map((s) => ({ id: s.id, nome: s.nome, cor: s.cor })),
   sinais: C.sinais.length,
+  termos: TM,
+  medidor: X.medidor,
   rota: C.rota.map((r) => ({ nome: r.nome, cota: r.cota })),
-  referencias: { ...C.referencias, irMensal: C.referencias.irMensal.map(([a, b, c]) => [a === Infinity ? 1e12 : a, b, c]), custoPF: precoDe('Pacote Carnê-Leão'), custoPJ: precoDe('Pacote Liberal PJ') },
+  referencias: TEM.liberais && { ...C.referencias, irMensal: C.referencias.irMensal.map(([a, b, c]) => [a === Infinity ? 1e12 : a, b, c]), custoPF: precoDe('Pacote Carnê-Leão'), custoPJ: precoDe('Pacote Liberal PJ') },
   artigos: C.artigos.map((a) => ({ ...a, autorNome: eq[a.autor].nome, autorReg: eq[a.autor].registro, segNome: sg[a.segmento].nome, cor: sg[a.segmento].cor, dataTexto: dataBR(a.data), foto: foto(a.foto) })),
 };
 
@@ -245,8 +297,8 @@ const contato = `<section class="contato" id="contato" aria-labelledby="contato-
   <div class="sec-in contato-in">
     <div class="contato-txt">
       <p class="apoio">Contato</p>
-      ${tit('h2', 'contato-tit', 'Conte onde a empresa está. <em>A gente responde em 1 dia útil.</em>')}
-      <p>Diga o assunto e o melhor canal. Documentos e números ficam para a conversa e para o portal, protegidos pelo sigilo profissional.</p>
+      ${tit('h2', 'contato-tit', X.contatoTit)}
+      <p>${X.contatoTxt}</p>
       <ul class="contato-canais">
         <li>${I.whats}<a href="${wa(WA_OLA)}" target="_blank" rel="noopener">WhatsApp ${M.whatsappTexto}</a></li>
         <li>${I.fone}<a href="tel:${M.telefoneLink}">${M.telefone}</a></li>
@@ -260,14 +312,14 @@ const contato = `<section class="contato" id="contato" aria-labelledby="contato-
         <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
         <label class="campo"><span>WhatsApp</span><input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(31) 90000-0000" data-mascara required></label>
         <label class="campo"><span>Empresa ou profissão (opcional)</span><input name="empresa" autocomplete="organization"></label>
-        <label class="campo campo-largo"><span>Assunto</span><select name="assunto" required><option value="">Escolha a frente</option>${C.segmentos.map((s) => `<option>${s.nome}</option>`).join('')}<option>Ainda não sei</option></select></label>
+        <label class="campo campo-largo"><span>Assunto</span><select name="assunto" required><option value="">Escolha a ${TM.frente}</option>${C.segmentos.map((s) => `<option>${s.nome}</option>`).join('')}<option>Ainda não sei</option></select></label>
       </div>
       <fieldset class="opcoes"><legend>Prefere o retorno por</legend><div class="opcoes-in" data-iguais>
         <label><input type="radio" name="retorno" value="WhatsApp" checked><span>WhatsApp</span></label>
         <label><input type="radio" name="retorno" value="E-mail"><span>E-mail</span></label>
         <label><input type="radio" name="retorno" value="Telefone"><span>Telefone</span></label>
       </div></fieldset>
-      <label class="campo"><span>Em poucas linhas, o que você precisa</span><textarea name="msg" rows="3" maxlength="400" placeholder="Ex.: sou MEI, estou perto do limite e quero saber como virar microempresa"></textarea><small class="contador" data-contador>0 de 400</small></label>
+      <label class="campo"><span>Em poucas linhas, o que você precisa</span><textarea name="msg" rows="3" maxlength="400" placeholder="${X.msgExemplo}"></textarea><small class="contador" data-contador>0 de 400</small></label>
       <p class="sigilo">${I.cadeado}<span>Os dados enviados são confidenciais e usados só para responder a você. Não inclua documentos, senhas ou dados bancários.</span></p>
       <label class="aceite"><input type="checkbox" name="lgpd" required><span>Li e aceito a <button type="button" class="link" data-legal="privacidade">Política de privacidade</button> e autorizo o contato sobre este pedido.</span></label>
       ${botao('Enviar pedido de contato', 'btn-tinta', ' type="submit"')}
@@ -297,7 +349,7 @@ const janelaArtigo = `<dialog class="janela jan-art" data-jan-art aria-labelledb
   <div class="jan-in"><button type="button" class="jan-fechar" data-fechar aria-label="Fechar">${I.fechar}</button>
     <img data-ja-foto src="" alt="" width="1500" height="1000">
     <div class="ja-txt"><p class="etiqueta" data-ja-seg></p><h2 id="ja-tit" data-ja-tit></h2><p class="ja-meta" data-ja-meta></p><div data-ja-corpo></div>
-      <p class="ja-aviso">Conteúdo informativo, com as regras vigentes na data de publicação. Não substitui a orientação para o seu caso.</p>
+      <p class="ja-aviso">${X.artAviso}</p>
       ${btn('solucoes.html#agendar', 'Agendar uma conversa', 'btn-tinta')}</div>
   </div>
 </dialog>`;
@@ -319,11 +371,11 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
   <video class="capa-video" autoplay muted loop playsinline preload="metadata" poster="${video('capa.webp')}" aria-hidden="true"><source src="${video('capa.mp4')}" type="video/mp4"></video>
   ${relevo('relevo-capa', 'vivo')}
   <div class="capa-in">
-    <p class="apoio capa-apoio">Consultoria e planejamento em ${M.cidade} desde ${M.desde}</p>
-    <h1 id="capa-tit" class="capa-tit"><span class="ln"><span>Planeje a subida.</span></span> <span class="ln"><em>Cota por cota.</em></span></h1>
+    <p class="apoio capa-apoio">${X.capaApoio}</p>
+    <h1 id="capa-tit" class="capa-tit"><span class="ln"><span>${X.capaTit[0]}</span></span> <span class="ln">${X.capaTit[1]}</span></h1>
     <div class="capa-baixo">
-      <p class="capa-sub">Planejamento tributário, consultoria empresarial e pacotes para MEI, microempresas e profissionais liberais. Cada passo com dono, prazo e a conta à vista.</p>
-      <div class="capa-btns">${btn('solucoes.html#agendar', 'Diagnóstico sem custo')}${btn('#pacotes', 'Ver os pacotes', 'btn-vazado')}</div>
+      <p class="capa-sub">${X.capaSub}</p>
+      <div class="capa-btns">${btn('solucoes.html#agendar', X.cta)}${TEM.pacotes ? btn('#pacotes', 'Ver os pacotes', 'btn-vazado') : btn('#frentes', `Ver as ${TM.frentes}`, 'btn-vazado')}</div>
     </div>
     <dl class="capa-numeros">${C.numeros.map((n) => `<div><dt data-conta="${n.valor}"${n.ano ? ' data-ano-conta' : ''}>${n.valor}</dt><dd>${n.texto}</dd></div>`).join('')}</dl>
   </div>
@@ -335,10 +387,10 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
   <div class="sec-in sinais-grade">
     <div class="sinais-txt">
       <p class="apoio">Teste rápido</p>
-      ${tit('h2', 'sinais-tit', 'Qual destes sinais <em>já apareceu por aí?</em>')}
-      <p>Marque os que você reconhece. O medidor mostra se a empresa está no rumo ou se é hora de planejar, e por qual frente começar.</p>
+      ${tit('h2', 'sinais-tit', X.sinaisTit)}
+      <p>${X.sinaisTxt}</p>
       <ul class="sinais-lista" data-sinais>
-        ${C.sinais.map(([t, d], i) => `<li><button type="button" aria-pressed="false" data-sinal="${i}" data-seg="${['empresarial', 'tributario', 'mei', 'empresarial', 'micro', 'liberais'][i]}"><span class="si-caixa" aria-hidden="true"></span><span><b>${t}</b><small>${d}</small></span></button></li>`).join('')}
+        ${C.sinais.map(([t, d, seg], i) => `<li><button type="button" aria-pressed="false" data-sinal="${i}" data-seg="${seg}"><span class="si-caixa" aria-hidden="true"></span><span><b>${t}</b><small>${d}</small></span></button></li>`).join('')}
       </ul>
     </div>
     <aside class="medidor" data-medidor aria-live="polite" aria-label="Resultado do teste">
@@ -346,9 +398,9 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
       <div class="med-txt">
         <p class="apoio">Sua leitura</p>
         <p class="med-estado" data-med-estado>No rumo</p>
-        <p class="med-desc" data-med-desc>Nenhum sinal marcado. Mesmo assim, uma revisão por ano mantém a rota.</p>
+        <p class="med-desc" data-med-desc>${X.medidor.rumo}</p>
         <p class="med-frente" data-med-frente hidden></p>
-        ${btn('solucoes.html#agendar', 'Agendar o diagnóstico', 'btn-tinta', ' data-med-link')}
+        ${btn('solucoes.html#agendar', ADV ? 'Agendar a conversa' : 'Agendar o diagnóstico', 'btn-tinta', ' data-med-link')}
       </div>
     </aside>
   </div>
@@ -357,8 +409,8 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
 <section class="frentes" id="frentes" aria-labelledby="frentes-tit">
   <div class="sec-in">
     <div class="sec-cab sec-cab-lado">
-      <div><p class="apoio">O que fazemos</p>${tit('h2', 'frentes-tit', 'Cinco frentes, <em>uma subida em degraus.</em>')}</div>
-      <p>Cada frente tem uma cor, um consultor responsável e preço claro. Comece pela que está pesando mais hoje.</p>
+      <div><p class="apoio">O que fazemos</p>${tit('h2', 'frentes-tit', X.frentesTit)}</div>
+      <p>${X.frentesTxt}</p>
     </div>
     <ol class="escada" data-escada>
       ${C.segmentos.map((s, i) => `<li class="degrau" data-cor="${s.cor}" style="--i:${i}"><a href="solucoes.html#${s.id}" data-cursor="Ver">
@@ -366,13 +418,13 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
         <span class="dg-txt">
           <span class="dg-nome">${s.nome}</span>
           <span class="dg-res">${s.resumo}</span>
-          <span class="dg-lista">${s.servicos.map((x) => `<span><span>${x.nome}</span><b>${x.valor.replace(' por mês', '/mês')}</b></span>`).join('')}</span>
+          <span class="dg-lista">${s.servicos.map((x) => `<span><span>${x.nome}</span><b>${valorDe(x, true)}</b></span>`).join('')}</span>
           <span class="dg-quem">${quem(s.id).map((p) => `<img src="${foto(p.foto)}" alt="${p.nome}" width="880" height="1100" loading="lazy">`).join('')}<span>com ${quem(s.id).map((p) => primeiro(p.nome)).join(' e ')}</span></span>
         </span>
         <span class="dg-seta">${I.diag}</span>
       </a></li>`).join('')}
     </ol>
-    <div class="lado-ctrl" role="group" aria-label="Passar as frentes"><button type="button" data-lado="-1" data-alvo=".escada" aria-label="Anterior">${I.esq}</button><button type="button" data-lado="1" data-alvo=".escada" aria-label="Próxima">${I.dir}</button></div>
+    <div class="lado-ctrl" role="group" aria-label="Passar as ${TM.frentes}"><button type="button" data-lado="-1" data-alvo=".escada" aria-label="Anterior">${I.esq}</button><button type="button" data-lado="1" data-alvo=".escada" aria-label="Próxima">${I.dir}</button></div>
   </div>
 </section>
 
@@ -385,7 +437,7 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
     </div>
     <div class="rota-txt">
       <p class="apoio">Como trabalhamos</p>
-      ${tit('h2', 'rota-tit', 'Quatro acampamentos <em>até o cume.</em>')}
+      ${tit('h2', 'rota-tit', X.rotaTit)}
       <ol class="rota-etapas" data-rota-etapas>
         ${C.rota.map((r, i) => `<li class="re" data-etapa="${i}"><p class="re-cota">${r.cota}</p><h3>${r.nome}</h3><p>${r.texto}</p><p class="re-prazo">${I.relogio}<span>${r.prazo}</span></p></li>`).join('')}
       </ol>
@@ -397,13 +449,13 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
   <div class="filme-quadro">
     <video class="filme-video" muted loop playsinline preload="none" poster="${video('metodo.webp')}" data-video-tela aria-hidden="true"><source src="${video('metodo.mp4')}" type="video/mp4"></video>
     <div class="filme-txt">
-      ${tit('h2', 'filme-tit', 'Do quadro de metas <em>à reunião do mês.</em>')}
+      ${tit('h2', 'filme-tit', X.filmeTit)}
       <ul class="compromissos">${C.compromissos.map((c) => `<li><h3>${c.titulo}</h3><p>${c.texto}</p></li>`).join('')}</ul>
     </div>
   </div>
 </section>
 
-<section class="pacotes" id="pacotes" aria-labelledby="pac-tit">
+${TEM.pacotes ? `<section class="pacotes" id="pacotes" aria-labelledby="pac-tit">
   <div class="sec-in">
     <div class="sec-cab sec-cab-lado">
       <div><p class="apoio">Pacotes mensais</p>${tit('h2', 'pac-tit', 'Para quem está começando <em>ou atende por conta própria.</em>')}</div>
@@ -421,9 +473,9 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
     </ul>
     <p class="pac-nota">Valores de exemplo. ${C.condicoes.cancelamento} <a href="solucoes.html#servicos">Ver todos os serviços e preços</a></p>
   </div>
-</section>
+</section>` : ''}
 
-<section class="sim-chamada" aria-labelledby="simc-tit">
+${TEM.liberais ? `<section class="sim-chamada" aria-labelledby="simc-tit">
   ${relevo('relevo-simc')}
   <div class="sec-in simc-in">
     <div class="simc-txt">
@@ -437,13 +489,13 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
       <div style="--a:.56"><i></i><span>Empresa</span></div>
     </div>
   </div>
-</section>
+</section>` : ''}
 
 <section class="cordada" aria-labelledby="cord-tit">
   <div class="sec-in">
     <div class="sec-cab sec-cab-lado">
-      <div><p class="apoio">Equipe</p>${tit('h2', 'cord-tit', 'Cinco consultores <em>na mesma corda.</em>')}</div>
-      <p>Contadores, administrador e economista, cada um responsável por uma frente e todos olhando a mesma rota.</p>
+      <div><p class="apoio">Equipe</p>${tit('h2', 'cord-tit', X.cordTit)}</div>
+      <p>${X.cordTxt}</p>
     </div>
     <div class="corda-palco" data-corda>
       <svg class="corda-fio" viewBox="0 0 1000 300" preserveAspectRatio="none" aria-hidden="true"><path d="M0 270C120 260 150 210 230 200S360 150 430 140 560 110 640 90 800 50 860 40 960 20 1000 14"/></svg>
@@ -463,7 +515,7 @@ ${C.depoimentos.mostrar ? `<section class="depo" aria-labelledby="depo-tit">
   <div class="sec-in depo-in">
     <div class="depo-cab">
       <p class="apoio">Sobre o atendimento</p>
-      ${tit('h2', 'depo-tit', 'O que os clientes contam <em>do caminho.</em>')}
+      ${tit('h2', 'depo-tit', X.depoTit)}
     </div>
     <div class="relatos" data-relatos aria-roledescription="carrossel" aria-label="Depoimentos" data-cursor="Arrastar">
       ${C.depoimentos.itens.map((d, i) => `<figure class="relato${i === 0 ? ' atual' : ''}" aria-hidden="${i !== 0}">
@@ -483,8 +535,8 @@ ${C.depoimentos.mostrar ? `<section class="depo" aria-labelledby="depo-tit">
 <section class="conteudos-home" aria-labelledby="ch-tit">
   <div class="sec-in">
     <div class="sec-cab sec-cab-lado">
-      <div><p class="apoio">Conteúdos</p>${tit('h2', 'ch-tit', 'Mapas para <em>decidir melhor.</em>')}</div>
-      <p>Reforma tributária, MEI, Fator R e rotina de gestão explicados pela equipe, com data e em linguagem simples.</p>
+      <div><p class="apoio">Conteúdos</p>${tit('h2', 'ch-tit', X.chTit)}</div>
+      <p>${X.chTxt}</p>
     </div>
     <div class="colagem">${C.artigos.slice(0, 3).map((a, i) => cartaoArtigo(a, `col-${i}`)).join('')}</div>
     <p class="ch-mais">${btn('conteudos.html', 'Ver todos os conteúdos', 'btn-linha')}</p>
@@ -495,8 +547,8 @@ ${C.depoimentos.mostrar ? `<section class="depo" aria-labelledby="depo-tit">
   <video class="final-video" muted loop playsinline preload="none" poster="${video('cume.webp')}" data-video-tela aria-hidden="true"><source src="${video('cume.mp4')}" type="video/mp4"></video>
   <div class="final-in">
     <p class="apoio">Vamos conversar</p>
-    ${tit('h2', 'final-tit', 'O cume é seu. <em>A rota, a gente traça junto.</em>')}
-    <div class="final-btns">${btn('solucoes.html#agendar', 'Agendar diagnóstico')}${btn(wa(WA_OLA), 'Perguntar no WhatsApp', 'btn-vazado', ' target="_blank" rel="noopener"', I.whats)}</div>
+    ${tit('h2', 'final-tit', X.finalTit)}
+    <div class="final-btns">${btn('solucoes.html#agendar', X.ctaFinal)}${btn(wa(WA_OLA), 'Perguntar no WhatsApp', 'btn-vazado', ' target="_blank" rel="noopener"', I.whats)}</div>
   </div>
 </section>
 
@@ -504,23 +556,17 @@ ${contato}
 ${janelaArtigo}`;
 
 // ---------- A CONSULTORIA ----------
-const consultoria = `${capaInterna('cc-tit', 'A consultoria', ['Gente que lê mapa', '<em>antes de subir.</em>'], `Consultoria e planejamento na ${M.bairro}, em ${M.cidade}, desde ${M.desde}. Cinco consultores, cinco frentes e um jeito de trabalhar: a conta à vista antes de cada passo.`, btn('solucoes.html#agendar', 'Diagnóstico sem custo'), 'escritorio-vidro')}
+const consultoria = `${capaInterna('cc-tit', X.paginaSobre, X.consCapa, X.consSub, btn('solucoes.html#agendar', X.cta), 'escritorio-vidro')}
 
 <section class="sobre" aria-labelledby="sobre-tit">
   <div class="sec-in sobre-grade">
-    <p class="frase-txt" data-frase>Cotavia junta cota, a altura de cada curva de nível num mapa, e via, o caminho. Planejar é isso: saber em que altura a empresa está, escolher a rota e subir um degrau de cada vez, sem atalho perigoso.</p>
+    <p class="frase-txt" data-frase>${X.fraseMarca}</p>
     <div class="sobre-txt">
       <h2 id="sobre-tit" class="vh">Quem somos</h2>
-      <p>A ${M.completo} nasceu em ${M.desde}, quando Beatriz Arantes deixou a auditoria para atender de perto empresas pequenas e médias de ${M.cidade}. Henrique Valadares chegou em 2015 e trouxe a consultoria de gestão.</p>
-      <p>Hoje atendemos MEIs, microempresas, profissionais liberais e empresas em crescimento, com pacotes mensais para a rotina e projetos para as decisões grandes.</p>
-      <p>O planejamento tributário é assinado por contadores com registro no CRC-MG; a consultoria de gestão, por administrador com registro no CRA-MG.</p>
+      ${X.sobre.map((p) => `<p>${p}</p>`).join('')}
     </div>
   </div>
-  <ul class="sec-in valores">
-    <li class="valor" data-cor="rumo"><h3>Conta à vista</h3><p>Toda recomendação vem com as premissas, os números e a data da lei usada.</p></li>
-    <li class="valor" data-cor="alerta"><h3>Antes do prazo</h3><p>Guias com 5 dias de folga, aviso de limite com meses de antecedência, calendário sempre à vista.</p></li>
-    <li class="valor" data-cor="marca"><h3>Sem atalho</h3><p>Planejamento só com o que a lei permite. Se a rota é arriscada, a gente diz não.</p></li>
-  </ul>
+  <ul class="sec-in valores">${X.valores.map(([cor, h, p]) => `<li class="valor" data-cor="${cor}"><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul>
 </section>
 
 <section class="escritorio-fotos" aria-labelledby="ef-tit">
@@ -561,7 +607,7 @@ const consultoria = `${capaInterna('cc-tit', 'A consultoria', ['Gente que lê ma
   <img class="bh-foto" src="${foto('bh-serra')}" alt="Belo Horizonte vista do alto da serra, com a cidade até o horizonte" width="1920" height="1080" loading="lazy">
   <div class="bh-in">
     ${tit('h2', 'bh-tit', `Na ${M.bairro}, de frente para a serra. <em>E por vídeo, em todo o Brasil.</em>`)}
-    <p>Portal do cliente, assinatura eletrônica e reuniões por vídeo: a mesma rotina e o mesmo consultor de referência para quem está longe.</p>
+    <p>${X.bhTxt}</p>
   </div>
 </section>
 
@@ -569,7 +615,7 @@ const consultoria = `${capaInterna('cc-tit', 'A consultoria', ['Gente que lê ma
   <div class="sec-in">
     <div class="sec-cab sec-cab-lado">
       ${tit('h2', 'insta-tit', `No Instagram, <em>${M.instagramUser}</em>`)}
-      <p>Fator R em cartões, dúvidas de MEI, bastidores das oficinas e o calendário do mês.</p>
+      <p>${X.instaTxt}</p>
     </div>
     <ul class="insta-grade">
       ${C.instagram.map((p) => `<li><a href="${M.instagram}" target="_blank" rel="noopener" data-cursor="Abrir"><img src="${foto(p.foto)}" alt="" width="1500" height="1000" loading="lazy"><span>${p.texto}</span></a></li>`).join('')}
@@ -582,7 +628,7 @@ const consultoria = `${capaInterna('cc-tit', 'A consultoria', ['Gente que lê ma
   <div class="sec-in pol-grade">
     <div class="sec-cab">
       <p class="apoio">Políticas</p>
-      ${tit('h2', 'pol-tit', 'Preço, prazo, cancelamento <em>e o que a gente não faz.</em>')}
+      ${tit('h2', 'pol-tit', X.polTit)}
       <p>O que você pode esperar antes, durante e depois da contratação.</p>
       <div class="pol-abas" role="tablist" aria-label="Políticas">${C.politicas.map((p, i) => `<button type="button" role="tab" id="pab-${p.id}" aria-selected="${i === 0}" tabindex="${i === 0 ? 0 : -1}" aria-controls="pol-${p.id}">${p.titulo}</button>`).join('')}</div>
     </div>
@@ -593,7 +639,7 @@ const consultoria = `${capaInterna('cc-tit', 'A consultoria', ['Gente que lê ma
 ${contato}`;
 
 // ---------- EQUIPE ----------
-const equipe = `${capaInterna('ce-tit', 'Equipe', ['Cinco consultores.', '<em>Uma frente para cada um.</em>'], 'Contadores com registro no CRC-MG, um administrador e um economista. Escolha pelo assunto ou pela pessoa e marque direto na agenda de quem vai atender.', `<nav class="atalhos atalhos-eq" aria-label="Ir para o perfil" data-iguais>${C.equipe.map((p) => `<a href="#${p.id}">${primeiro(p.nome)}</a>`).join('')}</nav>`)}
+const equipe = `${capaInterna('ce-tit', 'Equipe', X.equipeCapa, X.equipeSub, `<nav class="atalhos atalhos-eq" aria-label="Ir para o perfil" data-iguais>${C.equipe.map((p) => `<a href="#${p.id}">${primeiro(p.nome)}</a>`).join('')}</nav>`)}
 
 <div class="perfis">
   ${C.equipe.map((p, i) => `<article class="perfil ${i % 2 ? 'perfil-inv' : ''}" id="${p.id}" aria-labelledby="pf-${p.id}">
@@ -604,11 +650,11 @@ const equipe = `${capaInterna('ce-tit', 'Equipe', ['Cinco consultores.', '<em>Um
       <blockquote class="pf-frase">${p.frase}</blockquote>
       ${p.bio.map((b) => `<p>${b}</p>`).join('')}
       <dl class="pf-dados">
-        <div><dt>Frentes</dt><dd class="pf-frentes">${p.segmentos.map((s) => `<a href="solucoes.html#${s}" data-cor="${sg[s].cor}">${sg[s].nome}</a>`).join('')}</dd></div>
+        <div><dt>${TM.frentes.charAt(0).toUpperCase() + TM.frentes.slice(1)}</dt><dd class="pf-frentes">${p.segmentos.map((s) => `<a href="solucoes.html#${s}" data-cor="${sg[s].cor}">${sg[s].nome}</a>`).join('')}</dd></div>
         <div><dt>Formação</dt><dd><ul>${p.formacao.map((f) => `<li>${f}</li>`).join('')}</ul></dd></div>
-        <div><dt>Na Cotavia desde</dt><dd>${p.desde}</dd></div>
+        <div><dt>No escritório desde</dt><dd>${p.desde}</dd></div>
         <div><dt>Atende</dt><dd>${p.agenda.map((d) => DIAS[d]).join(', ')}, presencial ou por vídeo</dd></div>
-        <div><dt>Registro</dt><dd>${p.registro}</dd></div>
+        <div><dt>Registro</dt><dd>${p.registro}${ADV ? ` <a href="https://cna.oab.org.br/" target="_blank" rel="noopener">conferir no CNA</a>` : ''}</dd></div>
       </dl>
       ${btn(`solucoes.html?prof=${p.id}#agendar`, `Agendar com ${primeiro(p.nome)}`)}
     </div>
@@ -619,20 +665,20 @@ const equipe = `${capaInterna('ce-tit', 'Equipe', ['Cinco consultores.', '<em>Um
   ${relevo('relevo-final')}
   <div class="final-in">
     ${tit('h2', 'efin-tit', 'Não sabe com quem falar? <em>A gente indica.</em>')}
-    <div class="final-btns">${btn(wa('Olá! Vim pelo site da Cotavia e quero saber com qual consultor devo falar.'), 'Perguntar no WhatsApp', 'btn-aurora', ' target="_blank" rel="noopener"', I.whats)}</div>
+    <div class="final-btns">${btn(wa(X.waProf), 'Perguntar no WhatsApp', 'btn-aurora', ' target="_blank" rel="noopener"', I.whats)}</div>
   </div>
 </section>`;
 
 // ---------- SOLUÇÕES ----------
 const R = C.referencias;
 const reais = (v) => v.toLocaleString('pt-BR', { style: 'currency', currency: 'BRL' });
-const solucoes = `${capaInterna('cs-tit', 'Soluções', ['Cinco frentes.', '<em>Escolha por onde subir.</em>'], 'O que inclui cada serviço, para quem é, quanto tempo leva e quanto custa. Pacotes com preço fixo e projetos com proposta por escrito.', `<nav class="atalhos" aria-label="Ir para a frente" data-iguais>${C.segmentos.map((s) => `<a href="#${s.id}" data-ir-seg="${s.id}" data-cor="${s.cor}">${s.curto}</a>`).join('')}</nav>`)}
+const solucoes = `${capaInterna('cs-tit', 'Soluções', X.solCapa, X.solSub, `<nav class="atalhos" aria-label="Ir para a ${TM.frente}" data-iguais>${C.segmentos.map((s) => `<a href="#${s.id}" data-ir-seg="${s.id}" data-cor="${s.cor}">${s.curto}</a>`).join('')}</nav>`)}
 
 <section class="servicos" id="servicos" aria-labelledby="serv-tit">
   <div class="sec-in">
     <div class="serv-cab">
-      ${tit('h2', 'serv-tit', 'Serviços <em>por frente</em>')}
-      <div class="filtro" role="group" aria-label="Filtrar serviços por frente" data-iguais data-filtro-serv>
+      ${tit('h2', 'serv-tit', `Serviços <em>por ${TM.frente}</em>`)}
+      <div class="filtro" role="group" aria-label="Filtrar serviços por ${TM.frente}" data-iguais data-filtro-serv>
         <button type="button" aria-pressed="true" data-seg="todas">Todas</button>
         ${C.segmentos.map((s) => `<button type="button" aria-pressed="false" data-seg="${s.id}" data-cor="${s.cor}">${s.curto}</button>`).join('')}
       </div>
@@ -646,8 +692,8 @@ const solucoes = `${capaInterna('cs-tit', 'Soluções', ['Cinco frentes.', '<em>
           <ul class="fi-inclui">${x.inclui.map((t) => `<li>${t}</li>`).join('')}</ul>
           <dl class="fi-dados">
             <div><dt>Duração</dt><dd>${x.duracao}</dd></div>
-            <div><dt>Valor</dt><dd class="fi-valor">${x.valor}</dd></div>
-            <div><dt>Cobrança</dt><dd>${x.cobranca}</dd></div>
+            ${x.valor ? `<div><dt>Valor</dt><dd class="fi-valor">${x.valor}</dd></div>
+            <div><dt>Cobrança</dt><dd>${x.cobranca}</dd></div>` : `<div><dt>Honorários</dt><dd>${valorDe(x)}</dd></div>`}
             <div><dt>Com</dt><dd>${quem(s.id).map((p) => p.nome).join(' ou ')}</dd></div>
           </dl>
           <button type="button" class="btn btn-linha btn-p" data-agendar-seg="${s.id}" data-agendar-serv="${esc(x.nome)}" data-magnetic>${corpoBtn('Agendar sobre este serviço')}</button>
@@ -655,21 +701,22 @@ const solucoes = `${capaInterna('cs-tit', 'Soluções', ['Cinco frentes.', '<em>
       </div>
       <aside class="condicoes" aria-label="Condições de atendimento">
         <h3>Valem para todos os serviços</h3>
-        <ul>
+        <ul>${X.condLista ? X.condLista.map(([ic, b, txt]) => `
+          <li>${I[ic] || I.doc}<span><b>${b}</b> ${txt}</span></li>`).join('') : `
           <li>${I.carteira}<span><b>Pagamento.</b> ${C.condicoes.pagamento}</span></li>
           <li>${I.calendario}<span><b>Cancelamento.</b> ${C.condicoes.cancelamento}</span></li>
           <li>${I.relogio}<span><b>Remarcação e atraso.</b> ${C.condicoes.remarcacao}</span></li>
           <li>${I.escudo}<span><b>Garantia.</b> ${C.condicoes.garantia}</span></li>
-          <li>${I.video}<span><b>Primeira conversa.</b> ${C.condicoes.primeira}</span></li>
+          <li>${I.video}<span><b>Primeira conversa.</b> ${C.condicoes.primeira}</span></li>`}
         </ul>
-        <p class="cond-destaque"><b>Planejamento tributário:</b> só com o que a lei permite, com premissas por escrito e sem promessa de economia. <a href="consultoria.html#politicas">Ver as políticas</a></p>
-        <p class="cond-nota">Valores de exemplo, "a partir de". O preço final depende do volume de notas, funcionários e atividades.</p>
+        <p class="cond-destaque">${X.condDestaque} <a href="consultoria.html#politicas">Ver as políticas</a></p>
+        <p class="cond-nota">${X.condNota}</p>
       </aside>
     </div>
   </div>
 </section>
 
-<section class="simulador" id="simulador" aria-labelledby="sim-tit">
+${TEM.liberais ? `<section class="simulador" id="simulador" aria-labelledby="sim-tit">
   ${relevo('relevo-sim')}
   <div class="sec-in">
     <div class="sec-cab sec-cab-lado">
@@ -708,19 +755,19 @@ const solucoes = `${capaInterna('cs-tit', 'Soluções', ['Cinco frentes.', '<em>
       </div>
     </form>
   </div>
-</section>
+</section>` : ''}
 
 <section class="agendar" id="agendar" aria-labelledby="ag-tit">
   <div class="sec-in ag-grade">
     <div class="ag-txt">
       <p class="apoio">Agendamento</p>
-      ${tit('h2', 'ag-tit', 'Marque a primeira conversa. <em>São 30 minutos, sem custo.</em>')}
+      ${tit('h2', 'ag-tit', X.agTit)}
       <p>Escolha o assunto, quem vai atender, o formato e um dos horários livres. O pedido chega à equipe pelo WhatsApp e a confirmação vem em até 1 dia útil.</p>
       <div class="ag-resumo" data-ag-resumo aria-live="polite">
         <p class="ag-r-tit">Seu pedido</p>
         <dl>
-          <div><dt>Assunto</dt><dd data-r="seg">Escolha a frente</dd></div>
-          <div><dt>Com</dt><dd data-r="prof">Escolha o consultor</dd></div>
+          <div><dt>Assunto</dt><dd data-r="seg">Escolha a ${TM.frente}</dd></div>
+          <div><dt>Com</dt><dd data-r="prof">Escolha o ${TM.pessoa}</dd></div>
           <div><dt>Formato</dt><dd data-r="formato">Vídeo</dd></div>
           <div><dt>Quando</dt><dd data-r="quando">Escolha dia e horário</dd></div>
         </dl>
@@ -732,18 +779,18 @@ const solucoes = `${capaInterna('cs-tit', 'Soluções', ['Cinco frentes.', '<em>
         <input type="hidden" name="servico" value="">
         <p class="ag-serv" data-ag-serv hidden></p>
       </fieldset>
-      <fieldset><legend>Consultor</legend><div class="ag-opcoes ag-profs" data-ag-profs><p class="ag-dica">Escolha a frente para ver quem atende.</p></div></fieldset>
+      <fieldset><legend>${TM.Pessoa}</legend><div class="ag-opcoes ag-profs" data-ag-profs><p class="ag-dica">Escolha a ${TM.frente} para ver quem atende.</p></div></fieldset>
       <fieldset><legend>Formato</legend><div class="ag-opcoes ag-formato" data-iguais>
         <label><input type="radio" name="formato" value="Vídeo" checked><span>${I.video}Vídeo</span></label>
         <label><input type="radio" name="formato" value="Presencial na Savassi"><span>${I.predio}Presencial</span></label>
       </div></fieldset>
-      <fieldset><legend>Dia</legend><div class="ag-dias" data-ag-dias><p class="ag-dica">Escolha o consultor para ver os dias livres.</p></div></fieldset>
+      <fieldset><legend>Dia</legend><div class="ag-dias" data-ag-dias><p class="ag-dica">Escolha o ${TM.pessoa} para ver os dias livres.</p></div></fieldset>
       <fieldset><legend>Horários disponíveis</legend><div class="ag-horas" data-ag-horas><p class="ag-dica">Escolha o dia.</p></div></fieldset>
       <div class="form-grade">
         <label class="campo"><span>Nome completo</span><input name="nome" autocomplete="name" required></label>
         <label class="campo"><span>WhatsApp</span><input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(31) 90000-0000" data-mascara required></label>
       </div>
-      <p class="sigilo">${I.cadeado}<span>Não envie documentos nem números da empresa aqui. O consultor vê tudo na conversa, sob sigilo profissional.</span></p>
+      <p class="sigilo">${I.cadeado}<span>${X.agSigilo}</span></p>
       <label class="aceite"><input type="checkbox" name="lgpd" required><span>Li e aceito a <button type="button" class="link" data-legal="privacidade">Política de privacidade</button> e a <a href="consultoria.html#politicas">política de agendamento e cancelamento</a>.</span></label>
       ${botao('Enviar pedido pelo WhatsApp', 'btn-tinta', ' type="submit"', I.whats)}
       <p class="form-msg" data-msg role="status"></p>
@@ -772,7 +819,7 @@ ${contato}`;
 
 // ---------- CONTEÚDOS ----------
 const [destaque, ...demais] = C.artigos;
-const conteudos = `${capaInterna('blog-tit', 'Conteúdos', ['Mapas para decidir', '<em>em linguagem simples.</em>'], 'Reforma tributária, MEI, Fator R, pessoa física ou empresa e rotina de gestão. Textos da equipe, com a data e as regras vigentes quando foram escritos.')}
+const conteudos = `${capaInterna('blog-tit', 'Conteúdos', X.blogCapa, X.blogSub)}
 
 <section class="blog" aria-label="Lista de conteúdos">
   <div class="sec-in">
@@ -784,7 +831,7 @@ const conteudos = `${capaInterna('blog-tit', 'Conteúdos', ['Mapas para decidir'
       ${cartaoArtigo(destaque, 'art-destaque')}
       ${demais.map((a) => cartaoArtigo(a)).join('')}
     </div>
-    <p class="blog-vazio" data-blog-vazio hidden>Ainda não há conteúdos desta frente. Veja os outros temas.</p>
+    <p class="blog-vazio" data-blog-vazio hidden>Ainda não há conteúdos desta ${TM.frente}. Veja os outros temas.</p>
     <p class="blog-mais"><button type="button" class="ver-mais" data-ver-mais><span>Ver mais</span>${I.baixo}</button></p>
   </div>
 </section>
@@ -793,7 +840,7 @@ const conteudos = `${capaInterna('blog-tit', 'Conteúdos', ['Mapas para decidir'
   ${relevo('relevo-news')}
   <div class="news-in">
     ${tit('h2', 'news-tit', 'Uma carta por mês <em>com o que mudou no mapa.</em>')}
-    <p>Prazos do mês seguinte e mudanças na lei explicadas pela equipe. Sem ofertas de serviço.</p>
+    <p>${X.newsTxt}</p>
     <form class="news-form" data-news novalidate>
       <label class="campo"><span>Primeiro nome</span><input name="nome" autocomplete="given-name" required></label>
       <label class="campo"><span>Seu e-mail</span><input name="email" type="email" autocomplete="email" required></label>
@@ -860,10 +907,11 @@ a:hover { background: var(--vinho); color: #fff; border-color: var(--vinho); }
 // ---------- grava ----------
 const copiaPasta = (de, para) => {
   fs.mkdirSync(para, { recursive: true });
-  for (const f of fs.readdirSync(de)) fs.copyFileSync(path.join(de, f), path.join(para, f));
+  for (const f of fs.readdirSync(de)) if (!FORA.has(f.replace(/\.webp$/, ''))) fs.copyFileSync(path.join(de, f), path.join(para, f));
 };
 
-fs.rmSync(SAIDA, { recursive: true, force: true });
+fs.mkdirSync(SAIDA, { recursive: true });
+for (const f of fs.readdirSync(SAIDA)) fs.rmSync(path.join(SAIDA, f), { recursive: true, force: true });
 fs.mkdirSync(path.join(SAIDA, 'assets', 'img'), { recursive: true });
 copiaPasta(path.join(__dirname, 'img', 'fotos'), path.join(SAIDA, 'assets', 'img', 'fotos'));
 copiaPasta(path.join(__dirname, 'img', 'video'), path.join(SAIDA, 'assets', 'video'));
@@ -872,13 +920,12 @@ fs.writeFileSync(path.join(SAIDA, 'assets', 'img', 'emblema.svg'), emblema().rep
 fs.writeFileSync(path.join(SAIDA, 'assets', 'style.css'), fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8') + T.css);
 fs.writeFileSync(path.join(SAIDA, 'assets', 'app.js'), fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8') + T.js(TEMA_CHAVE, COR_CLARO, COR_ESCURO));
 
-const desc = `${M.completo}: planejamento tributário, consultoria empresarial e pacotes para MEI, microempresas e profissionais liberais em ${M.cidade}, ${M.uf}, e por vídeo.`;
-fs.writeFileSync(path.join(SAIDA, 'index.html'), pagina('index.html', `${M.completo} | Consultoria e planejamento em ${M.cidade}`, desc, inicio));
-fs.writeFileSync(path.join(SAIDA, 'consultoria.html'), pagina('consultoria.html', `A consultoria | ${M.completo}`, `Conheça a ${M.completo}, o escritório na ${M.bairro} e as políticas de preço, cancelamento e planejamento tributário.`, consultoria));
-fs.writeFileSync(path.join(SAIDA, 'equipe.html'), pagina('equipe.html', `Equipe | ${M.completo}`, `Os consultores da ${M.completo}, com registro profissional, frentes de atuação e agenda.`, equipe));
-fs.writeFileSync(path.join(SAIDA, 'solucoes.html'), pagina('solucoes.html', `Soluções, pacotes e simulador | ${M.completo}`, 'Serviços por frente com preço e duração, simulador de pessoa física ou empresa, agendamento da primeira conversa e dúvidas frequentes.', solucoes));
-fs.writeFileSync(path.join(SAIDA, 'conteudos.html'), pagina('conteudos.html', `Conteúdos | ${M.completo}`, `Reforma tributária, MEI, Fator R e gestão explicados pela equipe da ${M.completo}.`, conteudos));
+fs.writeFileSync(path.join(SAIDA, 'index.html'), pagina('index.html', X.titulo, X.desc, inicio));
+fs.writeFileSync(path.join(SAIDA, 'consultoria.html'), pagina('consultoria.html', `${X.paginaSobre} | ${M.completo}`, X.descCons, consultoria));
+fs.writeFileSync(path.join(SAIDA, 'equipe.html'), pagina('equipe.html', `Equipe | ${M.completo}`, X.descEq, equipe));
+fs.writeFileSync(path.join(SAIDA, 'solucoes.html'), pagina('solucoes.html', `${ADV ? 'Áreas e serviços' : `Soluções${TEM.pacotes ? ', pacotes' : ''}${TEM.liberais ? ' e simulador' : ''}`} | ${M.completo}`, X.descSol, solucoes));
+fs.writeFileSync(path.join(SAIDA, 'conteudos.html'), pagina('conteudos.html', `Conteúdos | ${M.completo}`, X.descBlog, conteudos));
 fs.writeFileSync(path.join(SAIDA, '404.html'), pagina404);
 fs.writeFileSync(path.join(SAIDA, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${M.dominio}/sitemap.xml\n`);
 fs.writeFileSync(path.join(SAIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGINAS.map(([p]) => `  <url><loc>${M.dominio}/${p === 'index.html' ? '' : p}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log('ok', path.relative(process.cwd(), SAIDA));
+console.log('ok', path.relative(process.cwd(), SAIDA), `(${ATIVOS.join(' + ')}: ${C.segmentos.length} ${TM.frentes}, ${C.equipe.length} ${TM.pessoas})`);

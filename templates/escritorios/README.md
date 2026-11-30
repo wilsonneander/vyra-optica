@@ -27,6 +27,30 @@ node templates/escritorios/_build-ortiva-premium/build.js
 node templates/escritorios/_build-cotavia-premium/build.js
 ```
 
+## Ramos liga e desliga nos Premium (Ortiva e Cotavia)
+
+Os dois Premium atendem advocacia, contabilidade e consultoria, para servir também quem trabalha só com um desses ramos. Cada ramo liga ou desliga em `ramos`, no começo do `content.js`. Cada frente, profissional, artigo e sinal pertence a um ramo e some do site inteiro quando o ramo está desligado: menus, filtros, faixa, agenda, formulários, rodapé e conteúdos. Para testar sem editar o arquivo:
+
+```bash
+node templates/escritorios/_build-ortiva-premium/build.js --ramos=contabilidade
+node templates/escritorios/_build-ortiva-premium/build.js --ramos=advocacia --saida=<pasta>    # gravar fora do catálogo
+node templates/escritorios/_build-cotavia-premium/build.js --ramos=consultoria
+node templates/escritorios/_build-cotavia-premium/build.js --ramos=advocacia --saida=<pasta>
+```
+
+| Ramo | Ortiva | Cotavia |
+|---|---|---|
+| Contabilidade | abertura, contábil, fiscal, pessoal, pessoa física; simulador de regime, agenda fiscal e painel | MEI, microempresas, liberais; pacotes com preço e simulador pessoa física x empresa |
+| Consultoria | BPO financeiro | planejamento tributário e consultoria empresarial |
+| Advocacia | tributário, societário e contratos, trabalhista (Brandt Siqueira Advogados, OAB/PR) | tributário, empresarial e contratos, trabalhista (Quintão Ferraz Advogados, OAB/MG) |
+
+- **Advocacia só liga sozinha.** O Código de Ética da OAB (art. 40, IV) proíbe anunciar a advocacia junto com outra atividade, e o build recusa a combinação com uma mensagem. A sociedade de advogados usa o nome de sócios advogados, não nome fantasia (Estatuto, art. 16). Por isso, com a advocacia ligada, o site usa a marca de `marcaAdvocacia`, mas mantém o desenho, o emblema e as cores do modelo.
+- **Perfil jurídico** (`perfis.js`):
+  - Sai: preços, simulador, agenda fiscal, painel, pacotes, depoimentos de clientes e anúncio de gratuidade.
+  - Entra: OAB com o link "conferir no CNA", "advogado" e "área" no lugar de "contador/consultor" e "frente", políticas de honorários e conflito de interesses, FAQ e artigos jurídicos.
+- **Contabilidade e consultoria** usam os textos de sempre. Contagens ("seis frentes", "cinco contadores"), descritor da marca e listas se ajustam ao que está ligado. Revise a capa e o "quem somos" quando só um ramo pequeno ficar ligado.
+- Os retratos de quem ficou de fora não vão para o site nem para os créditos. O catálogo (`premium/`) guarda só a versão padrão; as versões de um ramo só são geradas com `--saida`.
+
 Fotos e mapa só precisam ser refeitos se mudarem (sharp instalado fora do projeto):
 
 ```bash

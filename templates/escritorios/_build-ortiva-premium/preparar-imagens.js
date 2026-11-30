@@ -17,6 +17,10 @@ const FOTOS = [
   ['equipe-renata', 'NpyF7rjqmq4', 'retrato'],
   ['equipe-caio', 'iQLqpFqzwnc', 'retrato'],
   ['equipe-julia', 'o2PudTuoC84', 'retrato'],
+  // advogados (só com a advocacia ligada)
+  ['equipe-carolina', 'fWjqkOnfkgE', 'retrato'],
+  ['equipe-mauro', 'pAtA8xe_iVM', 'retrato'],
+  ['equipe-isabela', '0Zx1bDv5BNY', 'retrato'],
   ['capa-predio', '8LKg3hJIeJM', 'largo'],
   ['predio-pb', 'zvU8zu2V4cE', 'alto'],
   ['predio-curvo', 'zVeLNsOYVPI', 'paisagem'],

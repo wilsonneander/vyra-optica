@@ -8,6 +8,7 @@
   const $$ = (s, el = document) => [...el.querySelectorAll(s)];
   const raiz = document.documentElement;
   const D = JSON.parse($('#pr-dados').textContent);
+  const TM = D.termos || { frente: "frente", pessoa: "contador", Pessoa: "Contador" };
   const parado = matchMedia('(prefers-reduced-motion: reduce)').matches;
   const comMouse = matchMedia('(hover: hover) and (pointer: fine)').matches;
   // cursor próprio e magnetismo só no computador: na prévia de celular com mouse ficam desligados
@@ -702,14 +703,14 @@
       profsBox.innerHTML = lista.map((p) => `<label><input type="radio" name="prof" value="${p.id}" required><span><img src="${p.foto}" alt="" width="44" height="44"><span>${p.nome}<small>${p.crc}</small></span></span></label>`).join('');
       escolha.prof = null;
       const auto = lista.length === 1 ? lista[0].id : lista.find((p) => p.id === pedidoProf)?.id;
-      if (auto) { $(`input[value="${auto}"]`, profsBox).checked = true; escolheProf(auto); } else { resumo('prof', 'Escolha o contador'); montaDias(); }
+      if (auto) { $(`input[value="${auto}"]`, profsBox).checked = true; escolheProf(auto); } else { resumo('prof', `Escolha o ${TM.pessoa}`); montaDias(); }
     };
     const escolheProf = (id) => { escolha.prof = id; resumo('prof', D.equipe.find((p) => p.id === id).nome); montaDias(); };
     const montaDias = () => {
       escolha.dia = null; escolha.hora = null;
       resumo('quando', 'Escolha dia e horário');
       horasBox.innerHTML = '<p class="ag-dica">Escolha o dia.</p>';
-      if (!escolha.prof) { diasBox.innerHTML = '<p class="ag-dica">Escolha o contador para ver os dias livres.</p>'; return; }
+      if (!escolha.prof) { diasBox.innerHTML = `<p class="ag-dica">Escolha o ${TM.pessoa} para ver os dias livres.</p>`; return; }
       const p = D.equipe.find((x) => x.id === escolha.prof);
       const dias = [];
       for (let i = 1; dias.length < 10 && i < 40; i++) {
@@ -781,7 +782,7 @@
       const msg = $('[data-msg]', ag);
       msg.classList.remove('ok');
       const ruim = valida(ag);
-      if (!escolha.seg || !escolha.prof) { msg.textContent = 'Escolha a frente e o contador.'; return; }
+      if (!escolha.seg || !escolha.prof) { msg.textContent = `Escolha a ${TM.frente} e o ${TM.pessoa}.`; return; }
       if (!escolha.dia || escolha.hora === null) { msg.textContent = 'Escolha o dia e o horário da conversa.'; return; }
       if (ruim) return erro(ag, ruim);
       const f = new FormData(ag);
@@ -789,7 +790,7 @@
       const texto = [
         `Olá! Gostaria de marcar uma conversa pelo site da ${D.marca}.`,
         `Assunto: ${D.segmentos.find((s) => s.id === escolha.seg).nome}${f.get('servico') ? ` (${f.get('servico')})` : ''}`,
-        `Contador: ${p.nome}`,
+        `${TM.Pessoa}: ${p.nome}`,
         `Formato: ${f.get('formato')}`,
         `Quando: ${quandoTexto()}`,
         `Nome: ${f.get('nome')}`,

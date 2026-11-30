@@ -31,6 +31,36 @@ const marca = {
   rotaUrl: 'https://www.openstreetmap.org/directions?to=-19.93690%2C-43.93470',
 };
 
+// ---------- RAMOS: ligue (true) ou desligue (false) cada um para montar o site do cliente ----------
+// Cada frente, profissional, sinal e artigo pertence a um ramo e some do site inteiro quando o ramo está desligado
+// (menus, filtros, pacotes, simulador, agenda, formulários, rodapé, conteúdos). Pelo terminal, sem editar este arquivo:
+//   node build.js --ramos=contabilidade            (só os pacotes de MEI, micro e liberais)
+//   node build.js --ramos=advocacia --saida=<pasta> (só advocacia, gravando em outra pasta)
+// Advocacia só liga sozinha: o Código de Ética da OAB (art. 40, IV) proíbe anunciar a advocacia junto com outra
+// atividade, e a sociedade de advogados usa o nome de sócios advogados, não nome fantasia (Estatuto, art. 16).
+// Com a advocacia ligada, o site troca a marca pelos dados de `marcaAdvocacia`, esconde preços e usa os textos do perfil jurídico.
+const ramos = {
+  consultoria: { ativo: true, nome: 'Consultoria' },
+  contabilidade: { ativo: true, nome: 'Contabilidade' },
+  advocacia: { ativo: false, nome: 'Advocacia' },
+};
+
+// marca usada quando a advocacia está ligada (sociedade de advogados de demonstração, nome buscado na web) [EXEMPLO]
+const marcaAdvocacia = {
+  nome: 'Quintão',
+  completo: 'Quintão Ferraz Advogados',
+  descritor: 'Advogados',
+  razao: 'Quintão Ferraz Sociedade de Advogados', // [EXEMPLO]
+  registroEmpresa: 'Sociedade de advogados registrada na OAB/MG sob o nº 0.000', // [EXEMPLO]
+  responsavel: 'Renata Quintão, OAB/MG 100.001', // [EXEMPLO]
+  responsavelRotulo: 'Advogada responsável',
+  email: 'contato@quintaoferraz.adv.br', // [EXEMPLO]
+  dominio: 'https://quintaoferraz.adv.br', // [EXEMPLO]
+  instagram: 'https://instagram.com/quintaoferraz.adv', // [EXEMPLO]
+  instagramUser: '@quintaoferraz.adv',
+  linkedin: 'https://www.linkedin.com/company/quintao-ferraz-advogados', // [EXEMPLO]
+};
+
 // horário por dia da semana (0 = domingo); null = fechado
 const horario = { 0: null, 1: ['08:30', '18:00'], 2: ['08:30', '18:00'], 3: ['08:30', '18:00'], 4: ['08:30', '18:00'], 5: ['08:30', '17:00'], 6: null };
 const horarioTexto = ['Segunda a quinta, das 8h30 às 18h', 'Sexta, das 8h30 às 17h', 'Sábado, domingo e feriados: fechado', 'WhatsApp com resposta no mesmo dia útil'];
@@ -54,7 +84,7 @@ const referencias = {
 // info (azul) = estrutura e rotina; aurora (terracota) = o profissional que trabalha por conta própria
 const segmentos = [
   {
-    id: 'tributario', nome: 'Planejamento tributário', curto: 'Tributário', cor: 'alerta', foto: 'trib-calculadora',
+    id: 'tributario', ramo: 'consultoria', nome: 'Planejamento tributário', curto: 'Tributário', cor: 'alerta', foto: 'trib-calculadora',
     resumo: 'Pagar o imposto certo, no regime certo, com tudo por escrito e dentro da lei.',
     servicos: [
       { nome: 'Diagnóstico tributário', para: 'Empresas que querem saber se pagam o que devem pagar', duracao: '15 dias úteis', valor: 'A partir de R$ 1.800', cobranca: 'por projeto', // [EXEMPLO]
@@ -66,7 +96,7 @@ const segmentos = [
     ],
   },
   {
-    id: 'empresarial', nome: 'Consultoria empresarial', curto: 'Empresarial', cor: 'marca', foto: 'estrategia-quadro',
+    id: 'empresarial', ramo: 'consultoria', nome: 'Consultoria empresarial', curto: 'Empresarial', cor: 'marca', foto: 'estrategia-quadro',
     resumo: 'Metas, margem e rotina de gestão para a empresa crescer sem depender só do dono.',
     servicos: [
       { nome: 'Diagnóstico de gestão', para: 'Empresas que cresceram e sentem o improviso pesar', duracao: '2 semanas', valor: 'A partir de R$ 3.900', cobranca: 'por projeto', // [EXEMPLO]
@@ -80,7 +110,7 @@ const segmentos = [
     ],
   },
   {
-    id: 'mei', nome: 'MEI', curto: 'MEI', cor: 'rumo', foto: 'mei-costura',
+    id: 'mei', ramo: 'contabilidade', nome: 'MEI', curto: 'MEI', cor: 'rumo', foto: 'mei-costura',
     resumo: 'Para quem trabalha por conta própria e quer o CNPJ em dia, sem surpresa no fim do ano.',
     servicos: [
       { nome: 'Pacote MEI Essencial', para: 'MEI que quer tirar as obrigações da cabeça', duracao: 'Mensal', valor: 'R$ 89 por mês', cobranca: 'mensal', pacote: true, // [EXEMPLO]
@@ -92,7 +122,7 @@ const segmentos = [
     ],
   },
   {
-    id: 'micro', nome: 'Microempresas', curto: 'Micro', cor: 'info', foto: 'micro-padaria',
+    id: 'micro', ramo: 'contabilidade', nome: 'Microempresas', curto: 'Micro', cor: 'info', foto: 'escritorio-reuniao',
     resumo: 'Contabilidade, impostos e números do mês para quem já tem equipe, loja ou escritório.',
     servicos: [
       { nome: 'Pacote Micro Rotina', para: 'Microempresas do Simples com até 3 funcionários', duracao: 'Mensal', valor: 'A partir de R$ 690 por mês', cobranca: 'mensal', pacote: true, // [EXEMPLO]
@@ -104,7 +134,7 @@ const segmentos = [
     ],
   },
   {
-    id: 'liberais', nome: 'Profissionais liberais', curto: 'Liberais', cor: 'aurora', foto: 'liberal-arquiteto',
+    id: 'liberais', ramo: 'contabilidade', nome: 'Profissionais liberais', curto: 'Liberais', cor: 'aurora', foto: 'liberal-arquiteto',
     resumo: 'Médicos, dentistas, psicólogos, arquitetos, engenheiros e consultores: pessoa física ou empresa, com a conta feita.',
     servicos: [
       { nome: 'Pacote Liberal PJ', para: 'Quem atende pela própria empresa no Simples', duracao: 'Mensal', valor: 'R$ 390 por mês', cobranca: 'mensal', pacote: true, // [EXEMPLO]
@@ -113,6 +143,39 @@ const segmentos = [
         inclui: ['Livro-caixa com as despesas dedutíveis', 'Carnê-leão calculado todo mês', 'Recibos e informe dos convênios conferidos', 'Declaração anual do imposto de renda'] },
       { nome: 'Passagem de pessoa física para PJ', para: 'Quem vai abrir empresa para atender', duracao: '20 a 30 dias úteis', valor: 'A partir de R$ 690', cobranca: 'uma vez', // [EXEMPLO]
         inclui: ['Simulação pessoa física x empresa', 'Abertura com as atividades certas', 'Cadastro no conselho e na prefeitura', 'Primeiro mês acompanhado'] },
+    ],
+  },
+  // advocacia (Provimento 205/2021 da OAB): sem valor, sem promessa de resultado; honorários só em proposta por escrito
+  {
+    id: 'tributario-adv', ramo: 'advocacia', nome: 'Direito tributário', curto: 'Tributário', cor: 'alerta', foto: 'trib-papeis',
+    resumo: 'Defesa em autuações, revisão de tributos pagos e pareceres antes das decisões fiscais.',
+    servicos: [
+      { nome: 'Defesa em autos de infração', para: 'Empresas autuadas pela Receita, pelo estado ou pelo município', duracao: 'Conforme o prazo de defesa, em geral 30 dias',
+        inclui: ['Leitura do auto e dos documentos', 'Impugnação e recursos administrativos', 'Acompanhamento no CARF ou no conselho estadual', 'Relatório escrito de cada etapa'] },
+      { nome: 'Revisão de tributos pagos', para: 'Quem suspeita ter pago a mais nos últimos 5 anos', duracao: 'Análise inicial em 15 dias úteis',
+        inclui: ['Levantamento das teses aplicáveis', 'Parecer com chances e riscos, sem garantia', 'Pedido administrativo ou ação judicial', 'Acompanhamento da compensação'] },
+    ],
+  },
+  {
+    id: 'empresarial-adv', ramo: 'advocacia', nome: 'Empresarial e contratos', curto: 'Empresarial', cor: 'marca', foto: 'estrategia-quadro',
+    resumo: 'Contrato social, acordo de sócios, contratos do dia a dia e a reorganização da empresa.',
+    servicos: [
+      { nome: 'Contrato social e acordo de sócios', para: 'Sociedades novas ou que vão mudar a composição', duracao: '15 a 30 dias úteis',
+        inclui: ['Reunião com os sócios', 'Regras de entrada, saída e decisão', 'Registro na Junta Comercial', 'Revisão a cada mudança relevante'] },
+      { nome: 'Contratos empresariais', para: 'Fornecimento, prestação de serviço, parceria e franquia', duracao: '5 a 10 dias úteis por contrato',
+        inclui: ['Redação ou revisão do contrato', 'Pontos de risco explicados por escrito', 'Negociação com a outra parte, se você pedir', 'Modelos para o seu time usar'] },
+      { nome: 'Reorganização societária', para: 'Grupos familiares e empresas que vão crescer ou se dividir', duracao: 'Cronograma na proposta',
+        inclui: ['Mapa das empresas e dos sócios', 'Caminhos possíveis, com custos e riscos', 'Atos societários e registros', 'Trabalho junto com o contador da empresa'] },
+    ],
+  },
+  {
+    id: 'trabalhista-adv', ramo: 'advocacia', nome: 'Trabalhista empresarial', curto: 'Trabalhista', cor: 'info', foto: 'escritorio-reuniao',
+    resumo: 'Orientação antes de contratar e de desligar, e defesa da empresa quando a ação chega.',
+    servicos: [
+      { nome: 'Consultoria trabalhista preventiva', para: 'Empresas com equipe própria', duracao: 'Resposta em até 2 dias úteis',
+        inclui: ['Contratos de trabalho e políticas internas', 'Orientação antes de cada desligamento', 'Jornada, banco de horas e teletrabalho', 'Treinamento curto para os gestores'] },
+      { nome: 'Defesa em reclamações trabalhistas', para: 'Empresas que receberam uma ação', duracao: 'Conforme a data da audiência',
+        inclui: ['Análise da ação e dos documentos', 'Contestação e audiências', 'Avaliação de acordo, com os números por escrito', 'Recursos, se for o caso'] },
     ],
   },
 ];
@@ -162,16 +225,38 @@ const equipe = [
     bio: ['Monta orçamentos, projeções de caixa e precificação. Conduz o Pacote Micro Gestão e os projetos de margem.', 'Veio do mercado financeiro, onde analisava crédito para pequenas e médias empresas.'],
     formacao: ['Ciências Econômicas, Ibmec', 'Finanças Corporativas'],
   },
+  // advogados (aparecem só com a advocacia ligada) [EXEMPLO]
+  {
+    id: 'renata', nome: 'Renata Quintão', cargo: 'Sócia fundadora, empresarial e contratos', registro: 'OAB/MG 100.001', // [EXEMPLO]
+    foto: 'equipe-renata-q', segmentos: ['empresarial-adv', 'tributario-adv'], agenda: [1, 3, 4], desde: 2012,
+    frase: 'Contrato bem escrito é conversa que não precisa acontecer no fórum.',
+    bio: ['Fundou o escritório em 2012, depois de anos no jurídico de uma mineradora. Cuida de contratos, acordos de sócios e reorganizações de empresas familiares.', 'Trabalha junto com o contador de cada cliente, para que a decisão jurídica e a fiscal sigam a mesma rota.'],
+    formacao: ['Direito, UFMG', 'Especialização em Direito Empresarial', 'Mediadora certificada'],
+  },
+  {
+    id: 'tiago', nome: 'Tiago Ferraz', cargo: 'Sócio, direito tributário', registro: 'OAB/MG 100.002', // [EXEMPLO]
+    foto: 'equipe-tiago', segmentos: ['tributario-adv'], agenda: [1, 2, 5], desde: 2014,
+    frase: 'Antes de discutir com o Fisco, a gente lê o processo inteiro.',
+    bio: ['Responde pelo direito tributário: defesa em autuações, revisão de tributos pagos e pareceres sobre operações das empresas.', 'Acompanha processos no CARF e no Conselho de Contribuintes de Minas Gerais e explica cada etapa por escrito.'],
+    formacao: ['Direito, PUC Minas', 'Mestrado em Direito Tributário'],
+  },
+  {
+    id: 'livia', nome: 'Lívia Duarte', cargo: 'Advogada associada, trabalhista', registro: 'OAB/MG 100.003', // [EXEMPLO]
+    foto: 'equipe-livia', segmentos: ['trabalhista-adv', 'empresarial-adv'], agenda: [2, 3, 4], desde: 2020,
+    frase: 'A melhor defesa trabalhista começa antes da contratação.',
+    bio: ['Atende a área trabalhista empresarial: orientação preventiva, desligamentos e defesa em reclamações.', 'Apoia a revisão de contratos de prestação de serviço e de parceria.'],
+    formacao: ['Direito, Milton Campos', 'Especialização em Direito e Processo do Trabalho'],
+  },
 ];
 
-// "sinais" do início: cada um marcado sobe o altímetro de alerta
+// "sinais" do início: cada um marcado sobe o altímetro de alerta; o terceiro item é a frente sugerida (some com o ramo dela)
 const sinais = [
-  ['Vende mais e lucra igual', 'O faturamento sobe, mas o custo sobe junto. No fim do mês sobra o mesmo, às vezes menos.'],
-  ['O imposto parece alto demais', 'Ninguém mostrou a conta do regime, do anexo ou do Fator R nos últimos 12 meses.'],
-  ['O MEI está ficando pequeno', 'O faturamento chegou perto dos R$ 81 mil ou você já quer contratar mais gente.'],
-  ['Tudo passa pela mesa do dono', 'Se você tira uma semana de folga, as decisões param.'],
-  ['O caixa é surpresa no dia 30', 'Você só descobre que falta dinheiro quando a conta já venceu.'],
-  ['Pessoa física ou PJ? Ninguém sabe', 'Você atende por conta própria e nunca viu a comparação com os seus números.'],
+  ['Vende mais e lucra igual', 'O faturamento sobe, mas o custo sobe junto. No fim do mês sobra o mesmo, às vezes menos.', 'empresarial'],
+  ['O imposto parece alto demais', 'Ninguém mostrou a conta do regime, do anexo ou do Fator R nos últimos 12 meses.', 'tributario'],
+  ['O MEI está ficando pequeno', 'O faturamento chegou perto dos R$ 81 mil ou você já quer contratar mais gente.', 'mei'],
+  ['Tudo passa pela mesa do dono', 'Se você tira uma semana de folga, as decisões param.', 'empresarial'],
+  ['O caixa é surpresa no dia 30', 'Você só descobre que falta dinheiro quando a conta já venceu.', 'micro'],
+  ['Pessoa física ou PJ? Ninguém sabe', 'Você atende por conta própria e nunca viu a comparação com os seus números.', 'liberais'],
 ];
 
 // a rota do método: quatro acampamentos até o cume
@@ -190,7 +275,7 @@ const compromissos = [
 
 const numeros = [
   { valor: 2012, texto: 'na Savassi, em Belo Horizonte', ano: true },
-  { valor: 5, texto: 'frentes, com um consultor responsável por cada uma' },
+  { valor: 5, conta: 'frentes', texto: 'frentes, com um consultor responsável por cada uma' },
   { valor: 30, texto: 'minutos de primeira conversa, sem custo' },
   { valor: 1, texto: 'dia útil para responder qualquer pedido' },
 ];
@@ -344,6 +429,40 @@ const artigos = [
       'Dá para parcelar os débitos pelo próprio portal. O mais importante é voltar a pagar em dia a partir do mês atual.',
     ],
   },
+  // artigos jurídicos (só com a advocacia ligada): informativos, sem chamada para contratar
+  {
+    id: 'auto-infracao', segmento: 'tributario-adv', autor: 'tiago', data: '2026-11-12', leitura: 5, foto: 'trib-guia',
+    titulo: 'Recebi um auto de infração. O que fazer nos primeiros 30 dias',
+    resumo: 'Prazo, documentos e as escolhas que aparecem logo depois da autuação.',
+    corpo: [
+      'O auto de infração é o documento em que o Fisco diz que um tributo deixou de ser pago e cobra o valor com multa e juros. Ele não é uma condenação: é o começo de um processo em que a empresa pode se defender.',
+      'Na esfera federal, o prazo para a impugnação é de 30 dias a contar da ciência. Em Minas Gerais e nos municípios, o prazo vem escrito no próprio auto.',
+      'Nesse período, reúna as notas, as declarações e os registros do período autuado. Muitas autuações nascem de diferenças entre declarações, e os documentos mostram o que de fato aconteceu.',
+      'Também é o momento de avaliar se vale discutir, pagar com desconto ou parcelar. Cada caminho tem custos e riscos diferentes, e essa conta deve ser feita com o advogado e o contador juntos.',
+    ],
+  },
+  {
+    id: 'acordo-socios', segmento: 'empresarial-adv', autor: 'renata', data: '2026-10-22', leitura: 4, foto: 'estrategia-roda',
+    titulo: 'Acordo de sócios: o documento que se escreve quando todos ainda concordam',
+    resumo: 'Saída de sócio, herdeiros e decisões importantes: o que o acordo pode prever.',
+    corpo: [
+      'O contrato social diz quem são os sócios e como a empresa funciona. O acordo de sócios vai além: combina o que acontece nas situações difíceis, antes que elas cheguem.',
+      'Os temas mais comuns são a saída de um sócio e o cálculo do valor das quotas, a entrada de herdeiros, a venda para terceiros e as decisões que exigem a concordância de todos.',
+      'O acordo vale entre os sócios e, quando arquivado na empresa, também orienta os administradores nos pontos em que a lei permite.',
+      'O melhor momento para fazer é quando a relação vai bem. Depois do conflito, cada cláusula vira uma negociação.',
+    ],
+  },
+  {
+    id: 'desligamento', segmento: 'trabalhista-adv', autor: 'livia', data: '2026-09-24', leitura: 4, foto: 'escritorio-reuniao',
+    titulo: 'Desligar um funcionário com cuidado: um roteiro para o gestor',
+    resumo: 'Documentos, conversa e prazos que reduzem o risco de discussão depois da saída.',
+    corpo: [
+      'Antes da conversa, confira o histórico: advertências, avaliações, banco de horas e férias. O desligamento é mais seguro quando os registros contam a mesma história.',
+      'A conversa deve ser feita em lugar reservado, com respeito e sem expor o funcionário. O motivo pode ser dito de forma objetiva, sem acusações.',
+      'O pagamento das verbas rescisórias tem prazo de 10 dias a partir do fim do contrato, e a baixa no eSocial também. Atraso gera multa.',
+      'Quando houver dúvida sobre justa causa, estabilidade ou acordo, peça orientação antes da conversa: depois dela, as opções diminuem.',
+    ],
+  },
 ];
 
-module.exports = { marca, horario, horarioTexto, referencias, segmentos, condicoes, equipe, sinais, rota, compromissos, numeros, carrossel, galeria, depoimentos, instagram, politicas, faq, cidades, artigos };
+module.exports = { marca, ramos, marcaAdvocacia, horario, horarioTexto, referencias, segmentos, condicoes, equipe, sinais, rota, compromissos, numeros, carrossel, galeria, depoimentos, instagram, politicas, faq, cidades, artigos };

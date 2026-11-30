@@ -30,6 +30,36 @@ const marca = {
   rotaUrl: 'https://www.openstreetmap.org/directions?to=-25.44270%2C-49.29010',
 };
 
+// ---------- RAMOS: ligue (true) ou desligue (false) cada um para montar o site do cliente ----------
+// Cada frente, profissional e artigo pertence a um ramo e some do site inteiro quando o ramo está desligado
+// (menus, filtros, agenda, formulários, rodapé, conteúdos). Pelo terminal, sem editar este arquivo:
+//   node build.js --ramos=contabilidade            (só contabilidade)
+//   node build.js --ramos=advocacia --saida=<pasta> (só advocacia, gravando em outra pasta)
+// Advocacia só liga sozinha: o Código de Ética da OAB (art. 40, IV) proíbe anunciar a advocacia junto com outra
+// atividade, e a sociedade de advogados usa o nome de sócios advogados, não nome fantasia (Estatuto, art. 16).
+// Por isso, com a advocacia ligada, o site troca a marca pelos dados de `marcaAdvocacia` e os textos do perfil jurídico.
+const ramos = {
+  contabilidade: { ativo: true, nome: 'Contabilidade' },
+  consultoria: { ativo: true, nome: 'Consultoria' },
+  advocacia: { ativo: false, nome: 'Advocacia' },
+};
+
+// marca usada quando a advocacia está ligada (sociedade de advogados de demonstração, nome buscado na web) [EXEMPLO]
+const marcaAdvocacia = {
+  nome: 'Brandt',
+  completo: 'Brandt Siqueira Advogados',
+  descritor: 'Advogados',
+  razao: 'Brandt Siqueira Sociedade de Advogados', // [EXEMPLO]
+  registroEmpresa: 'Sociedade de advogados registrada na OAB/PR sob o nº 0.000', // [EXEMPLO]
+  responsavel: 'Carolina Brandt, OAB/PR 10.101', // [EXEMPLO]
+  responsavelRotulo: 'Advogada responsável',
+  email: 'contato@brandtsiqueira.adv.br', // [EXEMPLO]
+  dominio: 'https://brandtsiqueira.adv.br', // [EXEMPLO]
+  instagram: 'https://instagram.com/brandtsiqueira.adv', // [EXEMPLO]
+  instagramUser: '@brandtsiqueira.adv',
+  linkedin: 'https://www.linkedin.com/company/brandt-siqueira-advogados', // [EXEMPLO]
+};
+
 // horário por dia da semana (0 = domingo); null = fechado
 const horario = { 0: null, 1: ['08:30', '18:00'], 2: ['08:30', '18:00'], 3: ['08:30', '18:00'], 4: ['08:30', '18:00'], 5: ['08:30', '17:00'], 6: null };
 const horarioTexto = ['Segunda a quinta, das 8h30 às 18h', 'Sexta, das 8h30 às 17h', 'Sábado, domingo e feriados: fechado', 'WhatsApp com resposta no mesmo dia útil'];
@@ -37,7 +67,7 @@ const horarioTexto = ['Segunda a quinta, das 8h30 às 18h', 'Sexta, das 8h30 às
 // frentes de serviço (segmentos). Honorários nunca aparecem em valor: proposta por escrito após o diagnóstico.
 const segmentos = [
   {
-    id: 'abertura', nome: 'Abertura e regularização', curto: 'Abertura', foto: 'dupla-estudio',
+    id: 'abertura', ramo: 'contabilidade', nome: 'Abertura e regularização', curto: 'Abertura', foto: 'dupla-estudio',
     resumo: 'Para quem vai abrir, sair do MEI, trocar de contador ou colocar a casa em ordem.',
     servicos: [
       { nome: 'Abertura de empresa', para: 'Quem vai começar ou deixar o MEI', prazo: '10 a 30 dias úteis, conforme Junta Comercial e prefeitura',
@@ -49,7 +79,7 @@ const segmentos = [
     ],
   },
   {
-    id: 'contabil', nome: 'Contabilidade consultiva', curto: 'Contábil', foto: 'graficos-papel',
+    id: 'contabil', ramo: 'contabilidade', nome: 'Contabilidade consultiva', curto: 'Contábil', foto: 'graficos-papel',
     resumo: 'Escrituração em dia e relatórios que você consegue ler, com reunião para explicar.',
     servicos: [
       { nome: 'Escrituração e balanço', para: 'Empresas de qualquer regime', prazo: 'Mensal, com fechamento até o dia 20',
@@ -59,7 +89,7 @@ const segmentos = [
     ],
   },
   {
-    id: 'fiscal', nome: 'Fiscal e tributário', curto: 'Tributário', foto: 'calculadora-oculos',
+    id: 'fiscal', ramo: 'contabilidade', nome: 'Fiscal e tributário', curto: 'Tributário', foto: 'calculadora-oculos',
     resumo: 'Guias no prazo, regime revisto todo ano e a transição para o IBS e a CBS acompanhada.',
     servicos: [
       { nome: 'Apuração de tributos', para: 'Simples Nacional, Lucro Presumido ou Lucro Real', prazo: 'Mensal, guias enviadas até 5 dias antes do vencimento',
@@ -71,7 +101,7 @@ const segmentos = [
     ],
   },
   {
-    id: 'pessoal', nome: 'Departamento pessoal', curto: 'Pessoal', foto: 'reuniao-quadro',
+    id: 'pessoal', ramo: 'contabilidade', nome: 'Departamento pessoal', curto: 'Pessoal', foto: 'reuniao-quadro',
     resumo: 'Folha, eSocial e FGTS Digital sem atraso, e cada admissão ou desligamento conferido.',
     servicos: [
       { nome: 'Folha e eSocial', para: 'Empresas com funcionários ou só com pró-labore', prazo: 'Mensal, folha pronta até o 5º dia útil',
@@ -81,7 +111,7 @@ const segmentos = [
     ],
   },
   {
-    id: 'bpo', nome: 'BPO financeiro', curto: 'Financeiro', foto: 'laptop-grafico',
+    id: 'bpo', ramo: 'consultoria', nome: 'BPO financeiro', curto: 'Financeiro', foto: 'laptop-grafico',
     resumo: 'A rotina do financeiro feita por nós, com a sua aprovação em cada pagamento.',
     servicos: [
       { nome: 'Contas a pagar e a receber', para: 'Empresas sem financeiro próprio', prazo: 'Rotina diária ou semanal, combinada no contrato',
@@ -91,7 +121,7 @@ const segmentos = [
     ],
   },
   {
-    id: 'pf', nome: 'Pessoa física', curto: 'Pessoa física', foto: 'anotacoes',
+    id: 'pf', ramo: 'contabilidade', nome: 'Pessoa física', curto: 'Pessoa física', foto: 'anotacoes',
     resumo: 'Imposto de renda, carnê-leão e ganho de capital para você e para a família.',
     servicos: [
       { nome: 'Declaração de imposto de renda', para: 'Assalariados, sócios, profissionais liberais e aposentados', prazo: 'Entrega em até 10 dias úteis após os documentos',
@@ -100,52 +130,109 @@ const segmentos = [
         inclui: ['Carnê-leão mensal', 'Apuração de ganho de capital', 'Guias e prazos', 'Orientação antes de vender um imóvel'] },
     ],
   },
+  // advocacia (Provimento 205/2021 da OAB): sem valores, sem promessa de resultado, linguagem informativa
+  {
+    id: 'tributario-adv', ramo: 'advocacia', nome: 'Direito tributário', curto: 'Tributário', foto: 'calculadora-oculos',
+    resumo: 'Defesa em autuações, revisão de tributos pagos e orientação jurídica antes das decisões fiscais.',
+    servicos: [
+      { nome: 'Defesa em autos de infração', para: 'Empresas autuadas pela Receita, pelo estado ou pelo município', prazo: 'Conforme o prazo de impugnação, em geral 30 dias',
+        inclui: ['Leitura do auto e dos documentos', 'Impugnação e recursos administrativos', 'Acompanhamento no CARF ou no conselho estadual', 'Relatório escrito de cada etapa'] },
+      { nome: 'Revisão de tributos pagos', para: 'Quem suspeita ter pago imposto a mais nos últimos 5 anos', prazo: 'Análise inicial em 15 dias úteis',
+        inclui: ['Levantamento das teses aplicáveis', 'Parecer com chances e riscos, sem garantia', 'Pedido administrativo ou ação judicial', 'Acompanhamento da compensação'] },
+      { nome: 'Consultoria tributária', para: 'Empresas que vão reorganizar operações ou contratos', prazo: 'Parecer em até 20 dias úteis',
+        inclui: ['Análise jurídica da operação', 'Parecer escrito com fundamentos', 'Revisão de contratos com efeito fiscal', 'Reunião para explicar o parecer'] },
+    ],
+  },
+  {
+    id: 'empresarial-adv', ramo: 'advocacia', nome: 'Societário e contratos', curto: 'Societário', foto: 'assinatura',
+    resumo: 'Contrato social, acordo de sócios, contratos do dia a dia e a sucessão da empresa familiar.',
+    servicos: [
+      { nome: 'Contrato social e acordo de sócios', para: 'Sociedades novas ou que vão mudar a composição', prazo: '15 a 30 dias úteis',
+        inclui: ['Reunião com os sócios', 'Regras de entrada, saída e decisão', 'Registro na Junta Comercial', 'Revisão a cada mudança relevante'] },
+      { nome: 'Contratos empresariais', para: 'Fornecimento, prestação de serviço, parceria e locação', prazo: '5 a 10 dias úteis por contrato',
+        inclui: ['Redação ou revisão do contrato', 'Pontos de risco explicados por escrito', 'Negociação com a outra parte, se você pedir', 'Modelos para o seu time usar'] },
+      { nome: 'Sucessão e holding familiar', para: 'Famílias que querem organizar a passagem da empresa', prazo: 'Cronograma na proposta',
+        inclui: ['Mapa do patrimônio e dos herdeiros', 'Estudo dos caminhos possíveis, com custos e riscos', 'Documentos societários e doações', 'Acompanhamento com o contador da família'] },
+    ],
+  },
+  {
+    id: 'trabalhista-adv', ramo: 'advocacia', nome: 'Trabalhista empresarial', curto: 'Trabalhista', foto: 'reuniao-quadro',
+    resumo: 'Orientação antes de contratar e de desligar, e defesa da empresa quando o processo chega.',
+    servicos: [
+      { nome: 'Consultoria trabalhista preventiva', para: 'Empresas com equipe própria', prazo: 'Resposta em até 2 dias úteis',
+        inclui: ['Contratos de trabalho e políticas internas', 'Orientação antes de cada desligamento', 'Jornada, banco de horas e teletrabalho', 'Treinamento curto para os gestores'] },
+      { nome: 'Defesa em reclamações trabalhistas', para: 'Empresas que receberam uma ação', prazo: 'Conforme a data da audiência',
+        inclui: ['Análise da ação e dos documentos', 'Contestação e audiências', 'Avaliação de acordo, com os números por escrito', 'Recursos, se for o caso'] },
+    ],
+  },
 ];
 
 // profissionais: agenda = dias da semana em que atendem (0 = domingo)
 const equipe = [
   {
-    id: 'laura', nome: 'Laura Tavares', cargo: 'Sócia fundadora e responsável técnica', crc: 'CRC-PR 010101/O-1', // [EXEMPLO]
+    id: 'laura', nome: 'Laura Tavares', cargo: 'Sócia fundadora e responsável técnica', registro: 'CRC-PR 010101/O-1', // [EXEMPLO]
     foto: 'equipe-laura', segmentos: ['contabil', 'fiscal'], agenda: [1, 2, 4], desde: 2011,
     frase: 'Número bom é número que o dono da empresa entende.',
     bio: ['Fundou a Ortiva em 2011 depois de dez anos em auditoria. Cuida da contabilidade consultiva e assina como responsável técnica pelo escritório.', 'Acompanha de perto os clientes com relatórios gerenciais e conduz as reuniões trimestrais de resultado.'],
     formacao: ['Bacharel em Ciências Contábeis', 'MBA em Controladoria', 'Perita contábil'],
   },
   {
-    id: 'otavio', nome: 'Otávio Mendes', cargo: 'Sócio, área tributária', crc: 'CRC-PR 020202/O-2', // [EXEMPLO]
+    id: 'otavio', nome: 'Otávio Mendes', cargo: 'Sócio, área tributária', registro: 'CRC-PR 020202/O-2', // [EXEMPLO]
     foto: 'equipe-otavio', segmentos: ['fiscal', 'abertura'], agenda: [1, 3, 5], desde: 2014,
     frase: 'Antes de escolher o regime, a gente simula os três.',
     bio: ['Responde pela área fiscal e tributária: apuração, revisão de enquadramento e o projeto de transição para o IBS e a CBS.', 'Também acompanha as aberturas de empresa, para que o regime escolhido no primeiro dia faça sentido.'],
     formacao: ['Bacharel em Ciências Contábeis', 'Especialista em Direito Tributário', 'Curso de Reforma Tributária'],
   },
   {
-    id: 'renata', nome: 'Renata Lins', cargo: 'Contadora, departamento pessoal', crc: 'CRC-PR 030303/O-3', // [EXEMPLO]
+    id: 'renata', nome: 'Renata Lins', cargo: 'Contadora, departamento pessoal', registro: 'CRC-PR 030303/O-3', // [EXEMPLO]
     foto: 'equipe-renata', segmentos: ['pessoal'], agenda: [2, 3, 4], desde: 2016,
     frase: 'Folha certa é folha conferida duas vezes.',
     bio: ['Coordena o departamento pessoal: folha, eSocial, FGTS Digital, admissões e desligamentos.', 'Orienta os clientes antes de cada contratação, para que custo e prazo fiquem claros desde o começo.'],
     formacao: ['Bacharel em Ciências Contábeis', 'Pós-graduação em Gestão de Pessoas', 'Especialização em eSocial'],
   },
   {
-    id: 'caio', nome: 'Caio Nakamura', cargo: 'Contador, BPO financeiro e abertura', crc: 'CRC-PR 040404/O-4', // [EXEMPLO]
+    id: 'caio', nome: 'Caio Nakamura', cargo: 'Contador, BPO financeiro e abertura', registro: 'CRC-PR 040404/O-4', // [EXEMPLO]
     foto: 'equipe-caio', segmentos: ['bpo', 'abertura'], agenda: [1, 2, 5], desde: 2019,
     frase: 'Caixa previsível tira o susto do fim do mês.',
     bio: ['Cuida do BPO financeiro: contas a pagar e a receber, conciliação e projeção de caixa.', 'Atende quem está abrindo a primeira empresa ou saindo do MEI, do contrato social ao primeiro mês de rotina.'],
     formacao: ['Bacharel em Ciências Contábeis', 'MBA em Finanças', 'Certificação em BPO financeiro'],
   },
   {
-    id: 'julia', nome: 'Júlia Prado', cargo: 'Contadora, pessoa física', crc: 'CRC-PR 050505/O-5', // [EXEMPLO]
+    id: 'julia', nome: 'Júlia Prado', cargo: 'Contadora, pessoa física', registro: 'CRC-PR 050505/O-5', // [EXEMPLO]
     foto: 'equipe-julia', segmentos: ['pf', 'contabil'], agenda: [3, 4, 5], desde: 2020,
     frase: 'Imposto de renda se resolve o ano todo, não só em abril.',
     bio: ['Atende pessoas físicas: declaração de imposto de renda, carnê-leão, ganho de capital e organização de documentos da família.', 'Apoia a contabilidade das empresas menores e dos profissionais liberais.'],
     formacao: ['Bacharel em Ciências Contábeis', 'Especialista em Planejamento Patrimonial', 'Curso de Tributação da Pessoa Física'],
+  },
+  // advogados (aparecem só com a advocacia ligada) [EXEMPLO]
+  {
+    id: 'carolina', nome: 'Carolina Brandt', cargo: 'Sócia fundadora, societário e contratos', registro: 'OAB/PR 10.101', // [EXEMPLO]
+    foto: 'equipe-carolina', segmentos: ['empresarial-adv', 'tributario-adv'], agenda: [1, 2, 4], desde: 2011,
+    frase: 'Contrato bom é o que os sócios entendem antes de assinar.',
+    bio: ['Fundou o escritório em 2011, depois de oito anos no jurídico de uma indústria. Cuida do direito societário, dos contratos e da sucessão de empresas familiares.', 'Trabalha junto com o contador de cada cliente, para que a decisão jurídica e a fiscal andem no mesmo passo.'],
+    formacao: ['Direito, UFPR', 'Especialização em Direito Empresarial', 'Mediadora certificada'],
+  },
+  {
+    id: 'mauro', nome: 'Mauro Siqueira', cargo: 'Sócio, direito tributário', registro: 'OAB/PR 20.202', // [EXEMPLO]
+    foto: 'equipe-mauro', segmentos: ['tributario-adv'], agenda: [1, 3, 5], desde: 2013,
+    frase: 'Antes de discutir com o Fisco, a gente lê o processo inteiro.',
+    bio: ['Responde pelo direito tributário: defesa em autuações, revisão de tributos pagos e pareceres sobre operações da empresa.', 'Acompanha os processos no CARF e nos conselhos estaduais e explica cada etapa por escrito.'],
+    formacao: ['Direito, PUCPR', 'Mestrado em Direito Tributário', 'Professor convidado de pós-graduação'],
+  },
+  {
+    id: 'isabela', nome: 'Isabela Kunz', cargo: 'Advogada associada, trabalhista', registro: 'OAB/PR 30.303', // [EXEMPLO]
+    foto: 'equipe-isabela', segmentos: ['trabalhista-adv', 'empresarial-adv'], agenda: [2, 3, 4], desde: 2019,
+    frase: 'A melhor defesa trabalhista começa antes da contratação.',
+    bio: ['Atende a área trabalhista empresarial: orientação preventiva, desligamentos e defesa em reclamações.', 'Apoia a revisão de contratos de prestação de serviço e de parceria.'],
+    formacao: ['Direito, UFPR', 'Especialização em Direito e Processo do Trabalho'],
   },
 ];
 
 // números só sobre a estrutura do escritório, nunca sobre resultado
 const numeros = [
   { valor: 2011, texto: 'ano de fundação, no Batel', ano: true },
-  { valor: 5, texto: 'contadores com registro no CRC-PR' },
-  { valor: 6, texto: 'frentes de serviço, uma pessoa responsável por frente' },
+  { valor: 5, conta: 'pessoas', texto: 'contadores com registro no CRC-PR' },
+  { valor: 6, conta: 'frentes', texto: 'frentes de serviço, uma pessoa responsável por frente' },
   { valor: 1, texto: 'dia útil para responder a qualquer pedido' },
 ];
 
@@ -317,6 +404,40 @@ const artigos = [
       'O ideal é combinar a data de corte no começo de um mês, para que o novo escritório assuma o fechamento inteiro, sem dividir competências.',
     ],
   },
+  // artigos jurídicos (só com a advocacia ligada): informativos, sem chamada para contratar
+  {
+    id: 'auto-infracao', segmento: 'tributario-adv', autor: 'mauro', data: '2026-11-12', leitura: 5, foto: 'calculadora-mesa',
+    titulo: 'Recebi um auto de infração. O que fazer nos primeiros 30 dias',
+    resumo: 'Prazo, documentos e as escolhas que aparecem logo depois da autuação.',
+    corpo: [
+      'O auto de infração é o documento em que o Fisco diz que um tributo deixou de ser pago e cobra o valor com multa e juros. Ele não é uma condenação: é o começo de um processo em que a empresa pode se defender.',
+      'Na esfera federal, o prazo para apresentar a impugnação é de 30 dias a contar da ciência. Nos estados e municípios, o prazo varia e vem escrito no próprio auto.',
+      'Nesse período, reúna as notas, as declarações e os registros do período autuado. Muitas autuações nascem de diferenças entre declarações, e os documentos mostram o que de fato aconteceu.',
+      'Também é o momento de avaliar se vale discutir, pagar com desconto ou parcelar. Cada caminho tem custos e riscos diferentes, e essa conta deve ser feita com o advogado e o contador juntos.',
+    ],
+  },
+  {
+    id: 'acordo-socios', segmento: 'empresarial-adv', autor: 'carolina', data: '2026-10-22', leitura: 4, foto: 'assinatura',
+    titulo: 'Acordo de sócios: o documento que se escreve quando todos ainda concordam',
+    resumo: 'Saída de sócio, morte, divórcio e decisões importantes: o que o acordo pode prever.',
+    corpo: [
+      'O contrato social diz quem são os sócios e como a empresa funciona. O acordo de sócios vai além: combina o que acontece nas situações difíceis, antes que elas cheguem.',
+      'Os temas mais comuns são a saída de um sócio e o cálculo do valor das quotas, a entrada de herdeiros, a venda para terceiros e as decisões que exigem a concordância de todos.',
+      'O acordo é um contrato privado e pode ser arquivado na sede da empresa. Ele vale entre os sócios e, quando registrado, também perante terceiros nos pontos em que a lei permite.',
+      'O melhor momento para fazer é quando a relação vai bem. Depois do conflito, cada cláusula vira uma negociação.',
+    ],
+  },
+  {
+    id: 'desligamento', segmento: 'trabalhista-adv', autor: 'isabela', data: '2026-09-24', leitura: 4, foto: 'reuniao-janela',
+    titulo: 'Desligar um funcionário com cuidado: um roteiro para o gestor',
+    resumo: 'Documentos, conversa e prazos que reduzem o risco de discussão depois da saída.',
+    corpo: [
+      'Antes da conversa, confira o histórico: advertências, avaliações, banco de horas e férias. O desligamento é mais seguro quando os registros contam a mesma história.',
+      'A conversa deve ser feita em lugar reservado, com respeito e sem expor o funcionário. O motivo pode ser dito de forma objetiva, sem acusações.',
+      'O pagamento das verbas rescisórias tem prazo de 10 dias a partir do fim do contrato, e a baixa no eSocial também. Atraso gera multa.',
+      'Quando houver dúvida sobre justa causa, estabilidade ou acordo, peça orientação antes da conversa: depois dela, as opções diminuem.',
+    ],
+  },
 ];
 
 const carrossel = [
@@ -367,4 +488,4 @@ const agendaFiscal = [
   { dia: 30, nome: 'IRPJ e CSLL', quem: 'Trimestral ou estimativa mensal' },
 ];
 
-module.exports = { marca, horario, horarioTexto, segmentos, equipe, numeros, atendimento, compromissos, condicoes, politicas, faq, depoimentos, artigos, carrossel, galeria, instagram, clientes, cidades, agendaFiscal };
+module.exports = { marca, ramos, marcaAdvocacia, horario, horarioTexto, segmentos, equipe, numeros, atendimento, compromissos, condicoes, politicas, faq, depoimentos, artigos, carrossel, galeria, instagram, clientes, cidades, agendaFiscal };

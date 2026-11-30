@@ -1,5 +1,6 @@
-// Gera o Ortiva Premium (contabilidade) em templates/escritorios/premium/ortiva-premium/.
-// Uso: node templates/escritorios/_build-ortiva-premium/build.js
+// Gera o Ortiva Premium (contabilidade, consultoria ou advocacia) em templates/escritorios/premium/ortiva-premium/.
+// Uso: node templates/escritorios/_build-ortiva-premium/build.js [--ramos=contabilidade,consultoria|advocacia] [--saida=<pasta>]
+// Os ramos ligados ficam no content.js (ramos); --ramos troca a escolha só nesta execução. Textos por perfil no perfis.js.
 // Páginas: index.html (início), escritorio.html (o escritório e as políticas), profissionais.html (a equipe),
 // servicos.html (frentes, simulador, agendamento e dúvidas), conteudos.html (artigos) e 404.html.
 // Textos e dados ficam no content.js; interações no app.js; o botão de tema vem de templates/_comum/tema-prumo.js.
@@ -8,13 +9,53 @@ const path = require('path');
 const C = require('./content');
 const { I, emblema } = require('./icons');
 const T = require('../../_comum/tema-prumo');
+const PERFIS = require('./perfis');
 
-const M = C.marca;
-const SAIDA = path.join(__dirname, '..', 'premium', 'ortiva-premium');
+// ---------- ramos ligados: filtra frentes, equipe e artigos e escolhe o perfil de textos ----------
+const arg = (nome) => (process.argv.find((a) => a.startsWith(`--${nome}=`)) || '').split('=')[1];
+if (arg('ramos')) {
+  const lista = arg('ramos').split(',');
+  for (const nome of lista) if (!C.ramos[nome]) { console.error(`Ramo desconhecido: ${nome}. Use: ${Object.keys(C.ramos).join(', ')}`); process.exit(1); }
+  for (const nome of Object.keys(C.ramos)) C.ramos[nome].ativo = lista.includes(nome);
+}
+const ATIVOS = Object.keys(C.ramos).filter((nome) => C.ramos[nome].ativo);
+if (!ATIVOS.length) { console.error('Ligue pelo menos um ramo em content.js (ramos).'); process.exit(1); }
+const ADV = C.ramos.advocacia.ativo;
+if (ADV && ATIVOS.length > 1) {
+  console.error('A advocacia só pode ficar ligada sozinha: o Código de Ética da OAB (art. 40, IV) proíbe anunciar a advocacia junto com outra atividade. Desligue os outros ramos ou faça um site separado.');
+  process.exit(1);
+}
+const FOTOS_EQUIPE = C.equipe.map((p) => p.foto);
+C.segmentos = C.segmentos.filter((s) => C.ramos[s.ramo].ativo);
+const LIGADAS = new Set(C.segmentos.map((s) => s.id));
+C.equipe = C.equipe.filter((p) => p.segmentos.some((s) => LIGADAS.has(s))).map((p) => ({ ...p, segmentos: p.segmentos.filter((s) => LIGADAS.has(s)) }));
+C.artigos = C.artigos.filter((a) => LIGADAS.has(a.segmento) && C.equipe.some((p) => p.id === a.autor));
+const TEM_CONTABIL = C.ramos.contabilidade.ativo;
+// retratos de quem ficou de fora não vão para o site nem para os créditos
+const FORA = new Set(FOTOS_EQUIPE.filter((f) => !C.equipe.some((p) => p.foto === f)));
+
+const M = ADV ? { ...C.marca, ...C.marcaAdvocacia }
+  : { ...C.marca, descritor: TEM_CONTABIL ? 'Contabilidade' : 'Consultoria', responsavelRotulo: 'Responsável técnica' };
+if (!ADV) M.completo = `${M.nome} ${M.descritor}`;
+const NUM_M = ['zero', 'um', 'dois', 'três', 'quatro', 'cinco', 'seis', 'sete', 'oito', 'nove', 'dez', 'onze', 'doze'];
+const NUM_F = ['zero', 'uma', 'duas', ...NUM_M.slice(3)];
+const X = PERFIS[ADV ? 'advocacia' : 'contabil']({
+  M, temSim: TEM_CONTABIL,
+  n: { frentes: C.segmentos.length, pessoas: C.equipe.length },
+  num: (n, fem) => (fem ? NUM_F : NUM_M)[n] || String(n),
+  qt: (n, fem, um, varios) => `${(fem ? NUM_F : NUM_M)[n] || n} ${n === 1 ? um : varios}`,
+  cap: (s) => s.charAt(0).toUpperCase() + s.slice(1),
+});
+// listas que o perfil jurídico substitui; no perfil contábil os números da equipe e das frentes são contados
+for (const k of ['atendimento', 'compromissos', 'condicoes', 'politicas', 'faq', 'depoimentos', 'carrossel', 'galeria', 'instagram']) if (X[k]) C[k] = X[k];
+C.numeros = X.numeros || C.numeros.map((n) => (n.conta ? { ...n, valor: { pessoas: C.equipe.length, frentes: C.segmentos.length }[n.conta] } : n));
+const TM = X.termos;
+
+const SAIDA = arg('saida') ? path.resolve(arg('saida')) : path.join(__dirname, '..', 'premium', 'ortiva-premium');
 const TEMA_CHAVE = 'ortiva-tema';
 const COR_CLARO = '#F4F5EF';
 const COR_ESCURO = '#071315';
-const creditos = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'creditos.json'), 'utf8'));
+const creditos = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'creditos.json'), 'utf8')).filter((c) => !FORA.has(c.arq));
 
 const esc = (s) => String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 const wa = (msg) => `https://wa.me/${M.whatsapp}?text=${encodeURIComponent(msg)}`;
@@ -25,7 +66,7 @@ const endereco = `${M.rua}, ${M.bairro}, ${M.cidade}, ${M.uf}`;
 const DIAS = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
 const dataBR = (iso) => new Date(`${iso}T12:00:00`).toLocaleDateString('pt-BR', { day: 'numeric', month: 'long', year: 'numeric' });
 const primeiro = (nome) => nome.split(' ')[0];
-const WA_OLA = 'Olá! Vim pelo site da Ortiva Contabilidade.';
+const WA_OLA = X.waOla;
 
 // peso do prumo pequeno, usado como separador na faixa corrida (no lugar de bolinha ou ponto médio)
 const PESO = '<svg class="peso-sep" viewBox="0 0 14 20" aria-hidden="true"><path d="M7 0l7 7.5L7 20 0 7.5Z" fill="currentColor"/></svg>';
@@ -70,12 +111,12 @@ ${T.head(TEMA_CHAVE)}
 // carregando: o fio desce, o peso balança até ficar no prumo, o contador chega a 100 e a tela sobe
 const carregando = `<div class="carregando" aria-hidden="true">
   <div class="cg-fio"><span class="cg-pendulo"><i class="cg-peso"></i></span></div>
-  <p class="cg-nome">${'ortiva'.split('').map((l, i) => `<span style="--i:${i}">${l}</span>`).join('')}</p>
+  <p class="cg-nome">${M.nome.toLowerCase().split('').map((l, i) => `<span style="--i:${i}">${l}</span>`).join('')}</p>
   <p class="cg-rodape"><span>Alinhando os números</span><span class="cg-num"><b data-cg-num>0</b>%</span></p>
 </div>
 <div class="cortina" aria-hidden="true"><span class="cortina-fio"></span>${emblema('cortina-emblema')}</div>`;
 
-const logo = (cls = '') => `<a class="logo ${cls}" href="index.html" aria-label="${M.completo}, início">${emblema()}<span class="logo-txt"><b>ortiva</b><small>Contabilidade</small></span></a>`;
+const logo = (cls = '') => `<a class="logo ${cls}" href="index.html" aria-label="${M.completo}, início">${emblema()}<span class="logo-txt"><b>${M.nome.toLowerCase()}</b><small>${M.descritor}</small></span></a>`;
 
 const topo = (pagina) => {
   const links = PAGINAS.map(([href, nome]) => `<a href="${href}"${href === pagina ? ' aria-current="page"' : ''}>${nome}</a>`).join('');
@@ -101,12 +142,12 @@ const rodape = `<footer class="rodape">
     <div class="rod-topo">
       <div class="rod-marca">
         ${logo('logo-grande')}
-        <p class="rod-frase">Contabilidade consultiva para empresas e pessoas que querem decidir com os números na mão.</p>
+        <p class="rod-frase">${X.rodFrase}</p>
         <div class="redes"><a href="${M.instagram}" target="_blank" rel="noopener" aria-label="Instagram ${M.instagramUser}">${I.insta}</a><a href="${M.linkedin}" target="_blank" rel="noopener" aria-label="LinkedIn">${I.linkedin}</a><a href="${wa(WA_OLA)}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.whats}</a></div>
       </div>
       <div class="rod-cols">
         <div><h3>Escritório</h3><ul><li><a href="escritorio.html">Quem somos</a></li><li><a href="profissionais.html">Profissionais</a></li><li><a href="escritorio.html#politicas">Políticas</a></li><li><a href="conteudos.html">Conteúdos</a></li><li><a href="servicos.html#duvidas">Dúvidas</a></li></ul></div>
-        <div><h3>Serviços</h3><ul>${C.segmentos.map((s) => `<li><a href="servicos.html#${s.id}">${s.nome}</a></li>`).join('')}<li><a href="servicos.html#simulador">Simulador de regime</a></li></ul></div>
+        <div><h3>Serviços</h3><ul>${C.segmentos.map((s) => `<li><a href="servicos.html#${s.id}">${s.nome}</a></li>`).join('')}${TEM_CONTABIL ? '<li><a href="servicos.html#simulador">Simulador de regime</a></li>' : ''}</ul></div>
         <div><h3>Canais de atendimento</h3><ul class="rod-canais">
           <li>${I.fone}<a href="tel:${M.telefoneLink}">${M.telefone}</a></li>
           <li>${I.whats}<a href="${wa(WA_OLA)}" target="_blank" rel="noopener">WhatsApp ${M.whatsappTexto}</a></li>
@@ -128,12 +169,12 @@ const rodape = `<footer class="rodape">
       </div>
       <div class="onde">
         <h2>Onde atendemos</h2>
-        <p>No escritório, no ${M.bairro}, a duas quadras do Pátio Batel. Por videochamada e pelo portal, em todo o Brasil.</p>
+        <p>No escritório, no ${M.bairro}, a duas quadras do Pátio Batel. Por videochamada${ADV ? "" : " e pelo portal"}, em todo o Brasil.</p>
         <ul class="cidades" data-iguais>${C.cidades.map((c) => `<li>${c}</li>`).join('')}</ul>
       </div>
     </div>
     <div class="rod-legal">
-      <p><b>${M.razao}</b>, CNPJ ${M.cnpj}. ${M.registroEmpresa}. Responsável técnica: ${M.responsavel}.<br>${endereco}, CEP ${M.cep}. ${M.telefone}. ${M.email}.</p>
+      <p><b>${M.razao}</b>, CNPJ ${M.cnpj}. ${M.registroEmpresa}. ${M.responsavelRotulo}: ${M.responsavel}.<br>${endereco}, CEP ${M.cep}. ${M.telefone}. ${M.email}.</p>
       <ul class="rod-links">
         <li><button type="button" class="link" data-legal="servico">Termos de prestação de serviço</button></li>
         <li><button type="button" class="link" data-legal="uso">Termos de uso</button></li>
@@ -141,14 +182,14 @@ const rodape = `<footer class="rodape">
         <li><a href="escritorio.html#politicas">Atendimento, honorários e confidencialidade</a></li>
         <li><button type="button" class="link" data-cookies>Preferências de cookies</button></li>
       </ul>
-      <p class="rod-aviso">Site informativo, conforme o Código de Ética Profissional do Contador (NBC PG 01). Não divulga valores de honorários e não promete resultados. Simulações são estimativas e não substituem o diagnóstico.</p>
+      <p class="rod-aviso">${X.rodAviso}</p>
       <p>© <span data-ano>2026</span> ${M.completo}.</p>
       <details class="creditos"><summary>Créditos das imagens</summary><ul>${creditos.map((c) => `<li>${c.arq}: <a href="${c.url}" target="_blank" rel="noopener">${esc(c.autor)}</a>, ${c.fonte}</li>`).join('')}<li>Mapa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></li></ul></details>
     </div>
   </div>
-  <p class="rod-gigante" aria-hidden="true">ortiva</p>
+  <p class="rod-gigante" aria-hidden="true">${M.nome.toLowerCase()}</p>
 </footer>
-<a class="whats-flutua" href="${wa('Olá! Vim pelo site da Ortiva Contabilidade e gostaria de conversar com um contador.')}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" data-magnetic>${I.whats}<span>WhatsApp</span></a>
+<a class="whats-flutua" href="${wa(X.waFlutua)}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" data-magnetic>${I.whats}<span>WhatsApp</span></a>
 <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
   <p>Guardamos no seu navegador o tema escolhido e esta preferência. A medição de visitas só é ligada se você aceitar. <button type="button" class="link" data-legal="privacidade">Saiba mais</button></p>
   <div class="ck-btns" data-iguais><button type="button" class="btn btn-tinta" data-ck="todos"><span class="btn-txt" data-txt="Aceitar todos"><span>Aceitar todos</span></span></button><button type="button" class="btn btn-linha" data-ck="essenciais"><span class="btn-txt" data-txt="Só os essenciais"><span>Só os essenciais</span></span></button></div>
@@ -156,27 +197,20 @@ const rodape = `<footer class="rodape">
 
 // ---------- janelas legais (todas as páginas) ----------
 const LEGAIS = {
-  servico: ['Termos de prestação de serviço', `
-    <p>Estes termos resumem como a ${M.razao} presta serviços contábeis. O que vale para cada cliente é o contrato de prestação de serviços assinado, que prevalece sobre este resumo.</p>
-    <h3>Contratação</h3><p>O serviço começa depois do diagnóstico, da proposta por escrito e do contrato assinado pelas duas partes. O contrato descreve o escopo, os prazos, os honorários e seu reajuste, e o contador responsável por cada frente, com o registro no CRC.</p>
-    <h3>Responsabilidade técnica</h3><p>O escritório executa os serviços com técnica e zelo, conforme as Normas Brasileiras de Contabilidade. O valor dos tributos depende da lei, das informações e dos documentos do cliente: nenhuma simulação ou estudo é garantia de economia.</p>
-    <h3>Documentos e prazos</h3><p>O cliente envia os documentos do mês até o dia 5, pelo portal. Documentos fora do prazo podem mudar a data das entregas, e o escritório avisa por escrito o que muda. Multas causadas por atraso do cliente ficam com o cliente; por falha do escritório, com o escritório.</p>
-    <h3>Comunicação</h3><p>Guias, relatórios e avisos são enviados pelo portal e pelos canais combinados no contrato.</p>
-    <h3>Sigilo</h3><p>O escritório guarda sigilo sobre tudo o que souber em razão do trabalho, conforme o Código de Ética Profissional do Contador (NBC PG 01) e a LGPD.</p>
-    <h3>Encerramento</h3><p>Qualquer das partes pode encerrar o contrato com o aviso prévio previsto nele. O escritório entrega a documentação e as informações necessárias ao novo responsável.</p>`],
+  servico: ['Termos de prestação de serviço', X.legais.servico],
   uso: ['Termos de uso', `
-    <p>Ao usar este site, você concorda com estes termos. O site da ${M.completo} tem caráter informativo e segue o Código de Ética Profissional do Contador.</p>
-    <h3>Conteúdo informativo</h3><p>Os conteúdos explicam temas contábeis e tributários de forma geral e não substituem a orientação para o seu caso. As regras mudam com frequência: confira a data de cada texto.</p>
-    <h3>Simulador</h3><p>O simulador de regime tributário usa premissas simplificadas e números que você informa. O resultado é uma estimativa para comparação, não uma recomendação nem uma promessa de economia.</p>
+    <p>${X.legais.usoAbre}</p>
+    <h3>Conteúdo informativo</h3><p>${X.legais.usoConteudo}</p>
+    ${TEM_CONTABIL ? '<h3>Simulador</h3><p>O simulador de regime tributário usa premissas simplificadas e números que você informa. O resultado é uma estimativa para comparação, não uma recomendação nem uma promessa de economia.</p>' : ''}
     <h3>Formulários</h3><p>Use os formulários só para dizer o assunto e combinar o contato. Não envie documentos, senhas ou dados bancários por eles.</p>
     <h3>Propriedade</h3><p>Textos, marca e imagens pertencem ao escritório ou aos autores indicados nos créditos. A reprodução dos conteúdos é permitida com citação da fonte.</p>
     <h3>Links externos</h3><p>Links para outros sites, como mapas e redes sociais, abrem em nova aba e seguem as regras desses serviços.</p>`],
   privacidade: ['Política de privacidade', `
-    <p>A ${M.razao}, CNPJ ${M.cnpj}, é a controladora dos dados enviados por este site e os trata conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018) e o sigilo profissional do contador.</p>
-    <h3>Dados que coletamos</h3><p>Nome, e-mail, telefone ou WhatsApp, empresa, assunto e a mensagem que você escrever nos formulários de contato, de agendamento e de conteúdos por e-mail. Os números digitados no simulador ficam só no seu navegador e não são enviados.</p>
+    <p>A ${M.razao}, CNPJ ${M.cnpj}, é a controladora dos dados enviados por este site e os trata conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018) e ${X.legais.sigilo}.</p>
+    <h3>Dados que coletamos</h3><p>Nome, e-mail, telefone ou WhatsApp, empresa, assunto e a mensagem que você escrever nos formulários de contato, de agendamento e de conteúdos por e-mail.${TEM_CONTABIL ? ' Os números digitados no simulador ficam só no seu navegador e não são enviados.' : ''}</p>
     <h3>Para que usamos</h3><p>Só para responder ao seu pedido, marcar a conversa e, se você pedir, enviar os conteúdos por e-mail. Não vendemos nem compartilhamos dados para publicidade.</p>
     <h3>Confidencialidade</h3><p>Os dados enviados são tratados como confidenciais e acessados apenas pela equipe que vai atender você.</p>
-    <h3>Por quanto tempo guardamos</h3><p>Pedidos que não viram contratação são apagados em até 6 meses. Dados de clientes são guardados pelo tempo exigido pela lei fiscal e trabalhista.</p>
+    <h3>Por quanto tempo guardamos</h3><p>Pedidos que não viram contratação são apagados em até 6 meses. ${X.legais.guarda}</p>
     <h3>Seus direitos</h3><p>Você pode pedir acesso, correção, portabilidade ou exclusão dos seus dados, e retirar o consentimento, pelo e-mail ${M.email}. Encarregada de dados: ${M.responsavel.split(',')[0]}.</p>
     <h3>Cookies e armazenamento</h3><p>O site guarda no seu navegador: a escolha de cookies (ortiva-cookies), o tema claro ou escuro (ortiva-tema) e marcações temporárias da visita (abertura e passagem entre páginas). A medição de visitas, quando existir, só é ligada depois de "Aceitar todos". Não usamos cookies de publicidade. Você pode mudar a escolha em "Preferências de cookies", no rodapé.</p>`],
 };
@@ -195,10 +229,11 @@ const dados = {
   wa: M.whatsapp,
   marca: M.completo,
   horario: C.horario,
-  equipe: C.equipe.map(({ id, nome, crc, segmentos, agenda, foto: f }) => ({ id, nome, crc, segmentos, agenda, foto: foto(f) })),
+  equipe: C.equipe.map(({ id, nome, registro, segmentos, agenda, foto: f }) => ({ id, nome, crc: registro, segmentos, agenda, foto: foto(f) })),
+  termos: TM,
   segmentos: C.segmentos.map((s) => ({ id: s.id, nome: s.nome })),
   agendaFiscal: C.agendaFiscal,
-  artigos: C.artigos.map((a) => ({ ...a, autorNome: eq[a.autor].nome, autorCrc: eq[a.autor].crc, segNome: sg[a.segmento].nome, dataTexto: dataBR(a.data), foto: foto(a.foto) })),
+  artigos: C.artigos.map((a) => ({ ...a, autorNome: eq[a.autor].nome, autorCrc: eq[a.autor].registro, segNome: sg[a.segmento].nome, dataTexto: dataBR(a.data), foto: foto(a.foto) })),
 };
 
 const pagina = (arquivo, titulo, desc, corpo) => `${head(arquivo, titulo, desc)}
@@ -222,8 +257,8 @@ const comoFunciona = `<section class="como" id="como" aria-labelledby="como-tit"
   <div class="sec-in como-grade">
     <div class="sec-cab como-cab">
       <p class="apoio">Como funciona</p>
-      ${tit('h2', 'como-tit', 'Do primeiro contato à rotina do mês, <em>tudo no prumo.</em>')}
-      <p>Você sabe o que acontece em cada etapa, quem cuida de cada frente e quando recebe cada entrega.</p>
+      ${tit('h2', 'como-tit', X.comoTit)}
+      <p>${X.comoTxt}</p>
       <div class="compromissos">
         ${C.compromissos.map((c) => `<div class="comp"><h3>${c.titulo}</h3><p>${c.texto}</p></div>`).join('')}
       </div>
@@ -241,15 +276,15 @@ const contato = `<section class="contato" id="contato" aria-labelledby="contato-
   <div class="sec-in contato-in">
     <div class="contato-txt">
       <p class="apoio">Contato</p>
-      ${tit('h2', 'contato-tit', 'Conte o momento da empresa. <em>A gente responde em 1 dia útil.</em>')}
-      <p>Diga o assunto e o melhor canal. Documentos e números ficam para a conversa e para o portal, protegidos pelo sigilo profissional.</p>
+      ${tit('h2', 'contato-tit', X.contatoTit)}
+      <p>${X.contatoTxt}</p>
       <ul class="contato-canais">
         <li>${I.whats}<a href="${wa(WA_OLA)}" target="_blank" rel="noopener">WhatsApp ${M.whatsappTexto}</a></li>
         <li>${I.fone}<a href="tel:${M.telefoneLink}">${M.telefone}</a></li>
         <li>${I.email}<a href="mailto:${M.email}">${M.email}</a></li>
         <li>${I.pino}<span>${M.rua}, ${M.bairro}</span></li>
       </ul>
-      <p class="urgente">${I.calendario}<span><b>Guia vencendo hoje?</b> Ligue ou mande "prazo" no WhatsApp. O formulário não é o canal para urgências.</span></p>
+      <p class="urgente">${I.calendario}<span>${X.urgente}</span></p>
     </div>
     <form class="form" data-contato novalidate>
       <div class="form-grade">
@@ -257,14 +292,14 @@ const contato = `<section class="contato" id="contato" aria-labelledby="contato-
         <label class="campo"><span>E-mail</span><input name="email" type="email" autocomplete="email" required></label>
         <label class="campo"><span>WhatsApp</span><input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(41) 90000-0000" data-mascara required></label>
         <label class="campo"><span>Empresa (opcional)</span><input name="empresa" autocomplete="organization"></label>
-        <label class="campo campo-largo"><span>Assunto</span><select name="assunto" required><option value="">Escolha a frente</option>${C.segmentos.map((s) => `<option>${s.nome}</option>`).join('')}<option>Ainda não sei</option></select></label>
+        <label class="campo campo-largo"><span>Assunto</span><select name="assunto" required><option value="">Escolha a ${TM.frente}</option>${C.segmentos.map((s) => `<option>${s.nome}</option>`).join('')}<option>Ainda não sei</option></select></label>
       </div>
       <fieldset class="opcoes"><legend>Prefere o retorno por</legend><div class="opcoes-in" data-iguais>
         <label><input type="radio" name="retorno" value="WhatsApp" checked><span>WhatsApp</span></label>
         <label><input type="radio" name="retorno" value="E-mail"><span>E-mail</span></label>
         <label><input type="radio" name="retorno" value="Telefone"><span>Telefone</span></label>
       </div></fieldset>
-      <label class="campo"><span>Em poucas linhas, o que você precisa</span><textarea name="msg" rows="3" maxlength="400" placeholder="Ex.: quero trocar de contador e revisar o regime para 2027"></textarea><small class="contador" data-contador>0 de 400</small></label>
+      <label class="campo"><span>Em poucas linhas, o que você precisa</span><textarea name="msg" rows="3" maxlength="400" placeholder="${X.msgExemplo}"></textarea><small class="contador" data-contador>0 de 400</small></label>
       <p class="sigilo">${I.cadeado}<span>Os dados enviados são confidenciais e usados só para responder a você. Não inclua documentos, senhas ou dados bancários.</span></p>
       <label class="aceite"><input type="checkbox" name="lgpd" required><span>Li e aceito a <button type="button" class="link" data-legal="privacidade">Política de privacidade</button> e autorizo o contato sobre este pedido.</span></label>
       ${botao('Enviar pedido de contato', 'btn-tinta', ' type="submit"')}
@@ -294,7 +329,7 @@ const janelaArtigo = `<dialog class="janela jan-art" data-jan-art aria-labelledb
   <div class="jan-in"><button type="button" class="jan-fechar" data-fechar aria-label="Fechar">${I.fechar}</button>
     <img data-ja-foto src="" alt="" width="1500" height="1000">
     <div class="ja-txt"><p class="etiqueta" data-ja-seg></p><h2 id="ja-tit" data-ja-tit></h2><p class="ja-meta" data-ja-meta></p><div data-ja-corpo></div>
-      <p class="ja-aviso">Conteúdo informativo, com as regras vigentes na data de publicação. Não substitui a orientação de um contador para o seu caso.</p>
+      <p class="ja-aviso">${X.artAviso}</p>
       ${btn('servicos.html#agendar', 'Agendar uma conversa', 'btn-tinta')}</div>
   </div>
 </dialog>`;
@@ -315,21 +350,25 @@ const capaInterna = (id, apoio, linhas, sub, extra = '', fotoNome = '') => `<sec
 const prox = C.agendaFiscal.slice(2, 5);
 const inicio = `<section class="capa" aria-labelledby="capa-tit">
   <div class="capa-in" data-capa>
-    <p class="apoio capa-apoio">Contabilidade em ${M.cidade} desde ${M.desde}</p>
+    <p class="apoio capa-apoio">${X.capaApoio}</p>
     <h1 id="capa-tit" class="capa-tit"><span class="ln"><span>Seu negócio,</span></span> <span class="ln"><em>no prumo.</em></span></h1>
     <div class="capa-baixo">
-      <p class="capa-sub">Contabilidade consultiva, fiscal, folha e financeiro para empresas que querem entender os próprios números. No ${M.bairro} ou por vídeo, em todo o Brasil.</p>
+      <p class="capa-sub">${X.capaSub}</p>
       <a class="capa-redondo" href="servicos.html#agendar" data-magnetic data-cursor="Agendar"><span>Agendar conversa</span>${I.diag}</a>
     </div>
   </div>
   <figure class="capa-foto" data-capa-foto>
     <img src="${foto('capa-predio')}" alt="Fachada de vidro de um prédio comercial entre árvores" width="1920" height="1080" fetchpriority="high">
-    <figcaption class="capa-legenda"><span class="apoio">Rotina em dia</span><b>Fechamento até o dia 20. Decisão com calma.</b></figcaption>
-    <aside class="agenda-viva" aria-label="Próximos vencimentos gerais" data-agenda-viva>
+    <figcaption class="capa-legenda"><span class="apoio">${X.capaLegenda[0]}</span><b>${X.capaLegenda[1]}</b></figcaption>
+    ${X.capaAside ? `<aside class="agenda-viva" aria-label="${X.capaAside.cab}">
+      <p class="av-cab"><span>${X.capaAside.cab}</span></p>
+      <ul>${X.capaAside.itens.map(([a, b]) => `<li><b>${a}</b><span>${b}</span></li>`).join('')}</ul>
+      <p class="av-nota">${X.capaAside.nota}</p>
+    </aside>` : `<aside class="agenda-viva" aria-label="Próximos vencimentos gerais" data-agenda-viva>
       <p class="av-cab"><span>Agenda fiscal</span><span class="av-ao-vivo">${I.grafico}ao vivo</span></p>
       <ul data-av-lista>${prox.map((o) => `<li><b>${o.nome}</b><span>dia ${o.dia}</span></li>`).join('')}</ul>
       <p class="av-nota">Calendário geral de referência. O da sua empresa fica no portal.</p>
-    </aside>
+    </aside>`}
   </figure>
 </section>
 <div class="faixa" aria-hidden="true"><div class="faixa-in">${Array(4).fill(C.segmentos.map((s) => `<span>${s.nome}</span>${PESO}`).join('')).join('')}</div></div>
@@ -338,8 +377,8 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
   <div class="frentes-pin">
     <div class="sec-in frentes-cab">
       <p class="apoio">O que fazemos</p>
-      ${tit('h2', 'frentes-tit', 'Seis frentes, <em>uma contabilidade só.</em>')}
-      <p>Cada frente tem um contador responsável, com registro no CRC-PR. Role para passar por elas.</p>
+      ${tit('h2', 'frentes-tit', X.frentesTit)}
+      <p>${X.frentesTxt}</p>
     </div>
     <div class="frentes-janela">
       <ul class="frentes-trilho" data-trilho-h>
@@ -362,17 +401,17 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
 </section>
 
 <section class="visao" aria-labelledby="visao-tit">
-  <figure class="visao-foto revela"><img src="${foto('predio-pb')}" alt="Prédio de escritórios em preto e branco" width="1050" height="1400" loading="lazy"><figcaption>Ortiva, desde ${M.desde}</figcaption></figure>
+  <figure class="visao-foto revela"><img src="${foto('predio-pb')}" alt="Prédio de escritórios em preto e branco" width="1050" height="1400" loading="lazy"><figcaption>${M.nome}, desde ${M.desde}</figcaption></figure>
   <div class="visao-txt">
     <p class="apoio">Nossa visão</p>
-    ${tit('h2', 'visao-tit', 'Crescer pede números claros, <em>não complicados.</em>')}
-    <p>Acreditamos numa contabilidade presente, que explica antes de entregar e avisa antes do prazo. O dono da empresa não precisa virar contador: precisa entender o suficiente para decidir.</p>
+    ${tit('h2', 'visao-tit', X.visaoTit)}
+    <p>${X.visaoTxt}</p>
     <dl class="numeros">${C.numeros.map((n) => `<div><dt data-conta="${n.valor}"${n.ano ? ' data-ano-conta' : ''}>${n.valor}</dt><dd>${n.texto}</dd></div>`).join('')}</dl>
     ${btn('escritorio.html', 'Conhecer o escritório', 'btn-lima')}
   </div>
 </section>
 
-<section class="painel" aria-labelledby="painel-tit">
+${X.painel && TEM_CONTABIL ? `<section class="painel" aria-labelledby="painel-tit">
   <div class="sec-in">
     <div class="sec-cab sec-cab-lado">
       ${tit('h2', 'painel-tit', 'O mês fechado vira um relatório <em>que se lê em cinco minutos.</em>')}
@@ -390,9 +429,9 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
       <p class="painel-nota">Exemplo do relatório mensal, com dados fictícios. Números reais só no portal do cliente.</p>
     </div>
   </div>
-</section>
+</section>` : ''}
 
-<section class="sim-chamada" aria-labelledby="simc-tit">
+${TEM_CONTABIL ? `<section class="sim-chamada" aria-labelledby="simc-tit">
   <div class="sec-in simc-in">
     <div class="simc-txt">
       <p class="apoio">Simulador</p>
@@ -406,20 +445,20 @@ const inicio = `<section class="capa" aria-labelledby="capa-tit">
       <div style="--a:.58"><i></i><span>Real</span></div>
     </div>
   </div>
-</section>
+</section>` : ''}
 
 ${comoFunciona}
 
 <section class="equipe-home" aria-labelledby="eqh-tit">
   <div class="sec-in">
     <div class="sec-cab sec-cab-lado">
-      ${tit('h2', 'eqh-tit', 'Quem cuida <em>dos seus números.</em>')}
-      <p>Cinco contadores, cada um responsável por uma frente, com registro no CRC-PR e agenda própria.</p>
+      ${tit('h2', 'eqh-tit', X.eqTit)}
+      <p>${X.eqTxt}</p>
     </div>
     <ul class="leque" data-leque>
       ${C.equipe.map((p, i) => `<li style="--i:${i};--n:${C.equipe.length}"><a href="profissionais.html#${p.id}" data-cursor="Ver">
         <span class="lq-foto"><img src="${foto(p.foto)}" alt="${p.nome}, ${p.cargo.toLowerCase()}" width="880" height="1100" loading="lazy"></span>
-        <span class="lq-txt"><b>${p.nome}</b><span>${p.crc}</span><small>${p.segmentos.map((s) => sg[s].curto).join(' e ')}</small></span>
+        <span class="lq-txt"><b>${p.nome}</b><span>${p.registro}</span><small>${p.segmentos.map((s) => sg[s].curto).join(' e ')}</small></span>
       </a></li>`).join('')}
     </ul>
     <div class="lado-ctrl" aria-label="Passar os profissionais" role="group"><button type="button" data-lado="-1" data-alvo=".leque" aria-label="Anterior">${I.esq}</button><button type="button" data-lado="1" data-alvo=".leque" aria-label="Próximo">${I.dir}</button></div>
@@ -431,7 +470,7 @@ ${C.depoimentos.mostrar ? `<section class="depo" aria-labelledby="depo-tit">
   <figure class="depo-foto revela"><img src="${foto('equipe-risos')}" alt="Duas pessoas conversando e rindo no escritório" width="1050" height="1400" loading="lazy"></figure>
   <div class="depo-txt">
     <p class="apoio">Sobre o atendimento</p>
-    ${tit('h2', 'depo-tit', 'O que os clientes dizem <em>do jeito de trabalhar.</em>')}
+    ${tit('h2', 'depo-tit', X.depoTit)}
     <div class="pilha" data-pilha aria-roledescription="carrossel" aria-label="Depoimentos" data-cursor="Arrastar">
       ${C.depoimentos.itens.map((d, i) => `<blockquote class="pl-carta" style="--k:${i}" aria-hidden="${i !== 0}">${I.aspas}<p>${d.texto}</p><footer><b>${d.nome}</b><span>${d.sobre}</span></footer></blockquote>`).join('')}
     </div>
@@ -443,8 +482,8 @@ ${C.depoimentos.mostrar ? `<section class="depo" aria-labelledby="depo-tit">
 <section class="conteudos-home" aria-labelledby="ch-tit">
   <div class="sec-in">
     <div class="sec-cab sec-cab-lado">
-      ${tit('h2', 'ch-tit', 'Conteúdos <em>para decidir melhor.</em>')}
-      <p>Reforma tributária, folha, imposto de renda e caixa explicados pela equipe, em linguagem simples.</p>
+      ${tit('h2', 'ch-tit', X.chTit)}
+      <p>${X.chTxt}</p>
     </div>
     <div class="colagem">
       ${C.artigos.slice(0, 3).map((a, i) => cartaoArtigo(a, `col-${i}`)).join('')}
@@ -457,7 +496,7 @@ ${C.depoimentos.mostrar ? `<section class="depo" aria-labelledby="depo-tit">
   <svg class="final-fio" viewBox="0 0 40 600" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0v600"/></svg>
   <div class="final-in">
     <p class="apoio">Vamos conversar</p>
-    ${tit('h2', 'final-tit', 'A próxima boa decisão da sua empresa <em>começa com uma pergunta.</em>')}
+    ${tit('h2', 'final-tit', X.finalTit)}
     <div class="final-btns">${btn('servicos.html#agendar', 'Agendar conversa')}${btn(wa(WA_OLA), 'Perguntar no WhatsApp', 'btn-vazado', ' target="_blank" rel="noopener"')}</div>
   </div>
 </section>
@@ -466,23 +505,17 @@ ${contato}
 ${janelaArtigo}`;
 
 // ---------- O ESCRITÓRIO ----------
-const escritorio = `${capaInterna('ce-tit', 'O escritório', ['Pequeno o bastante', '<em>para conhecer cada cliente.</em>'], `Contabilidade consultiva no ${M.bairro}, em ${M.cidade}, desde ${M.desde}. Cinco contadores, seis frentes e um jeito de trabalhar: explicar antes de entregar.`, btn('servicos.html#agendar', 'Agendar conversa'), 'sala-reuniao')}
+const escritorio = `${capaInterna('ce-tit', 'O escritório', X.escCapa, X.escSub, btn('servicos.html#agendar', 'Agendar conversa'), 'sala-reuniao')}
 
 <section class="sobre" aria-labelledby="sobre-tit">
   <div class="sec-in sobre-grade">
-    <p class="frase-txt" data-frase>Ortiva vem de orto, que quer dizer reto. Nosso desenho é o prumo, o fio com um peso na ponta que mostra se uma parede está reta. É o que fazemos com os números da sua empresa: mostrar com clareza se está tudo alinhado, antes que algo entorte.</p>
+    <p class="frase-txt" data-frase>${X.fraseMarca}</p>
     <div class="sobre-txt">
       <h2 id="sobre-tit" class="vh">Quem somos</h2>
-      <p>A ${M.completo} nasceu em ${M.desde}, no ${M.bairro}, quando Laura Tavares deixou a auditoria para atender empresas pequenas e médias de perto. Hoje somos cinco contadores e uma equipe de apoio.</p>
-      <p>Atendemos empresas do Simples, do Lucro Presumido e do Lucro Real, e pessoas físicas. Cada cliente tem um contador de referência por frente e um calendário de entregas no portal.</p>
-      <p>O registro da organização contábil é no CRC-PR, e cada profissional assina com o próprio registro.</p>
+      ${X.sobre.map((p) => `<p>${p}</p>`).join('')}
     </div>
   </div>
-  <ul class="sec-in valores">
-    <li class="valor"><h3>Clareza</h3><p>Relatório que se lê, reunião que explica e resposta com nome de quem respondeu.</p></li>
-    <li class="valor"><h3>Antecedência</h3><p>Guias com 5 dias de folga, avisos antes do prazo e calendário do mês sempre à vista.</p></li>
-    <li class="valor"><h3>Sobriedade</h3><p>Sem promessa de economia, sem atalho fiscal. Planejamento dentro da lei, com premissas por escrito.</p></li>
-  </ul>
+  <ul class="sec-in valores">${X.valores.map(([h, p]) => `<li class="valor"><h3>${h}</h3><p>${p}</p></li>`).join('')}</ul>
 </section>
 
 <section class="escritorio-fotos" aria-labelledby="ef-tit">
@@ -523,7 +556,7 @@ const escritorio = `${capaInterna('ce-tit', 'O escritório', ['Pequeno o bastant
   <img class="cwb-foto" src="${foto('jardim-botanico')}" alt="Estufa do Jardim Botânico de Curitiba com canteiros de flores amarelas" width="1500" height="1000" loading="lazy">
   <div class="cwb-in">
     ${tit('h2', 'cwb-tit', `No ${M.bairro}, em ${M.cidade}. <em>E por vídeo, em todo o Brasil.</em>`)}
-    <p>Portal do cliente, assinatura eletrônica e reuniões por vídeo: a mesma rotina e o mesmo contador de referência para quem está longe.</p>
+    <p>${X.cwbTxt}</p>
   </div>
 </section>
 
@@ -531,7 +564,7 @@ const escritorio = `${capaInterna('ce-tit', 'O escritório', ['Pequeno o bastant
   <div class="sec-in">
     <div class="sec-cab sec-cab-lado">
       ${tit('h2', 'insta-tit', `No Instagram, <em>${M.instagramUser}</em>`)}
-      <p>Glossário contábil, datas do mês e bastidores do fechamento.</p>
+      <p>${X.instaTxt}</p>
     </div>
     <ul class="insta-grade">
       ${C.instagram.map((p) => `<li><a href="${M.instagram}" target="_blank" rel="noopener" data-cursor="Abrir"><img src="${foto(p.foto)}" alt="" width="1500" height="1000" loading="lazy"><span>${p.texto}</span></a></li>`).join('')}
@@ -559,10 +592,10 @@ const profissionais = `<section class="capa-int capa-prof" aria-labelledby="cp-t
   <svg class="ci-fio" viewBox="0 0 40 900" preserveAspectRatio="none" aria-hidden="true"><path d="M20 0v900"/></svg>
   <div class="ci-in">
     <p class="apoio">Profissionais</p>
-    <h1 id="cp-tit" class="ci-tit"><span class="ln"><span>Cinco contadores.</span></span> <span class="ln"><em>Um responsável por frente.</em></span></h1>
-    <p class="ci-sub">Todos com registro ativo no CRC-PR. Passe pelos nomes para ver quem é e clique para ler o perfil.</p>
+    <h1 id="cp-tit" class="ci-tit">${X.profCapa.map((l) => `<span class="ln"><span>${l}</span></span>`).join(' ')}</h1>
+    <p class="ci-sub">${X.profSub}</p>
     <ul class="nomes" data-nomes>
-      ${C.equipe.map((p) => `<li><a href="#${p.id}" data-foto="${foto(p.foto)}" data-cursor="Perfil"><span class="nm-nome">${p.nome}</span><span class="nm-cargo">${p.cargo}</span><span class="nm-crc">${p.crc}</span><img class="nm-mini" src="${foto(p.foto)}" alt="" width="880" height="1100" loading="lazy"></a></li>`).join('')}
+      ${C.equipe.map((p) => `<li><a href="#${p.id}" data-foto="${foto(p.foto)}" data-cursor="Perfil"><span class="nm-nome">${p.nome}</span><span class="nm-cargo">${p.cargo}</span><span class="nm-crc">${p.registro}</span><img class="nm-mini" src="${foto(p.foto)}" alt="" width="880" height="1100" loading="lazy"></a></li>`).join('')}
     </ul>
     <div class="nomes-flutua" data-nomes-flutua aria-hidden="true"><img src="" alt=""></div>
   </div>
@@ -574,18 +607,18 @@ const profissionais = `<section class="capa-int capa-prof" aria-labelledby="cp-t
   </nav>
   <div class="perfis-lista">
     ${C.equipe.map((p, i) => `<article class="perfil ${i % 2 ? 'perfil-inv' : ''}" id="${p.id}" aria-labelledby="pf-${p.id}">
-      <figure class="pf-foto revela" data-inclina><img src="${foto(p.foto)}" alt="${p.nome}, ${p.cargo.toLowerCase()}" width="880" height="1100" loading="lazy"><figcaption>${p.crc}</figcaption></figure>
+      <figure class="pf-foto revela" data-inclina><img src="${foto(p.foto)}" alt="${p.nome}, ${p.cargo.toLowerCase()}" width="880" height="1100" loading="lazy"><figcaption>${p.registro}</figcaption></figure>
       <div class="pf-txt">
         <p class="apoio">${p.cargo}</p>
         ${tit('h2', `pf-${p.id}`, p.nome)}
         <blockquote class="pf-frase">${p.frase}</blockquote>
         ${p.bio.map((b) => `<p>${b}</p>`).join('')}
         <dl class="pf-dados">
-          <div><dt>Frentes</dt><dd class="pf-frentes">${p.segmentos.map((s) => `<a href="servicos.html#${s}">${sg[s].nome}</a>`).join('')}</dd></div>
+          <div><dt>${TM.frentes.charAt(0).toUpperCase() + TM.frentes.slice(1)}</dt><dd class="pf-frentes">${p.segmentos.map((s) => `<a href="servicos.html#${s}">${sg[s].nome}</a>`).join('')}</dd></div>
           <div><dt>Formação</dt><dd><ul>${p.formacao.map((f) => `<li>${f}</li>`).join('')}</ul></dd></div>
-          <div><dt>Na Ortiva desde</dt><dd>${p.desde}</dd></div>
+          <div><dt>No escritório desde</dt><dd>${p.desde}</dd></div>
           <div><dt>Atende</dt><dd>${p.agenda.map((d) => DIAS[d]).join(', ')}, presencial ou por vídeo</dd></div>
-          <div><dt>Registro</dt><dd>${p.crc}</dd></div>
+          <div><dt>Registro</dt><dd>${p.registro}${ADV ? ` <a href="https://cna.oab.org.br/" target="_blank" rel="noopener">conferir no CNA</a>` : ''}</dd></div>
         </dl>
         ${btn(`servicos.html?prof=${p.id}#agendar`, `Agendar com ${primeiro(p.nome)}`)}
       </div>
@@ -596,18 +629,18 @@ const profissionais = `<section class="capa-int capa-prof" aria-labelledby="cp-t
 <section class="final final-curto" aria-labelledby="pfin-tit">
   <div class="final-in">
     ${tit('h2', 'pfin-tit', 'Não sabe com quem falar? <em>A gente direciona.</em>')}
-    <div class="final-btns">${btn(wa('Olá! Vim pelo site da Ortiva e quero saber com qual contador devo falar.'), 'Perguntar no WhatsApp', 'btn-lima', ' target="_blank" rel="noopener"')}</div>
+    <div class="final-btns">${btn(wa(X.waProf), 'Perguntar no WhatsApp', 'btn-lima', ' target="_blank" rel="noopener"')}</div>
   </div>
 </section>`;
 
 // ---------- SERVIÇOS ----------
-const servicos = `${capaInterna('cs-tit', 'Serviços', ['Seis frentes.', '<em>Escolha por onde começar.</em>'], 'O que inclui cada serviço, para quem é e em quanto tempo fica pronto. Honorários sempre em proposta por escrito, depois do diagnóstico.', `<nav class="atalhos" aria-label="Ir para a frente" data-iguais>${C.segmentos.map((s) => `<a href="#${s.id}" data-ir-seg="${s.id}">${s.curto}</a>`).join('')}</nav>`)}
+const servicos = `${capaInterna('cs-tit', 'Serviços', X.servCapa, X.servSub, `<nav class="atalhos" aria-label="Ir para a ${TM.frente}" data-iguais>${C.segmentos.map((s) => `<a href="#${s.id}" data-ir-seg="${s.id}">${s.curto}</a>`).join('')}</nav>`)}
 
 <section class="servicos" id="servicos" aria-labelledby="serv-tit">
   <div class="sec-in">
     <div class="serv-cab">
-      ${tit('h2', 'serv-tit', 'Serviços <em>por frente</em>')}
-      <div class="filtro" role="group" aria-label="Filtrar serviços por frente" data-iguais data-filtro-serv>
+      ${tit('h2', 'serv-tit', `Serviços <em>por ${TM.frente}</em>`)}
+      <div class="filtro" role="group" aria-label="Filtrar serviços por ${TM.frente}" data-iguais data-filtro-serv>
         <button type="button" aria-pressed="true" data-seg="todas">Todas</button>
         ${C.segmentos.map((s) => `<button type="button" aria-pressed="false" data-seg="${s.id}">${s.curto}</button>`).join('')}
       </div>
@@ -622,7 +655,7 @@ const servicos = `${capaInterna('cs-tit', 'Serviços', ['Seis frentes.', '<em>Es
           <dl class="fi-dados">
             <div><dt>Prazo</dt><dd>${x.prazo}</dd></div>
             <div><dt>Responsável</dt><dd>${C.equipe.filter((p) => p.segmentos.includes(s.id)).map((p) => p.nome).join(' ou ')}</dd></div>
-            <div><dt>Honorários</dt><dd>Proposta por escrito após o diagnóstico</dd></div>
+            <div><dt>Honorários</dt><dd>${X.honorarios}</dd></div>
           </dl>
           <button type="button" class="btn btn-linha btn-p" data-agendar-seg="${s.id}" data-agendar-serv="${esc(x.nome)}" data-magnetic><span class="btn-barras" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></span><span class="btn-txt" data-txt="Agendar sobre este serviço"><span>Agendar sobre este serviço</span></span>${I.dir}</button>
         </article>`).join('')}`).join('')}
@@ -635,7 +668,7 @@ const servicos = `${capaInterna('cs-tit', 'Serviços', ['Seis frentes.', '<em>Es
           <li>${I.doc}<span>${C.condicoes.honorarios}</span></li>
           <li>${I.calendario}<span>${C.condicoes.remarcar}</span></li>
         </ul>
-        <p>O site não divulga valores de honorários, em respeito às normas do Conselho Federal de Contabilidade. <a href="escritorio.html#politicas">Ver as políticas</a></p>
+        <p>${X.condNota} <a href="escritorio.html#politicas">Ver as políticas</a></p>
       </aside>
     </div>
   </div>
@@ -643,7 +676,7 @@ const servicos = `${capaInterna('cs-tit', 'Serviços', ['Seis frentes.', '<em>Es
 
 ${comoFunciona}
 
-<section class="simulador" id="simulador" aria-labelledby="sim-tit">
+${TEM_CONTABIL ? `<section class="simulador" id="simulador" aria-labelledby="sim-tit">
   <div class="sec-in">
     <div class="sec-cab sec-cab-lado">
       ${tit('h2', 'sim-tit', 'Simulador de <em>enquadramento tributário</em>')}
@@ -685,19 +718,19 @@ ${comoFunciona}
       </div>
     </form>
   </div>
-</section>
+</section>` : ''}
 
 <section class="agendar" id="agendar" aria-labelledby="ag-tit">
   <div class="sec-in ag-grade">
     <div class="ag-txt">
       <p class="apoio">Agendamento</p>
-      ${tit('h2', 'ag-tit', 'Marque a conversa <em>com o contador da frente.</em>')}
+      ${tit('h2', 'ag-tit', X.agTit)}
       <p>Escolha o assunto, quem vai atender, o formato e um dos horários livres. O pedido chega à equipe pelo WhatsApp e a confirmação vem em até 1 dia útil.</p>
       <div class="ag-resumo" data-ag-resumo aria-live="polite">
         <p class="ag-r-tit">Seu pedido</p>
         <dl>
-          <div><dt>Assunto</dt><dd data-r="seg">Escolha a frente</dd></div>
-          <div><dt>Com</dt><dd data-r="prof">Escolha o contador</dd></div>
+          <div><dt>Assunto</dt><dd data-r="seg">Escolha a ${TM.frente}</dd></div>
+          <div><dt>Com</dt><dd data-r="prof">Escolha o ${TM.pessoa}</dd></div>
           <div><dt>Formato</dt><dd data-r="formato">Videochamada</dd></div>
           <div><dt>Quando</dt><dd data-r="quando">Escolha dia e horário</dd></div>
         </dl>
@@ -709,18 +742,18 @@ ${comoFunciona}
         <input type="hidden" name="servico" value="">
         <p class="ag-serv" data-ag-serv hidden></p>
       </fieldset>
-      <fieldset><legend>Contador</legend><div class="ag-opcoes ag-profs" data-ag-profs><p class="ag-dica">Escolha a frente para ver quem atende.</p></div></fieldset>
+      <fieldset><legend>${TM.Pessoa}</legend><div class="ag-opcoes ag-profs" data-ag-profs><p class="ag-dica">Escolha a ${TM.frente} para ver quem atende.</p></div></fieldset>
       <fieldset><legend>Formato</legend><div class="ag-opcoes ag-formato" data-iguais>
         <label><input type="radio" name="formato" value="Videochamada" checked><span>${I.video}Videochamada</span></label>
         <label><input type="radio" name="formato" value="Presencial no Batel"><span>${I.predio}Presencial</span></label>
       </div></fieldset>
-      <fieldset><legend>Dia</legend><div class="ag-dias" data-ag-dias><p class="ag-dica">Escolha o contador para ver os dias livres.</p></div></fieldset>
+      <fieldset><legend>Dia</legend><div class="ag-dias" data-ag-dias><p class="ag-dica">Escolha o ${TM.pessoa} para ver os dias livres.</p></div></fieldset>
       <fieldset><legend>Horários disponíveis</legend><div class="ag-horas" data-ag-horas><p class="ag-dica">Escolha o dia.</p></div></fieldset>
       <div class="form-grade">
         <label class="campo"><span>Nome completo</span><input name="nome" autocomplete="name" required></label>
         <label class="campo"><span>WhatsApp</span><input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(41) 90000-0000" data-mascara required></label>
       </div>
-      <p class="sigilo">${I.cadeado}<span>Não envie documentos nem números da empresa aqui. O contador vê tudo na conversa, sob sigilo profissional.</span></p>
+      <p class="sigilo">${I.cadeado}<span>${X.agSigilo}</span></p>
       <label class="aceite"><input type="checkbox" name="lgpd" required><span>Li e aceito a <button type="button" class="link" data-legal="privacidade">Política de privacidade</button> e a <a href="escritorio.html#politicas">política de agendamento e cancelamento</a>.</span></label>
       ${botao('Enviar pedido pelo WhatsApp', 'btn-tinta', ' type="submit"', I.whats)}
       <p class="form-msg" data-msg role="status"></p>
@@ -749,7 +782,7 @@ ${contato}`;
 
 // ---------- CONTEÚDOS ----------
 const [destaque, ...demais] = C.artigos;
-const conteudos = `${capaInterna('blog-tit', 'Conteúdos', ['Números explicados', '<em>em linguagem simples.</em>'], 'Reforma tributária, Simples Nacional, folha, imposto de renda e caixa. Textos da equipe, com a data e as regras vigentes quando foram escritos.')}
+const conteudos = `${capaInterna('blog-tit', 'Conteúdos', X.blogCapa, X.blogSub)}
 
 <section class="blog" aria-label="Lista de conteúdos">
   <div class="sec-in">
@@ -761,7 +794,7 @@ const conteudos = `${capaInterna('blog-tit', 'Conteúdos', ['Números explicados
       ${cartaoArtigo(destaque, 'art-destaque')}
       ${demais.map((a) => cartaoArtigo(a)).join('')}
     </div>
-    <p class="blog-vazio" data-blog-vazio hidden>Ainda não há conteúdos desta frente. Veja os outros temas.</p>
+    <p class="blog-vazio" data-blog-vazio hidden>Ainda não há conteúdos desta ${TM.frente}. Veja os outros temas.</p>
     <p class="blog-mais"><button type="button" class="ver-mais" data-ver-mais><span>Ver mais</span>${I.baixo}</button></p>
   </div>
 </section>
@@ -769,7 +802,7 @@ const conteudos = `${capaInterna('blog-tit', 'Conteúdos', ['Números explicados
 <section class="news" aria-labelledby="news-tit">
   <div class="news-in">
     ${tit('h2', 'news-tit', 'Uma carta por mês <em>com o que mudou.</em>')}
-    <p>Prazos do mês seguinte e mudanças na legislação explicadas pela equipe. Sem ofertas de serviço.</p>
+    <p>${X.newsTxt}</p>
     <form class="news-form" data-news novalidate>
       <label class="campo"><span>Primeiro nome</span><input name="nome" autocomplete="given-name" required></label>
       <label class="campo"><span>Seu e-mail</span><input name="email" type="email" autocomplete="email" required></label>
@@ -831,10 +864,11 @@ a:hover { background: var(--tinta); color: var(--fundo); border-color: var(--tin
 // ---------- grava ----------
 const copiaPasta = (de, para) => {
   fs.mkdirSync(para, { recursive: true });
-  for (const f of fs.readdirSync(de)) fs.copyFileSync(path.join(de, f), path.join(para, f));
+  for (const f of fs.readdirSync(de)) if (!FORA.has(f.replace(/.webp$/, ''))) fs.copyFileSync(path.join(de, f), path.join(para, f));
 };
 
-fs.rmSync(SAIDA, { recursive: true, force: true });
+fs.mkdirSync(SAIDA, { recursive: true });
+for (const f of fs.readdirSync(SAIDA)) fs.rmSync(path.join(SAIDA, f), { recursive: true, force: true });
 fs.mkdirSync(path.join(SAIDA, 'assets', 'img'), { recursive: true });
 copiaPasta(path.join(__dirname, 'img', 'fotos'), path.join(SAIDA, 'assets', 'img', 'fotos'));
 fs.copyFileSync(path.join(__dirname, 'img', 'mapa_batel.webp'), path.join(SAIDA, 'assets', 'img', 'mapa_batel.webp'));
@@ -842,13 +876,12 @@ fs.writeFileSync(path.join(SAIDA, 'assets', 'img', 'emblema.svg'), emblema().rep
 fs.writeFileSync(path.join(SAIDA, 'assets', 'style.css'), fs.readFileSync(path.join(__dirname, 'style.css'), 'utf8') + T.css);
 fs.writeFileSync(path.join(SAIDA, 'assets', 'app.js'), fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8') + T.js(TEMA_CHAVE, COR_CLARO, COR_ESCURO));
 
-const desc = `${M.completo}: contabilidade consultiva, fiscal, departamento pessoal, BPO financeiro e imposto de renda em ${M.cidade}, ${M.uf}, e por vídeo.`;
-fs.writeFileSync(path.join(SAIDA, 'index.html'), pagina('index.html', `${M.completo} | Contabilidade em ${M.cidade}`, desc, inicio));
-fs.writeFileSync(path.join(SAIDA, 'escritorio.html'), pagina('escritorio.html', `O escritório | ${M.completo}`, `Conheça a ${M.completo}, o escritório no ${M.bairro} e as políticas de atendimento, honorários e confidencialidade.`, escritorio));
-fs.writeFileSync(path.join(SAIDA, 'profissionais.html'), pagina('profissionais.html', `Profissionais | ${M.completo}`, `Os contadores da ${M.completo}, com registro no CRC-PR, frentes de atuação e agenda.`, profissionais));
-fs.writeFileSync(path.join(SAIDA, 'servicos.html'), pagina('servicos.html', `Serviços e simulador | ${M.completo}`, 'Serviços contábeis por frente, simulador de enquadramento tributário, agendamento de conversa e dúvidas frequentes.', servicos));
-fs.writeFileSync(path.join(SAIDA, 'conteudos.html'), pagina('conteudos.html', `Conteúdos | ${M.completo}`, `Reforma tributária, Simples Nacional, folha e imposto de renda explicados pela equipe da ${M.completo}.`, conteudos));
+fs.writeFileSync(path.join(SAIDA, 'index.html'), pagina('index.html', X.titulo, X.desc, inicio));
+fs.writeFileSync(path.join(SAIDA, 'escritorio.html'), pagina('escritorio.html', `O escritório | ${M.completo}`, `Conheça ${ADV ? 'o' : 'a'} ${M.completo}, o escritório no ${M.bairro} e as políticas de atendimento, honorários e confidencialidade.`, escritorio));
+fs.writeFileSync(path.join(SAIDA, 'profissionais.html'), pagina('profissionais.html', `Profissionais | ${M.completo}`, X.descProf, profissionais));
+fs.writeFileSync(path.join(SAIDA, 'servicos.html'), pagina('servicos.html', `Serviços${TEM_CONTABIL ? ' e simulador' : ''} | ${M.completo}`, X.descServ, servicos));
+fs.writeFileSync(path.join(SAIDA, 'conteudos.html'), pagina('conteudos.html', `Conteúdos | ${M.completo}`, X.descBlog, conteudos));
 fs.writeFileSync(path.join(SAIDA, '404.html'), pagina404);
 fs.writeFileSync(path.join(SAIDA, 'robots.txt'), `User-agent: *\nAllow: /\nSitemap: ${M.dominio}/sitemap.xml\n`);
 fs.writeFileSync(path.join(SAIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n${PAGINAS.map(([p]) => `  <url><loc>${M.dominio}/${p === 'index.html' ? '' : p}</loc></url>`).join('\n')}\n</urlset>\n`);
-console.log('ok', path.relative(process.cwd(), SAIDA));
+console.log('ok', path.relative(process.cwd(), SAIDA), `(${ATIVOS.join(' + ')}: ${C.segmentos.length} ${TM.frentes}, ${C.equipe.length} ${TM.pessoas})`);

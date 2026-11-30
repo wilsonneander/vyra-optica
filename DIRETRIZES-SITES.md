@@ -243,16 +243,20 @@ Todo modelo novo do catálogo sai com os quatro itens abaixo. Não é opcional p
 - Nada fixo do site pode ficar no canto inferior esquerdo além do aviso de cookies (o controle sobe sozinho acima dele).
 
 ### Menu do celular
-Todo menu do celular (o que abre pelo botão de menu) tem, sempre, nesta ordem:
+Todo menu do celular (o que abre pelo botão de menu) tem só três coisas, nesta ordem:
 - **A navegação normal**: os mesmos links do menu do computador, podendo acrescentar atalhos para seções que não cabem no topo (ex.: contato, agendamento).
-- **Um botão de WhatsApp ou um botão personalizado da marca** (ex.: "Agendar", "Matricule-se", "Pedir agora"). Os dois podem aparecer lado a lado, do mesmo tamanho.
-- **O botão de tema claro e escuro**, com um texto curto ao lado ("Tema claro ou escuro"). Ele fica no menu mesmo que também apareça no topo.
-- Nada de número de telefone, e-mail ou endereço soltos no menu: o contato fica nos botões, no rodapé e na seção de contato.
+- **Um único botão personalizado da marca**, com a ação principal do site, na largura toda (ex.: "Matricule-se já", "Agendar horário", "Pedir agora").
+- **O botão de tema claro e escuro**, com um texto curto ao lado ("Tema claro ou escuro").
+
+Sem repetição:
+- **Nada de botão de WhatsApp no menu**: o WhatsApp flutuante já está na tela o tempo todo.
+- **No celular, o botão de tema fica só no menu**, não no topo também.
+- Nada de número de telefone, e-mail ou endereço soltos no menu: o contato fica no WhatsApp flutuante, no rodapé e na seção de contato.
 
 ### Botão de tema claro e escuro
 - Todo modelo tem os dois temas completos (fundo, texto, cartões, fotos com sobreposição, mapa, formulários, menu do celular e `meta theme-color`), não só a troca do fundo.
 - O tema padrão de cada modelo vem em `<html data-tema="claro|escuro">`. A escolha fica salva em `localStorage` e é aplicada por um script no `<head>` antes de pintar (sem piscar o tema errado). `?tema=claro` ou `?tema=escuro` no link também vale.
-- Botão com sol e lua, `role="group"` e `aria-pressed`; no computador fica fixo na lateral e no celular fica **sempre dentro do menu** (pode aparecer também no topo). A troca é suave (as cores passam de um tema para o outro), e com `prefers-reduced-motion` troca sem animação.
+- Botão com sol e lua, `role="group"` e `aria-pressed`; no computador fica fixo na lateral e no celular fica **só dentro do menu** (veja "Menu do celular"). A troca é suave (as cores passam de um tema para o outro), e com `prefers-reduced-motion` troca sem animação.
 - Reaproveitar as peças de `templates/_comum/` (`tema-pilula.js`, `tema-lanches.js`, `tema-tampinha.js`) ou criar uma nova lá com o mesmo formato (`pilula`/`head`/`js`/`css`), com o marcador ligado à identidade do nicho.
 
 ### Aviso de cookies
@@ -308,7 +312,7 @@ E conferir visualmente:
 - O nicho continua com pelo menos 4 templates.
 - Botões, chips e etiquetas com fundo que aparecem em grupo têm todos a mesma largura e altura (a do item mais longo).
 - No celular, grupos e grades ocupam 100% da largura útil, sem espaço vazio sobrando ao lado; cards e componentes proporcionais em 1440px, 768px, 390px e 360px.
-- Menu do celular com a navegação, o botão de WhatsApp ou o botão da marca e o botão de tema, sem telefone solto.
+- Menu do celular só com a navegação, um botão personalizado da marca e o botão de tema; sem WhatsApp, sem telefone e sem o tema repetido no topo.
 - Foto ampliada da galeria, álbum ou carrossel abrindo no centro da tela (mesma sobra dos dois lados e em cima e embaixo), no computador e no celular, com a página rolada.
 - Botão de tema claro e escuro funcionando, com o tema salvo ao recarregar e as duas versões conferidas por inteiro.
 - Aviso de cookies na primeira visita, os dois botões do mesmo tamanho, e "Preferências de cookies" no rodapé reabrindo.

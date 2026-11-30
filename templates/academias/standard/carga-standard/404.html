@@ -1,0 +1,40 @@
+<!doctype html>
+<html lang="pt-BR" data-tema="escuro">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada | Carga Academia</title>
+<meta name="robots" content="noindex">
+<link rel="icon" href="/assets/img/favicon.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Red+Hat+Text:wght@400;500;700&family=Saira:ital,wdth,wght@0,62.5..100,500..900;1,62.5..100,700..900&display=swap" rel="stylesheet">
+<script>try{var t=new URLSearchParams(location.search).get("tema")||localStorage.getItem("carga-tema");if(t==="claro"||t==="escuro")document.documentElement.dataset.tema=t;}catch(e){}</script>
+<style>
+:root { --fundo: #FFFFFF; --tinta: #000000; --texto: #2E3133; --lima: #A0E74B; --verde: #2F6B1E; --linha: rgba(0,0,0,.18); color-scheme: light; }
+[data-tema="escuro"] { --fundo: #000000; --tinta: #FFFFFF; --texto: #C9CCC8; --verde: #A0E74B; --linha: rgba(255,255,255,.2); color-scheme: dark; }
+* { box-sizing: border-box; margin: 0; }
+body { min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; background: var(--fundo); color: var(--texto); font: 400 17px/1.6 "Red Hat Text", Arial, sans-serif; text-align: center; overflow-x: hidden; }
+main { max-width: 600px; }
+.num { display: flex; align-items: center; justify-content: center; gap: .06em; font: italic 900 clamp(120px, 30vw, 220px)/.85 "Saira", "Arial Narrow", sans-serif; font-stretch: 68%; color: var(--tinta); }
+.disco { width: .78em; height: .78em; animation: rola 3.2s cubic-bezier(.6, 0, .3, 1) infinite; }
+@keyframes rola { 0%, 15% { rotate: 0deg; translate: 0 0; } 45% { translate: 0 -.08em; } 70%, 100% { rotate: 1turn; translate: 0 0; } }
+h1 { font: italic 900 clamp(32px, 6vw, 48px)/1 "Saira", "Arial Narrow", sans-serif; font-stretch: 75%; text-transform: uppercase; color: var(--tinta); margin: 28px 0 12px; }
+p { margin: 0 auto 28px; max-width: 44ch; }
+.btns { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
+a { display: inline-flex; align-items: center; justify-content: center; height: 52px; padding: 0 24px; border-radius: 4px; text-decoration: none; font-weight: 700; transition: translate .25s, background-color .25s; }
+.a1 { background: var(--lima); color: #000; } .a2 { border: 2px solid var(--linha); color: var(--tinta); }
+a:hover { translate: 0 -3px; }
+@media (max-width: 480px) { .btns { grid-auto-flow: row; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .disco { animation: none; } a { transition: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="num" aria-label="404"><span>4</span><svg class="disco" viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="24" r="19" fill="none" stroke="#A0E74B" stroke-width="9"/><circle cx="24" cy="24" r="5.5" fill="currentColor"/><rect x="22.5" y="5" width="3" height="7" fill="#000" opacity=".35"/></svg><span>4</span></p>
+  <h1>Essa série não existe.</h1>
+  <p>O endereço mudou ou nunca esteve aqui. Volte ao início para ver os planos e a grade de aulas, ou chame a recepção no WhatsApp.</p>
+  <div class="btns"><a class="a1" href="/">Voltar ao início</a><a class="a2" href="https://wa.me/5519900000000?text=Ol%C3%A1!%20Vim%20pelo%20site%20da%20Carga%20Academia%20e%20quero%20saber%20mais%20sobre%20os%20planos." target="_blank" rel="noopener">Falar no WhatsApp</a></div>
+</main>
+</body>
+</html>

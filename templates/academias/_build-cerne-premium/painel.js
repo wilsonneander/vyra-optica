@@ -82,7 +82,7 @@
           </div>
           ${b.tipo === 'modalidade' ? '' : `<form class="sl-form form" hidden novalidate>
             <label class="campo"><span>Nome no menu e acima do título</span><input name="nome" value="${esc(x.nome ?? b.nome)}" maxlength="40" required></label>
-            ${b.titulo !== undefined ? `<label class="campo"><span>Título</span><input name="titulo" value="${esc(x.titulo ?? b.titulo)}" maxlength="90"></label>` : ''}
+            ${b.titulo !== undefined ? `<label class="campo"><span>Título (a parte depois de | fica em cinza)</span><input name="titulo" value="${esc(x.titulo ?? b.titulo)}" maxlength="90"></label>` : ''}
             ${b.texto !== undefined ? `<label class="campo"><span>Texto de apresentação</span><textarea name="texto" rows="2" maxlength="280">${esc(x.texto ?? b.texto)}</textarea></label>` : ''}
             ${b.img ? campoImg('img', x.img || b.img, 'Foto da seção') : ''}
             <div class="sl-form-pe">${botao('Salvar seção', '', 'btn-cheio', 'check').replace('type="button"', 'type="submit"')}</div>

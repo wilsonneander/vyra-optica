@@ -27,9 +27,9 @@ const marca = {
 // catálogo de seções: a ordem daqui é a ordem padrão da página. tipo 'modalidade' = capítulo do filme de modalidades.
 // nav: aparece no menu do topo; img: foto principal que o painel pode trocar.
 const secoes = [
-  { id: 'capa', nome: 'Capa', titulo: 'Treine o que sustenta você.', texto: 'Clube de treino nos Jardins, em Pinheiros e na Vila Nova Conceição. Professor perto, turma pequena e um plano que acompanha a sua evolução de verdade.', img: 'capa-retrato' },
-  { id: 'sobre', nome: 'O clube', nav: true, titulo: 'Um clube pequeno de propósito.', texto: 'Limitamos o número de alunos por horário para que cada treino tenha professor perto, aparelho livre e tempo para corrigir o movimento.', img: 'sobre-turma' },
-  { id: 'modalidades', nome: 'Modalidades', nav: true, titulo: 'Sete jeitos de treinar, um mesmo cuidado.', texto: 'Role a página para atravessar as modalidades. Cada uma tem professor responsável, horários e o que está incluído.' },
+  { id: 'capa', nome: 'Capa', titulo: 'Treine o que | sustenta você.', texto: 'Clube de treino nos Jardins, em Pinheiros e na Vila Nova Conceição. Professor perto, turma pequena e um plano que acompanha a sua evolução de verdade.', img: 'capa-acao' },
+  { id: 'sobre', nome: 'O clube', nav: true, titulo: 'Um clube pequeno | de propósito.', texto: 'Limitamos o número de alunos por horário para que cada treino tenha professor perto, aparelho livre e tempo para corrigir o movimento.', img: 'sobre-turma' },
+  { id: 'modalidades', nome: 'Modalidades', nav: true, titulo: 'Sete jeitos de treinar. | Um mesmo cuidado.', texto: 'Role a página para atravessar as modalidades. Cada uma tem professor responsável, horários e o que está incluído.' },
   { id: 'musculacao', tipo: 'modalidade', nome: 'Musculação' },
   { id: 'pilates', tipo: 'modalidade', nome: 'Pilates' },
   { id: 'muay-thai', tipo: 'modalidade', nome: 'Muay Thai' },
@@ -37,22 +37,22 @@ const secoes = [
   { id: 'danca', tipo: 'modalidade', nome: 'Dança' },
   { id: 'crossfit', tipo: 'modalidade', nome: 'CrossFit' },
   { id: 'personal', tipo: 'modalidade', nome: 'Personal Trainer' },
-  { id: 'planos', nome: 'Planos', nav: true, titulo: 'Planos claros, sem letra miúda.', texto: 'Escolha pelo jeito que você treina. As condições de pagamento, cancelamento e congelamento estão escritas logo abaixo.' },
-  { id: 'horarios', nome: 'Horários', nav: true, titulo: 'A semana inteira, aula por aula.', texto: 'Escolha o dia. As aulas mostram o professor, a unidade e as vagas da turma.' },
-  { id: 'equipe', nome: 'Equipe', nav: true, titulo: 'Quem cuida do seu treino.', texto: 'Professores contratados, registrados no CREF e em formação contínua. Passe o mouse ou toque no nome para conhecer.' },
-  { id: 'estrutura', nome: 'Estrutura', titulo: 'Por dentro do clube.', texto: 'Salão de musculação, studios, ringue, piscina de recuperação e vestiários com armário individual.' },
-  { id: 'galeria', nome: 'Galeria', titulo: 'Ambientes, aulas e detalhes.', texto: 'Escolha a categoria e toque na foto para ampliar.' },
-  { id: 'evolucao', nome: 'Evolução', nav: true, titulo: 'Histórias de quem ficou.', texto: 'Arraste o controle para comparar o começo e o agora. Publicamos só com autorização por escrito do aluno.' },
-  { id: 'imc', nome: 'Calculadora de IMC', titulo: 'Calcule o seu IMC.', texto: 'Uma referência rápida para adultos. Informativa, não é diagnóstico.' },
-  { id: 'depoimentos', nome: 'Depoimentos', titulo: 'O que dizem os alunos.', texto: '' },
-  { id: 'unidades', nome: 'Unidades', nav: true, titulo: 'Três endereços em São Paulo.', texto: 'No plano Completo, a matrícula vale nas três.' },
-  { id: 'conteudos', nome: 'Conteúdos', titulo: 'Para ler entre um treino e outro.', texto: 'Textos curtos da equipe sobre treino, recuperação e rotina.' },
-  { id: 'experimental', nome: 'Aula experimental', titulo: 'Venha treinar um dia com a gente.', texto: 'Escolha a modalidade, o professor, o dia e o horário. A recepção confirma pelo WhatsApp.', img: 'aula-caixa' },
-  { id: 'area', nome: 'Área do Cliente', titulo: 'O seu treino também fica com você.', texto: 'No Portal do Aluno você acompanha o plano, reserva aulas, registra medidas e vê a sua evolução em gráficos.' },
+  { id: 'planos', nome: 'Planos', nav: true, titulo: 'Planos claros, | sem letra miúda.', texto: 'Escolha pelo jeito que você treina. As condições de pagamento, cancelamento e congelamento estão escritas logo abaixo.' },
+  { id: 'horarios', nome: 'Horários', nav: true, titulo: 'A semana inteira, | aula por aula.', texto: 'Escolha o dia. As aulas mostram o professor, a unidade e as vagas da turma.' },
+  { id: 'equipe', nome: 'Equipe', nav: true, titulo: 'Quem cuida | do seu treino.', texto: 'Professores contratados, registrados no CREF e em formação contínua. Passe o mouse ou toque no nome para conhecer.' },
+  { id: 'estrutura', nome: 'Estrutura', titulo: 'Por dentro | do clube.', texto: 'Salão de musculação, studios, ringue, piscina de recuperação e vestiários com armário individual.' },
+  { id: 'galeria', nome: 'Galeria', titulo: 'Ambientes, aulas | e detalhes.', texto: 'Escolha a categoria e toque na foto para ampliar.' },
+  { id: 'evolucao', nome: 'Evolução', nav: true, titulo: 'Progresso que se vê. | Constância que se sente.', texto: 'Arraste o controle para comparar o começo e o agora. Publicamos só com autorização por escrito do aluno.' },
+  { id: 'imc', nome: 'Calculadora de IMC', titulo: 'Calcule | o seu IMC.', texto: 'Uma referência rápida para adultos. Informativa, não é diagnóstico.' },
+  { id: 'depoimentos', nome: 'Depoimentos', titulo: 'Eles vieram. | Eles ficaram.', texto: '' },
+  { id: 'unidades', nome: 'Unidades', nav: true, titulo: 'Três endereços | em São Paulo.', texto: 'No plano Completo, a matrícula vale nas três.' },
+  { id: 'conteudos', nome: 'Conteúdos', titulo: 'Para ler entre | um treino e outro.', texto: 'Textos curtos da equipe sobre treino, recuperação e rotina.' },
+  { id: 'experimental', nome: 'Aula experimental', titulo: 'Venha treinar | um dia com a gente.', texto: 'Escolha a modalidade, o professor, o dia e o horário. A recepção confirma pelo WhatsApp.', img: 'aula-caixa' },
+  { id: 'area', nome: 'Área do Cliente', titulo: 'O seu treino | também fica com você.', texto: 'No Portal do Aluno você acompanha o plano, reserva aulas, registra medidas e vê a sua evolução em gráficos.' },
   { id: 'instagram', nome: 'Instagram', titulo: '@cerne.clube', texto: '' },
-  { id: 'duvidas', nome: 'Dúvidas', titulo: 'Antes da primeira visita.', texto: 'Não achou a sua? Pergunte no WhatsApp.' },
-  { id: 'politicas', nome: 'Regras do clube', titulo: 'Combinados por escrito.', texto: 'Matrícula, aulas, saúde e uso de imagem.' },
-  { id: 'contato', nome: 'Contato', titulo: 'Fale com a recepção.', texto: 'Deixe o pedido e respondemos no mesmo dia, pelo canal que você escolher.' },
+  { id: 'duvidas', nome: 'Dúvidas', titulo: 'Antes da | primeira visita.', texto: 'Não achou a sua? Pergunte no WhatsApp.' },
+  { id: 'politicas', nome: 'Regras do clube', titulo: 'Combinados | por escrito.', texto: 'Matrícula, aulas, saúde e uso de imagem.' },
+  { id: 'contato', nome: 'Contato', titulo: 'Fale com | a recepção.', texto: 'Deixe o pedido e respondemos no mesmo dia, pelo canal que você escolher.' },
 ];
 
 // perfis prontos de negócio: o painel liga só estas seções (o resto fica desligado, nada é apagado)
@@ -343,11 +343,18 @@ const sobre = {
     'A Cerne nasceu nos Jardins em 2014 com uma ideia simples: treino bom é treino acompanhado. Por isso o número de alunos por horário tem limite, o professor fica no salão e a avaliação física se repete a cada três meses.',
     'Hoje são três unidades, sete modalidades e um portal em que cada aluno acompanha a própria evolução. O que não mudou foi o tamanho das turmas.',
   ],
-  pilares: [
-    { titulo: 'Método', texto: 'Avaliação, ficha, reavaliação. Tudo registrado no portal.' },
-    { titulo: 'Espaço', texto: 'Aparelho livre, silêncio no salão e vestiário com armário individual.' },
-    { titulo: 'Gente', texto: 'Professores contratados, com formação paga pelo clube a cada semestre.' },
+  manifesto: 'Treinar com direção muda tudo. Sem treino aleatório, sem atalho e sem promessa: avaliação, plano, professor perto e evolução medida a cada três meses.',
+  // método em sequência: a ordem aparece pela linha do tempo, sem números
+  metodo: [
+    { titulo: 'Avaliar', texto: 'Avaliação física, conversa sobre rotina e objetivo e questionário de saúde antes do primeiro treino.' },
+    { titulo: 'Planejar', texto: 'Ficha montada para a sua agenda real e registrada no Portal do Aluno.' },
+    { titulo: 'Acompanhar', texto: 'Professor no salão e nas turmas, corrigindo o movimento e ajustando a carga.' },
+    { titulo: 'Reavaliar', texto: 'A cada três meses o plano muda com você, com os números na mão.' },
   ],
+  // frases da fita inclinada e do letreiro grande
+  fita: ['Sem treino aleatório', 'Turma pequena', 'Professor perto', 'Evolução medida', 'Método antes de promessa'],
+  lemas: ['Treine com método', 'Seja constante', 'Respeite o descanso', 'Meça a evolução'],
+
 };
 
 module.exports = { marca, secoes, perfis, segmentos, modalidades, planos, condicoes, equipe, unidades, horario, grade, galeria, evolucao, depoimentos, conteudos, instagram, faq, politicas, area, acentos, destaques, sobre };

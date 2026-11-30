@@ -28,10 +28,10 @@ const foto = (n) => (/^data:|\//.test(n) ? n : `assets/img/fotos/${n}.webp`);
 const SEC = Object.fromEntries(C.secoes.map((s) => [s.id, s]));
 const ctx = { I, foto, wa, ativas: new Set(C.secoes.map((s) => s.id)), d: C, hoje: 1 };
 const btn = (href, txt, op) => R.btn(ctx, href, txt, op);
-const fontes = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Fragment+Mono&family=Tenor+Sans&family=Wix+Madefor+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">';
+const fontes = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Fragment+Mono&family=Wix+Madefor+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">';
 
 // fotos usadas (só elas vão para o site); o painel pode reaproveitar qualquer uma delas
-const fotosUsadas = new Set(['capa-retrato', 'capa-fundo', 'sobre-turma', 'aula-caixa', ...C.modalidades.map((m) => m.foto), ...C.equipe.map((p) => p.foto), ...C.unidades.map((u) => u.foto), ...C.galeria.map((g) => g.foto), ...C.evolucao.flatMap((h) => [h.antes, h.depois]), ...C.conteudos.map((p) => p.foto), ...C.instagram.map((p) => p.foto)]);
+const fotosUsadas = new Set(['capa-retrato', 'aula-kettlebell', ...C.secoes.map((s) => s.img).filter(Boolean), ...C.modalidades.map((m) => m.foto), ...C.equipe.map((p) => p.foto), ...C.unidades.map((u) => u.foto), ...C.galeria.map((g) => g.foto), ...C.evolucao.flatMap((h) => [h.antes, h.depois]), ...C.conteudos.map((p) => p.foto), ...C.instagram.map((p) => p.foto)]);
 const creditos = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'creditos.json'), 'utf8')).filter((c) => fotosUsadas.has(c.arq));
 
 // ---------- configuração aplicada antes de pintar ----------
@@ -43,12 +43,12 @@ var e=function(t){var d=document.createElement("i");d.textContent=t;return d.inn
 c.secoes.forEach(function(s){var el=main.querySelector(":scope>[data-secao=\\""+s.id+"\\"]");if(el)main.appendChild(el);navs.forEach(function(n){var a=n.querySelector("[data-nav=\\""+s.id+"\\"]");if(a){n.appendChild(a);if(s.nome)a.textContent=s.nome}});
 var sec=document.querySelector("[data-secao=\\""+s.id+"\\"]");if(!sec)return;var q=function(k){return sec.querySelector("[data-campo=\\""+k+"\\"]")};
 if(s.nome&&q("nome"))q("nome").textContent=s.nome;
-if(s.titulo&&q("titulo")){var h=q("titulo");h.setAttribute("aria-label",s.titulo);h.innerHTML="<span aria-hidden=\\"true\\">"+s.titulo.split(" ").map(function(p,k){return "<span class=\\"pal\\" style=\\"--k:"+k+"\\"><span>"+e(p)+"</span></span>"}).join(" ")+"</span>"}
+if(s.titulo&&q("titulo")){var h=q("titulo"),tom=false,k=0;h.setAttribute("aria-label",s.titulo.replace(/\\s*\\|\\s*/g," ").trim());h.innerHTML="<span aria-hidden=\\"true\\">"+s.titulo.split(/\\s+/).map(function(p){if(p==="|"){tom=true;return""}return "<span class=\\"pal"+(tom?" tom":"")+"\\" style=\\"--k:"+(k++)+"\\"><span>"+e(p)+"</span></span>"}).filter(Boolean).join(" ")+"</span>"}
 if(typeof s.texto==="string"&&q("texto")){q("texto").textContent=s.texto;q("texto").hidden=!s.texto}
 if(s.img&&q("img")){var im=q("img");im.src=/^data:|\\//.test(s.img)?s.img:"assets/img/fotos/"+s.img+".webp"}})}catch(err){}})();</script>`;
 
 // ---------- peças comuns ----------
-const tituloAnim = (t, id, tag = 'h2', cls = 'tit') => `<${tag} class="${cls}" id="${id}" data-campo="titulo" aria-label="${esc(t)}"><span aria-hidden="true">${R.palavras(t)}</span></${tag}>`;
+const tituloAnim = (t, id, tag = 'h2', cls = 'tit') => `<${tag} class="${cls}" id="${id}" data-campo="titulo" aria-label="${esc(R.semMarca(t))}"><span aria-hidden="true">${R.palavras(t)}</span></${tag}>`;
 const cab = (id, { extra = '', lado = '' } = {}) => {
   const s = SEC[id];
   return `<header class="sec-cab${lado ? ` ${lado}` : ''}">
@@ -93,54 +93,62 @@ const topo = (pg) => {
   <nav aria-label="Menu do celular" data-navs>${NAV.map(([id, n]) => `<a href="${ini}#${id}" data-nav="${id}">${esc(n)}</a>`).join('')}<a href="${ini}#experimental" data-nav="experimental">Aula experimental</a><a href="${ini}#contato" data-nav="contato">Contato</a><a href="aluno.html" data-nav="area">Portal do Aluno</a></nav>
   <div class="menu-pe">
     ${btn(WA_MATRICULA, 'Matricule-se já', { cls: 'btn-cheio menu-cta', attrs: ' target="_blank" rel="noopener"' })}
-    <div class="menu-tema"><span>Tema claro ou escuro</span>${T.capsula('tema-menu', 'escuro', true)}</div>
+    <div class="menu-tema"><span>Tema claro ou escuro</span>${T.capsula('tema-menu', 'claro', true)}</div>
   </div>
 </div>
-${T.capsula('tema-lado', 'escuro')}`;
+${T.capsula('tema-lado', 'claro')}`;
 };
 
 // ---------- capa ----------
 const S = (id) => SEC[id];
-const secCapa = `<section class="capa" id="capa" data-secao="capa" aria-labelledby="t-capa">
-  <div class="capa-fundo" aria-hidden="true"><img src="${foto('capa-fundo')}" alt="" width="1920" height="1080" fetchpriority="high" draggable="false"></div>
+// foto sangrada de ponta a ponta (no celular, a versão em pé); nada de moldura em forma de janela
+const secCapa = `<section class="capa escura" id="capa" data-secao="capa" aria-labelledby="t-capa">
+  <picture class="capa-fundo">
+    <source media="(max-width: 700px)" srcset="${foto('capa-retrato')}" width="1000" height="1400">
+    <img src="${foto(S('capa').img)}" data-campo="img" alt="Aluna encaixando a anilha na barra antes do levantamento" width="1920" height="1080" fetchpriority="high" draggable="false">
+  </picture>
   <div class="capa-in">
-    <div class="capa-txt">
-      <p class="apoio capa-apoio">Clube de treino em ${M.cidade}, desde ${M.desde}</p>
-      ${tituloAnim(S('capa').titulo, 't-capa', 'h1', 'tit capa-tit')}
-      <p class="capa-texto" data-campo="texto">${esc(S('capa').texto)}</p>
-      <div class="capa-btns">
-        ${btn(WA_MATRICULA, 'Fazer minha matrícula', { attrs: ' target="_blank" rel="noopener" data-cursor="Matrícula"', ic: 'whats' })}
-        ${btn('#planos', 'Conhecer os planos', { cls: 'btn-linha', attrs: ' data-cursor="Planos"' })}
-      </div>
+    <ul class="capa-tags"><li>Treino acompanhado</li><li>Turma pequena</li><li>Evolução medida</li></ul>
+    ${tituloAnim(S('capa').titulo, 't-capa', 'h1', 'tit capa-tit')}
+    <p class="capa-texto" data-campo="texto">${esc(S('capa').texto)}</p>
+    <div class="capa-btns">
+      ${btn(WA_MATRICULA, 'Fazer minha matrícula', { attrs: ' target="_blank" rel="noopener" data-cursor="Matrícula"', ic: 'whats' })}
+      ${btn('#planos', 'Conhecer os planos', { cls: 'btn-linha', attrs: ' data-cursor="Planos"' })}
     </div>
-    <figure class="capa-janela inclina" data-cursor="Treinar">
-      <svg class="capa-aneis" viewBox="0 0 400 560" aria-hidden="true">${[0, 1, 2, 3].map((k) => `<rect x="${12 + k * 14}" y="${12 + k * 14}" width="${376 - k * 28}" height="${536 - k * 28}" rx="${188 - k * 14}" style="--k:${k}"/>`).join('')}</svg>
-      <span class="capa-foto"><img src="${foto('capa-retrato')}" data-campo="img" alt="Aluna preparando a anilha na barra antes do levantamento" width="1000" height="1400" fetchpriority="high" draggable="false"></span>
-      <figcaption class="capa-leg"><span>Força</span><span>Movimento</span><span>Lutas</span></figcaption>
-    </figure>
+    <div class="capa-pe"><span>Força</span><span>Movimento</span><span>Lutas</span><a class="capa-desce" href="#sobre">Role para conhecer${I.baixo}</a></div>
   </div>
-  <a class="capa-desce" href="#sobre" aria-label="Rolar para conhecer o clube"><span></span></a>
+  <p class="capa-marca" aria-hidden="true">Cerne</p>
 </section>`;
 
-// ---------- o clube ----------
-const secSobre = secao('sobre', `<div class="sec-in sobre-grade">
-  ${cab('sobre')}
-  <figure class="sobre-foto mascara"><img src="${foto(S('sobre').img)}" data-campo="img" alt="Professor e aluna revisando a ficha de treino depois da avaliação" width="1500" height="1000" loading="lazy"></figure>
-  <div class="sobre-txt">${C.sobre.texto.map((t) => `<p>${esc(t)}</p>`).join('')}</div>
-  <ul class="sobre-pilares">${C.sobre.pilares.map((p) => `<li><h3>${esc(p.titulo)}</h3><p>${esc(p.texto)}</p></li>`).join('')}</ul>
+// ---------- o clube: fita inclinada, manifesto que acende na rolagem, números e o método ----------
+const fita = [...C.sobre.fita, ...C.sobre.fita].map((t) => `<span>${esc(t)}</span>`).join('');
+const secSobre = secao('sobre', `<div class="fita" aria-hidden="true"><div class="fita-trilho">${fita}${fita}</div></div>
+<div class="sec-in sobre-topo">
+  <p class="apoio">Método Cerne</p>
+  <p class="manifesto" data-manifesto>${C.sobre.manifesto.split(' ').map((p) => `<span>${esc(p)}</span>`).join(' ')}</p>
   <ul class="numeros">${C.destaques.map((d) => `<li><b data-conta-ate="${d.valor}">${d.valor}</b><span>${esc(d.texto)}</span></li>`).join('')}</ul>
+</div>
+<div class="sec-in sobre-grade">
+  ${cab('sobre')}
+  <div class="sobre-txt">${C.sobre.texto.map((t) => `<p>${esc(t)}</p>`).join('')}<a class="link-seta" href="#experimental">Conhecer com uma aula grátis${I.seta}</a></div>
+</div>
+<div class="metodo escura">
+  <div class="sec-in metodo-in">
+    <div class="metodo-cab">
+      <p class="apoio">Como treinamos</p>
+      <h3 class="tit" aria-label="Um método feito para evoluir."><span aria-hidden="true">${R.palavras('Um método | feito para evoluir.')}</span></h3>
+      <p>Seu corpo não precisa de mais um treino aleatório. Precisa de um plano que acompanha você.</p>
+    </div>
+    <ol class="metodo-passos">${C.sobre.metodo.map((p) => `<li><h4>${esc(p.titulo)}</h4><p>${esc(p.texto)}</p></li>`).join('')}</ol>
+  </div>
+  <figure class="metodo-foto mascara"><img src="${foto(S('sobre').img)}" data-campo="img" alt="Professor e aluna revisando a ficha de treino depois da avaliação" width="1500" height="1000" loading="lazy"></figure>
 </div>`);
 
-// ---------- modalidades: índice + filme horizontal guiado pela rolagem ----------
+// ---------- modalidades: índice + cartões empilhados que grudam no topo ----------
 const secModalidades = secao('modalidades', `<div class="sec-in">
-  ${cab('modalidades', { lado: 'cab-largo' })}
+  ${cab('modalidades')}
   <nav class="mod-indice" aria-label="Ir para a modalidade" data-mod-indice>${C.segmentos.map((s) => `<div class="mi-grupo"><p>${esc(s.nome)}</p>${C.modalidades.filter((m) => m.seg === s.id).map((m) => `<a href="#mod-${m.id}" data-mod="${m.id}">${esc(m.nome)}</a>`).join('')}</div>`).join('')}</nav>
-</div>
-<div class="filme" data-filme>
-  <div class="filme-palco">
-    <div class="filme-trilho" data-render="capitulos">${R.capitulos(C.modalidades, ctx)}</div>
-    <div class="filme-prog" aria-hidden="true"><i data-filme-prog></i></div>
-  </div>
+  <div class="caps" data-render="capitulos">${R.capitulos(C.modalidades, ctx)}</div>
 </div>`);
 
 // ---------- planos ----------
@@ -173,7 +181,7 @@ const secEquipe = secao('equipe', `<div class="sec-in">
   <div data-render="equipe">${R.equipe(C.equipe, ctx)}</div>
   <p class="eq-resp">Responsável técnico: ${esc(M.responsavel)}.</p>
 </div>
-<div class="eq-flutua" aria-hidden="true"><img src="" alt=""></div>`);
+<div class="eq-flutua" aria-hidden="true"><img src="" alt=""></div>`, 'escura');
 
 // ---------- estrutura: carrossel ----------
 const secEstrutura = secao('estrutura', `<div class="sec-in">${cab('estrutura')}</div>
@@ -223,7 +231,10 @@ const secImc = secao('imc', `<div class="sec-in imc-grade">
 </div>`);
 
 // ---------- depoimentos ----------
-const secDepoimentos = secao('depoimentos', `<div class="sec-in">${cab('depoimentos')}</div>
+// letreiro grande: uma linha cheia e uma vazada, correndo em sentidos opostos
+const lemas = [...C.sobre.lemas, ...C.sobre.lemas].map((t) => `<span>${esc(t)}</span>`).join('');
+const secDepoimentos = secao('depoimentos', `<div class="letreiro" aria-hidden="true"><p class="lt-cheio"><span class="lt-trilho">${lemas}${lemas}</span></p><p class="lt-vazado"><span class="lt-trilho">${lemas}${lemas}</span></p></div>
+<div class="sec-in">${cab('depoimentos')}</div>
 <div class="dep-faixa" data-render="depoimentos">${R.depoimentos(C.depoimentos, ctx)}</div>`);
 
 // ---------- unidades ----------
@@ -329,7 +340,17 @@ const secContato = secao('contato', `<div class="sec-in contato-grade">
 // ---------- rodapé, WhatsApp, cookies e janelas ----------
 const rodape = (pg) => {
   const ini = pg === 'inicio' ? '' : 'index.html';
-  return `<footer class="rodape">
+  return `<section class="cta-final" aria-labelledby="cta-tit">
+  <div class="cta-in">
+    <div class="cta-txt">
+      <p class="apoio">Aula experimental grátis</p>
+      <h2 class="tit" id="cta-tit" aria-label="Pronto para treinar com método?"><span aria-hidden="true">${R.palavras('Pronto para | treinar com método?')}</span></h2>
+      <div class="cta-btns">${btn(`${ini}#experimental`, 'Agendar minha aula', { cls: 'btn-escuro', attrs: ' data-cursor="Agendar"' })}${btn(WA_EXPERIMENTAL, 'Falar no WhatsApp', { cls: 'btn-linha', ic: 'whats', attrs: ' target="_blank" rel="noopener"' })}</div>
+    </div>
+    <figure class="cta-foto"><img src="${foto('aula-kettlebell')}" alt="Aluno e aluna levantando kettlebells juntos no treino" width="1500" height="1000" loading="lazy"></figure>
+  </div>
+</section>
+<footer class="rodape escura">
   <div class="rod-in">
     <div class="rod-topo">
       <div class="rod-marca">
@@ -380,7 +401,7 @@ const rodape = (pg) => {
       <details class="creditos"><summary>Créditos das imagens</summary><ul>${creditos.map((c) => `<li>${c.arq}: <a href="${c.url}" target="_blank" rel="noopener">${esc(c.autor)}</a>, ${c.fonte}</li>`).join('')}<li>Mapa: <a href="https://www.openstreetmap.org/copyright" target="_blank" rel="noopener">colaboradores do OpenStreetMap</a></li></ul></details>
     </div>
   </div>
-  <p class="rod-gigante" aria-hidden="true"><span>Cerne</span>${simbolo('simbolo rod-simbolo')}</p>
+  <p class="rod-gigante" aria-hidden="true">Cerne</p>
 </footer>
 <a class="whats-flutua" href="${WA_PADRAO}" target="_blank" rel="noopener" aria-label="Conversar no WhatsApp" data-magnetic>${I.whats}<span>WhatsApp</span></a>
 <div class="cookies" id="cookies" role="region" aria-label="Aviso de cookies" hidden>
@@ -444,7 +465,7 @@ const jsonLd = {
 const headIntro = (intro) => `<script>try{var h=document.documentElement,r=matchMedia("(prefers-reduced-motion: reduce)").matches;${intro ? `if(!r&&!sessionStorage.getItem("${P}-intro"))h.classList.add("intro");` : ''}if(!r&&sessionStorage.getItem("${P}-nav")){h.classList.add("chegando");sessionStorage.removeItem("${P}-nav")}}catch(e){}</script>`;
 
 const pagina = ({ pg, titulo, descricao, corpo, scripts, indexar = true, intro = false, ld = null, preload = '' }) => `<!doctype html>
-<html lang="pt-BR" data-tema="escuro">
+<html lang="pt-BR" data-tema="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -454,7 +475,7 @@ ${indexar ? `<link rel="canonical" href="${M.dominio}/${pg === 'inicio' ? '' : `
 <meta property="og:type" content="website"><meta property="og:site_name" content="${M.completo}"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descricao)}"><meta property="og:image" content="${M.dominio}/${foto('capa-retrato')}">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="${COR_ESCURO}">
+<meta name="theme-color" content="${COR_CLARO}">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
 ${preload}
 ${fontes}
@@ -549,7 +570,7 @@ const aluno = pagina({
     <div class="topo-acoes"><a class="link-seta" href="index.html">${I.esq}Voltar ao site</a><button type="button" class="link-seta" data-sair hidden>${I.sair}Sair</button></div>
   </div>
 </header>
-${T.capsula('tema-lado', 'escuro')}
+${T.capsula('tema-lado', 'claro')}
 <main id="conteudo" class="app">
   <section class="ac-entrar" data-entrar aria-labelledby="ac-tit">
     <div class="ac-foto"><img src="${foto('est-pilates')}" alt="" width="1500" height="1000"><p class="ac-frase">${esc(M.slogan)}</p></div>
@@ -599,7 +620,7 @@ const painel = pagina({
     <div class="topo-acoes"><a class="link-seta" href="index.html" target="_blank" rel="noopener">${I.olho}Ver o site</a><button type="button" class="link-seta" data-sair hidden>${I.sair}Sair</button></div>
   </div>
 </header>
-${T.capsula('tema-lado', 'escuro')}
+${T.capsula('tema-lado', 'claro')}
 <main id="conteudo" class="app">
   <section class="ac-entrar ac-painel" data-entrar aria-labelledby="pn-tit">
     <div class="ac-foto"><img src="${foto('est-lounge')}" alt="" width="1500" height="1000"><p class="ac-frase">Painel da equipe</p></div>
@@ -627,7 +648,7 @@ ${janelas}`,
 // ---------- 404: arquivo único com o CSS dentro, links a partir da raiz ----------
 // o zero é o símbolo: o anel gira e o cerne cai no lugar
 const pagina404 = `<!doctype html>
-<html lang="pt-BR" data-tema="escuro">
+<html lang="pt-BR" data-tema="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -642,13 +663,13 @@ ${T.head(`${P}-tema`)}
 * { box-sizing: border-box; margin: 0; }
 body { min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; background: var(--fundo); color: var(--texto); font: 400 17px/1.6 "Wix Madefor Text", Arial, sans-serif; text-align: center; overflow-x: hidden; }
 main { max-width: 620px; }
-.num { display: flex; align-items: center; justify-content: center; gap: .08em; font: 400 clamp(110px, 28vw, 220px)/1 "Tenor Sans", Georgia, serif; color: var(--tinta); }
+.num { display: flex; align-items: center; justify-content: center; gap: .08em; font: 800 clamp(110px, 28vw, 220px)/1 "Archivo", Arial, sans-serif; font-stretch: 125%; color: var(--tinta); }
 .zero { width: .78em; height: .78em; }
 .zero .anel { transform-origin: 24px 24px; animation: gira 6s linear infinite; }
 .zero .cerne { animation: cai 2.6s cubic-bezier(.6,0,.3,1.3) infinite; transform-box: fill-box; }
 @keyframes gira { to { rotate: 360deg; } }
 @keyframes cai { 0%, 10% { translate: 0 -60%; opacity: 0; } 40%, 100% { translate: 0 0; opacity: 1; } }
-h1 { font: 400 clamp(28px, 5vw, 42px)/1.1 "Tenor Sans", Georgia, serif; color: var(--tinta); margin: 24px 0 12px; }
+h1 { font: 800 clamp(28px, 5vw, 42px)/1.05 "Archivo", Arial, sans-serif; font-stretch: 125%; text-transform: uppercase; letter-spacing: -.02em; color: var(--tinta); margin: 24px 0 12px; }
 p { margin: 0 auto 28px; max-width: 44ch; }
 .btns { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
 a { display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 26px; border-radius: 27px; text-decoration: none; font-weight: 600; transition: translate .25s; }

@@ -15,6 +15,7 @@ if (!ORIGEM) { console.error('uso: node preparar-imagens.js <pasta com os jpg>')
 // nome final, id no Unsplash, autor, formato e enquadramento (pos) ou área aproveitada (x, y, largura e altura em fração)
 const FOTOS = [
   ['capa-retrato', 'Jx81mPHWnts', 'Nate Johnston', 'alto', { pos: 'attention' }],
+  ['capa-acao', 'Jx81mPHWnts', 'Nate Johnston', 'largo', { area: [0, 0.4, 1, 0.44] }],
   ['capa-fundo', 'wZlsHihO2g4', 'Ambitious Studio, Rick Barrett', 'largo'],
   ['sobre-turma', '6ESp0qoio_I', 'Vitaly Gariev', 'paisagem'],
   ['mod-musculacao', 'fzRHBwNygMI', 'Samuel Girven', 'capitulo', { pos: 'centre' }],

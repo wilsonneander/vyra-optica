@@ -61,47 +61,27 @@
   const capa = $('.capa');
   if (capa && !reduz) K.posRolagem.push((y, vh) => capa.style.setProperty('--h', limita(y / (vh * 0.9)).toFixed(3)));
 
-  // ===================== MODALIDADES: filme horizontal guiado pela rolagem =====================
-  const filme = $('[data-filme]'), trilho = $('.filme-trilho'), prog = $('[data-filme-prog]');
-  const grande = matchMedia('(min-width: 900px)');
-  let percurso = 0;
-  const mede = () => {
-    if (!filme || !trilho) return;
-    if (grande.matches && !reduz) {
-      percurso = Math.max(0, trilho.scrollWidth - innerWidth);
-      filme.style.height = `${percurso + innerHeight}px`;
-      filme.classList.add('filme-preso');
-    } else { filme.style.height = ''; filme.classList.remove('filme-preso'); trilho.style.translate = ''; }
-  };
-  mede();
-  addEventListener('resize', mede);
-  document.fonts?.ready.then(mede);
-  if (filme) {
-    K.posRolagem.push(() => {
-      if (!filme.classList.contains('filme-preso')) return;
-      const r = filme.getBoundingClientRect();
-      const k = limita(-r.top / Math.max(1, percurso));
-      trilho.style.translate = `${(-k * percurso).toFixed(1)}px 0`;
-      prog?.style.setProperty('--k', k.toFixed(4));
-      // o capítulo no centro da tela acende; os vizinhos ficam em segundo plano
-      const meio = innerWidth / 2;
-      $$('.cap', trilho).forEach((c) => { const b = c.getBoundingClientRect(); c.classList.toggle('no-centro', b.left < meio && b.right > meio); });
+  // ===================== MANIFESTO: as palavras acendem conforme a rolagem (e apagam ao voltar) =====================
+  const manifesto = $('[data-manifesto]');
+  if (manifesto && !reduz) {
+    const pals = $$('span', manifesto);
+    K.posRolagem.push((y, vh) => {
+      const r = manifesto.getBoundingClientRect();
+      const n = Math.round(limita((vh * 0.85 - r.top) / (r.height + vh * 0.35)) * pals.length);
+      pals.forEach((p, i) => p.classList.toggle('acesa', i < n));
     });
-    trilho.addEventListener('scroll', () => { if (!filme.classList.contains('filme-preso')) prog?.style.setProperty('--k', (trilho.scrollLeft / Math.max(1, trilho.scrollWidth - trilho.clientWidth)).toFixed(4)); }, { passive: true });
-    // índice: no computador, rola até a posição vertical em que o capítulo passa pelo centro
-    document.addEventListener('click', (e) => {
-      const a = e.target.closest('a[href^="#mod-"]');
-      if (!a) return;
-      const cap = document.getElementById(a.hash.slice(1));
-      if (!cap || !trilho.contains(cap)) return;
-      e.preventDefault();
-      if (filme.classList.contains('filme-preso')) {
-        const alvo = filme.getBoundingClientRect().top + scrollY + Math.min(percurso, Math.max(0, cap.offsetLeft - 80));
-        scrollTo({ top: alvo, behavior: reduz ? 'auto' : 'smooth' });
-      } else {
-        filme.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth' });
-        trilho.scrollTo({ left: cap.offsetLeft - 16, behavior: reduz ? 'auto' : 'smooth' });
-      }
+  } else $$('[data-manifesto] span').forEach((p) => p.classList.add('acesa'));
+
+  // ===================== MODALIDADES: o cartão de baixo cobre o de cima, que recua =====================
+  if (!reduz) {
+    K.posRolagem.push(() => {
+      const caps = $$('.cap');
+      caps.forEach((c, i) => {
+        const prox = caps[i + 1];
+        if (!prox) return;
+        const a = c.getBoundingClientRect(), b = prox.getBoundingClientRect();
+        c.style.setProperty('--recua', limita(1 - (b.top - a.top) / Math.max(1, a.height)).toFixed(3));
+      });
     });
   }
 

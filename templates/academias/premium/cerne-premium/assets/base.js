@@ -222,7 +222,7 @@
   // ===================== A HISTÓRIA NA ROLAGEM (monta descendo, desfaz e refaz subindo) =====================
   // cada bloco recebe --p (entrada pela borda de baixo) e --q (saída pela borda de cima), de 0 a 1, pela posição
   const CENAS = [
-    ['.sec-cab > *', 'cena'], ['.sobre-txt p, .sobre-pilares li, .numeros li', 'cena'], ['.sobre-foto', 'cena-zoom'],
+    ['.sec-cab > *', 'cena'], ['.sobre-txt > *, .numeros li, .metodo-cab > *, .metodo-passos li, .cta-txt > *', 'cena'], ['.metodo-foto, .cta-foto', 'cena-zoom'],
     ['.mi-grupo', 'cena'], ['.plano', 'cena-var'], ['.pl-condicoes > div, .pl-mais', 'cena'],
     ['.gr-filtros, .gr-aula, .funcionamento > *', 'cena'], ['.eq-item', 'cena-lado'], ['.eq-resp', 'cena'],
     ['.gal-cats, .gal-item', 'cena'], ['.evo-nomes', 'cena'], ['.comp', 'cena-zoom'], ['.evo-txt > *, .evo-aviso', 'cena'],
@@ -237,7 +237,7 @@
     if (reduz) { raiz.classList.add('sem-anim'); return; }
     cenas = [];
     CENAS.forEach(([sel, cls]) => $$(sel).forEach((el) => {
-      if (el.closest('.capa, .filme, [hidden]')) return;
+      if (el.closest('.capa, [hidden]')) return;
       el.classList.add(cls);
       const irmaos = [...el.parentElement.children].filter((x) => x.classList.contains(cls));
       cenas.push({ el, atraso: Math.min(irmaos.indexOf(el), 6) * 0.045 });

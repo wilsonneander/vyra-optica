@@ -15,7 +15,15 @@
   const nomesMods = (ctx, ids) => (ids || []).filter((id) => liga(ctx, id)).map((id) => por(ctx.d.modalidades, id)?.nome).filter(Boolean);
 
   // títulos sobem palavra por palavra; o texto inteiro fica no aria-label
-  const palavras = (t) => esc(t).split(' ').map((p, k) => `<span class="pal" style="--k:${k}"><span>${p}</span></span>`).join(' ');
+  // "|" no texto marca onde começa a parte em cinza do título (o caractere não aparece)
+  const semMarca = (t) => String(t ?? '').replace(/\s*\|\s*/g, ' ').trim();
+  const palavras = (t) => {
+    let tom = false, k = 0;
+    return String(t ?? '').split(/\s+/).filter(Boolean).map((p) => {
+      if (p === '|') { tom = true; return ''; }
+      return `<span class="pal${tom ? ' tom' : ''}" style="--k:${k++}"><span>${esc(p)}</span></span>`;
+    }).filter(Boolean).join(' ');
+  };
 
   // botão com o cerne que cresce por trás do texto e o texto que troca no hover
   const btn = (ctx, href, txt, { cls = 'btn-cheio', ic = 'seta', attrs = '', tag = 'a' } = {}) => {
@@ -32,7 +40,7 @@
   };
 
   const R = {
-    esc, palavras, btn, listaE, fala, CURTO, LONGO,
+    esc, palavras, semMarca, btn, listaE, fala, CURTO, LONGO,
 
     // ---------- modalidades: capítulos do filme horizontal ----------
     capitulos(mods, ctx) {
@@ -41,28 +49,24 @@
       return vis.map((m) => {
         const prof = por(ctx.d.equipe, m.prof);
         const seg = por(ctx.d.segmentos, m.seg);
+        // cartões empilhados: cada um gruda no topo e o próximo sobe por cima; foto retangular ao lado
         return `<article class="cap" id="mod-${esc(m.id)}" data-mod="${esc(m.id)}" aria-labelledby="cap-${esc(m.id)}">
-  <figure class="cap-foto"><img src="${ctx.foto(m.foto)}" alt="Aula de ${esc(m.nome.toLowerCase())} na Cerne" width="1100" height="1400" loading="lazy" draggable="false"></figure>
   <div class="cap-txt">
-    <p class="cap-seg">${esc(seg?.nome || '')}</p>
+    <p class="cap-topo"><span>${esc(seg?.nome || '')}</span><span>${esc(m.duracao)}</span></p>
     <h3 class="cap-nome" id="cap-${esc(m.id)}">${esc(m.nome)}</h3>
     <p class="cap-frase">${esc(m.frase || '')}</p>
     <p class="cap-desc">${esc(m.descricao)}</p>
+    <p class="cap-rot">Inclui</p>
+    <ul class="cap-inclui">${(m.inclui || []).map((x) => `<li>${esc(x)}</li>`).join('')}</ul>
     <dl class="cap-dados">
       ${prof ? `<div><dt>Professor</dt><dd>${esc(prof.nome)}</dd></div>` : ''}
-      <div><dt>Duração</dt><dd>${esc(m.duracao)}</dd></div>
       <div><dt>Nível</dt><dd>${esc(m.nivel)}</dd></div>
       <div><dt>Valor</dt><dd>${esc(m.valor)}</dd></div>
+      <div><dt>Horários</dt><dd>${horariosDaMod(ctx, m).map(esc).join('<br>')}</dd></div>
     </dl>
-    <details class="cap-mais">
-      <summary>O que inclui e horários</summary>
-      <div class="cap-mais-in">
-        <ul class="lista-check">${(m.inclui || []).map((x) => `<li>${ctx.I.check}<span>${esc(x)}</span></li>`).join('')}</ul>
-        <ul class="cap-horas">${horariosDaMod(ctx, m).map((h) => `<li>${ctx.I.relogio}<span>${esc(h)}</span></li>`).join('')}</ul>
-      </div>
-    </details>
     <div class="cap-btns">${btn(ctx, '#experimental', 'Aula experimental', { attrs: ` data-exp-mod="${esc(m.id)}" data-cursor="Agendar"` })}</div>
   </div>
+  <figure class="cap-foto"><img src="${ctx.foto(m.foto)}" alt="Aula de ${esc(m.nome.toLowerCase())} na Cerne" width="1100" height="1400" loading="lazy"></figure>
 </article>`;
       }).join('\n');
     },
@@ -88,7 +92,7 @@
     <ul class="lista-check">${(p.beneficios || []).map((b) => `<li>${ctx.I.check}<span>${esc(b)}</span></li>`).join('')}</ul>
     <p class="pl-cond">${esc(p.condicoes)}</p>
   </div>
-  ${btn(ctx, ctx.wa(`Olá! Vim pelo site da Cerne e quero me matricular no plano ${p.nome} (R$ ${p.preco} ${p.periodo}).`), 'Quero este plano', { cls: p.destaque ? 'btn-cheio' : 'btn-linha', ic: 'whats', attrs: ' target="_blank" rel="noopener" data-cursor="Matrícula"' })}
+  ${btn(ctx, ctx.wa(`Olá! Vim pelo site da Cerne e quero me matricular no plano ${p.nome} (R$ ${p.preco} ${p.periodo}).`), 'Matricular', { cls: p.destaque ? 'btn-cheio' : 'btn-linha', ic: 'whats', attrs: ' target="_blank" rel="noopener" data-cursor="Matrícula"' })}
 </li>`;
       }).join('')}</ul>`;
     },

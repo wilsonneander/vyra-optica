@@ -287,12 +287,12 @@ Marca do `cerne-premium`, criada para o Premium do nicho com identidade própria
 
 ## Logo
 
-Símbolo: um anel aberto (o C de Cerne e o corte de um tronco) com o cerne, uma cápsula âmbar, de pé no centro. Ao lado, **CERNE** em Tenor Sans, caixa-alta e espaçada, com "clube de treino" pequeno em Fragment Mono embaixo. O desenho está em `_build-cerne-premium/icons.js` (`simbolo`, `logo`, `favicon`).
+Símbolo: um anel aberto (o C de Cerne e o corte de um tronco) com o cerne, uma cápsula âmbar, de pé no centro. Ao lado, **CERNE** em Archivo expandida e pesada, caixa-alta, com "clube de treino" pequeno em Fragment Mono embaixo. O desenho está em `_build-cerne-premium/icons.js` (`simbolo`, `logo`, `favicon`).
 
 - Sobre fundo escuro: anel marfim, cápsula âmbar. Sobre fundo claro: anel breu, cápsula âmbar.
 - A cápsula segue a cor de acento escolhida no painel; o anel nunca muda de cor.
 - Ícone de perfil das redes: o símbolo sobre quadrado breu (o mesmo do `favicon.svg`).
-- A cápsula é a forma da marca: janela da capa, fotos em arco, botão de tema, cursor, carregamento e cortina entre páginas.
+- A cápsula é a forma da marca: botão de tema, cursor, carregamento e cortina entre páginas. As fotos nunca entram em moldura com forma: são retangulares, sangradas ou com cantos discretos.
 
 ## Paleta
 
@@ -309,7 +309,7 @@ Sobre o marfim, o âmbar usado como texto escurece sozinho (`--acento-tinta`) pa
 
 ## Tipografia
 
-- Títulos: **Tenor Sans**. Elegante, de proporções clássicas, sem cara de academia de rede.
+- Títulos: **Archivo** expandida (largura 125, peso 800), em caixa-alta e em dois tons: a parte final do título fica em cinza.
 - Texto: **Wix Madefor Text** (400 a 700).
 - Números, preços, IMC, medidas e rótulos: **Fragment Mono**, o tom de medição e acompanhamento.
 

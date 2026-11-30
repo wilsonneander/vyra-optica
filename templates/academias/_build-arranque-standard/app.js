@@ -1,6 +1,6 @@
 // Arranque Standard: interações da página única. Sem biblioteca.
 // Topo e menu, seção atual no menu, carrossel da capa, campanha (contagem e troca do slide), "Aberto agora",
-// revelar ao rolar, filtros de modalidades e galeria, foto ampliada, políticas em abas, FAQ, aula experimental,
+// revelar ao rolar, índice de modalidades, faixa da galeria, foto ampliada, políticas em abas, FAQ, aula experimental,
 // formulários e cookies. O script do tema é acrescentado pelo build.
 (() => {
   const $ = (s, el = document) => el.querySelector(s);
@@ -185,21 +185,74 @@
   }), { rootMargin: '0px 0px -8% 0px' });
   $$('[data-rev]').forEach((el) => (parado ? el.classList.add('visto') : io.observe(el)));
 
-  // ---------- filtro: botões com aria-pressed que mostram só os itens da categoria ----------
-  const filtro = (grupo, chave, itens, lista) => {
-    const botoes = $$('button', grupo);
-    botoes.forEach((b) => b.addEventListener('click', () => {
-      botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-      if (lista) lista.toggleAttribute('data-filtrado', b.dataset[chave] !== 'todas');
-      itens().forEach((el) => {
-        const mostra = b.dataset[chave] === 'todas' || el.dataset[chave] === b.dataset[chave];
-        el.hidden = !mostra;
-        if (mostra) { el.classList.add('visto'); reanima(el, 'entra'); }
-      });
-    }));
+  // ---------- modalidades: índice por segmento; no computador sempre uma aberta ao lado, no celular vira acordeão ----------
+  const palco = $('[data-mods]');
+  const nomesMod = $$('.mod-nome', palco);
+  const largo = matchMedia('(min-width: 961px)');
+  // no computador o painel aberto fica ao lado da lista, fora do fluxo: o palco ganha a altura dele
+  const ajustaPalco = () => {
+    const aberto = $('.mod-painel:not([hidden])', palco);
+    palco.style.minHeight = largo.matches && aberto ? `${aberto.offsetHeight}px` : '';
   };
-  filtro($('[data-filtro-mod]'), 'seg', () => $$('.mod'));
-  filtro($('[data-filtro-gal]'), 'cat', () => $$('.gal-grade li'), $('.gal-grade'));
+  const abreMod = (b) => {
+    const abrir = b.getAttribute('aria-expanded') !== 'true';
+    if (!abrir && largo.matches) return; // no computador sempre fica uma aberta
+    nomesMod.forEach((x) => {
+      const sim = x === b && abrir;
+      x.setAttribute('aria-expanded', String(sim));
+      const painel = $(`#${x.getAttribute('aria-controls')}`);
+      painel.hidden = !sim;
+      if (sim) reanima(painel, 'abre');
+    });
+    ajustaPalco();
+    if (abrir && !largo.matches) b.scrollIntoView({ behavior: parado ? 'auto' : 'smooth', block: 'start' });
+  };
+  nomesMod.forEach((b) => b.addEventListener('click', () => abreMod(b)));
+  // ao voltar para o computador sem nenhuma aberta, abre a primeira
+  largo.addEventListener('change', () => { if (largo.matches && !$('.mod-nome[aria-expanded="true"]', palco)) abreMod(nomesMod[0]); else ajustaPalco(); });
+  addEventListener('resize', ajustaPalco);
+  $$('img', palco).forEach((img) => img.addEventListener('load', ajustaPalco));
+  document.fonts.ready.then(ajustaPalco);
+  ajustaPalco();
+
+  // ---------- galeria: faixa que corre para o lado, com categorias, setas, arraste e barra de progresso ----------
+  const faixa = $('[data-faixa]');
+  const itensGal = $$('.gal-item', faixa);
+  const prog = $('[data-gal-prog]');
+  const marcaProg = () => {
+    const max = faixa.scrollWidth - faixa.clientWidth;
+    const vis = faixa.clientWidth / faixa.scrollWidth;
+    prog.style.setProperty('--tam', Math.min(1, vis));
+    prog.style.setProperty('--pos', max > 0 ? faixa.scrollLeft / max : 0);
+  };
+  faixa.addEventListener('scroll', () => requestAnimationFrame(marcaProg), { passive: true });
+  addEventListener('resize', marcaProg);
+  const passo = () => Math.max(300, faixa.clientWidth * 0.7);
+  $('[data-gal-ant]').addEventListener('click', () => faixa.scrollBy({ left: -passo(), behavior: parado ? 'auto' : 'smooth' }));
+  $('[data-gal-prox]').addEventListener('click', () => faixa.scrollBy({ left: passo(), behavior: parado ? 'auto' : 'smooth' }));
+  // arrastar com o mouse (no toque a rolagem já é nativa); um arraste não abre a foto
+  let arrasto = null;
+  faixa.addEventListener('pointerdown', (e) => { if (e.pointerType === 'mouse') arrasto = { x: e.clientX, ini: faixa.scrollLeft, moveu: false }; });
+  addEventListener('pointermove', (e) => {
+    if (!arrasto) return;
+    const dx = e.clientX - arrasto.x;
+    if (Math.abs(dx) > 5) { arrasto.moveu = true; faixa.classList.add('arrastando'); }
+    faixa.scrollLeft = arrasto.ini - dx;
+  });
+  addEventListener('pointerup', () => { if (arrasto) setTimeout(() => { arrasto = null; faixa.classList.remove('arrastando'); }, 0); });
+  faixa.addEventListener('click', (e) => { if (arrasto?.moveu) { e.stopPropagation(); e.preventDefault(); } }, true);
+  const catsBtn = $$('[data-gal-cats] button');
+  catsBtn.forEach((b) => b.addEventListener('click', () => {
+    catsBtn.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    itensGal.forEach((li) => {
+      const mostra = b.dataset.cat === 'todas' || li.dataset.cat === b.dataset.cat;
+      li.hidden = !mostra;
+      if (mostra) reanima(li, 'entra');
+    });
+    faixa.scrollLeft = 0;
+    marcaProg();
+  }));
+  marcaProg();
 
   // ---------- foto ampliada ----------
   const janFoto = $('[data-jan-foto]');

@@ -154,107 +154,106 @@
 </section>
 <section class="modalidades" id="modalidades" aria-labelledby="mod-tit">
   <div class="sec-in">
-    <div class="mod-cab">
-      <div class="sec-cab" data-rev>
+    <div class="sec-cab" data-rev>
       <p class="apoio">Modalidades e aulas</p>
       <h2 id="mod-tit">Escolha por onde começar.</h2>
-      <p class="sec-texto">Musculação livre o dia inteiro e aulas com professor do começo ao fim. Toque em "Aula experimental" para marcar a sua.</p>
+      <p class="sec-texto">Seis modalidades em três jeitos de treinar. Toque no nome para ver o que inclui, os horários e o valor.</p>
     </div>
-      <div class="filtros" data-filtro-mod role="group" aria-label="Filtrar modalidades" style="--n:4">
-        <button type="button" data-seg="todas" aria-pressed="true">Todas</button><button type="button" data-seg="forca" aria-pressed="false">Força</button><button type="button" data-seg="lutas" aria-pressed="false">Lutas</button><button type="button" data-seg="corpo" aria-pressed="false">Corpo e ritmo</button>
+    <div class="mod-palco" data-mods>
+      <p class="mod-grupo">Força</p>
+      <div class="mod" data-seg="forca" id="mod-musculacao">
+        <h3><button type="button" class="mod-nome" id="mb-musculacao" aria-expanded="true" aria-controls="mp-musculacao"><span class="mn-txt">Musculação</span><span class="mn-info">Livre</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button></h3>
+        <div class="mod-painel" id="mp-musculacao" role="region" aria-labelledby="mb-musculacao">
+          <div class="mp-foto"><img src="assets/img/fotos/mod-musculacao.webp" alt="Aula de musculação na Arranque" width="1200" height="900" loading="lazy"><p class="mp-nome" aria-hidden="true">Musculação</p></div>
+          <p class="mp-res">Pesos livres, máquinas e cardio, com ficha feita na avaliação física.</p>
+          <div class="mp-cols">
+            <div><p class="mp-tit">O que inclui</p><ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Avaliação física e ficha de treino</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Professor no salão em todo o horário</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Reavaliação a cada 3 meses</span></li></ul></div>
+            <div><p class="mp-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p><dl class="mp-hor"><div><dt>Seg a Sex</dt><dd>5h30 às 23h</dd></div><div><dt>Sábado</dt><dd>7h às 17h</dd></div><div><dt>Domingo</dt><dd>8h às 13h</dd></div></dl></div>
+          </div>
+          <div class="mp-rodape">
+            <dl class="mp-dados"><div><dt>Duração</dt><dd>Livre</dd></div><div><dt>Valor</dt><dd>Em todos os planos</dd></div></dl>
+            <button type="button" class="btn btn-azul" data-exp-mod="musculacao"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="mod" data-seg="forca" id="mod-funcional">
+        <h3><button type="button" class="mod-nome" id="mb-funcional" aria-expanded="false" aria-controls="mp-funcional"><span class="mn-txt">Funcional</span><span class="mn-info">45 min</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button></h3>
+        <div class="mod-painel" id="mp-funcional" role="region" aria-labelledby="mb-funcional" hidden>
+          <div class="mp-foto"><img src="assets/img/fotos/mod-funcional.webp" alt="Aula de funcional na Arranque" width="1200" height="900" loading="lazy"><p class="mp-nome" aria-hidden="true">Funcional</p></div>
+          <p class="mp-res">Circuitos com halteres, kettlebell e peso do corpo, em turmas de até 14 pessoas.</p>
+          <div class="mp-cols">
+            <div><p class="mp-tit">O que inclui</p><ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Aquecimento e circuito guiado</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Versão mais leve de cada exercício</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Turmas cedo, à noite e sábado</span></li></ul></div>
+            <div><p class="mp-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p><dl class="mp-hor"><div><dt>Seg, Qua e Sex</dt><dd>6h30, Setor Bueno</dd></div><div><dt>Ter e Qui</dt><dd>7h, Jardim Goiás</dd></div><div><dt>Seg e Qua</dt><dd>19h, Setor Marista</dd></div><div><dt>Sáb</dt><dd>9h, Setor Bueno</dd></div></dl></div>
+          </div>
+          <div class="mp-rodape">
+            <dl class="mp-dados"><div><dt>Duração</dt><dd>45 min</dd></div><div><dt>Valor</dt><dd>Em todos os planos</dd></div></dl>
+            <button type="button" class="btn btn-azul" data-exp-mod="funcional"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="mod-grupo">Lutas</p>
+      <div class="mod" data-seg="lutas" id="mod-muay-thai">
+        <h3><button type="button" class="mod-nome" id="mb-muay-thai" aria-expanded="false" aria-controls="mp-muay-thai"><span class="mn-txt">Muay Thai</span><span class="mn-info">60 min</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button></h3>
+        <div class="mod-painel" id="mp-muay-thai" role="region" aria-labelledby="mb-muay-thai" hidden>
+          <div class="mp-foto"><img src="assets/img/fotos/mod-muay-thai.webp" alt="Aula de muay thai na Arranque" width="1200" height="900" loading="lazy"><p class="mp-nome" aria-hidden="true">Muay Thai</p></div>
+          <p class="mp-res">Técnica, manopla e condicionamento. Ninguém é obrigado a fazer sparring.</p>
+          <div class="mp-cols">
+            <div><p class="mp-tit">O que inclui</p><ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Bandagem e luvas emprestadas na primeira semana</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Turma para quem está começando</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Graduação por prajied</span></li></ul></div>
+            <div><p class="mp-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p><dl class="mp-hor"><div><dt>Seg e Qua</dt><dd>19h30, Setor Bueno</dd></div><div><dt>Ter e Qui</dt><dd>19h, Jardim Goiás</dd></div><div><dt>Sáb</dt><dd>10h, Jardim Goiás</dd></div></dl></div>
+          </div>
+          <div class="mp-rodape">
+            <dl class="mp-dados"><div><dt>Duração</dt><dd>60 min</dd></div><div><dt>Valor</dt><dd>Nos planos Anual e Total</dd></div></dl>
+            <button type="button" class="btn btn-azul" data-exp-mod="muay-thai"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="mod" data-seg="lutas" id="mod-boxe">
+        <h3><button type="button" class="mod-nome" id="mb-boxe" aria-expanded="false" aria-controls="mp-boxe"><span class="mn-txt">Boxe</span><span class="mn-info">60 min</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button></h3>
+        <div class="mod-painel" id="mp-boxe" role="region" aria-labelledby="mb-boxe" hidden>
+          <div class="mp-foto"><img src="assets/img/fotos/mod-boxe.webp" alt="Aula de boxe na Arranque" width="1200" height="900" loading="lazy"><p class="mp-nome" aria-hidden="true">Boxe</p></div>
+          <p class="mp-res">Base, guarda, saco e manopla. Treino de lutador sem precisar lutar.</p>
+          <div class="mp-cols">
+            <div><p class="mp-tit">O que inclui</p><ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Saco e manopla em duplas</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Condicionamento no fim da aula</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Luvas emprestadas na primeira semana</span></li></ul></div>
+            <div><p class="mp-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p><dl class="mp-hor"><div><dt>Ter e Qui</dt><dd>7h, Setor Bueno</dd></div><div><dt>Seg e Qua</dt><dd>18h, Jardim Goiás</dd></div></dl></div>
+          </div>
+          <div class="mp-rodape">
+            <dl class="mp-dados"><div><dt>Duração</dt><dd>60 min</dd></div><div><dt>Valor</dt><dd>Nos planos Anual e Total</dd></div></dl>
+            <button type="button" class="btn btn-azul" data-exp-mod="boxe"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <p class="mod-grupo">Corpo e ritmo</p>
+      <div class="mod" data-seg="corpo" id="mod-pilates">
+        <h3><button type="button" class="mod-nome" id="mb-pilates" aria-expanded="false" aria-controls="mp-pilates"><span class="mn-txt">Pilates</span><span class="mn-info">50 min</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button></h3>
+        <div class="mod-painel" id="mp-pilates" role="region" aria-labelledby="mb-pilates" hidden>
+          <div class="mp-foto"><img src="assets/img/fotos/mod-pilates.webp" alt="Aula de pilates na Arranque" width="1200" height="900" loading="lazy"><p class="mp-nome" aria-hidden="true">Pilates</p></div>
+          <p class="mp-res">Aparelhos e solo em turmas de até 6 pessoas, com fisioterapeuta.</p>
+          <div class="mp-cols">
+            <div><p class="mp-tit">O que inclui</p><ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Avaliação postural na primeira aula</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Turmas de até 6 pessoas</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Reposição avisando com 2 horas</span></li></ul></div>
+            <div><p class="mp-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p><dl class="mp-hor"><div><dt>Seg, Qua e Sex</dt><dd>8h, Setor Bueno</dd></div><div><dt>Ter e Qui</dt><dd>18h30, Setor Marista</dd></div></dl></div>
+          </div>
+          <div class="mp-rodape">
+            <dl class="mp-dados"><div><dt>Duração</dt><dd>50 min</dd></div><div><dt>Valor</dt><dd>8 aulas por mês no plano Total, ou a partir de R$ 99,90 por mês</dd></div></dl>
+            <button type="button" class="btn btn-azul" data-exp-mod="pilates"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+          </div>
+        </div>
+      </div>
+      <div class="mod" data-seg="corpo" id="mod-danca">
+        <h3><button type="button" class="mod-nome" id="mb-danca" aria-expanded="false" aria-controls="mp-danca"><span class="mn-txt">Dança</span><span class="mn-info">50 min</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button></h3>
+        <div class="mod-painel" id="mp-danca" role="region" aria-labelledby="mb-danca" hidden>
+          <div class="mp-foto"><img src="assets/img/fotos/mod-danca.webp" alt="Aula de dança na Arranque" width="1200" height="900" loading="lazy"><p class="mp-nome" aria-hidden="true">Dança</p></div>
+          <p class="mp-res">Ritmos, coreografia e muito suor. Não precisa saber dançar para entrar.</p>
+          <div class="mp-cols">
+            <div><p class="mp-tit">O que inclui</p><ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Ritmos brasileiros e pop</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Coreografia nova todo mês</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Aulão de sábado</span></li></ul></div>
+            <div><p class="mp-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p><dl class="mp-hor"><div><dt>Ter e Qui</dt><dd>18h30, Setor Bueno</dd></div><div><dt>Sáb</dt><dd>10h30, Setor Marista</dd></div></dl></div>
+          </div>
+          <div class="mp-rodape">
+            <dl class="mp-dados"><div><dt>Duração</dt><dd>50 min</dd></div><div><dt>Valor</dt><dd>Em todos os planos</dd></div></dl>
+            <button type="button" class="btn btn-azul" data-exp-mod="danca"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
+          </div>
+        </div>
       </div>
     </div>
-    <div class="mod-grade"><article class="mod" data-seg="forca" id="mod-musculacao" data-rev style="--d:0ms">
-  <div class="mod-foto"><img src="assets/img/fotos/mod-musculacao.webp" alt="Aula de musculação na Arranque" width="1200" height="900" loading="lazy"><h3>Musculação</h3><span class="mod-seg">Força</span></div>
-  <div class="mod-txt">
-    <p class="mod-res">Pesos livres, máquinas e cardio, com ficha feita na avaliação física.</p>
-    <ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Avaliação física e ficha de treino</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Professor no salão em todo o horário</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Reavaliação a cada 3 meses</span></li></ul>
-    <div class="mod-hor">
-      <p class="mod-hor-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p>
-      <dl><div><dt>Seg a Sex</dt><dd>5h30 às 23h</dd></div><div><dt>Sábado</dt><dd>7h às 17h</dd></div><div><dt>Domingo</dt><dd>8h às 13h</dd></div></dl>
-    </div>
-    <dl class="mod-dados">
-      <div><dt>Duração</dt><dd>Livre</dd></div>
-      <div><dt>Valor</dt><dd>Em todos os planos</dd></div>
-    </dl>
-    <button type="button" class="btn btn-linha btn-p" data-exp-mod="musculacao"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
-  </div>
-</article><article class="mod" data-seg="forca" id="mod-funcional" data-rev style="--d:80ms">
-  <div class="mod-foto"><img src="assets/img/fotos/mod-funcional.webp" alt="Aula de funcional na Arranque" width="1200" height="900" loading="lazy"><h3>Funcional</h3><span class="mod-seg">Força</span></div>
-  <div class="mod-txt">
-    <p class="mod-res">Circuitos com halteres, kettlebell e peso do corpo, em turmas de até 14 pessoas.</p>
-    <ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Aquecimento e circuito guiado</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Versão mais leve de cada exercício</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Turmas cedo, à noite e sábado</span></li></ul>
-    <div class="mod-hor">
-      <p class="mod-hor-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p>
-      <dl><div><dt>Seg, Qua e Sex</dt><dd>6h30, Setor Bueno</dd></div><div><dt>Ter e Qui</dt><dd>7h, Jardim Goiás</dd></div><div><dt>Seg e Qua</dt><dd>19h, Setor Marista</dd></div><div><dt>Sáb</dt><dd>9h, Setor Bueno</dd></div></dl>
-    </div>
-    <dl class="mod-dados">
-      <div><dt>Duração</dt><dd>45 min</dd></div>
-      <div><dt>Valor</dt><dd>Em todos os planos</dd></div>
-    </dl>
-    <button type="button" class="btn btn-linha btn-p" data-exp-mod="funcional"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
-  </div>
-</article><article class="mod" data-seg="lutas" id="mod-muay-thai" data-rev style="--d:160ms">
-  <div class="mod-foto"><img src="assets/img/fotos/mod-muay-thai.webp" alt="Aula de muay thai na Arranque" width="1200" height="900" loading="lazy"><h3>Muay Thai</h3><span class="mod-seg">Lutas</span></div>
-  <div class="mod-txt">
-    <p class="mod-res">Técnica, manopla e condicionamento. Ninguém é obrigado a fazer sparring.</p>
-    <ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Bandagem e luvas emprestadas na primeira semana</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Turma para quem está começando</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Graduação por prajied</span></li></ul>
-    <div class="mod-hor">
-      <p class="mod-hor-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p>
-      <dl><div><dt>Seg e Qua</dt><dd>19h30, Setor Bueno</dd></div><div><dt>Ter e Qui</dt><dd>19h, Jardim Goiás</dd></div><div><dt>Sáb</dt><dd>10h, Jardim Goiás</dd></div></dl>
-    </div>
-    <dl class="mod-dados">
-      <div><dt>Duração</dt><dd>60 min</dd></div>
-      <div><dt>Valor</dt><dd>Nos planos Anual e Total</dd></div>
-    </dl>
-    <button type="button" class="btn btn-linha btn-p" data-exp-mod="muay-thai"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
-  </div>
-</article><article class="mod" data-seg="lutas" id="mod-boxe" data-rev style="--d:0ms">
-  <div class="mod-foto"><img src="assets/img/fotos/mod-boxe.webp" alt="Aula de boxe na Arranque" width="1200" height="900" loading="lazy"><h3>Boxe</h3><span class="mod-seg">Lutas</span></div>
-  <div class="mod-txt">
-    <p class="mod-res">Base, guarda, saco e manopla. Treino de lutador sem precisar lutar.</p>
-    <ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Saco e manopla em duplas</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Condicionamento no fim da aula</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Luvas emprestadas na primeira semana</span></li></ul>
-    <div class="mod-hor">
-      <p class="mod-hor-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p>
-      <dl><div><dt>Ter e Qui</dt><dd>7h, Setor Bueno</dd></div><div><dt>Seg e Qua</dt><dd>18h, Jardim Goiás</dd></div></dl>
-    </div>
-    <dl class="mod-dados">
-      <div><dt>Duração</dt><dd>60 min</dd></div>
-      <div><dt>Valor</dt><dd>Nos planos Anual e Total</dd></div>
-    </dl>
-    <button type="button" class="btn btn-linha btn-p" data-exp-mod="boxe"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
-  </div>
-</article><article class="mod" data-seg="corpo" id="mod-pilates" data-rev style="--d:80ms">
-  <div class="mod-foto"><img src="assets/img/fotos/mod-pilates.webp" alt="Aula de pilates na Arranque" width="1200" height="900" loading="lazy"><h3>Pilates</h3><span class="mod-seg">Corpo e ritmo</span></div>
-  <div class="mod-txt">
-    <p class="mod-res">Aparelhos e solo em turmas de até 6 pessoas, com fisioterapeuta.</p>
-    <ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Avaliação postural na primeira aula</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Turmas de até 6 pessoas</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Reposição avisando com 2 horas</span></li></ul>
-    <div class="mod-hor">
-      <p class="mod-hor-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p>
-      <dl><div><dt>Seg, Qua e Sex</dt><dd>8h, Setor Bueno</dd></div><div><dt>Ter e Qui</dt><dd>18h30, Setor Marista</dd></div></dl>
-    </div>
-    <dl class="mod-dados">
-      <div><dt>Duração</dt><dd>50 min</dd></div>
-      <div><dt>Valor</dt><dd>8 aulas por mês no plano Total, ou a partir de R$ 99,90 por mês</dd></div>
-    </dl>
-    <button type="button" class="btn btn-linha btn-p" data-exp-mod="pilates"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
-  </div>
-</article><article class="mod" data-seg="corpo" id="mod-danca" data-rev style="--d:160ms">
-  <div class="mod-foto"><img src="assets/img/fotos/mod-danca.webp" alt="Aula de dança na Arranque" width="1200" height="900" loading="lazy"><h3>Dança</h3><span class="mod-seg">Corpo e ritmo</span></div>
-  <div class="mod-txt">
-    <p class="mod-res">Ritmos, coreografia e muito suor. Não precisa saber dançar para entrar.</p>
-    <ul class="mod-inclui"><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Ritmos brasileiros e pop</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Coreografia nova todo mês</span></li><li><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m4.5 12.5 5 5L19.5 7"/></svg><span>Aulão de sábado</span></li></ul>
-    <div class="mod-hor">
-      <p class="mod-hor-tit"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></svg><span>Horários das aulas</span></p>
-      <dl><div><dt>Ter e Qui</dt><dd>18h30, Setor Bueno</dd></div><div><dt>Sáb</dt><dd>10h30, Setor Marista</dd></div></dl>
-    </div>
-    <dl class="mod-dados">
-      <div><dt>Duração</dt><dd>50 min</dd></div>
-      <div><dt>Valor</dt><dd>Em todos os planos</dd></div>
-    </dl>
-    <button type="button" class="btn btn-linha btn-p" data-exp-mod="danca"><span>Aula experimental</span><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7M9 7h8v8"/></svg></button>
-  </div>
-</article></div>
   </div>
 </section>
 <section class="equipe" id="equipe" aria-labelledby="eq-tit">
@@ -302,20 +301,24 @@
   </div>
 </section>
 <section class="estrutura" id="estrutura" aria-labelledby="est-tit">
-  <div class="sec-in">
-    <div class="gal-cab">
-      <div class="sec-cab" data-rev>
+  <div class="sec-in gal-topo">
+    <div class="sec-cab" data-rev>
       <p class="apoio">Estrutura e galeria</p>
       <h2 id="est-tit">Por dentro das unidades.</h2>
-      <p class="sec-texto">Musculação, equipamentos, salas de aula, recepção e vestiários. Toque na foto para ampliar.</p>
+      <p class="sec-texto">Arraste para o lado ou use as setas. Toque na foto para ampliar.</p>
     </div>
-      <div class="filtros" data-filtro-gal role="group" aria-label="Filtrar fotos por categoria" style="--n:6">
-        <button type="button" data-cat="todas" aria-pressed="true">Todas</button><button type="button" data-cat="Musculação" aria-pressed="false">Musculação</button><button type="button" data-cat="Equipamentos" aria-pressed="false">Equipamentos</button><button type="button" data-cat="Aulas coletivas" aria-pressed="false">Aulas coletivas</button><button type="button" data-cat="Recepção" aria-pressed="false">Recepção</button><button type="button" data-cat="Ambientes" aria-pressed="false">Ambientes</button>
-      </div>
+    <div class="gal-cats" data-gal-cats role="group" aria-label="Filtrar fotos por categoria">
+      <button type="button" data-cat="todas" aria-pressed="true">Todas<sup>12</sup></button><button type="button" data-cat="Musculação" aria-pressed="false">Musculação<sup>2</sup></button><button type="button" data-cat="Equipamentos" aria-pressed="false">Equipamentos<sup>4</sup></button><button type="button" data-cat="Aulas coletivas" aria-pressed="false">Aulas coletivas<sup>2</sup></button><button type="button" data-cat="Recepção" aria-pressed="false">Recepção<sup>1</sup></button><button type="button" data-cat="Ambientes" aria-pressed="false">Ambientes<sup>3</sup></button>
     </div>
-    <ul class="gal-grade">
-      <li data-cat="Musculação"><button type="button" data-ampliar="assets/img/fotos/salao-musculacao.webp" data-leg="Salão de musculação do Setor Bueno" aria-label="Ampliar: Salão de musculação do Setor Bueno"><img src="assets/img/fotos/salao-musculacao.webp" alt="Salão de musculação do Setor Bueno" width="1500" height="1000" loading="lazy"><span>Salão de musculação do Setor Bueno</span></button></li><li data-cat="Musculação"><button type="button" data-ampliar="assets/img/fotos/sobre-salao.webp" data-leg="Racks e plataformas de levantamento" aria-label="Ampliar: Racks e plataformas de levantamento"><img src="assets/img/fotos/sobre-salao.webp" alt="Racks e plataformas de levantamento" width="1500" height="1000" loading="lazy"><span>Racks e plataformas de levantamento</span></button></li><li data-cat="Equipamentos"><button type="button" data-ampliar="assets/img/fotos/halteres.webp" data-leg="Halteres de 1 a 50 kg" aria-label="Ampliar: Halteres de 1 a 50 kg"><img src="assets/img/fotos/halteres.webp" alt="Halteres de 1 a 50 kg" width="1500" height="1000" loading="lazy"><span>Halteres de 1 a 50 kg</span></button></li><li data-cat="Equipamentos"><button type="button" data-ampliar="assets/img/fotos/rack.webp" data-leg="Gaiola com barra olímpica" aria-label="Ampliar: Gaiola com barra olímpica"><img src="assets/img/fotos/rack.webp" alt="Gaiola com barra olímpica" width="1500" height="1000" loading="lazy"><span>Gaiola com barra olímpica</span></button></li><li data-cat="Equipamentos"><button type="button" data-ampliar="assets/img/fotos/banco.webp" data-leg="Bancos e máquinas de força guiada" aria-label="Ampliar: Bancos e máquinas de força guiada"><img src="assets/img/fotos/banco.webp" alt="Bancos e máquinas de força guiada" width="1500" height="1000" loading="lazy"><span>Bancos e máquinas de força guiada</span></button></li><li data-cat="Equipamentos"><button type="button" data-ampliar="assets/img/fotos/acessorios.webp" data-leg="Parede de acessórios do funcional" aria-label="Ampliar: Parede de acessórios do funcional"><img src="assets/img/fotos/acessorios.webp" alt="Parede de acessórios do funcional" width="1500" height="1000" loading="lazy"><span>Parede de acessórios do funcional</span></button></li><li data-cat="Aulas coletivas"><button type="button" data-ampliar="assets/img/fotos/estudio.webp" data-leg="Estúdio de aulas do Setor Marista" aria-label="Ampliar: Estúdio de aulas do Setor Marista"><img src="assets/img/fotos/estudio.webp" alt="Estúdio de aulas do Setor Marista" width="1500" height="1000" loading="lazy"><span>Estúdio de aulas do Setor Marista</span></button></li><li data-cat="Aulas coletivas"><button type="button" data-ampliar="assets/img/fotos/sala-funcional.webp" data-leg="Sala de funcional com piso amortecido" aria-label="Ampliar: Sala de funcional com piso amortecido"><img src="assets/img/fotos/sala-funcional.webp" alt="Sala de funcional com piso amortecido" width="1500" height="1000" loading="lazy"><span>Sala de funcional com piso amortecido</span></button></li><li data-cat="Recepção"><button type="button" data-ampliar="assets/img/fotos/recepcao.webp" data-leg="Recepção do Setor Marista" aria-label="Ampliar: Recepção do Setor Marista"><img src="assets/img/fotos/recepcao.webp" alt="Recepção do Setor Marista" width="1500" height="1000" loading="lazy"><span>Recepção do Setor Marista</span></button></li><li data-cat="Ambientes"><button type="button" data-ampliar="assets/img/fotos/cardio.webp" data-leg="Esteiras de frente para a janela" aria-label="Ampliar: Esteiras de frente para a janela"><img src="assets/img/fotos/cardio.webp" alt="Esteiras de frente para a janela" width="1500" height="1000" loading="lazy"><span>Esteiras de frente para a janela</span></button></li><li data-cat="Ambientes"><button type="button" data-ampliar="assets/img/fotos/pista.webp" data-leg="Pista de tiro e área de cardio" aria-label="Ampliar: Pista de tiro e área de cardio"><img src="assets/img/fotos/pista.webp" alt="Pista de tiro e área de cardio" width="1500" height="1000" loading="lazy"><span>Pista de tiro e área de cardio</span></button></li><li data-cat="Ambientes"><button type="button" data-ampliar="assets/img/fotos/vestiario.webp" data-leg="Vestiário com armários digitais" aria-label="Ampliar: Vestiário com armários digitais"><img src="assets/img/fotos/vestiario.webp" alt="Vestiário com armários digitais" width="1500" height="1000" loading="lazy"><span>Vestiário com armários digitais</span></button></li>
+  </div>
+  <div class="gal-faixa" data-faixa tabindex="0" role="region" aria-label="Fotos da estrutura">
+    <ul class="gal-trilho">
+      <li class="gal-item" data-cat="Musculação"><button type="button" data-ampliar="assets/img/fotos/salao-musculacao.webp" data-leg="Salão de musculação do Setor Bueno" aria-label="Ampliar: Salão de musculação do Setor Bueno"><img src="assets/img/fotos/salao-musculacao.webp" alt="Salão de musculação do Setor Bueno" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Musculação</small>Salão de musculação do Setor Bueno</p></li><li class="gal-item" data-cat="Musculação"><button type="button" data-ampliar="assets/img/fotos/sobre-salao.webp" data-leg="Racks e plataformas de levantamento" aria-label="Ampliar: Racks e plataformas de levantamento"><img src="assets/img/fotos/sobre-salao.webp" alt="Racks e plataformas de levantamento" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Musculação</small>Racks e plataformas de levantamento</p></li><li class="gal-item" data-cat="Equipamentos"><button type="button" data-ampliar="assets/img/fotos/halteres.webp" data-leg="Halteres de 1 a 50 kg" aria-label="Ampliar: Halteres de 1 a 50 kg"><img src="assets/img/fotos/halteres.webp" alt="Halteres de 1 a 50 kg" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Equipamentos</small>Halteres de 1 a 50 kg</p></li><li class="gal-item" data-cat="Equipamentos"><button type="button" data-ampliar="assets/img/fotos/rack.webp" data-leg="Gaiola com barra olímpica" aria-label="Ampliar: Gaiola com barra olímpica"><img src="assets/img/fotos/rack.webp" alt="Gaiola com barra olímpica" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Equipamentos</small>Gaiola com barra olímpica</p></li><li class="gal-item" data-cat="Equipamentos"><button type="button" data-ampliar="assets/img/fotos/banco.webp" data-leg="Bancos e máquinas de força guiada" aria-label="Ampliar: Bancos e máquinas de força guiada"><img src="assets/img/fotos/banco.webp" alt="Bancos e máquinas de força guiada" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Equipamentos</small>Bancos e máquinas de força guiada</p></li><li class="gal-item" data-cat="Equipamentos"><button type="button" data-ampliar="assets/img/fotos/acessorios.webp" data-leg="Parede de acessórios do funcional" aria-label="Ampliar: Parede de acessórios do funcional"><img src="assets/img/fotos/acessorios.webp" alt="Parede de acessórios do funcional" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Equipamentos</small>Parede de acessórios do funcional</p></li><li class="gal-item" data-cat="Aulas coletivas"><button type="button" data-ampliar="assets/img/fotos/estudio.webp" data-leg="Estúdio de aulas do Setor Marista" aria-label="Ampliar: Estúdio de aulas do Setor Marista"><img src="assets/img/fotos/estudio.webp" alt="Estúdio de aulas do Setor Marista" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Aulas coletivas</small>Estúdio de aulas do Setor Marista</p></li><li class="gal-item" data-cat="Aulas coletivas"><button type="button" data-ampliar="assets/img/fotos/sala-funcional.webp" data-leg="Sala de funcional com piso amortecido" aria-label="Ampliar: Sala de funcional com piso amortecido"><img src="assets/img/fotos/sala-funcional.webp" alt="Sala de funcional com piso amortecido" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Aulas coletivas</small>Sala de funcional com piso amortecido</p></li><li class="gal-item" data-cat="Recepção"><button type="button" data-ampliar="assets/img/fotos/recepcao.webp" data-leg="Recepção do Setor Marista" aria-label="Ampliar: Recepção do Setor Marista"><img src="assets/img/fotos/recepcao.webp" alt="Recepção do Setor Marista" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Recepção</small>Recepção do Setor Marista</p></li><li class="gal-item" data-cat="Ambientes"><button type="button" data-ampliar="assets/img/fotos/cardio.webp" data-leg="Esteiras de frente para a janela" aria-label="Ampliar: Esteiras de frente para a janela"><img src="assets/img/fotos/cardio.webp" alt="Esteiras de frente para a janela" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Ambientes</small>Esteiras de frente para a janela</p></li><li class="gal-item" data-cat="Ambientes"><button type="button" data-ampliar="assets/img/fotos/pista.webp" data-leg="Pista de tiro e área de cardio" aria-label="Ampliar: Pista de tiro e área de cardio"><img src="assets/img/fotos/pista.webp" alt="Pista de tiro e área de cardio" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Ambientes</small>Pista de tiro e área de cardio</p></li><li class="gal-item" data-cat="Ambientes"><button type="button" data-ampliar="assets/img/fotos/vestiario.webp" data-leg="Vestiário com armários digitais" aria-label="Ampliar: Vestiário com armários digitais"><img src="assets/img/fotos/vestiario.webp" alt="Vestiário com armários digitais" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>Ambientes</small>Vestiário com armários digitais</p></li>
     </ul>
+  </div>
+  <div class="sec-in gal-ctrl">
+    <span class="gal-prog" aria-hidden="true"><i data-gal-prog></i></span>
+    <div class="gal-setas"><button type="button" data-gal-ant aria-label="Fotos anteriores"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M19 12H5M11 6l-6 6 6 6"/></svg></button><button type="button" data-gal-prox aria-label="Próximas fotos"><svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 12h14M13 6l6 6-6 6"/></svg></button></div>
   </div>
 </section>
 <section class="unidades" id="unidades" aria-labelledby="un-tit">
@@ -473,7 +476,7 @@
     </div>
     <form class="form exp-form" data-exp novalidate>
       <fieldset><legend>Modalidade</legend><div class="opcoes" data-grupo="mod"><label><input type="radio" name="mod" value="musculacao" required><span>Musculação</span></label><label><input type="radio" name="mod" value="funcional" required><span>Funcional</span></label><label><input type="radio" name="mod" value="muay-thai" required><span>Muay Thai</span></label><label><input type="radio" name="mod" value="boxe" required><span>Boxe</span></label><label><input type="radio" name="mod" value="pilates" required><span>Pilates</span></label><label><input type="radio" name="mod" value="danca" required><span>Dança</span></label></div></fieldset>
-      <fieldset><legend>Unidade</legend><div class="opcoes opcoes-3" data-grupo="un"><label><input type="radio" name="un" value="bueno" required><span>Setor Bueno</span></label><label><input type="radio" name="un" value="marista" required><span>Setor Marista</span></label><label><input type="radio" name="un" value="jardim" required><span>Jardim Goiás</span></label></div></fieldset>
+      <fieldset><legend>Unidade</legend><div class="opcoes" data-grupo="un"><label><input type="radio" name="un" value="bueno" required><span>Setor Bueno</span></label><label><input type="radio" name="un" value="marista" required><span>Setor Marista</span></label><label><input type="radio" name="un" value="jardim" required><span>Jardim Goiás</span></label></div></fieldset>
       <fieldset><legend>Professor</legend><div class="opcoes exp-profs" data-exp-profs><p class="dica">Escolha a modalidade e a unidade para ver quem dá a aula.</p></div></fieldset>
       <fieldset><legend>Dia</legend><div class="exp-dias" data-exp-dias><p class="dica">Escolha o professor para ver os dias.</p></div></fieldset>
       <fieldset><legend>Horário</legend><div class="exp-horas" data-exp-horas><p class="dica">Escolha o dia.</p></div></fieldset>
@@ -595,7 +598,7 @@
         <label class="campo"><span>Unidade</span><select name="unidade" required><option value="">Escolha a unidade</option><option>Setor Bueno</option><option>Setor Marista</option><option>Jardim Goiás</option><option>Ainda não sei</option></select></label>
       </div>
       <label class="campo"><span>Assunto</span><select name="assunto" required><option value="">Escolha o assunto</option><option>Matrícula e planos</option><option>Black Friday</option><option>Horários e modalidades</option><option>Sou aluno e preciso de ajuda</option><option>Outro assunto</option></select></label>
-      <fieldset class="opcoes-grupo"><legend>Prefere a resposta por</legend><div class="opcoes opcoes-3">
+      <fieldset class="opcoes-grupo"><legend>Prefere a resposta por</legend><div class="opcoes">
         <label><input type="radio" name="retorno" value="WhatsApp" checked><span>WhatsApp</span></label>
         <label><input type="radio" name="retorno" value="E-mail"><span>E-mail</span></label>
         <label><input type="radio" name="retorno" value="Telefone"><span>Telefone</span></label>

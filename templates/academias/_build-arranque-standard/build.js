@@ -46,9 +46,6 @@ const usadas = new Set([
 const creditos = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'creditos.json'), 'utf8')).filter((c) => usadas.has(c.arq));
 
 const btn = (href, txt, cls = 'btn-azul', extra = '', ic = I.sobe) => `<a class="btn ${cls}" href="${href}"${extra}><span>${txt}</span>${ic}</a>`;
-const filtro = (grupo, chave, rotulo, itens) => `<div class="filtros" data-${grupo} role="group" aria-label="${rotulo}" style="--n:${itens.length}">
-        ${itens.map(([v, n], i) => `<button type="button" data-${chave}="${v}" aria-pressed="${i === 0}">${n}</button>`).join('')}
-      </div>`;
 const cabecalho = (apoio, id, titulo, texto = '') => `<div class="sec-cab" data-rev>
       <p class="apoio">${apoio}</p>
       <h2 id="${id}">${titulo}</h2>
@@ -232,35 +229,34 @@ const secAcademia = `<section class="academia" id="academia" aria-labelledby="ac
   </ul>
 </section>`;
 
-// ---------- modalidades em cards, por segmento, com os horários da grade ----------
+// ---------- modalidades: índice tipográfico por segmento; a escolhida abre ao lado (no celular, logo abaixo) ----------
 const horariosDe = (m) => {
   if (m.livre) return [['Seg a Sex', '5h30 às 23h'], ['Sábado', '7h às 17h'], ['Domingo', '8h às 13h']];
   return C.grade.filter((a) => a.mod === m.id).map((a) => [listaE(a.dias.map((d) => CURTO[d])), `${fala(a.hora)}, ${un[a.un].nome}`]);
 };
-const cartaoMod = (m, i) => `<article class="mod" data-seg="${m.seg}" id="mod-${m.id}" data-rev style="--d:${(i % 3) * 80}ms">
-  <div class="mod-foto"><img src="${foto(m.foto)}" alt="Aula de ${m.nome.toLowerCase()} na ${M.nome}" width="1200" height="900" loading="lazy"><h3>${m.nome}</h3><span class="mod-seg">${C.segmentos.find((s) => s.id === m.seg).nome}</span></div>
-  <div class="mod-txt">
-    <p class="mod-res">${m.resumo}</p>
-    <ul class="mod-inclui">${m.inclui.map((x) => `<li>${I.check}<span>${x}</span></li>`).join('')}</ul>
-    <div class="mod-hor">
-      <p class="mod-hor-tit">${I.relogio}<span>Horários das aulas</span></p>
-      <dl>${horariosDe(m).map(([d, h]) => `<div><dt>${d}</dt><dd>${h}</dd></div>`).join('')}</dl>
-    </div>
-    <dl class="mod-dados">
-      <div><dt>Duração</dt><dd>${m.duracao}</dd></div>
-      <div><dt>Valor</dt><dd>${m.valor}</dd></div>
-    </dl>
-    <button type="button" class="btn btn-linha btn-p" data-exp-mod="${m.id}"><span>Aula experimental</span>${I.sobe}</button>
-  </div>
-</article>`;
+const itemMod = (m, aberto) => `<div class="mod" data-seg="${m.seg}" id="mod-${m.id}">
+        <h3><button type="button" class="mod-nome" id="mb-${m.id}" aria-expanded="${aberto}" aria-controls="mp-${m.id}"><span class="mn-txt">${m.nome}</span><span class="mn-info">${m.duracao}</span>${I.sobe}</button></h3>
+        <div class="mod-painel" id="mp-${m.id}" role="region" aria-labelledby="mb-${m.id}"${aberto ? '' : ' hidden'}>
+          <div class="mp-foto"><img src="${foto(m.foto)}" alt="Aula de ${m.nome.toLowerCase()} na ${M.nome}" width="1200" height="900" loading="lazy"><p class="mp-nome" aria-hidden="true">${m.nome}</p></div>
+          <p class="mp-res">${m.resumo}</p>
+          <div class="mp-cols">
+            <div><p class="mp-tit">O que inclui</p><ul class="mod-inclui">${m.inclui.map((x) => `<li>${I.check}<span>${x}</span></li>`).join('')}</ul></div>
+            <div><p class="mp-tit">${I.relogio}<span>Horários das aulas</span></p><dl class="mp-hor">${horariosDe(m).map(([d, h]) => `<div><dt>${d}</dt><dd>${h}</dd></div>`).join('')}</dl></div>
+          </div>
+          <div class="mp-rodape">
+            <dl class="mp-dados"><div><dt>Duração</dt><dd>${m.duracao}</dd></div><div><dt>Valor</dt><dd>${m.valor}</dd></div></dl>
+            <button type="button" class="btn btn-azul" data-exp-mod="${m.id}"><span>Aula experimental</span>${I.sobe}</button>
+          </div>
+        </div>
+      </div>`;
 
 const secModalidades = `<section class="modalidades" id="modalidades" aria-labelledby="mod-tit">
   <div class="sec-in">
-    <div class="mod-cab">
-      ${cabecalho('Modalidades e aulas', 'mod-tit', 'Escolha por onde começar.', 'Musculação livre o dia inteiro e aulas com professor do começo ao fim. Toque em "Aula experimental" para marcar a sua.')}
-      ${filtro('filtro-mod', 'seg', 'Filtrar modalidades', [['todas', 'Todas'], ...C.segmentos.map((s) => [s.id, s.nome])])}
+    ${cabecalho('Modalidades e aulas', 'mod-tit', 'Escolha por onde começar.', 'Seis modalidades em três jeitos de treinar. Toque no nome para ver o que inclui, os horários e o valor.')}
+    <div class="mod-palco" data-mods>
+      ${C.segmentos.map((s) => `<p class="mod-grupo">${s.nome}</p>
+      ${C.modalidades.filter((m) => m.seg === s.id).map((m) => itemMod(m, m === C.modalidades[0])).join('\n      ')}`).join('\n      ')}
     </div>
-    <div class="mod-grade">${C.modalidades.map(cartaoMod).join('')}</div>
   </div>
 </section>`;
 
@@ -282,16 +278,23 @@ const secEquipe = `<section class="equipe" id="equipe" aria-labelledby="eq-tit">
   </div>
 </section>`;
 
-// ---------- estrutura e galeria ----------
+// ---------- estrutura e galeria: faixa de fotos que corre para o lado, categorias em texto ----------
+const CATS = [...new Set(C.galeria.map((g) => g.cat))];
 const secEstrutura = `<section class="estrutura" id="estrutura" aria-labelledby="est-tit">
-  <div class="sec-in">
-    <div class="gal-cab">
-      ${cabecalho('Estrutura e galeria', 'est-tit', 'Por dentro das unidades.', 'Musculação, equipamentos, salas de aula, recepção e vestiários. Toque na foto para ampliar.')}
-      ${filtro('filtro-gal', 'cat', 'Filtrar fotos por categoria', ['todas', ...new Set(C.galeria.map((g) => g.cat))].map((c) => [c, c === 'todas' ? 'Todas' : c]))}
+  <div class="sec-in gal-topo">
+    ${cabecalho('Estrutura e galeria', 'est-tit', 'Por dentro das unidades.', 'Arraste para o lado ou use as setas. Toque na foto para ampliar.')}
+    <div class="gal-cats" data-gal-cats role="group" aria-label="Filtrar fotos por categoria">
+      ${[['todas', 'Todas', C.galeria.length], ...CATS.map((c) => [c, c, C.galeria.filter((g) => g.cat === c).length])].map(([v, n, q], i) => `<button type="button" data-cat="${v}" aria-pressed="${i === 0}">${n}<sup>${q}</sup></button>`).join('')}
     </div>
-    <ul class="gal-grade">
-      ${C.galeria.map((g) => `<li data-cat="${g.cat}"><button type="button" data-ampliar="${foto(g.foto)}" data-leg="${esc(g.legenda)}" aria-label="Ampliar: ${esc(g.legenda)}"><img src="${foto(g.foto)}" alt="${g.legenda}" width="1500" height="1000" loading="lazy"><span>${g.legenda}</span></button></li>`).join('')}
+  </div>
+  <div class="gal-faixa" data-faixa tabindex="0" role="region" aria-label="Fotos da estrutura">
+    <ul class="gal-trilho">
+      ${C.galeria.map((g) => `<li class="gal-item" data-cat="${g.cat}"><button type="button" data-ampliar="${foto(g.foto)}" data-leg="${esc(g.legenda)}" aria-label="Ampliar: ${esc(g.legenda)}"><img src="${foto(g.foto)}" alt="${g.legenda}" width="1500" height="1000" loading="lazy" draggable="false"></button><p><small>${g.cat}</small>${g.legenda}</p></li>`).join('')}
     </ul>
+  </div>
+  <div class="sec-in gal-ctrl">
+    <span class="gal-prog" aria-hidden="true"><i data-gal-prog></i></span>
+    <div class="gal-setas"><button type="button" data-gal-ant aria-label="Fotos anteriores">${I.esq}</button><button type="button" data-gal-prox aria-label="Próximas fotos">${I.dir}</button></div>
   </div>
 </section>`;
 
@@ -362,7 +365,7 @@ const secHorario = `<section class="horario" id="horario" aria-labelledby="hor-t
 </section>`;
 
 // ---------- aula experimental: chamada e agendamento (modalidade, unidade, professor, dia e horário) ----------
-const opcoes = (nome, itens) => `<div class="opcoes${itens.length === 3 ? ' opcoes-3' : ''}" data-grupo="${nome}">${itens.map(([v, t]) => `<label><input type="radio" name="${nome}" value="${v}" required><span>${t}</span></label>`).join('')}</div>`;
+const opcoes = (nome, itens) => `<div class="opcoes" data-grupo="${nome}">${itens.map(([v, t]) => `<label><input type="radio" name="${nome}" value="${v}" required><span>${t}</span></label>`).join('')}</div>`;
 const secExperimental = `<section class="experimental" id="experimental" aria-labelledby="exp-tit">
   <div class="exp-chamada">
     <div class="sec-in exp-ch-in" data-rev>
@@ -484,7 +487,7 @@ const secContato = `<section class="contato" id="contato" aria-labelledby="conta
         <label class="campo"><span>Unidade</span><select name="unidade" required><option value="">Escolha a unidade</option>${C.unidades.map((u) => `<option>${u.nome}</option>`).join('')}<option>Ainda não sei</option></select></label>
       </div>
       <label class="campo"><span>Assunto</span><select name="assunto" required><option value="">Escolha o assunto</option><option>Matrícula e planos</option><option>Black Friday</option><option>Horários e modalidades</option><option>Sou aluno e preciso de ajuda</option><option>Outro assunto</option></select></label>
-      <fieldset class="opcoes-grupo"><legend>Prefere a resposta por</legend><div class="opcoes opcoes-3">
+      <fieldset class="opcoes-grupo"><legend>Prefere a resposta por</legend><div class="opcoes">
         <label><input type="radio" name="retorno" value="WhatsApp" checked><span>WhatsApp</span></label>
         <label><input type="radio" name="retorno" value="E-mail"><span>E-mail</span></label>
         <label><input type="radio" name="retorno" value="Telefone"><span>Telefone</span></label>

@@ -287,9 +287,9 @@ Marca do `cerne-premium`, criada para o Premium do nicho com identidade própria
 
 ## Logo
 
-Símbolo: um anel aberto (o C de Cerne e o corte de um tronco) com o cerne, uma cápsula âmbar, de pé no centro. Ao lado, **CERNE** em Archivo expandida e pesada, caixa-alta, com "clube de treino" pequeno em Fragment Mono embaixo. O desenho está em `_build-cerne-premium/icons.js` (`simbolo`, `logo`, `favicon`).
+Símbolo: um anel aberto (o C de Cerne e o corte de um tronco) com o cerne, uma cápsula roxa, de pé no centro. Ao lado, **CERNE** em Archivo expandida e pesada, caixa-alta, com "clube de treino" pequeno em Fragment Mono embaixo. O desenho está em `_build-cerne-premium/icons.js` (`simbolo`, `logo`, `favicon`).
 
-- Sobre fundo escuro: anel marfim, cápsula âmbar. Sobre fundo claro: anel breu, cápsula âmbar.
+- Sobre fundo escuro: anel branco, cápsula roxa. Sobre fundo claro: anel preto, cápsula roxa.
 - A cápsula segue a cor de acento escolhida no painel; o anel nunca muda de cor.
 - Ícone de perfil das redes: o símbolo sobre quadrado breu (o mesmo do `favicon.svg`).
 - A cápsula é a forma da marca: botão de tema, cursor, carregamento e cortina entre páginas. As fotos nunca entram em moldura com forma: são retangulares, sangradas ou com cantos discretos.
@@ -298,14 +298,14 @@ Símbolo: um anel aberto (o C de Cerne e o corte de um tronco) com o cerne, uma 
 
 | Nome | Hex | Uso |
 |---|---|---|
-| Breu | #0E0D0B | fundo do tema escuro (padrão), texto do tema claro |
-| Marfim | #F2EDE4 | fundo do tema claro, texto do tema escuro |
-| Âmbar cerne | #D2833A | acento: botões, cápsula do símbolo, gráficos e cursor (trocável no painel) |
-| Carvão | #171512 | superfícies do tema escuro |
-| Areia | #E7E0D3 | superfícies do tema claro |
-| Pedra | #988F82 | texto de apoio |
+| Preto | #0A0A0A | fundo do tema escuro, texto do tema claro, faixas escuras |
+| Branco | #FFFFFF / #FAFAFA | cartões do tema claro, texto do tema escuro |
+| Cinza claro | #F5F5F5 / #EBEBEB | fundo e superfícies do tema claro |
+| Cinza médio | #71717A / #A1A1AA | texto de apoio e títulos em dois tons |
+| Grafite | #18181A / #232326 | superfícies das faixas escuras |
+| Roxo | #7C4DFF | só nos detalhes: botões, cápsula do símbolo, marcadores, medidor do IMC, gráficos e cursor (trocável no painel) |
 
-Sobre o marfim, o âmbar usado como texto escurece sozinho (`--acento-tinta`) para manter o contraste. Acentos alternativos no painel: Musgo #7E9A6B, Argila #C4664A, Bronze #B89A5E e Ardósia #7C93A8.
+O roxo usado como texto sobre fundo claro escurece sozinho (`--acento-tinta`) para manter o contraste. Fotos da equipe e vídeos em preto e branco; a cor volta na foto da equipe ao passar o mouse. Acentos alternativos no painel: Violeta #9D5CF0, Índigo #4F46E5, Grafite #52525B e Âmbar #D2833A.
 
 ## Tipografia
 

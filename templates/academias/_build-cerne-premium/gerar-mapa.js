@@ -1,9 +1,9 @@
-// Gera o mapa do Cerne Premium: node gerar-mapa.js cerne img/mapa_jardins.webp
+// Gera o mapa do Cerne Premium: node gerar-mapa.js cinza img/mapa_jardins.webp
 // Mapa estático da Cerne (unidade Jardins, endereço de demonstração) a partir de tiles do OpenStreetMap, recolorido na paleta.
 // Mesmo método dos outros modelos do nicho. Nunca usar mapa do Google.
 //
 // Uso (sharp instalado fora do projeto):
-//   NODE_PATH=<pasta com node_modules> node gerar-mapa.js cerne img/mapa_jardins.webp   (apague a pasta tiles/ depois)
+//   NODE_PATH=<pasta com node_modules> node gerar-mapa.js cinza img/mapa_jardins.webp   (apague a pasta tiles/ depois)
 //
 // Ponto de exemplo: Alameda Lorena, Jardim Paulista, São Paulo.
 const sharp = require('sharp');
@@ -16,14 +16,14 @@ const [TEMA, OUT] = process.argv.slice(2);
 
 // rampas de cor (do escuro dos rótulos ao claro das ruas) e cor da água, por modelo
 const TEMAS = {
-  // cerne: rótulos em breu quente, quadras em pedra, ruas em marfim e água num musgo lavado
-  cerne: {
-    ramp: [[0, [24, 20, 16]], [0.5, [128, 116, 100]], [0.8, [214, 204, 188]], [0.92, [234, 227, 214]], [1, [246, 242, 234]]],
-    agua: [176, 192, 170],
+  // cinza: rótulos quase pretos, quadras em cinza médio, ruas brancas e água num lilás bem lavado (o roxo da marca)
+  cinza: {
+    ramp: [[0, [18, 18, 20]], [0.5, [120, 120, 126]], [0.8, [212, 212, 216]], [0.92, [236, 236, 238]], [1, [250, 250, 250]]],
+    agua: [205, 196, 240],
   },
 };
 const T = TEMAS[TEMA];
-if (!T || !OUT) { console.error('uso: node gerar-mapa.js cerne <saida.webp>'); process.exit(1); }
+if (!T || !OUT) { console.error('uso: node gerar-mapa.js cinza <saida.webp>'); process.exit(1); }
 
 const n = 2 ** Z;
 const px = (lon + 180) / 360 * n * 256;

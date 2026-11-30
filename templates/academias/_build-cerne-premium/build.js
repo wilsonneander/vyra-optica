@@ -15,8 +15,8 @@ const T = require('../../_comum/tema-cerne');
 const M = C.marca;
 const P = 'cerne'; // prefixo das chaves do navegador: cerne-tema, cerne-cookies, cerne-config...
 const SAIDA = path.join(__dirname, '..', 'premium', 'cerne-premium');
-const COR_CLARO = '#F2EDE4';
-const COR_ESCURO = '#0E0D0B';
+const COR_CLARO = '#F5F5F5';
+const COR_ESCURO = '#0A0A0A';
 const MAPA = 'mapa_jardins.webp';
 const SEDE = C.unidades[0];
 const esc = R.esc;
@@ -31,7 +31,7 @@ const btn = (href, txt, op) => R.btn(ctx, href, txt, op);
 const fontes = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..900&family=Fragment+Mono&family=Wix+Madefor+Text:ital,wght@0,400;0,500;0,600;0,700;1,400&display=swap" rel="stylesheet">';
 
 // fotos usadas (só elas vão para o site); o painel pode reaproveitar qualquer uma delas
-const fotosUsadas = new Set(['capa-retrato', 'aula-kettlebell', ...C.secoes.map((s) => s.img).filter(Boolean), ...C.modalidades.map((m) => m.foto), ...C.equipe.map((p) => p.foto), ...C.unidades.map((u) => u.foto), ...C.galeria.map((g) => g.foto), ...C.evolucao.flatMap((h) => [h.antes, h.depois]), ...C.conteudos.map((p) => p.foto), ...C.instagram.map((p) => p.foto)]);
+const fotosUsadas = new Set([...C.secoes.map((s) => s.img).filter(Boolean), ...C.modalidades.map((m) => m.foto), ...C.equipe.map((p) => p.foto), ...C.unidades.map((u) => u.foto), ...C.galeria.map((g) => g.foto), ...C.evolucao.flatMap((h) => [h.antes, h.depois]), ...C.conteudos.map((p) => p.foto), ...C.instagram.map((p) => p.foto)]);
 const creditos = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'creditos.json'), 'utf8')).filter((c) => fotosUsadas.has(c.arq));
 
 // ---------- configuração aplicada antes de pintar ----------
@@ -39,13 +39,13 @@ const creditos = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'credito
 const cfgHead = `<script>try{var c=JSON.parse(localStorage.getItem("${P}-config")||"null");if(c){var css="";if(c.acento&&/^#[0-9a-f]{6}$/i.test(c.acento))css+=":root{--acento:"+c.acento+"}";(c.secoes||[]).forEach(function(s){if(s.ativo===false&&/^[a-z-]+$/.test(s.id))css+="[data-secao=\\""+s.id+"\\"],[data-nav=\\""+s.id+"\\"],[data-mod=\\""+s.id+"\\"]{display:none!important}"});var st=document.createElement("style");st.id="cfg-css";st.textContent=css;document.head.appendChild(st)}}catch(e){}</script>`;
 // logo depois do <main>: ordem, nomes, títulos, textos e fotos das seções
 const cfgCorpo = `<script>(function(){try{var c=JSON.parse(localStorage.getItem("${P}-config")||"null");if(!c||!c.secoes)return;var main=document.getElementById("conteudo"),navs=document.querySelectorAll("[data-navs]");
-var e=function(t){var d=document.createElement("i");d.textContent=t;return d.innerHTML};
+var PADRAO=${JSON.stringify(Object.fromEntries(C.secoes.filter((x) => x.img).map((x) => [x.id, x.img])))};var e=function(t){var d=document.createElement("i");d.textContent=t;return d.innerHTML};
 c.secoes.forEach(function(s){var el=main.querySelector(":scope>[data-secao=\\""+s.id+"\\"]");if(el)main.appendChild(el);navs.forEach(function(n){var a=n.querySelector("[data-nav=\\""+s.id+"\\"]");if(a){n.appendChild(a);if(s.nome)a.textContent=s.nome}});
 var sec=document.querySelector("[data-secao=\\""+s.id+"\\"]");if(!sec)return;var q=function(k){return sec.querySelector("[data-campo=\\""+k+"\\"]")};
 if(s.nome&&q("nome"))q("nome").textContent=s.nome;
 if(s.titulo&&q("titulo")){var h=q("titulo"),tom=false,k=0;h.setAttribute("aria-label",s.titulo.replace(/\\s*\\|\\s*/g," ").trim());h.innerHTML="<span aria-hidden=\\"true\\">"+s.titulo.split(/\\s+/).map(function(p){if(p==="|"){tom=true;return""}return "<span class=\\"pal"+(tom?" tom":"")+"\\" style=\\"--k:"+(k++)+"\\"><span>"+e(p)+"</span></span>"}).filter(Boolean).join(" ")+"</span>"}
 if(typeof s.texto==="string"&&q("texto")){q("texto").textContent=s.texto;q("texto").hidden=!s.texto}
-if(s.img&&q("img")){var im=q("img");im.src=/^data:|\\//.test(s.img)?s.img:"assets/img/fotos/"+s.img+".webp"}})}catch(err){}})();</script>`;
+if(s.img&&q("img")&&s.img!==PADRAO[s.id]){var vd=sec.querySelector("[data-video]");if(vd)vd.remove();var im=q("img");im.src=/^data:|\\//.test(s.img)?s.img:"assets/img/fotos/"+s.img+".webp"}})}catch(err){}})();</script>`;
 
 // ---------- peças comuns ----------
 const tituloAnim = (t, id, tag = 'h2', cls = 'tit') => `<${tag} class="${cls}" id="${id}" data-campo="titulo" aria-label="${esc(R.semMarca(t))}"><span aria-hidden="true">${R.palavras(t)}</span></${tag}>`;
@@ -101,12 +101,16 @@ ${T.capsula('tema-lado', 'claro')}`;
 
 // ---------- capa ----------
 const S = (id) => SEC[id];
-// foto sangrada de ponta a ponta (no celular, a versão em pé); nada de moldura em forma de janela
+// vídeo de fundo em preto e branco (sem som, em laço); a foto fica embaixo, para quem não carrega vídeo,
+// e é ela que aparece se o painel trocar a imagem da seção. Fora da capa, o vídeo só toca quando aparece na tela.
+const video = (nome, capa = false) => `<video class="video-fundo" data-video${capa ? ' autoplay preload="auto"' : ' preload="none"'} muted loop playsinline poster="assets/video/${nome}.webp" aria-hidden="true" tabindex="-1"><source src="assets/video/${nome}.mp4" type="video/mp4"></video>`;
+
+// vídeo sangrado de ponta a ponta; nada de moldura em forma de janela
 const secCapa = `<section class="capa escura" id="capa" data-secao="capa" aria-labelledby="t-capa">
-  <picture class="capa-fundo">
-    <source media="(max-width: 700px)" srcset="${foto('capa-retrato')}" width="1000" height="1400">
+  <div class="capa-fundo">
     <img src="${foto(S('capa').img)}" data-campo="img" alt="Aluna encaixando a anilha na barra antes do levantamento" width="1920" height="1080" fetchpriority="high" draggable="false">
-  </picture>
+    ${video('capa', true)}
+  </div>
   <div class="capa-in">
     <ul class="capa-tags"><li>Treino acompanhado</li><li>Turma pequena</li><li>Evolução medida</li></ul>
     ${tituloAnim(S('capa').titulo, 't-capa', 'h1', 'tit capa-tit')}
@@ -120,17 +124,13 @@ const secCapa = `<section class="capa escura" id="capa" data-secao="capa" aria-l
   <p class="capa-marca" aria-hidden="true">Cerne</p>
 </section>`;
 
-// ---------- o clube: fita inclinada, manifesto que acende na rolagem, números e o método ----------
+// ---------- o clube: fita inclinada, texto, números e o método ----------
 const fita = [...C.sobre.fita, ...C.sobre.fita].map((t) => `<span>${esc(t)}</span>`).join('');
 const secSobre = secao('sobre', `<div class="fita" aria-hidden="true"><div class="fita-trilho">${fita}${fita}</div></div>
-<div class="sec-in sobre-topo">
-  <p class="apoio">Método Cerne</p>
-  <p class="manifesto" data-manifesto>${C.sobre.manifesto.split(' ').map((p) => `<span>${esc(p)}</span>`).join(' ')}</p>
-  <ul class="numeros">${C.destaques.map((d) => `<li><b data-conta-ate="${d.valor}">${d.valor}</b><span>${esc(d.texto)}</span></li>`).join('')}</ul>
-</div>
 <div class="sec-in sobre-grade">
   ${cab('sobre')}
   <div class="sobre-txt">${C.sobre.texto.map((t) => `<p>${esc(t)}</p>`).join('')}<a class="link-seta" href="#experimental">Conhecer com uma aula grátis${I.seta}</a></div>
+  <ul class="numeros">${C.destaques.map((d) => `<li><b data-conta-ate="${d.valor}">${d.valor}</b><span>${esc(d.texto)}</span></li>`).join('')}</ul>
 </div>
 <div class="metodo escura">
   <div class="sec-in metodo-in">
@@ -141,7 +141,7 @@ const secSobre = secao('sobre', `<div class="fita" aria-hidden="true"><div class
     </div>
     <ol class="metodo-passos">${C.sobre.metodo.map((p) => `<li><h4>${esc(p.titulo)}</h4><p>${esc(p.texto)}</p></li>`).join('')}</ol>
   </div>
-  <figure class="metodo-foto mascara"><img src="${foto(S('sobre').img)}" data-campo="img" alt="Professor e aluna revisando a ficha de treino depois da avaliação" width="1500" height="1000" loading="lazy"></figure>
+  <figure class="metodo-foto"><img src="${foto(S('sobre').img)}" data-campo="img" alt="Professor e aluna revisando a ficha de treino depois da avaliação" width="1500" height="1000" loading="lazy">${video('metodo')}</figure>
 </div>`);
 
 // ---------- modalidades: índice + cartões empilhados que grudam no topo ----------
@@ -163,37 +163,21 @@ const secPlanos = secao('planos', `<div class="sec-in">
   <p class="pl-mais"><a href="#politicas" class="link-seta" data-pol="cancelamento">Ler todas as regras de matrícula${I.seta}</a></p>
 </div>`);
 
-// ---------- horários ----------
-const hm = (t) => { const [h, m] = t.split(':').map(Number); return h + m / 60; };
+// ---------- horários (o funcionamento das unidades fica só no rodapé) ----------
 const secHorarios = secao('horarios', `<div class="sec-in">
   ${cab('horarios')}
   <div class="gr" data-render="grade">${R.grade(C.grade, ctx)}</div>
-  <div class="funcionamento">
-    <p class="apoio">Funcionamento das unidades</p>
-    <ol class="fn-dias">${[1, 2, 3, 4, 5, 6, 0].map((d) => { const [a, f] = C.horario[d]; return `<li data-fn-dia="${d}"><b>${R.LONGO[d]}</b><span class="fn-barra" aria-hidden="true"><i style="--ini:${hm(a) / 24};--fim:${hm(f) / 24}"></i></span><span>${R.fala(a)} às ${R.fala(f)}</span></li>`; }).join('')}</ol>
-    <p class="aberto" data-aberto></p>
-  </div>
+  <p class="aberto" data-aberto></p>
 </div>`);
 
-// ---------- equipe ----------
+// ---------- equipe: cartões com foto e apresentação à vista ----------
 const secEquipe = secao('equipe', `<div class="sec-in">
   ${cab('equipe')}
   <div data-render="equipe">${R.equipe(C.equipe, ctx)}</div>
   <p class="eq-resp">Responsável técnico: ${esc(M.responsavel)}.</p>
-</div>
-<div class="eq-flutua" aria-hidden="true"><img src="" alt=""></div>`, 'escura');
+</div>`, 'escura');
 
-// ---------- estrutura: carrossel ----------
-const secEstrutura = secao('estrutura', `<div class="sec-in">${cab('estrutura')}</div>
-<div class="carrossel" data-carrossel aria-roledescription="carrossel" aria-label="Fotos da estrutura">
-  <ul class="car-trilho" data-render="estrutura" tabindex="0">${R.estrutura(C.galeria, ctx)}</ul>
-  <div class="sec-in car-ctrl">
-    <span class="car-barra" aria-hidden="true"><i data-car-prog></i></span>
-    <div class="car-setas"><button type="button" data-car-ant aria-label="Foto anterior" data-magnetic>${I.esq}</button><button type="button" data-car-prox aria-label="Próxima foto" data-magnetic>${I.dir}</button></div>
-  </div>
-</div>`);
-
-// ---------- galeria ----------
+// ---------- estrutura e galeria: um carrossel só, filtrado por categoria ----------
 const secGaleria = secao('galeria', `<div class="sec-in">
   ${cab('galeria')}
   <div class="gal" data-render="galeria">${R.galeria(C.galeria, ctx)}</div>
@@ -203,26 +187,37 @@ const secGaleria = secao('galeria', `<div class="sec-in">
 const secEvolucao = secao('evolucao', `<div class="sec-in">
   ${cab('evolucao')}
   <div class="evo-palco" data-render="evolucao">${R.evolucao(C.evolucao, ctx)}</div>
-  <p class="evo-aviso">Imagens de demonstração do modelo. No site da academia, só fotos e relatos com termo de autorização assinado pelo aluno. Resultados variam de pessoa para pessoa e não são promessa.</p>
+  <p class="evo-aviso">Fotos ilustrativas do modelo, de pessoas diferentes e sem identificação. No site da academia, entram só as fotos do próprio aluno, com termo de autorização assinado. Resultados variam de pessoa para pessoa, dependem de treino, alimentação e acompanhamento, e não são promessa.</p>
 </div>`);
 
 // ---------- IMC ----------
-// escala visual de 15 a 45 (a marca fica presa nas pontas fora disso)
+// medidor em meia-lua de 15 a 45 (fora disso o ponteiro para nas pontas); cada faixa da OMS é um arco
 const FAIXAS = [['Abaixo do peso', 15, 18.5], ['Peso adequado', 18.5, 25], ['Sobrepeso', 25, 30], ['Obesidade grau I', 30, 35], ['Obesidade grau II', 35, 40], ['Obesidade grau III', 40, 45]];
+const ponto = (v, r = 90) => { const a = Math.PI * (1 + (v - 15) / 30); return [(110 + r * Math.cos(a)).toFixed(2), (110 + r * Math.sin(a)).toFixed(2)]; };
+const arco = (a, b) => { const [x0, y0] = ponto(a + 0.25), [x1, y1] = ponto(b - 0.25); return `M${x0} ${y0}A90 90 0 0 1 ${x1} ${y1}`; };
+const medidor = `<svg class="imc-medidor-svg" viewBox="0 0 220 124" aria-hidden="true">
+      ${FAIXAS.map(([, a, b], i) => `<path class="imc-arco" data-faixa="${i}" d="${arco(a, b)}"/>`).join('')}
+      ${[18.5, 25, 30, 40].map((v) => { const [x, y] = ponto(v, 70); return `<text class="imc-marco" x="${x}" y="${y}">${String(v).replace('.', ',')}</text>`; }).join('')}
+      <g class="imc-ponteiro" data-imc-ponteiro><line x1="110" y1="110" x2="34" y2="110"/><circle cx="110" cy="110" r="7"/></g>
+    </svg>`;
+// réguas: arrastar muda o resultado na hora; o número grande também aceita digitar
+const regua = (id, rot, un, min, max, passo, valor) => `<div class="regua-campo">
+      <div class="regua-topo"><label for="imc-${id}">${rot}</label><p class="regua-valor"><input id="imc-${id}" name="${id}" type="number" inputmode="decimal" min="${min}" max="${max}" step="${passo}" value="${valor}" data-imc-num="${id}"><span>${un}</span></p></div>
+      <input class="regua" type="range" min="${min}" max="${max}" step="${passo}" value="${valor}" data-imc-regua="${id}" aria-label="${rot} em ${un === 'kg' ? 'quilos' : 'centímetros'}">
+      <p class="regua-escala" aria-hidden="true"><span>${min}</span><span>${max} ${un}</span></p>
+    </div>`;
 const secImc = secao('imc', `<div class="sec-in imc-grade">
   ${cab('imc')}
-  <form class="imc-form" data-imc novalidate>
-    <label class="campo"><span>Peso (kg)</span><input name="peso" type="number" inputmode="decimal" min="30" max="300" step="0.1" placeholder="Ex.: 72,5" required></label>
-    <label class="campo"><span>Altura (cm)</span><input name="altura" type="number" inputmode="numeric" min="120" max="230" step="1" placeholder="Ex.: 170" required></label>
-    ${R.btn(ctx, '', 'Calcular', { tag: 'button', ic: 'balanca', attrs: ' data-imc-calc' }).replace('type="button"', 'type="submit"')}
-    <p class="form-msg" data-msg role="status"></p>
+  <form class="imc-painel" data-imc novalidate>
+    ${regua('peso', 'Peso', 'kg', 35, 200, 0.5, 70)}
+    ${regua('altura', 'Altura', 'cm', 140, 210, 1, 170)}
+    <p class="form-msg" data-msg role="status">Arraste as réguas ou digite os números. O resultado muda na hora.</p>
   </form>
   <div class="imc-res" data-imc-res aria-live="polite">
-    <p class="imc-num"><span data-imc-valor>00,0</span><small>kg/m²</small></p>
-    <p class="imc-classe" data-imc-classe>Preencha peso e altura</p>
-    <div class="imc-escala" aria-hidden="true">${FAIXAS.map(([n, a, b]) => `<span style="--l:${b - a}"><i>${n}</i></span>`).join('')}<b class="imc-marca" data-imc-marca></b></div>
+    <div class="imc-medidor">${medidor}<p class="imc-num"><span data-imc-valor>24,2</span><small>kg/m²</small></p></div>
+    <p class="imc-classe" data-imc-classe>Peso adequado</p>
     <p class="imc-msg" data-imc-msg>O índice de massa corporal relaciona peso e altura. Sozinho, ele não mostra quanto do peso é músculo, gordura ou osso.</p>
-    <div class="imc-cta" data-imc-cta hidden>
+    <div class="imc-cta">
       <p><b>Quer melhorar sua saúde e performance?</b> Conheça nossos planos e comece sua jornada.</p>
       <div class="imc-btns">${btn('#planos', 'Conhecer os planos', { cls: 'btn-cheio' })}${btn(wa('Olá! Calculei meu IMC no site da Cerne e quero conversar sobre um plano de treino.'), 'Falar no WhatsApp', { cls: 'btn-linha', ic: 'whats', attrs: ' target="_blank" rel="noopener"' })}</div>
     </div>
@@ -231,10 +226,7 @@ const secImc = secao('imc', `<div class="sec-in imc-grade">
 </div>`);
 
 // ---------- depoimentos ----------
-// letreiro grande: uma linha cheia e uma vazada, correndo em sentidos opostos
-const lemas = [...C.sobre.lemas, ...C.sobre.lemas].map((t) => `<span>${esc(t)}</span>`).join('');
-const secDepoimentos = secao('depoimentos', `<div class="letreiro" aria-hidden="true"><p class="lt-cheio"><span class="lt-trilho">${lemas}${lemas}</span></p><p class="lt-vazado"><span class="lt-trilho">${lemas}${lemas}</span></p></div>
-<div class="sec-in">${cab('depoimentos')}</div>
+const secDepoimentos = secao('depoimentos', `<div class="sec-in">${cab('depoimentos')}</div>
 <div class="dep-faixa" data-render="depoimentos">${R.depoimentos(C.depoimentos, ctx)}</div>`);
 
 // ---------- unidades ----------
@@ -252,7 +244,7 @@ const secConteudos = secao('conteudos', `<div class="sec-in">
 
 // ---------- aula experimental (agendamento: modalidade, professor, dia e horário) ----------
 const secExperimental = secao('experimental', `<div class="exp-faixa">
-  <figure class="exp-foto"><img src="${foto(S('experimental').img)}" data-campo="img" alt="Aluna saltando na caixa com o professor acompanhando" width="1500" height="1000" loading="lazy"></figure>
+  <figure class="exp-foto"><img src="${foto(S('experimental').img)}" data-campo="img" alt="Aluna saltando na caixa com o professor acompanhando" width="1500" height="1000" loading="lazy">${video('aula')}</figure>
   <div class="sec-in exp-grade">
     ${cab('experimental', { extra: `<div class="exp-resumo" aria-live="polite">
       <p class="apoio">Sua aula</p>
@@ -340,17 +332,7 @@ const secContato = secao('contato', `<div class="sec-in contato-grade">
 // ---------- rodapé, WhatsApp, cookies e janelas ----------
 const rodape = (pg) => {
   const ini = pg === 'inicio' ? '' : 'index.html';
-  return `<section class="cta-final" aria-labelledby="cta-tit">
-  <div class="cta-in">
-    <div class="cta-txt">
-      <p class="apoio">Aula experimental grátis</p>
-      <h2 class="tit" id="cta-tit" aria-label="Pronto para treinar com método?"><span aria-hidden="true">${R.palavras('Pronto para | treinar com método?')}</span></h2>
-      <div class="cta-btns">${btn(`${ini}#experimental`, 'Agendar minha aula', { cls: 'btn-escuro', attrs: ' data-cursor="Agendar"' })}${btn(WA_EXPERIMENTAL, 'Falar no WhatsApp', { cls: 'btn-linha', ic: 'whats', attrs: ' target="_blank" rel="noopener"' })}</div>
-    </div>
-    <figure class="cta-foto"><img src="${foto('aula-kettlebell')}" alt="Aluno e aluna levantando kettlebells juntos no treino" width="1500" height="1000" loading="lazy"></figure>
-  </div>
-</section>
-<footer class="rodape escura">
+  return `<footer class="rodape escura">
   <div class="rod-in">
     <div class="rod-topo">
       <div class="rod-marca">
@@ -473,7 +455,7 @@ const pagina = ({ pg, titulo, descricao, corpo, scripts, indexar = true, intro =
 <meta name="description" content="${esc(descricao)}">
 ${indexar ? `<link rel="canonical" href="${M.dominio}/${pg === 'inicio' ? '' : `${pg}.html`}">` : '<meta name="robots" content="noindex, nofollow">'}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${M.completo}"><meta property="og:locale" content="pt_BR">
-<meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descricao)}"><meta property="og:image" content="${M.dominio}/${foto('capa-retrato')}">
+<meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descricao)}"><meta property="og:image" content="${M.dominio}/${foto('capa-acao')}">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="${COR_CLARO}">
 <link rel="icon" href="assets/img/favicon.svg" type="image/svg+xml">
@@ -503,7 +485,7 @@ const index = pagina({
   pg: 'inicio', intro: true, ld: jsonLd,
   titulo: `${M.completo} | Academia premium nos Jardins, Pinheiros e Vila Nova Conceição`,
   descricao: `Clube de treino em ${M.cidade}: musculação, pilates, Muay Thai, boxe, dança, CrossFit e personal trainer em turmas pequenas. Três unidades, aula experimental grátis, calculadora de IMC e Portal do Aluno.`,
-  preload: `<link rel="preload" as="image" href="${foto('capa-retrato')}">`,
+  preload: `<link rel="preload" as="image" href="assets/video/capa.webp">`,
   scripts: ['site'],
   corpo: `${topo('inicio')}
 <main id="conteudo">
@@ -513,7 +495,6 @@ ${secModalidades}
 ${secPlanos}
 ${secHorarios}
 ${secEquipe}
-${secEstrutura}
 ${secGaleria}
 ${secEvolucao}
 ${secImc}
@@ -658,8 +639,8 @@ const pagina404 = `<!doctype html>
 ${fontes}
 ${T.head(`${P}-tema`)}
 <style>
-:root { --fundo: #F2EDE4; --tinta: #0E0D0B; --texto: #4A443C; --acento: #D2833A; --linha: rgba(14,13,11,.2); color-scheme: light; }
-[data-tema="escuro"] { --fundo: #0E0D0B; --tinta: #F2EDE4; --texto: #B9B0A3; --linha: rgba(242,237,228,.22); color-scheme: dark; }
+:root { --fundo: #F5F5F5; --tinta: #0A0A0A; --texto: #52525B; --acento: #7C4DFF; --linha: rgba(10,10,10,.2); color-scheme: light; }
+[data-tema="escuro"] { --fundo: #0A0A0A; --tinta: #FAFAFA; --texto: #A1A1AA; --linha: rgba(250,250,250,.22); color-scheme: dark; }
 * { box-sizing: border-box; margin: 0; }
 body { min-height: 100dvh; display: grid; place-items: center; padding: 32px 16px; background: var(--fundo); color: var(--texto); font: 400 17px/1.6 "Wix Madefor Text", Arial, sans-serif; text-align: center; overflow-x: hidden; }
 main { max-width: 620px; }
@@ -673,7 +654,7 @@ h1 { font: 800 clamp(28px, 5vw, 42px)/1.05 "Archivo", Arial, sans-serif; font-st
 p { margin: 0 auto 28px; max-width: 44ch; }
 .btns { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 10px; }
 a { display: inline-flex; align-items: center; justify-content: center; height: 54px; padding: 0 26px; border-radius: 27px; text-decoration: none; font-weight: 600; transition: translate .25s; }
-.a1 { background: var(--acento); color: #140C04; } .a2 { border: 1px solid var(--linha); color: var(--tinta); }
+.a1 { background: var(--acento); color: #FFFFFF; } .a2 { border: 1px solid var(--linha); color: var(--tinta); }
 a:hover { translate: 0 -3px; }
 .atalhos { display: flex; flex-wrap: wrap; justify-content: center; gap: 6px 18px; margin-top: 28px; font-size: 15px; }
 .atalhos a { height: auto; padding: 0; color: var(--tinta); text-decoration: underline; text-underline-offset: 4px; }
@@ -683,7 +664,7 @@ a:hover { translate: 0 -3px; }
 </head>
 <body>
 <main>
-  <p class="num" aria-label="404"><span>4</span><svg class="zero" viewBox="0 0 48 48" aria-hidden="true"><path class="anel" d="M38.6 13.2A18 18 0 1 0 38.6 34.8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect class="cerne" x="19.5" y="12" width="9" height="24" rx="4.5" fill="#D2833A"/></svg><span>4</span></p>
+  <p class="num" aria-label="404"><span>4</span><svg class="zero" viewBox="0 0 48 48" aria-hidden="true"><path class="anel" d="M38.6 13.2A18 18 0 1 0 38.6 34.8" fill="none" stroke="currentColor" stroke-width="4" stroke-linecap="round"/><rect class="cerne" x="19.5" y="12" width="9" height="24" rx="4.5" fill="#7C4DFF"/></svg><span>4</span></p>
   <h1>Esse exercício não está na ficha.</h1>
   <p>O endereço mudou ou nunca existiu. Volte ao início para ver os planos e as modalidades, ou chame a recepção no WhatsApp.</p>
   <div class="btns"><a class="a1" href="/">Voltar ao início</a><a class="a2" href="${WA_PADRAO}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
@@ -700,6 +681,9 @@ for (const f of fs.readdirSync(SAIDA)) fs.rmSync(path.join(SAIDA, f), { recursiv
 fs.mkdirSync(path.join(SAIDA, 'assets', 'img', 'fotos'), { recursive: true });
 for (const n of fotosUsadas) fs.copyFileSync(path.join(__dirname, 'img', 'fotos', `${n}.webp`), path.join(SAIDA, 'assets', 'img', 'fotos', `${n}.webp`));
 fs.copyFileSync(path.join(__dirname, 'img', MAPA), path.join(SAIDA, 'assets', 'img', MAPA));
+// vídeos (MP4 sem som e pôster), gerados por videos.js
+fs.mkdirSync(path.join(SAIDA, 'assets', 'video'), { recursive: true });
+for (const f of fs.readdirSync(path.join(__dirname, 'img', 'video'))) fs.copyFileSync(path.join(__dirname, 'img', 'video', f), path.join(SAIDA, 'assets', 'video', f));
 fs.writeFileSync(path.join(SAIDA, 'assets', 'img', 'favicon.svg'), favicon);
 const ler = (f) => fs.readFileSync(path.join(__dirname, f), 'utf8');
 fs.writeFileSync(path.join(SAIDA, 'assets', 'style.css'), ler('style.css') + T.css);

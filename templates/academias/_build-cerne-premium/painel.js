@@ -182,8 +182,8 @@
     depoimentos: { tit: 'Depoimentos', txt: 'Nome ou identificação autorizada, modalidade ou plano e a nota de 1 a 5.', nomeItem: (x) => x.nome, campos: [
       ['nome', 'Nome ou identificação', 'texto', { req: true }], ['sobre', 'Modalidade ou plano', 'texto'], ['nota', 'Nota (1 a 5)', 'numero', { min: 1, max: 5, req: true }], ['texto', 'Depoimento', 'area', { req: true }],
     ] },
-    galeria: { tit: 'Galeria e estrutura', txt: 'Fotos por categoria. As marcadas também entram no carrossel da estrutura.', nomeItem: (x) => x.legenda, campos: [
-      ['foto', 'Foto', 'img', { req: true }], ['legenda', 'Legenda', 'texto', { req: true }], ['cat', 'Categoria (ex.: Studios, Vestiário, Fachada)', 'texto', { req: true }], ['estrutura', 'Mostrar no carrossel da estrutura', 'check'],
+    galeria: { tit: 'Estrutura e galeria', txt: 'Fotos por categoria, mostradas no carrossel da seção Estrutura e galeria.', nomeItem: (x) => x.legenda, campos: [
+      ['foto', 'Foto', 'img', { req: true }], ['legenda', 'Legenda', 'texto', { req: true }], ['cat', 'Categoria (ex.: Studios, Vestiário, Fachada)', 'texto', { req: true }],
     ] },
     conteudos: { tit: 'Conteúdos', txt: 'Textos curtos da equipe. Cada parágrafo numa linha.', nomeItem: (x) => x.titulo, campos: [
       ['titulo', 'Título', 'texto', { req: true }], ['cat', 'Categoria', 'texto'], ['data', 'Data', 'data', { req: true }], ['autor', 'Autor', 'sel', { op: opProfs }],

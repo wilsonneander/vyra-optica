@@ -4,11 +4,11 @@
 const svg = (d, extra = '') => `<svg class="ic" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"${extra}>${d}</svg>`;
 
 // cls permite variar o tamanho; a cápsula usa --acento para seguir a cor escolhida no painel
-const simbolo = (cls = 'simbolo') => `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><path d="M38.6 13.2A18 18 0 1 0 38.6 34.8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="19.5" y="12" width="9" height="24" rx="4.5" fill="var(--acento, #D2833A)"/></svg>`;
+const simbolo = (cls = 'simbolo') => `<svg class="${cls}" viewBox="0 0 48 48" aria-hidden="true"><path d="M38.6 13.2A18 18 0 1 0 38.6 34.8" fill="none" stroke="currentColor" stroke-width="5" stroke-linecap="round"/><rect x="19.5" y="12" width="9" height="24" rx="4.5" fill="var(--acento, #7C4DFF)"/></svg>`;
 
 const logo = (cls = '') => `<span class="logo-marca ${cls}">${simbolo()}<span class="logo-txt"><b>Cerne</b><small>clube de treino</small></span></span>`;
 
-const favicon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0E0D0B"/><path d="M37 15A15 15 0 1 0 37 33" fill="none" stroke="#F2EDE4" stroke-width="4.4" stroke-linecap="round"/><rect x="20" y="14" width="8" height="20" rx="4" fill="#D2833A"/></svg>';
+const favicon = '<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 48 48"><rect width="48" height="48" rx="12" fill="#0A0A0A"/><path d="M37 15A15 15 0 1 0 37 33" fill="none" stroke="#FAFAFA" stroke-width="4.4" stroke-linecap="round"/><rect x="20" y="14" width="8" height="20" rx="4" fill="#7C4DFF"/></svg>';
 
 const I = {
   seta: svg('<path d="M5 12h13M13 6.5 18.5 12 13 17.5"/>'),

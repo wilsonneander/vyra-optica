@@ -118,32 +118,32 @@ ${ordem.map((d) => {
       }).join('\n')}`;
     },
 
-    // ---------- equipe: nomes grandes; a foto segue o mouse e o nome abre a ficha ----------
+    // ---------- equipe: cartões com foto, função, apresentação e dados à vista (sem abrir nada) ----------
     equipe(equipe, ctx) {
       const vis = equipe.filter((p) => nomesMods(ctx, p.mods).length);
-      return `<ul class="eq-lista">${vis.map((p) => `<li class="eq-item" data-foto="${ctx.foto(p.foto)}">
-  <h3><button type="button" class="eq-nome" aria-expanded="false" aria-controls="eq-${esc(p.id)}" data-cursor="Conhecer"><span class="eq-n">${esc(p.nome)}</span><span class="eq-cargo">${esc(p.cargo)}</span>${ctx.I.mais}</button></h3>
-  <div class="eq-det" id="eq-${esc(p.id)}" hidden>
-    <img src="${ctx.foto(p.foto)}" alt="Retrato de ${esc(p.nome)}" width="800" height="1000" loading="lazy">
-    <div class="eq-det-txt">
-      <p>${esc(p.texto)}</p>
-      <dl><div><dt>Formação</dt><dd>${esc(p.formacao)}</dd></div><div><dt>Modalidades</dt><dd>${esc(listaE(nomesMods(ctx, p.mods)))}</dd></div><div><dt>Registro</dt><dd>${esc(p.cref)}</dd></div></dl>
-      <button type="button" class="link-seta" data-exp-prof="${esc(p.id)}" data-exp-mod="${esc(p.mods.find((id) => liga(ctx, id)) || '')}">Treinar com ${esc(p.nome.split(' ')[0])}${ctx.I.seta}</button>
-    </div>
+      return `<ul class="eq-grade">${vis.map((p) => `<li class="eq-card">
+  <figure class="eq-foto"><img src="${ctx.foto(p.foto)}" alt="Retrato de ${esc(p.nome)}" width="800" height="1000" loading="lazy"><figcaption>${esc(p.cref)}</figcaption></figure>
+  <div class="eq-info">
+    <p class="eq-cargo">${esc(p.cargo)}</p>
+    <h3 class="eq-n">${esc(p.nome)}</h3>
+    <p class="eq-texto">${esc(p.texto)}</p>
+    <dl class="eq-dados"><div><dt>Formação</dt><dd>${esc(p.formacao)}</dd></div><div><dt>Modalidades</dt><dd>${esc(listaE(nomesMods(ctx, p.mods)))}</dd></div></dl>
+    <button type="button" class="link-seta" data-exp-prof="${esc(p.id)}" data-exp-mod="${esc(p.mods.find((id) => liga(ctx, id)) || '')}">Treinar com ${esc(p.nome.split(' ')[0])}${ctx.I.seta}</button>
   </div>
 </li>`).join('')}</ul>`;
     },
 
-    // ---------- estrutura: carrossel de fotos grandes ----------
-    estrutura(galeria, ctx) {
-      return galeria.filter((g) => g.estrutura).map((g, i) => `<li class="est-slide" aria-roledescription="slide" aria-label="${i + 1}: ${esc(g.legenda)}"><figure><img src="${ctx.foto(g.foto)}" alt="${esc(g.legenda)}" width="1500" height="1000" loading="lazy" draggable="false"><figcaption><b>${esc(g.cat)}</b>${esc(g.legenda)}</figcaption></figure></li>`).join('');
-    },
-
-    // ---------- galeria: colagem com categorias em texto ----------
+    // ---------- estrutura e galeria: categorias em texto e um carrossel (setas, arraste e pausa no mouse) ----------
     galeria(galeria, ctx) {
       const cats = [...new Set(galeria.map((g) => g.cat))];
       return `<div class="gal-cats" role="group" aria-label="Filtrar fotos por categoria">${[['todas', 'Todas', galeria.length], ...cats.map((c) => [c, c, galeria.filter((g) => g.cat === c).length])].map(([v, n, q], i) => `<button type="button" data-cat="${esc(v)}" aria-pressed="${i === 0}">${esc(n)}<sup>${q}</sup></button>`).join('')}</div>
-<ul class="gal-colagem">${galeria.map((g, i) => `<li class="gal-item gi-${i % 7}" data-cat="${esc(g.cat)}"><button type="button" data-ampliar="${ctx.foto(g.foto)}" data-leg="${esc(g.legenda)}" aria-label="Ampliar: ${esc(g.legenda)}" data-cursor="Ampliar"><img src="${ctx.foto(g.foto)}" alt="${esc(g.legenda)}" width="1500" height="1000" loading="lazy"></button></li>`).join('')}</ul>`;
+<div class="carrossel" data-carrossel aria-roledescription="carrossel" aria-label="Fotos do clube">
+  <ul class="car-trilho" tabindex="0">${galeria.map((g) => `<li class="gal-item" data-cat="${esc(g.cat)}" aria-roledescription="slide"><button type="button" data-ampliar="${ctx.foto(g.foto)}" data-leg="${esc(g.legenda)}" aria-label="Ampliar: ${esc(g.legenda)}" data-cursor="Ampliar"><img src="${ctx.foto(g.foto)}" alt="${esc(g.legenda)}" width="1500" height="1000" loading="lazy" draggable="false"></button><p><b>${esc(g.cat)}</b>${esc(g.legenda)}</p></li>`).join('')}</ul>
+  <div class="car-ctrl">
+    <span class="car-barra" aria-hidden="true"><i data-car-prog></i></span>
+    <div class="car-setas"><button type="button" data-car-ant aria-label="Fotos anteriores" data-magnetic>${ctx.I.esq}</button><button type="button" data-car-prox aria-label="Próximas fotos" data-magnetic>${ctx.I.dir}</button></div>
+  </div>
+</div>`;
     },
 
     // ---------- evolução: comparação antes e depois com controle de arrastar ----------

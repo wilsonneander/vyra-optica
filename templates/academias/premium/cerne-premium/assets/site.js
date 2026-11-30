@@ -12,7 +12,7 @@
     const c = K.ctx();
     $$('[data-render]').forEach((el) => {
       const tipo = el.dataset.render;
-      const fonte = { capitulos: c.d.modalidades, planos: c.d.planos, grade: c.d.grade, equipe: c.d.equipe, estrutura: c.d.galeria, galeria: c.d.galeria, evolucao: c.d.evolucao, depoimentos: c.d.depoimentos, unidades: c.d.unidades, conteudos: c.d.conteudos }[tipo];
+      const fonte = { capitulos: c.d.modalidades, planos: c.d.planos, grade: c.d.grade, equipe: c.d.equipe, galeria: c.d.galeria, evolucao: c.d.evolucao, depoimentos: c.d.depoimentos, unidades: c.d.unidades, conteudos: c.d.conteudos }[tipo];
       if (fonte && R[tipo]) el.innerHTML = R[tipo](fonte, c);
     });
     K.ligaMagneticos();
@@ -57,20 +57,19 @@
   // links "ler as regras" abrem a aba certa
   document.addEventListener('click', (e) => { const l = e.target.closest('[data-pol]'); if (l) { const aba = $(`[data-pol-aba="${l.dataset.pol}"]`); if (aba) ativaAba(aba); } });
 
-  // ===================== CAPA: a janela afunda e o fundo se afasta na rolagem =====================
+  // ===================== CAPA: o vídeo se afasta na rolagem =====================
   const capa = $('.capa');
   if (capa && !reduz) K.posRolagem.push((y, vh) => capa.style.setProperty('--h', limita(y / (vh * 0.9)).toFixed(3)));
 
-  // ===================== MANIFESTO: as palavras acendem conforme a rolagem (e apagam ao voltar) =====================
-  const manifesto = $('[data-manifesto]');
-  if (manifesto && !reduz) {
-    const pals = $$('span', manifesto);
-    K.posRolagem.push((y, vh) => {
-      const r = manifesto.getBoundingClientRect();
-      const n = Math.round(limita((vh * 0.85 - r.top) / (r.height + vh * 0.35)) * pals.length);
-      pals.forEach((p, i) => p.classList.toggle('acesa', i < n));
-    });
-  } else $$('[data-manifesto] span').forEach((p) => p.classList.add('acesa'));
+  // ===================== VÍDEOS: tocam só enquanto aparecem; com movimento reduzido, fica o pôster =====================
+  const videos = $$('[data-video]');
+  if (reduz) videos.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+  else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((ents) => ents.forEach(({ target: v, isIntersecting: vis }) => {
+      if (vis) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => { /* sem permissão para tocar: fica o pôster */ }); } else v.pause();
+    }), { threshold: 0.15 });
+    videos.forEach((v) => io.observe(v));
+  }
 
   // ===================== MODALIDADES: o cartão de baixo cobre o de cima, que recua =====================
   if (!reduz) {
@@ -98,34 +97,10 @@
     const min = ag.getHours() * 60 + ag.getMinutes(), m = (t) => { const [h, mm] = t.split(':').map(Number); return h * 60 + mm; };
     const txt = min >= m(a) && min < m(f) ? `Aberto agora, até ${R.fala(f)}.` : `Fechado agora. Hoje abre ${R.fala(a)} e fecha ${R.fala(f)}.`;
     $$('[data-aberto]').forEach((p) => { p.textContent = txt; });
-    $(`[data-fn-dia="${ag.getDay()}"]`)?.classList.add('hoje');
   };
   aberto();
 
-  // ===================== EQUIPE: foto que segue o mouse e ficha que abre =====================
-  const flutua = $('.eq-flutua'), flutuaImg = $('.eq-flutua img');
-  document.addEventListener('click', (e) => {
-    const b = e.target.closest('.eq-nome');
-    if (!b) return;
-    const aberto = b.getAttribute('aria-expanded') === 'true';
-    $$('.eq-nome[aria-expanded="true"]').forEach((x) => { x.setAttribute('aria-expanded', 'false'); document.getElementById(x.getAttribute('aria-controls')).hidden = true; });
-    if (!aberto) { b.setAttribute('aria-expanded', 'true'); document.getElementById(b.getAttribute('aria-controls')).hidden = false; }
-    K.rola();
-  });
-  if (fino && !reduz && flutua) {
-    document.addEventListener('pointerover', (e) => {
-      const li = e.target.closest?.('.eq-item');
-      if (!li || li.querySelector('.eq-nome[aria-expanded="true"]')) { flutua.classList.remove('mostra'); return; }
-      if (flutuaImg.getAttribute('src') !== li.dataset.foto) flutuaImg.src = li.dataset.foto;
-      flutua.classList.add('mostra');
-    });
-    document.addEventListener('pointermove', (e) => {
-      if (!flutua.classList.contains('mostra')) return;
-      if (!e.target.closest?.('.eq-item')) { flutua.classList.remove('mostra'); return; }
-      flutua.style.translate = `${e.clientX + 28}px ${e.clientY - 140}px`;
-    }, { passive: true });
-  }
-  // conteúdos: a foto do texto acompanha o mouse na lista
+  // ===================== CONTEÚDOS: a foto do texto acompanha o mouse na lista =====================
   const postFlutua = $('.post-flutua'), postImg = $('.post-flutua img');
   if (fino && !reduz && postFlutua) {
     document.addEventListener('pointermove', (e) => {
@@ -146,10 +121,10 @@
     K.abreJanela(j);
   });
 
-  // ===================== ESTRUTURA: carrossel com setas, arraste e pausa no mouse =====================
+  // ===================== ESTRUTURA E GALERIA: carrossel com setas, arraste e pausa no mouse =====================
   $$('[data-carrossel]').forEach((car) => {
     const tr = $('.car-trilho', car), barra = $('[data-car-prog]', car);
-    const passo = () => ($('.est-slide', tr)?.getBoundingClientRect().width || 400) + 24;
+    const passo = () => ($('.gal-item:not([hidden])', tr)?.getBoundingClientRect().width || 400) + 16;
     const vai = (d) => {
       const fim = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4;
       tr.scrollTo({ left: d > 0 && fim ? 0 : tr.scrollLeft + d * passo(), behavior: reduz ? 'auto' : 'smooth' });
@@ -177,7 +152,7 @@
     }
   });
 
-  // ===================== GALERIA: filtro por categoria =====================
+  // ===================== GALERIA: filtro por categoria (o carrossel volta ao começo) =====================
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-cat]');
     if (!b || !b.closest('.gal-cats')) return;
@@ -186,6 +161,7 @@
       const mostra = b.dataset.cat === 'todas' || li.dataset.cat === b.dataset.cat;
       if (mostra && li.hidden) { li.hidden = false; li.classList.remove('entra'); void li.offsetWidth; li.classList.add('entra'); } else if (!mostra) li.hidden = true;
     });
+    $('.sec-galeria .car-trilho')?.scrollTo({ left: 0 });
     K.rola();
   });
 
@@ -216,30 +192,37 @@
     $$('[data-comp]').forEach((c) => io.observe(c));
   }
 
-  // ===================== IMC =====================
+  // ===================== IMC: réguas e medidor em tempo real =====================
+  // arrastar a régua ou digitar o número atualiza o outro, o ponteiro, a faixa acesa e o texto, sem botão
   const fImc = $('[data-imc]');
-  fImc?.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const msg = $('[data-msg]', fImc);
-    const peso = parseFloat(String(fImc.peso.value).replace(',', '.')), alt = parseFloat(String(fImc.altura.value).replace(',', '.'));
-    const erro = !(peso >= 30 && peso <= 300) ? ['peso', 'Digite o peso entre 30 e 300 kg.'] : !(alt >= 120 && alt <= 230) ? ['altura', 'Digite a altura em centímetros, entre 120 e 230.'] : null;
-    fImc.peso.toggleAttribute('aria-invalid', erro?.[0] === 'peso');
-    fImc.altura.toggleAttribute('aria-invalid', erro?.[0] === 'altura');
-    if (erro) { msg.textContent = erro[1]; fImc[erro[0]].focus(); return; }
-    msg.textContent = '';
-    const r = K.imc(peso, alt);
-    const res = $('[data-imc-res]');
-    res.classList.remove('calculado'); void res.offsetWidth; res.classList.add('calculado');
-    // o número sobe até o valor
-    const alvo = r.valor, ini = performance.now(), v = $('[data-imc-valor]');
-    const conta = (t) => { const k = reduz ? 1 : limita((t - ini) / 900); v.textContent = (alvo * (1 - (1 - k) ** 3)).toFixed(1).replace('.', ','); if (k < 1) requestAnimationFrame(conta); };
-    requestAnimationFrame(conta);
-    $('[data-imc-classe]').textContent = r.classe;
-    $('[data-imc-marca]').style.setProperty('--x', r.pos.toFixed(3));
-    $('[data-imc-msg]').textContent = `${r.explica} Lembre: o IMC é uma referência geral e não avalia sozinho a composição corporal ou a condição física.`;
-    $('[data-imc-cta]').hidden = false;
-    K.iguala();
-  });
+  if (fImc) {
+    const msg = $('[data-msg]', fImc), ponteiro = $('[data-imc-ponteiro]'), valor = $('[data-imc-valor]');
+    const LIM = { peso: [35, 200], altura: [140, 210] };
+    const calcula = () => {
+      const peso = parseFloat(String(fImc.peso.value).replace(',', '.')), alt = parseFloat(String(fImc.altura.value).replace(',', '.'));
+      const ruim = Object.entries({ peso, altura: alt }).find(([k, v]) => !(v >= LIM[k][0] && v <= LIM[k][1]));
+      $$('[data-imc-num]', fImc).forEach((i) => i.toggleAttribute('aria-invalid', ruim?.[0] === i.dataset.imcNum));
+      if (ruim) { msg.textContent = ruim[0] === 'peso' ? 'Digite o peso entre 35 e 200 kg.' : 'Digite a altura entre 140 e 210 cm.'; return; }
+      msg.textContent = 'Arraste as réguas ou digite os números. O resultado muda na hora.';
+      const r = K.imc(peso, alt);
+      valor.textContent = r.texto;
+      ponteiro.style.setProperty('--ang', `${(r.pos * 180).toFixed(1)}deg`);
+      const faixa = [18.5, 25, 30, 35, 40].filter((lim) => r.valor >= lim).length;
+      $$('.imc-arco').forEach((a) => a.classList.toggle('acesa', +a.dataset.faixa === faixa));
+      $('[data-imc-classe]').textContent = r.classe;
+      $('[data-imc-msg]').textContent = `${r.explica} O IMC é uma referência geral e não avalia sozinho a composição corporal ou a condição física.`;
+      // preenchimento da régua até o ponto escolhido
+      $$('[data-imc-regua]', fImc).forEach((rg) => rg.style.setProperty('--enche', `${((rg.value - rg.min) / (rg.max - rg.min)) * 100}%`));
+    };
+    fImc.addEventListener('input', (e) => {
+      const t = e.target;
+      if (t.dataset.imcRegua) $(`[data-imc-num="${t.dataset.imcRegua}"]`, fImc).value = t.value;
+      if (t.dataset.imcNum) { const rg = $(`[data-imc-regua="${t.dataset.imcNum}"]`, fImc); rg.value = t.value; }
+      calcula();
+    });
+    fImc.addEventListener('submit', (e) => e.preventDefault());
+    calcula();
+  }
 
   // ===================== UNIDADES: troca de foto com cortina =====================
   // (as abas usam o mesmo ativaAba; a classe "entra" dispara a máscara no CSS)

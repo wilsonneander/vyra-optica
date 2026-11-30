@@ -39,10 +39,9 @@ const secoes = [
   { id: 'personal', tipo: 'modalidade', nome: 'Personal Trainer' },
   { id: 'planos', nome: 'Planos', nav: true, titulo: 'Planos claros, | sem letra miúda.', texto: 'Escolha pelo jeito que você treina. As condições de pagamento, cancelamento e congelamento estão escritas logo abaixo.' },
   { id: 'horarios', nome: 'Horários', nav: true, titulo: 'A semana inteira, | aula por aula.', texto: 'Escolha o dia. As aulas mostram o professor, a unidade e as vagas da turma.' },
-  { id: 'equipe', nome: 'Equipe', nav: true, titulo: 'Quem cuida | do seu treino.', texto: 'Professores contratados, registrados no CREF e em formação contínua. Passe o mouse ou toque no nome para conhecer.' },
-  { id: 'estrutura', nome: 'Estrutura', titulo: 'Por dentro | do clube.', texto: 'Salão de musculação, studios, ringue, piscina de recuperação e vestiários com armário individual.' },
-  { id: 'galeria', nome: 'Galeria', titulo: 'Ambientes, aulas | e detalhes.', texto: 'Escolha a categoria e toque na foto para ampliar.' },
-  { id: 'evolucao', nome: 'Evolução', nav: true, titulo: 'Progresso que se vê. | Constância que se sente.', texto: 'Arraste o controle para comparar o começo e o agora. Publicamos só com autorização por escrito do aluno.' },
+  { id: 'equipe', nome: 'Equipe', nav: true, titulo: 'Quem cuida | do seu treino.', texto: 'Professores contratados, registrados no CREF e em formação contínua.' },
+  { id: 'galeria', nome: 'Estrutura e galeria', titulo: 'Por dentro | do clube.', texto: 'Salão, studios, ringue, piscina de recuperação e vestiários. Escolha a categoria, arraste para o lado e toque na foto para ampliar.' },
+  { id: 'evolucao', nome: 'Evolução', nav: true, titulo: 'Menos peso. | Mais saúde.', texto: 'Arraste o controle para comparar o começo e o agora. Histórias publicadas só com autorização por escrito do aluno e sempre com acompanhamento profissional.' },
   { id: 'imc', nome: 'Calculadora de IMC', titulo: 'Calcule | o seu IMC.', texto: 'Uma referência rápida para adultos. Informativa, não é diagnóstico.' },
   { id: 'depoimentos', nome: 'Depoimentos', titulo: 'Eles vieram. | Eles ficaram.', texto: '' },
   { id: 'unidades', nome: 'Unidades', nav: true, titulo: 'Três endereços | em São Paulo.', texto: 'No plano Completo, a matrícula vale nas três.' },
@@ -56,7 +55,7 @@ const secoes = [
 ];
 
 // perfis prontos de negócio: o painel liga só estas seções (o resto fica desligado, nada é apagado)
-const BASE = ['capa', 'sobre', 'modalidades', 'planos', 'horarios', 'equipe', 'estrutura', 'galeria', 'evolucao', 'imc', 'depoimentos', 'unidades', 'conteudos', 'experimental', 'area', 'instagram', 'duvidas', 'politicas', 'contato'];
+const BASE = ['capa', 'sobre', 'modalidades', 'planos', 'horarios', 'equipe', 'galeria', 'evolucao', 'imc', 'depoimentos', 'unidades', 'conteudos', 'experimental', 'area', 'instagram', 'duvidas', 'politicas', 'contato'];
 const perfis = [
   { id: 'completa', nome: 'Academia completa', texto: 'Todas as modalidades, planos, horários, estrutura e equipe.', ativas: [...BASE, 'musculacao', 'pilates', 'muay-thai', 'boxe', 'danca', 'crossfit', 'personal'] },
   { id: 'pilates', nome: 'Studio de Pilates', texto: 'Pilates, professores, horários, planos e agendamento.', ativas: [...BASE.filter((s) => s !== 'galeria'), 'pilates'] },
@@ -203,14 +202,14 @@ const grade = [
 
 // galeria e carrossel da estrutura (estrutura: true entra no carrossel)
 const galeria = [
-  { id: 'f1', foto: 'est-salao', cat: 'Musculação', legenda: 'Salão de dois andares na unidade Pinheiros', estrutura: true },
-  { id: 'f2', foto: 'est-halteres', cat: 'Equipamentos', legenda: 'Halteres de 2 a 50 kg, sempre no lugar', estrutura: true },
-  { id: 'f3', foto: 'est-pilates', cat: 'Studios', legenda: 'Studio de pilates com reformers e cadillac', estrutura: true },
-  { id: 'f4', foto: 'est-lounge', cat: 'Recepção', legenda: 'Lounge da recepção nos Jardins', estrutura: true },
-  { id: 'f5', foto: 'est-ringue', cat: 'Studios', legenda: 'Ringue e sacos para as aulas de luta', estrutura: true },
-  { id: 'f6', foto: 'est-vestiario', cat: 'Vestiário', legenda: 'Vestiário com armário individual e banco de madeira', estrutura: true },
-  { id: 'f7', foto: 'est-piscina', cat: 'Recuperação', legenda: 'Piscina de recuperação aquecida', estrutura: true },
-  { id: 'f8', foto: 'est-fachada', cat: 'Fachada', legenda: 'Fachada da unidade Vila Nova Conceição', estrutura: true },
+  { id: 'f1', foto: 'est-salao', cat: 'Musculação', legenda: 'Salão de dois andares na unidade Pinheiros' },
+  { id: 'f2', foto: 'est-halteres', cat: 'Equipamentos', legenda: 'Halteres de 2 a 50 kg, sempre no lugar' },
+  { id: 'f3', foto: 'est-pilates', cat: 'Studios', legenda: 'Studio de pilates com reformers e cadillac' },
+  { id: 'f4', foto: 'est-lounge', cat: 'Recepção', legenda: 'Lounge da recepção nos Jardins' },
+  { id: 'f5', foto: 'est-ringue', cat: 'Studios', legenda: 'Ringue e sacos para as aulas de luta' },
+  { id: 'f6', foto: 'est-vestiario', cat: 'Vestiário', legenda: 'Vestiário com armário individual e banco de madeira' },
+  { id: 'f7', foto: 'est-piscina', cat: 'Recuperação', legenda: 'Piscina de recuperação aquecida' },
+  { id: 'f8', foto: 'est-fachada', cat: 'Fachada', legenda: 'Fachada da unidade Vila Nova Conceição' },
   { id: 'f9', foto: 'capa-fundo', cat: 'Musculação', legenda: 'Plataformas de levantamento e racks' },
   { id: 'f10', foto: 'est-pesos', cat: 'Equipamentos', legenda: 'Área de pesos livres' },
   { id: 'f11', foto: 'est-sala', cat: 'Studios', legenda: 'Sala de dança com piso flutuante' },
@@ -221,32 +220,24 @@ const galeria = [
   { id: 'f16', foto: 'aula-caixa', cat: 'Aulas', legenda: 'Saltos na caixa com acompanhamento' },
 ];
 
-// histórias de evolução [EXEMPLO]: imagens de demonstração (a mesma pessoa no começo e agora).
+// histórias de evolução [EXEMPLO]: fotos ilustrativas em preto e branco, sem rosto e de pessoas diferentes.
 // No site real, só com termo de autorização de imagem assinado (autorizado: true) e sem promessa de resultado.
 const evolucao = [
   {
-    id: 'marina', nome: 'Marina A.', idade: 31, mod: 'pilates', prof: 'julia', antes: 'evo-marina-antes', depois: 'evo-marina-depois',
-    rotAntes: 'Primeira aula', rotDepois: 'Mês 9', autorizado: true,
-    resumo: 'Da primeira aula no reformer à inversão no cadillac.',
-    jornada: 'Chegou com dor lombar de quem passa o dia sentada e medo de aparelho. Duas aulas por semana, avaliação postural a cada trimestre e nenhuma pressa.',
-    marcos: [['Aulas por semana', '2'], ['Tempo de clube', '9 meses'], ['Faltas', '4']],
-    depoimento: 'Eu não queria um corpo novo, queria parar de sentir dor. Hoje faço coisas que eu nem sabia que existiam.',
+    id: 'carla', nome: 'Carla M.', idade: 36, mod: 'musculacao', prof: 'rafael', antes: 'evo-carla-antes', depois: 'evo-carla-depois',
+    rotAntes: 'Março', rotDepois: 'Novembro', autorizado: true,
+    resumo: 'Menos 14 kg em oito meses, sem dieta da moda.',
+    jornada: 'Treino de força três vezes por semana, caminhada nos outros dias e acompanhamento com a nutricionista parceira. A balança mudou devagar; a disposição, já no primeiro mês.',
+    marcos: [['Peso', '-14 kg'], ['Cintura', '-11 cm'], ['Tempo', '8 meses']],
+    depoimento: 'Eu já tinha começado e parado muitas vezes. Aqui alguém percebia quando eu faltava.',
   },
   {
-    id: 'paula', nome: 'Paula R.', idade: 38, mod: 'personal', prof: 'rafael', antes: 'evo-paula-antes', depois: 'evo-paula-depois',
-    rotAntes: 'Primeira semana', rotDepois: 'Mês 7', autorizado: true,
-    resumo: 'Do primeiro exercício no colchonete ao pneu de 60 kg.',
-    jornada: 'Nunca tinha treinado força. Começou com o Rafael três vezes por semana, com cargas registradas no portal e reavaliação a cada ciclo de quatro semanas.',
-    marcos: [['Agachamento', 'de 0 a 50 kg'], ['Sessões', '84'], ['Ciclos', '7']],
-    depoimento: 'O portal me mostrou que eu estava evoluindo nas semanas em que eu achava que não.',
-  },
-  {
-    id: 'davi', nome: 'Davi M.', idade: 34, mod: 'muay-thai', prof: 'mei', antes: 'evo-davi-antes', depois: 'evo-davi-depois',
-    rotAntes: 'Primeiro mês', rotDepois: 'Mês 10', autorizado: true,
-    resumo: 'Do aquecimento que não terminava ao treino completo.',
-    jornada: 'Entrou na turma de base sem fôlego para o aquecimento. Técnica antes de intensidade, uma aula por vez, e a graduação no décimo mês.',
-    marcos: [['Treinos', '112'], ['Graduação', '1ª'], ['Rounds', 'de 2 para 8']],
-    depoimento: 'A Mei nunca me deixou pular etapa. Foi isso que me fez ficar.',
+    id: 'sofia', nome: 'Sofia R.', idade: 29, mod: 'crossfit', prof: 'thiago', antes: 'evo-sofia-antes', depois: 'evo-sofia-depois',
+    rotAntes: 'Fevereiro', rotDepois: 'Agosto', autorizado: true,
+    resumo: 'Menos 9 kg em seis meses, treinando em turma.',
+    jornada: 'Começou na turma de iniciantes do CrossFit, com o treino adaptado e reavaliação a cada ciclo. O grupo das 6h virou compromisso.',
+    marcos: [['Peso', '-9 kg'], ['Cintura', '-8 cm'], ['Treinos', '96']],
+    depoimento: 'Não foi rápido, foi constante. E pela primeira vez eu gostei de treinar.',
   },
 ];
 
@@ -324,11 +315,11 @@ const area = {
 
 // cores que o painel oferece para o acento da marca (o primeiro é o padrão)
 const acentos = [
-  { nome: 'Cerne', cor: '#D2833A' },
-  { nome: 'Musgo', cor: '#7E9A6B' },
-  { nome: 'Argila', cor: '#C4664A' },
-  { nome: 'Bronze', cor: '#B89A5E' },
-  { nome: 'Ardósia', cor: '#7C93A8' },
+  { nome: 'Roxo', cor: '#7C4DFF' },
+  { nome: 'Violeta', cor: '#9D5CF0' },
+  { nome: 'Índigo', cor: '#4F46E5' },
+  { nome: 'Grafite', cor: '#52525B' },
+  { nome: 'Âmbar', cor: '#D2833A' },
 ];
 
 const destaques = [
@@ -343,7 +334,6 @@ const sobre = {
     'A Cerne nasceu nos Jardins em 2014 com uma ideia simples: treino bom é treino acompanhado. Por isso o número de alunos por horário tem limite, o professor fica no salão e a avaliação física se repete a cada três meses.',
     'Hoje são três unidades, sete modalidades e um portal em que cada aluno acompanha a própria evolução. O que não mudou foi o tamanho das turmas.',
   ],
-  manifesto: 'Treinar com direção muda tudo. Sem treino aleatório, sem atalho e sem promessa: avaliação, plano, professor perto e evolução medida a cada três meses.',
   // método em sequência: a ordem aparece pela linha do tempo, sem números
   metodo: [
     { titulo: 'Avaliar', texto: 'Avaliação física, conversa sobre rotina e objetivo e questionário de saúde antes do primeiro treino.' },
@@ -351,9 +341,8 @@ const sobre = {
     { titulo: 'Acompanhar', texto: 'Professor no salão e nas turmas, corrigindo o movimento e ajustando a carga.' },
     { titulo: 'Reavaliar', texto: 'A cada três meses o plano muda com você, com os números na mão.' },
   ],
-  // frases da fita inclinada e do letreiro grande
+  // frases da fita inclinada logo abaixo da capa
   fita: ['Sem treino aleatório', 'Turma pequena', 'Professor perto', 'Evolução medida', 'Método antes de promessa'],
-  lemas: ['Treine com método', 'Seja constante', 'Respeite o descanso', 'Meça a evolução'],
 
 };
 

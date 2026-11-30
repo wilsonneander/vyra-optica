@@ -17,11 +17,19 @@ Categoria das academias de ginástica, estúdios e centros de treinamento. Abert
 | `_build-arranque-standard/` | Código-fonte e conteúdo do Arranque (mesma divisão de arquivos do Carga) |
 | `standard/arranque-standard/` | **Site pronto**, com `404.html`, `sitemap.xml` e `robots.txt` |
 
-Faltam 2 modelos para o mínimo de 4 da categoria.
+- **Cerne Premium**: o Premium do nicho ("Fitness Premium Experience"), com marca própria (**Cerne Clube de Treino**, São Paulo, identidade e perfis na terceira parte do [MARCA.md](MARCA.md)). Site modular em que cada seção (e cada modalidade) liga e desliga no painel, simulador de IMC, antes e depois com controle de arrastar, Portal do Aluno e painel administrativo.
+
+| Pasta | O que é |
+|---|---|
+| `_build-cerne-premium/` | Código-fonte: `content.js` (dados), `render.js` (listas, usado no build e no navegador), `base.js` (efeitos e armazenamento), `site.js`, `aluno.js`, `painel.js`, `style.css`, `icons.js`, fotos e mapa |
+| `premium/cerne-premium/` | **Site pronto**: `index.html`, `aluno.html` (Portal do Aluno), `painel.html` (painel), `404.html`, `sitemap.xml` e `robots.txt` |
+
+Falta 1 modelo para o mínimo de 4 da categoria.
 
 ## Gerar
 
 ```bash
+node templates/academias/_build-cerne-premium/build.js
 node templates/academias/_build-carga-standard/build.js
 node templates/academias/_build-arranque-standard/build.js
 ```
@@ -62,3 +70,22 @@ Seções, na ordem: faixa de aviso da campanha (com contagem), capa em carrossel
 - Botão de tema novo em `templates/_comum/tema-arranque.js`: um rack de pé em que a barra sobe até o sol ou desce até a lua; no menu do celular vai a versão deitada e baixa (`T.rack(..., true)`). Chaves do navegador: `arranque-tema` e `arranque-cookies`.
 - SEO básico: título e descrição, Open Graph, `canonical`, `sitemap.xml`, `robots.txt` e dados estruturados `ExerciseGym` de cada unidade.
 - Fotos do Unsplash com créditos em `img/creditos.json` e no rodapé; `preparar-imagens.js` recorta bandeiras e letreiros de outras marcas (`area`, `areaCel`). Mapa: `NODE_PATH=<pasta com node_modules> node gerar-mapa.js azul img/mapa_bueno.webp` (apague a pasta `tiles/` depois). Preços, endereços, CREF, telefones e CNPJ são de demonstração (`// [EXEMPLO]` no `content.js`).
+
+## Cerne Premium
+
+Tema escuro como padrão (cinematográfico), claro completo. Breu #0E0D0B, marfim #F2EDE4 e o âmbar do cerne #D2833A (trocável no painel). Títulos em Tenor Sans, texto em Wix Madefor Text e números em Fragment Mono. Assinatura: a cápsula do símbolo (janela da capa, fotos em arco, cursor, carregamento, cortina entre páginas e o botão de tema novo `templates/_comum/tema-cerne.js`).
+
+Camada Premium: carregamento com anéis que se desenham e o cerne que enche, cursor próprio com palavras, botões magnéticos com o cerne crescendo e o texto trocando, cortina em cápsula entre as páginas, rolagem com direção (monta descendo, desfaz e refaz subindo), modalidades num filme horizontal guiado pela rolagem, equipe com a foto seguindo o mouse e depoimentos em faixa corrida. Sem modelo 3D: as fotos carregam o clima e o peso não compensava.
+
+Seções, na ordem padrão: capa, o clube, modalidades (Musculação, Pilates, Muay Thai, Boxe, Dança, CrossFit e Personal Trainer, um capítulo cada), planos, horários, equipe, estrutura (carrossel), galeria, evolução (antes e depois), calculadora de IMC, depoimentos, unidades, conteúdos, aula experimental (modalidade, professor, dia e horário, fecha no WhatsApp), chamada do Portal do Aluno, Instagram, dúvidas, regras do clube, contato com LGPD e rodapé com mapa do OpenStreetMap e CNPJ fictício.
+
+- **Seções que ligam e desligam**: o painel grava `cerne-config` no navegador; um script no `<head>` esconde as seções desligadas antes de pintar (somem do site, do menu e do rodapé, sem espaço vazio) e outro, logo depois do `<main>`, aplica ordem, nomes, títulos, textos e fotos. Cada modalidade também liga e desliga: somem o capítulo, o link do índice, o plano que só tinha ela, o professor que só dava ela, a turma da grade, a história de evolução e a opção da aula experimental.
+- **Perfis prontos de negócio** no painel: Academia completa, Studio de Pilates, Studio de dança, Box de CrossFit e Studio de luta. Um clique liga só as seções do perfil; nada é apagado.
+- **Listas editáveis** (planos, modalidades, horários, professores, unidades, histórias, depoimentos, galeria, conteúdos e avisos): `render.js` desenha o HTML no build (para buscadores) e redesenha no navegador quando o painel muda algo. O editor do painel é um só, montado pelos esquemas de `painel.js`. Fotos enviadas pelo painel são reduzidas no navegador (até 1400 px).
+- **IMC**: faixas da OMS para adultos de 20 a 59 anos, aviso de que é informativo e não diagnóstico, texto por faixa e chamada para os planos e o WhatsApp. Nada é enviado.
+- **Antes e depois**: só aparece a história com o termo de autorização marcado no painel. As fotos do modelo são a mesma pessoa na mesma sessão do Unsplash, contadas como evolução de desempenho e sem números de emagrecimento.
+- **Portal do Aluno** (`aluno.html`): entrar, ativar conta com o código de matrícula e recuperar senha (a resposta é igual exista ou não a conta); início com saudação, plano, próximas aulas, atalhos e resumo da evolução; evolução física com registro, gráfico, comparação entre datas e histórico; histórico de IMC só com consentimento, que pode ser retirado apagando tudo; plano e matrícula sem nenhum valor financeiro fictício (o espaço das faturas espera a integração); agenda com reserva e cancelamento até 2 horas antes; avisos e WhatsApp. Demonstração: `aluna@cerneclube.com.br` e `cerne2026`.
+- **Painel** (`painel.html`): o administrador (`admin@cerneclube.com.br`, `admin2026`) vê tudo; a equipe (`equipe@cerneclube.com.br`, `equipe2026`) vê horários, avisos, alunos e avaliações e a tabela de permissões. O aluno só entra no portal.
+- **Segurança e integração**: nesta demonstração tudo fica no `localStorage` do aparelho, e as senhas criadas são guardadas só como resumo SHA-256. O ponto de troca para o site real é o objeto `Banco` em `base.js` (API com login no servidor, HTTPS e dados físicos com acesso por papel). Chaves: `cerne-tema`, `cerne-cookies`, `cerne-config`, `cerne-contas` e `cerne-aluno-*`.
+- SEO: título e descrição, Open Graph, `canonical`, `sitemap.xml`, `robots.txt` (portal e painel fora da busca), dados estruturados `ExerciseGym` por unidade e `FAQPage`.
+- Fotos do Unsplash com créditos em `img/creditos.json` e no rodapé (`NODE_PATH=<pasta com node_modules> node preparar-imagens.js <pasta com os jpg>`). Mapa: `node gerar-mapa.js cerne img/mapa_jardins.webp` (apague a pasta `tiles/` depois). Preços, endereços, CREF, telefones, alunos e CNPJ são de demonstração (`// [EXEMPLO]` no `content.js`).

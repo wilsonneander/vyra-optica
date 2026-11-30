@@ -102,7 +102,7 @@
   const postFlutua = $('.post-flutua'), postImg = $('.post-flutua img');
   if (fino && !reduz && postFlutua) {
     document.addEventListener('pointermove', (e) => {
-      const li = e.target.closest?.('.post');
+      const li = e.target.closest?.('.post, .at-item');
       if (!li) { postFlutua.classList.remove('mostra'); return; }
       if (postImg.getAttribute('src') !== li.dataset.foto) postImg.src = li.dataset.foto;
       postFlutua.classList.add('mostra');
@@ -277,14 +277,16 @@
     });
     selMod.addEventListener('change', () => pintaProfs());
     selProf.addEventListener('change', pintaDias);
-    // botões "aula experimental" espalhados pelo site já chegam com a modalidade, o professor ou a unidade
+    const escolhe = (mod, prof) => { if (mod && ativas.has(mod)) { selMod.value = mod; pintaProfs(prof); } };
+    // vindo de outra página (modalidades, equipe): a modalidade e o professor chegam no endereço
+    const pedido = new URLSearchParams(location.search);
+    if (pedido.get('mod')) escolhe(pedido.get('mod'), pedido.get('prof'));
+    // botões "aula experimental" da própria página já preenchem a modalidade e o professor
     document.addEventListener('click', (e) => {
-      const b = e.target.closest('[data-exp-mod], [data-exp-prof], [data-exp-un]');
+      const b = e.target.closest('[data-exp-mod], [data-exp-prof]');
       if (!b || b.closest('form')) return;
       e.preventDefault();
-      let mod = b.dataset.expMod;
-      if (!mod && b.dataset.expUn) mod = por(dados.unidades, b.dataset.expUn)?.tem.find((id) => ativas.has(id));
-      if (mod && ativas.has(mod)) { selMod.value = mod; pintaProfs(b.dataset.expProf); }
+      escolhe(b.dataset.expMod, b.dataset.expProf);
       $('#experimental')?.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth' });
       setTimeout(() => (selMod.value ? selProf : selMod).focus({ preventScroll: true }), reduz ? 0 : 700);
     });
@@ -300,6 +302,17 @@
       $('[data-msg]', fExp).textContent = `Pedido montado no WhatsApp. A recepção confirma a aula de ${m.nome} em até 2 horas, no horário de funcionamento.`;
       K.toast('Abrimos o WhatsApp com o seu pedido pronto.');
     });
+  } else {
+    // nas outras páginas, o botão leva aos Horários com a modalidade e o professor no endereço
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-exp-mod], [data-exp-prof]');
+      if (!b || b.tagName === 'A') return; // links já levam a modalidade no endereço
+      e.preventDefault();
+      const q = new URLSearchParams();
+      if (b.dataset.expMod) q.set('mod', b.dataset.expMod);
+      if (b.dataset.expProf) q.set('prof', b.dataset.expProf);
+      location.href = `horarios.html?${q}#experimental`;
+    });
   }
 
   // ===================== CONTATO =====================
@@ -314,14 +327,5 @@
     K.toast(`Pedido ${protocolo} recebido.`);
   });
 
-  // menu do topo marca a seção que está na tela
-  if ('IntersectionObserver' in window) {
-    const links = $$('.nav [data-nav]');
-    const io = new IntersectionObserver((ents) => ents.forEach((en) => {
-      if (!en.isIntersecting) return;
-      links.forEach((a) => a.toggleAttribute('aria-current', a.dataset.nav === en.target.id));
-    }), { rootMargin: '-45% 0px -50% 0px' });
-    $$('main > [data-secao]').forEach((s) => io.observe(s));
-  }
   raiz.classList.add('site-pronto');
 })();

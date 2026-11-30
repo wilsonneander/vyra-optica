@@ -64,10 +64,11 @@
 
   // ===================== SEÇÕES DO SITE =====================
   const ABAS = {};
+  const pgNome = (id) => (D.paginas || []).find((x) => x.id === id)?.nome || 'Início';
   ABAS.secoes = (s) => {
     const c = K.config();
     const base = Object.fromEntries(D.secoes.map((x) => [x.id, x]));
-    corpo.innerHTML = `${cabeca('Seções do site', 'Ligue, desligue, renomeie e reordene.', 'Seção desligada some do site e do menu sem deixar espaço vazio. Nada é apagado: ligue de novo quando quiser. Cada modalidade também liga e desliga.')}
+    corpo.innerHTML = `${cabeca('Seções do site', 'Ligue, desligue, renomeie e reordene.', 'Seção desligada some do site e do menu sem deixar espaço vazio; desligar a seção principal de uma página tira a página do menu. Nada é apagado. A ordem vale dentro de cada página. Cada modalidade também liga e desliga.')}
     <section class="perfis cena-app"><h2>Perfis prontos de negócio</h2><p>Um clique liga só as seções que fazem sentido para cada tipo de negócio. Você ajusta depois.</p>
       <ul>${D.perfis.map((p) => `<li><button type="button" data-perfil="${p.id}"><b>${esc(p.nome)}</b><span>${esc(p.texto)}</span></button></li>`).join('')}</ul></section>
     <section class="secoes-lista cena-app"><div class="sl-cab"><h2>Ordem e conteúdo</h2><button type="button" class="link" data-restaura>Restaurar o padrão do modelo</button></div>
@@ -76,7 +77,7 @@
         return `<li class="sl-item${x.ativo === false ? ' desligada' : ''}" data-sid="${x.id}">
           <div class="sl-linha">
             <label class="chave"><input type="checkbox" role="switch" data-liga ${x.ativo === false ? '' : 'checked'} aria-label="Mostrar ${esc(x.nome || b.nome)} no site"><span aria-hidden="true"></span></label>
-            <div class="sl-nome"><b>${esc(x.nome || b.nome)}</b><small>${b.tipo === 'modalidade' ? 'Modalidade, capítulo de Modalidades' : x.ativo === false ? 'Desligada' : 'Ligada'}</small></div>
+            <div class="sl-nome"><b>${esc(x.nome || b.nome)}</b><small>Página ${esc(pgNome(b.pagina))}, ${b.tipo === 'modalidade' ? 'capítulo de Modalidades' : x.ativo === false ? 'desligada' : 'ligada'}</small></div>
             <div class="sl-ordem"><button type="button" data-move="-1" aria-label="Subir ${esc(x.nome || b.nome)}"${i === 0 ? ' disabled' : ''}>${I.cima}</button><button type="button" data-move="1" aria-label="Descer ${esc(x.nome || b.nome)}"${i === c.secoes.length - 1 ? ' disabled' : ''}>${I.baixo}</button></div>
             ${b.tipo === 'modalidade' ? '' : `<button type="button" class="link sl-editar" aria-expanded="false" data-edita>Editar</button>`}
           </div>
@@ -115,7 +116,7 @@
       const li = t.closest('[data-sid]');
       salvaCfg((cf) => { por(cf.secoes, li.dataset.sid).ativo = t.checked; }, t.checked ? 'Seção ligada.' : 'Seção desligada. Ela some do site e do menu.');
       li.classList.toggle('desligada', !t.checked);
-      $('.sl-nome small', li).textContent = base[li.dataset.sid].tipo === 'modalidade' ? 'Modalidade, capítulo de Modalidades' : t.checked ? 'Ligada' : 'Desligada';
+      $('.sl-nome small', li).textContent = `Página ${pgNome(base[li.dataset.sid].pagina)}, ${base[li.dataset.sid].tipo === 'modalidade' ? 'capítulo de Modalidades' : t.checked ? 'ligada' : 'desligada'}`;
     }, { signal: s });
     corpo.addEventListener('submit', async (e) => {
       e.preventDefault();

@@ -75,22 +75,27 @@ const abertura = `<div class="abertura" id="abertura" aria-hidden="true">
 const cortina = `<div class="cortina" aria-hidden="true"><span class="cortina-cerne"></span></div>`;
 const cursor = '<div class="cursor" aria-hidden="true"><span class="cur-anel"><b class="cur-txt"></b></span><span class="cur-ponto"></span></div>';
 
+// endereço de cada seção: a principal de uma página leva à página; as outras, à página com a âncora
+const PAG = Object.fromEntries(C.paginas.map((p) => [p.id, p]));
+const PG_DA_SECAO = Object.fromEntries(C.secoes.map((s) => [s.id, s.pagina]));
+const linkSecao = (id) => { const p = PAG[PG_DA_SECAO[id]]; return p.secao === id ? p.arquivo : `${p.arquivo}#${id}`; };
+const linksNav = (pg) => NAV.map(([id, n]) => `<a href="${linkSecao(id)}" data-nav="${id}"${PG_DA_SECAO[id] === pg && PAG[pg].secao === id ? ' aria-current="page"' : ''}>${esc(n)}</a>`).join('');
+
 const topo = (pg) => {
-  const ini = pg === 'inicio' ? '' : 'index.html';
   return `<a class="pular" href="#conteudo">Pular para o conteúdo</a>
 <header class="topo" data-topo>
   <div class="topo-in">
-    <a class="logo" href="${ini || '#capa'}" aria-label="${M.completo}, início">${logo()}</a>
-    <nav class="nav" aria-label="Seções" data-navs>${NAV.map(([id, n]) => `<a href="${ini}#${id}" data-nav="${id}">${esc(n)}</a>`).join('')}</nav>
+    <a class="logo" href="index.html" aria-label="${M.completo}, início">${logo()}</a>
+    <nav class="nav" aria-label="Páginas" data-navs>${linksNav(pg)}</nav>
     <div class="topo-acoes">
-      <a class="topo-portal" href="aluno.html" data-nav="area">${I.usuario}<span>Portal do Aluno</span></a>
+      <a class="topo-portal" href="aluno.html">${I.usuario}<span>Portal do Aluno</span></a>
       ${btn(WA_MATRICULA, 'Matricule-se', { cls: 'btn-cheio btn-p', ic: '', attrs: ' target="_blank" rel="noopener" data-cursor="Matrícula"' })}
     </div>
     <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu-cel" aria-label="Abrir o menu">${I.menu}</button>
   </div>
 </header>
 <div class="menu-cel" id="menu-cel" hidden>
-  <nav aria-label="Menu do celular" data-navs>${NAV.map(([id, n]) => `<a href="${ini}#${id}" data-nav="${id}">${esc(n)}</a>`).join('')}<a href="${ini}#experimental" data-nav="experimental">Aula experimental</a><a href="${ini}#contato" data-nav="contato">Contato</a><a href="aluno.html" data-nav="area">Portal do Aluno</a></nav>
+  <nav aria-label="Menu do celular" data-navs>${linksNav(pg)}<a href="${linkSecao('experimental')}" data-nav="experimental">Aula experimental</a><a href="${linkSecao('contato')}" data-nav="contato">Contato</a><a href="aluno.html">Portal do Aluno</a></nav>
   <div class="menu-pe">
     ${btn(WA_MATRICULA, 'Matricule-se já', { cls: 'btn-cheio menu-cta', attrs: ' target="_blank" rel="noopener"' })}
     <div class="menu-tema"><span>Tema claro ou escuro</span>${T.capsula('tema-menu', 'claro', true)}</div>
@@ -117,7 +122,7 @@ const secCapa = `<section class="capa escura" id="capa" data-secao="capa" aria-l
     <p class="capa-texto" data-campo="texto">${esc(S('capa').texto)}</p>
     <div class="capa-btns">
       ${btn(WA_MATRICULA, 'Fazer minha matrícula', { attrs: ' target="_blank" rel="noopener" data-cursor="Matrícula"', ic: 'whats' })}
-      ${btn('#planos', 'Conhecer os planos', { cls: 'btn-linha', attrs: ' data-cursor="Planos"' })}
+      ${btn('planos.html', 'Conhecer os planos', { cls: 'btn-linha', attrs: ' data-cursor="Planos"' })}
     </div>
     <div class="capa-pe"><span>Força</span><span>Movimento</span><span>Lutas</span><a class="capa-desce" href="#sobre">Role para conhecer${I.baixo}</a></div>
   </div>
@@ -129,7 +134,7 @@ const fita = [...C.sobre.fita, ...C.sobre.fita].map((t) => `<span>${esc(t)}</spa
 const secSobre = secao('sobre', `<div class="fita" aria-hidden="true"><div class="fita-trilho">${fita}${fita}</div></div>
 <div class="sec-in sobre-grade">
   ${cab('sobre')}
-  <div class="sobre-txt">${C.sobre.texto.map((t) => `<p>${esc(t)}</p>`).join('')}<a class="link-seta" href="#experimental">Conhecer com uma aula grátis${I.seta}</a></div>
+  <div class="sobre-txt">${C.sobre.texto.map((t) => `<p>${esc(t)}</p>`).join('')}<a class="link-seta" href="horarios.html#experimental">Conhecer com uma aula grátis${I.seta}</a></div>
   <ul class="numeros">${C.destaques.map((d) => `<li><b data-conta-ate="${d.valor}">${d.valor}</b><span>${esc(d.texto)}</span></li>`).join('')}</ul>
 </div>
 <div class="metodo escura">
@@ -142,6 +147,12 @@ const secSobre = secao('sobre', `<div class="fita" aria-hidden="true"><div class
     <ol class="metodo-passos">${C.sobre.metodo.map((p) => `<li><h4>${esc(p.titulo)}</h4><p>${esc(p.texto)}</p></li>`).join('')}</ol>
   </div>
   <figure class="metodo-foto"><img src="${foto(S('sobre').img)}" data-campo="img" alt="Professor e aluna revisando a ficha de treino depois da avaliação" width="1500" height="1000" loading="lazy">${video('metodo')}</figure>
+</div>`);
+
+// ---------- atalhos da home: uma linha grande por página (some se a seção principal da página for desligada) ----------
+const secAtalhos = secao('atalhos', `<div class="sec-in">
+  ${cab('atalhos')}
+  <ul class="atalhos-lista">${C.paginas.filter((p) => p.secao).map((p) => `<li class="at-item" data-nav="${p.secao}" data-foto="${foto(p.foto)}"><a href="${p.arquivo}" data-cursor="Abrir"><span class="at-nome">${esc(p.nome)}</span><span class="at-txt">${esc(p.chamada)}</span><span class="at-meta">${esc(p.meta)}</span>${I.sobe}</a></li>`).join('')}</ul>
 </div>`);
 
 // ---------- modalidades: índice + cartões empilhados que grudam no topo ----------
@@ -219,10 +230,10 @@ const secImc = secao('imc', `<div class="sec-in imc-grade">
     <p class="imc-msg" data-imc-msg>O índice de massa corporal relaciona peso e altura. Sozinho, ele não mostra quanto do peso é músculo, gordura ou osso.</p>
     <div class="imc-cta">
       <p><b>Quer melhorar sua saúde e performance?</b> Conheça nossos planos e comece sua jornada.</p>
-      <div class="imc-btns">${btn('#planos', 'Conhecer os planos', { cls: 'btn-cheio' })}${btn(wa('Olá! Calculei meu IMC no site da Cerne e quero conversar sobre um plano de treino.'), 'Falar no WhatsApp', { cls: 'btn-linha', ic: 'whats', attrs: ' target="_blank" rel="noopener"' })}</div>
+      <div class="imc-btns">${btn('planos.html', 'Conhecer os planos', { cls: 'btn-cheio' })}${btn(wa('Olá! Calculei meu IMC no site da Cerne e quero conversar sobre um plano de treino.'), 'Falar no WhatsApp', { cls: 'btn-linha', ic: 'whats', attrs: ' target="_blank" rel="noopener"' })}</div>
     </div>
   </div>
-  <p class="imc-aviso">Ferramenta informativa, não é diagnóstico médico. Faixas da Organização Mundial da Saúde para adultos de 20 a 59 anos; não vale para gestantes, crianças, adolescentes e idosos, que têm referências próprias. O IMC não avalia sozinho a composição corporal nem a condição física: a avaliação completa é feita com o professor. Nada do que você digita aqui é enviado ou guardado. <a href="aluno.html" data-nav="area">No Portal do Aluno, você pode guardar o histórico se quiser.</a></p>
+  <p class="imc-aviso">Ferramenta informativa, não é diagnóstico médico. Faixas da Organização Mundial da Saúde para adultos de 20 a 59 anos; não vale para gestantes, crianças, adolescentes e idosos, que têm referências próprias. O IMC não avalia sozinho a composição corporal nem a condição física: a avaliação completa é feita com o professor. Nada do que você digita aqui é enviado ou guardado. <a href="aluno.html">No Portal do Aluno, você pode guardar o histórico se quiser.</a></p>
 </div>`);
 
 // ---------- depoimentos ----------
@@ -233,8 +244,7 @@ const secDepoimentos = secao('depoimentos', `<div class="sec-in">${cab('depoimen
 const secConteudos = secao('conteudos', `<div class="sec-in">
   ${cab('conteudos')}
   <ul class="posts" data-render="conteudos">${R.conteudos(C.conteudos, ctx)}</ul>
-</div>
-<div class="post-flutua" aria-hidden="true"><img src="" alt=""></div>`);
+</div>`);
 
 // ---------- aula experimental (agendamento: modalidade, professor, dia e horário) ----------
 const secExperimental = secao('experimental', `<div class="exp-faixa">
@@ -302,13 +312,12 @@ const secContato = secao('contato', `<div class="sec-in contato-grade">
 </div>`);
 
 // ---------- rodapé, WhatsApp, cookies e janelas ----------
-const rodape = (pg) => {
-  const ini = pg === 'inicio' ? '' : 'index.html';
+const rodape = () => {
   return `<footer class="rodape escura">
   <div class="rod-in">
     <div class="rod-topo">
       <div class="rod-marca">
-        <a class="logo" href="${ini || '#capa'}" aria-label="${M.completo}, início">${logo()}</a>
+        <a class="logo" href="index.html" aria-label="${M.completo}, início">${logo()}</a>
         <p>${esc(M.slogan)}</p>
         <div class="redes">
           <a href="${M.instagram}" target="_blank" rel="noopener" aria-label="Instagram ${M.instagramUser}">${I.insta}</a>
@@ -318,14 +327,14 @@ const rodape = (pg) => {
         </div>
       </div>
       <div class="rod-cols">
-        <div><h3>Clube</h3><ul>${NAV.map(([id, n]) => `<li data-secao="${id}"><a href="${ini}#${id}">${esc(n)}</a></li>`).join('')}</ul></div>
-        <div><h3>Modalidades</h3><ul>${C.modalidades.map((m) => `<li data-mod="${m.id}"><a href="${ini}#mod-${m.id}">${esc(m.nome)}</a></li>`).join('')}</ul></div>
+        <div><h3>Clube</h3><ul>${NAV.map(([id, n]) => `<li data-nav="${id}"><a href="${linkSecao(id)}">${esc(n)}</a></li>`).join('')}</ul></div>
+        <div><h3>Modalidades</h3><ul>${C.modalidades.map((m) => `<li data-mod="${m.id}"><a href="modalidades.html#mod-${m.id}">${esc(m.nome)}</a></li>`).join('')}</ul></div>
         <div><h3>Contato</h3><ul>
           <li><a href="${WA_PADRAO}" target="_blank" rel="noopener">${I.whats}${M.whatsappTexto}</a></li>
           <li><a href="tel:${M.telefoneLink}">${I.fone}${M.telefone}</a></li>
           <li><a href="mailto:${M.email}">${I.email}${M.email}</a></li>
         </ul></div>
-        <div><h3>Acesso</h3><ul><li data-nav="area"><a href="aluno.html">Portal do Aluno</a></li><li><a href="painel.html">Painel da equipe</a></li></ul><p class="aberto" data-aberto></p></div>
+        <div><h3>Acesso</h3><ul><li><a href="aluno.html">Portal do Aluno</a></li><li><a href="painel.html">Painel da equipe</a></li></ul><p class="aberto" data-aberto></p></div>
       </div>
     </div>
     <div class="mapa-linha">
@@ -393,7 +402,7 @@ const janelas = `${Object.entries(LEGAIS).map(([id, [titulo, corpo]]) => `<dialo
 // dados lidos no navegador (padrão do modelo; o painel grava por cima em cerne-config)
 const dadosBase = {
   prefixo: P, marca: { nome: M.nome, completo: M.completo, whatsapp: M.whatsapp, whatsappTexto: M.whatsappTexto, email: M.email, telefone: M.telefone },
-  secoes: C.secoes, perfis: C.perfis, segmentos: C.segmentos, modalidades: C.modalidades, planos: C.planos, condicoes: C.condicoes,
+  secoes: C.secoes, paginas: C.paginas.map(({ id, nome, arquivo }) => ({ id, nome, arquivo })), perfis: C.perfis, segmentos: C.segmentos, modalidades: C.modalidades, planos: C.planos, condicoes: C.condicoes,
   equipe: C.equipe, unidades: C.unidades, horario: C.horario, grade: C.grade, galeria: C.galeria, evolucao: C.evolucao,
   depoimentos: C.depoimentos, conteudos: C.conteudos, acentos: C.acentos, area: C.area,
   fotos: [...fotosUsadas].sort(),
@@ -407,27 +416,26 @@ const jsonLd = {
   '@graph': [
     { '@type': 'Organization', '@id': `${M.dominio}/#org`, name: M.completo, url: `${M.dominio}/`, logo: `${M.dominio}/assets/img/favicon.svg`, sameAs: [M.instagram, M.facebook, M.linkedin] },
     ...C.unidades.map((u) => ({
-      '@type': 'ExerciseGym', name: `${M.completo} ${u.nome}`, url: `${M.dominio}/#unidades`, telephone: M.telefoneLink, parentOrganization: { '@id': `${M.dominio}/#org` },
+      '@type': 'ExerciseGym', name: `${M.completo} ${u.nome}`, url: `${M.dominio}/`, telephone: M.telefoneLink, parentOrganization: { '@id': `${M.dominio}/#org` },
       image: `${M.dominio}/${foto(u.foto)}`, priceRange: `A partir de R$ ${menorPreco}`,
       address: { '@type': 'PostalAddress', streetAddress: u.rua, addressLocality: M.cidade, addressRegion: M.uf, postalCode: u.cep, addressCountry: 'BR' },
       geo: { '@type': 'GeoCoordinates', latitude: u.lat, longitude: u.lon },
       openingHoursSpecification: Object.entries(C.horario).map(([d, [a, f]]) => ({ '@type': 'OpeningHoursSpecification', dayOfWeek: `https://schema.org/${['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday'][d]}`, opens: a, closes: f })),
     })),
-    { '@type': 'FAQPage', mainEntity: C.faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) },
   ],
 };
 
 // ---------- montagem das páginas ----------
 const headIntro = (intro) => `<script>try{var h=document.documentElement,r=matchMedia("(prefers-reduced-motion: reduce)").matches;${intro ? `if(!r&&!sessionStorage.getItem("${P}-intro"))h.classList.add("intro");` : ''}if(!r&&sessionStorage.getItem("${P}-nav")){h.classList.add("chegando");sessionStorage.removeItem("${P}-nav")}}catch(e){}</script>`;
 
-const pagina = ({ pg, titulo, descricao, corpo, scripts, indexar = true, intro = false, ld = null, preload = '' }) => `<!doctype html>
+const pagina = ({ pg, arquivo = `${pg}.html`, titulo, descricao, corpo, scripts, indexar = true, intro = false, ld = null, preload = '' }) => `<!doctype html>
 <html lang="pt-BR" data-tema="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>${esc(titulo)}</title>
 <meta name="description" content="${esc(descricao)}">
-${indexar ? `<link rel="canonical" href="${M.dominio}/${pg === 'inicio' ? '' : `${pg}.html`}">` : '<meta name="robots" content="noindex, nofollow">'}
+${indexar ? `<link rel="canonical" href="${M.dominio}/${arquivo === 'index.html' ? '' : arquivo}">` : '<meta name="robots" content="noindex, nofollow">'}
 <meta property="og:type" content="website"><meta property="og:site_name" content="${M.completo}"><meta property="og:locale" content="pt_BR">
 <meta property="og:title" content="${esc(titulo)}"><meta property="og:description" content="${esc(descricao)}"><meta property="og:image" content="${M.dominio}/${foto('capa-acao')}">
 <meta name="twitter:card" content="summary_large_image">
@@ -443,7 +451,7 @@ ${headIntro(intro)}
 ${ld ? `<script type="application/ld+json">${JSON.stringify(ld).replace(/</g, '\\u003c')}</script>` : ''}
 </head>
 <body class="pg-${pg}">
-${pg === 'inicio' ? abertura : ''}
+${intro ? abertura : ''}
 ${cortina}
 ${cursor}
 ${corpo}
@@ -455,34 +463,26 @@ ${scripts.map((s) => `<script src="assets/${s}.js" defer></script>`).join('\n')}
 </html>
 `;
 
-const index = pagina({
-  pg: 'inicio', intro: true, ld: jsonLd,
-  titulo: `${M.completo} | Academia premium nos Jardins, Pinheiros e Vila Nova Conceição`,
-  descricao: `Clube de treino em ${M.cidade}: musculação, pilates, Muay Thai, boxe, dança, CrossFit e personal trainer em turmas pequenas. Três unidades, aula experimental grátis, calculadora de IMC e Portal do Aluno.`,
-  preload: `<link rel="preload" as="image" href="assets/video/capa.webp">`,
-  scripts: ['site'],
-  corpo: `${topo('inicio')}
-<main id="conteudo">
-${secCapa}
-${secSobre}
-${secModalidades}
-${secPlanos}
-${secHorarios}
-${secEquipe}
-${secGaleria}
-${secEvolucao}
-${secImc}
-${secDepoimentos}
-${secConteudos}
-${secExperimental}
-${secInstagram}
-${secDuvidas}
-${secContato}
+// páginas do site público: cada uma recebe só as seções marcadas com a sua página no content.js, na ordem do catálogo
+const SECOES = { capa: secCapa, sobre: secSobre, atalhos: secAtalhos, modalidades: secModalidades, planos: secPlanos, horarios: secHorarios, equipe: secEquipe, galeria: secGaleria, evolucao: secEvolucao, imc: secImc, depoimentos: secDepoimentos, conteudos: secConteudos, experimental: secExperimental, instagram: secInstagram, duvidas: secDuvidas, contato: secContato };
+const faqLd = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: C.faq.map(([q, r]) => ({ '@type': 'Question', name: q, acceptedAnswer: { '@type': 'Answer', text: r } })) };
+const paginasSite = C.paginas.map((p) => ({
+  arquivo: p.arquivo,
+  html: pagina({
+    pg: p.id, arquivo: p.arquivo, intro: p.id === 'index', ld: p.id === 'index' ? jsonLd : p.id === 'planos' ? faqLd : null,
+    titulo: p.titulo, descricao: p.descricao,
+    preload: p.id === 'index' ? '<link rel="preload" as="image" href="assets/video/capa.webp">' : '',
+    scripts: ['site'],
+    corpo: `${topo(p.id)}
+<main id="conteudo" class="pg-${p.id}">
+${C.secoes.filter((s) => s.pagina === p.id && SECOES[s.id]).map((s) => SECOES[s.id]).join('\n')}
 </main>
 ${cfgCorpo}
-${rodape('inicio')}
+${rodape(p.id)}
+<div class="post-flutua" aria-hidden="true"><img src="" alt=""></div>
 ${janelas}`,
-});
+  }),
+}));
 
 // ---------- Portal do Aluno ----------
 const formLogin = `<form class="form ac-form" data-login novalidate>
@@ -639,7 +639,7 @@ a:hover { translate: 0 -3px; }
   <h1>Esse exercício não está na ficha.</h1>
   <p>O endereço mudou ou nunca existiu. Volte ao início para ver os planos e as modalidades, ou chame a recepção no WhatsApp.</p>
   <div class="btns"><a class="a1" href="/">Voltar ao início</a><a class="a2" href="${WA_PADRAO}" target="_blank" rel="noopener">Falar no WhatsApp</a></div>
-  <p class="atalhos"><a href="/#planos">Planos</a><a href="/#modalidades">Modalidades</a><a href="/#horarios">Horários</a><a href="/aluno.html">Portal do Aluno</a></p>
+  <p class="atalhos"><a href="/planos.html">Planos</a><a href="/modalidades.html">Modalidades</a><a href="/horarios.html">Horários</a><a href="/aluno.html">Portal do Aluno</a></p>
 </main>
 </body>
 </html>
@@ -661,10 +661,10 @@ fs.writeFileSync(path.join(SAIDA, 'assets', 'style.css'), ler('style.css') + T.c
 fs.writeFileSync(path.join(SAIDA, 'assets', 'render.js'), ler('render.js'));
 fs.writeFileSync(path.join(SAIDA, 'assets', 'base.js'), ler('base.js') + T.js(`${P}-tema`, COR_CLARO, COR_ESCURO));
 for (const f of ['site', 'aluno', 'painel']) fs.writeFileSync(path.join(SAIDA, 'assets', `${f}.js`), ler(`${f}.js`));
-fs.writeFileSync(path.join(SAIDA, 'index.html'), index);
+for (const p of paginasSite) fs.writeFileSync(path.join(SAIDA, p.arquivo), p.html);
 fs.writeFileSync(path.join(SAIDA, 'aluno.html'), aluno);
 fs.writeFileSync(path.join(SAIDA, 'painel.html'), painel);
 fs.writeFileSync(path.join(SAIDA, '404.html'), pagina404);
 fs.writeFileSync(path.join(SAIDA, 'robots.txt'), `User-agent: *\nAllow: /\nDisallow: /aluno.html\nDisallow: /painel.html\nSitemap: ${M.dominio}/sitemap.xml\n`);
-fs.writeFileSync(path.join(SAIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>${M.dominio}/</loc></url>\n</urlset>\n`);
+fs.writeFileSync(path.join(SAIDA, 'sitemap.xml'), `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  ${C.paginas.map((p) => `<url><loc>${M.dominio}/${p.arquivo === 'index.html' ? '' : p.arquivo}</loc></url>`).join('\n  ')}\n</urlset>\n`);
 console.log('ok', path.relative(process.cwd(), SAIDA));

@@ -87,35 +87,38 @@ html.js .tit.vis .pal > span { translate: 0 0; }
 .lista-check li { display: flex; gap: 12px; align-items: flex-start; }
 .lista-check .ic { color: var(--acento-tinta); margin-top: 3px; width: 18px; height: 18px; }
 
-/* ---------- botões: o bloco roxo varre por trás e o texto troca ---------- */
-.btn { position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 54px; padding: 0 24px; border: 0; border-radius: 6px; overflow: hidden; isolation: isolate; text-decoration: none; font: 700 13.5px/1 var(--f-txt); letter-spacing: .06em; text-transform: uppercase; white-space: nowrap; transition: color .45s var(--suave), box-shadow .45s, translate .55s var(--mola); }
-.btn-fundo { position: absolute; z-index: -1; inset: 0; scale: 0 1; transform-origin: left; transition: scale .55s var(--suave); }
-.btn:hover .btn-fundo, .btn:focus-visible .btn-fundo { scale: 1 1; }
+/* ---------- botões: o cerne cresce e enche o botão ---------- */
+/* botão Cerne: o cerne (a cápsula roxa do símbolo) fica de pé à esquerda do texto; no hover ele cresce até encher o
+   botão, o texto troca e a seta gira. Primário em preto (branco nas faixas escuras), secundário só com contorno. */
+.btn { --btn-raio: 8px; position: relative; display: inline-flex; align-items: center; justify-content: center; gap: 12px; min-height: 56px; padding: 0 22px 0 42px; border: 0; border-radius: var(--btn-raio); overflow: hidden; isolation: isolate; text-decoration: none; font: 700 13px/1 var(--f-txt); letter-spacing: .07em; text-transform: uppercase; white-space: nowrap; transition: color .45s var(--suave), box-shadow .45s, translate .55s var(--mola); }
+.btn-fundo { position: absolute; z-index: -1; left: 18px; top: 50%; width: 7px; height: 24px; margin-top: -12px; border-radius: 4px; background: var(--acento); transition: left .55s var(--suave), top .55s var(--suave), width .55s var(--suave), height .55s var(--suave), margin .55s var(--suave), border-radius .55s var(--suave); }
+.btn:hover .btn-fundo, .btn:focus-visible .btn-fundo { left: 0; top: 0; width: 100%; height: 100%; margin-top: 0; border-radius: var(--btn-raio); }
 .btn-txt { position: relative; display: inline-block; overflow: hidden; line-height: 1.3; }
 .btn-txt > span { display: inline-block; transition: translate .5s var(--suave); }
 .btn-txt::after { content: attr(data-txt); position: absolute; left: 0; top: 100%; transition: translate .5s var(--suave); }
 .btn:hover .btn-txt > span, .btn:hover .btn-txt::after, .btn:focus-visible .btn-txt > span, .btn:focus-visible .btn-txt::after { translate: 0 -100%; }
-.btn .ic { width: 18px; height: 18px; transition: translate .5s var(--suave); }
-.btn:hover .ic { translate: 3px 0; }
-.btn-cheio { background: var(--acento); color: var(--sobre-acento); }
-.btn-cheio .btn-fundo { background: var(--tinta); }
-.btn-cheio:hover, .btn-cheio:focus-visible { color: var(--fundo); }
+.btn .ic { width: 18px; height: 18px; transition: rotate .5s var(--mola), translate .5s var(--suave); }
+.btn:hover .ic { translate: 2px 0; }
+.btn:hover .ic:not(:has(path[fill])) { rotate: -45deg; }
+.btn-cheio { background: var(--tinta); color: var(--fundo); }
+.btn-cheio:hover, .btn-cheio:focus-visible { color: var(--sobre-acento); }
 .btn-escuro { background: #0E0E0F; color: #FAFAFA; }
-.btn-escuro .btn-fundo { background: #FAFAFA; }
-.btn-escuro:hover, .btn-escuro:focus-visible { color: #0E0E0F; }
+.btn-escuro:hover, .btn-escuro:focus-visible { color: #FFFFFF; }
 .btn-linha { background: transparent; color: var(--tinta); box-shadow: inset 0 0 0 1px var(--linha-forte); }
-.btn-linha .btn-fundo { background: var(--acento); }
 .btn-linha:hover, .btn-linha:focus-visible { color: var(--sobre-acento); box-shadow: inset 0 0 0 1px var(--acento); }
 .btn-texto { background: none; color: var(--tinta); padding-inline: 2px; min-height: 44px; }
 .btn-texto .btn-fundo { display: none; }
 .btn-texto .btn-txt { text-decoration: underline; text-decoration-color: var(--acento); text-underline-offset: 6px; }
-.btn-p { min-height: 44px; padding: 0 18px; font-size: 12.5px; }
+.btn-p { min-height: 44px; padding: 0 16px 0 34px; font-size: 12px; }
+.btn-p .btn-fundo { left: 14px; height: 18px; margin-top: -9px; width: 6px; }
 .link, .link-seta { background: none; border: 0; padding: 0; color: var(--tinta); text-decoration: underline; text-decoration-color: var(--acento); text-decoration-thickness: 1px; text-underline-offset: 5px; }
 .link-seta { display: inline-flex; align-items: center; gap: 8px; font: 700 13px/1.3 var(--f-txt); letter-spacing: .06em; text-transform: uppercase; text-decoration: none; }
 .link-seta .ic { width: 17px; height: 17px; color: var(--acento-tinta); transition: translate .35s var(--mola); }
 .link-seta:hover .ic { translate: 4px 0; }
 .link:hover { text-decoration-thickness: 2px; }
 [data-iguais] > * { width: var(--larg-g, auto); max-width: 100%; }
+/* páginas internas: a primeira seção desce para não ficar embaixo do topo flutuante */
+main:not(.pg-index) > [data-secao]:first-child { padding-top: clamp(150px, 15vw, 200px); }
 
 /* ---------- topo: barra escura flutuante ---------- */
 .topo { position: fixed; inset: 12px 0 auto; z-index: 90; padding-inline: clamp(10px, 2vw, 24px); color: var(--texto); transition: translate .5s var(--suave); }
@@ -630,6 +633,17 @@ fieldset legend { margin-bottom: 10px; }
 .jan-foto figcaption { color: #FAFAFA; font-size: 14.5px; text-align: center; }
 .jan-foto .jan-fechar { right: 0; top: -56px; }
 
+/* ---------- atalhos da home ---------- */
+.atalhos-lista { border-top: 1px solid var(--linha-forte); }
+.at-item a { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr) 150px 28px; align-items: center; gap: 24px; padding: 28px 0; border-bottom: 1px solid var(--linha); color: inherit; text-decoration: none; transition: padding .5s var(--sai); }
+.at-nome { font: 800 clamp(28px, 3.7vw, 56px)/1 var(--f-tit); overflow-wrap: anywhere; font-stretch: 125%; letter-spacing: -.04em; text-transform: uppercase; color: var(--tinta); transition: color .3s; }
+.at-txt { font-size: 15.5px; color: var(--texto-2); }
+.at-meta { justify-self: end; font: 400 11.5px/1.4 var(--f-num); letter-spacing: .08em; text-transform: uppercase; color: var(--acento-tinta); }
+.at-item .ic { width: 26px; height: 26px; color: var(--tinta); transition: rotate .5s var(--mola), color .3s; }
+.at-item a:hover { padding-left: 18px; }
+.at-item a:hover .at-nome { color: var(--acento-tinta); }
+.at-item a:hover .ic { rotate: 45deg; color: var(--acento-tinta); }
+
 /* ===================== PORTAL DO ALUNO E PAINEL ===================== */
 .topo-app { position: sticky; top: 0; inset: auto; padding: 10px clamp(10px, 2vw, 24px); }
 .app-nome { font: 400 11.5px/1 var(--f-num); letter-spacing: .08em; text-transform: uppercase; color: var(--acento-tinta); margin-right: auto; }
@@ -859,6 +873,9 @@ tbody th { color: var(--tinta); font-weight: 600; }
   .imc-grade { grid-template-columns: 1fr; }
   .imc-res { grid-column: 1; grid-row: auto; }
   .post-btn { grid-template-columns: 1fr; }
+  .at-item a { grid-template-columns: minmax(0, 1fr) 26px; gap: 6px 16px; }
+  .at-txt, .at-meta { grid-column: 1; justify-self: start; }
+  .at-item .ic { grid-row: 1; grid-column: 2; }
   .post-meta { grid-row: auto; display: flex; gap: 14px; }
   .exp-grade, .faq-grade, .contato-grade { grid-template-columns: 1fr; }
   .pl-abas { grid-template-columns: 1fr 1fr; }

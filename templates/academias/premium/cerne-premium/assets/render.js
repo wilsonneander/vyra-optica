@@ -64,7 +64,7 @@
       <div><dt>Valor</dt><dd>${esc(m.valor)}</dd></div>
       <div><dt>Horários</dt><dd>${horariosDaMod(ctx, m).map(esc).join('<br>')}</dd></div>
     </dl>
-    <div class="cap-btns">${btn(ctx, '#experimental', 'Aula experimental', { attrs: ` data-exp-mod="${esc(m.id)}" data-cursor="Agendar"` })}</div>
+    <div class="cap-btns">${btn(ctx, 'horarios.html?mod=' + encodeURIComponent(m.id) + '#experimental', 'Aula experimental', { attrs: ` data-exp-mod="${esc(m.id)}" data-cursor="Agendar"` })}</div>
   </div>
   <figure class="cap-foto"><img src="${ctx.foto(m.foto)}" alt="Aula de ${esc(m.nome.toLowerCase())} na Cerne" width="1100" height="1400" loading="lazy"></figure>
 </article>`;

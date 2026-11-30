@@ -24,36 +24,48 @@ const marca = {
   desde: 2014,
 };
 
-// catálogo de seções: a ordem daqui é a ordem padrão da página. tipo 'modalidade' = capítulo do filme de modalidades.
+// catálogo de seções: a ordem daqui é a ordem padrão dentro de cada página (pagina: em qual arquivo a seção fica). tipo 'modalidade' = capítulo do filme de modalidades.
 // nav: aparece no menu do topo; img: foto principal que o painel pode trocar.
 const secoes = [
-  { id: 'capa', nome: 'Capa', titulo: 'Treine o que | sustenta você.', texto: 'Clube de treino nos Jardins, em Pinheiros e na Vila Nova Conceição. Professor perto, turma pequena e um plano que acompanha a sua evolução de verdade.', img: 'capa-acao' },
-  { id: 'sobre', nome: 'O clube', nav: true, titulo: 'Um clube pequeno | de propósito.', texto: 'Limitamos o número de alunos por horário para que cada treino tenha professor perto, aparelho livre e tempo para corrigir o movimento.', img: 'sobre-turma' },
-  { id: 'modalidades', nome: 'Modalidades', nav: true, titulo: 'Sete jeitos de treinar. | Um mesmo cuidado.', texto: 'Role a página para atravessar as modalidades. Cada uma tem professor responsável, horários e o que está incluído.' },
-  { id: 'musculacao', tipo: 'modalidade', nome: 'Musculação' },
-  { id: 'pilates', tipo: 'modalidade', nome: 'Pilates' },
-  { id: 'muay-thai', tipo: 'modalidade', nome: 'Muay Thai' },
-  { id: 'boxe', tipo: 'modalidade', nome: 'Boxe' },
-  { id: 'danca', tipo: 'modalidade', nome: 'Dança' },
-  { id: 'crossfit', tipo: 'modalidade', nome: 'CrossFit' },
-  { id: 'personal', tipo: 'modalidade', nome: 'Personal Trainer' },
-  { id: 'planos', nome: 'Planos', nav: true, titulo: 'Planos claros, | sem letra miúda.', texto: 'Escolha pelo jeito que você treina. As condições de pagamento, cancelamento e congelamento estão escritas logo abaixo.' },
-  { id: 'horarios', nome: 'Horários', nav: true, titulo: 'A semana inteira, | aula por aula.', texto: 'Escolha o dia. As aulas mostram o professor, a unidade e as vagas da turma.' },
-  { id: 'equipe', nome: 'Equipe', nav: true, titulo: 'Quem cuida | do seu treino.', texto: 'Professores contratados, registrados no CREF e em formação contínua.' },
-  { id: 'galeria', nome: 'Estrutura e galeria', titulo: 'Por dentro | do clube.', texto: 'Salão, studios, ringue, piscina de recuperação e vestiários. Escolha a categoria, arraste para o lado e toque na foto para ampliar.' },
-  { id: 'evolucao', nome: 'Evolução', nav: true, titulo: 'Menos peso. | Mais saúde.', texto: 'Arraste o controle para comparar o começo e o agora. Histórias publicadas só com autorização por escrito do aluno e sempre com acompanhamento profissional.' },
-  { id: 'imc', nome: 'Calculadora de IMC', titulo: 'Calcule | o seu IMC.', texto: 'Uma referência rápida para adultos. Informativa, não é diagnóstico.' },
-  { id: 'depoimentos', nome: 'Depoimentos', titulo: 'Eles vieram. | Eles ficaram.', texto: '' },
-  { id: 'conteudos', nome: 'Conteúdos', titulo: 'Para ler entre | um treino e outro.', texto: 'Textos curtos da equipe sobre treino, recuperação e rotina.' },
-  { id: 'experimental', nome: 'Aula experimental', titulo: 'Venha treinar | um dia com a gente.', texto: 'Escolha a modalidade, o professor, o dia e o horário. A recepção confirma pelo WhatsApp.', img: 'aula-caixa' },
-  { id: 'instagram', nome: 'Instagram', titulo: '@cerne.clube', texto: '' },
-  { id: 'duvidas', nome: 'Dúvidas', titulo: 'Antes da | primeira visita.', texto: 'Não achou a sua? Pergunte no WhatsApp.' },
-  { id: 'contato', nome: 'Contato', titulo: 'Fale com | a recepção.', texto: 'Deixe o pedido e respondemos no mesmo dia, pelo canal que você escolher.' },
+  { id: 'capa', pagina: 'index', nome: 'Capa', titulo: 'Treine o que | sustenta você.', texto: 'Clube de treino nos Jardins, em Pinheiros e na Vila Nova Conceição. Professor perto, turma pequena e um plano que acompanha a sua evolução de verdade.', img: 'capa-acao' },
+  { id: 'sobre', pagina: 'index', nome: 'O clube', nav: true, titulo: 'Um clube pequeno | de propósito.', texto: 'Limitamos o número de alunos por horário para que cada treino tenha professor perto, aparelho livre e tempo para corrigir o movimento.', img: 'sobre-turma' },
+  { id: 'atalhos', pagina: 'index', nome: 'Conheça o clube', titulo: 'Tudo o que | a Cerne oferece.', texto: 'Escolha por onde começar: as modalidades, os planos, a grade de aulas, a equipe ou as histórias de quem treina aqui.' },
+  { id: 'modalidades', pagina: 'modalidades', nome: 'Modalidades', nav: true, titulo: 'Sete jeitos de treinar. | Um mesmo cuidado.', texto: 'Role a página para atravessar as modalidades. Cada uma tem professor responsável, horários e o que está incluído.' },
+  { id: 'musculacao', pagina: 'modalidades', tipo: 'modalidade', nome: 'Musculação' },
+  { id: 'pilates', pagina: 'modalidades', tipo: 'modalidade', nome: 'Pilates' },
+  { id: 'muay-thai', pagina: 'modalidades', tipo: 'modalidade', nome: 'Muay Thai' },
+  { id: 'boxe', pagina: 'modalidades', tipo: 'modalidade', nome: 'Boxe' },
+  { id: 'danca', pagina: 'modalidades', tipo: 'modalidade', nome: 'Dança' },
+  { id: 'crossfit', pagina: 'modalidades', tipo: 'modalidade', nome: 'CrossFit' },
+  { id: 'personal', pagina: 'modalidades', tipo: 'modalidade', nome: 'Personal Trainer' },
+  { id: 'planos', pagina: 'planos', nome: 'Planos', nav: true, titulo: 'Planos claros, | sem letra miúda.', texto: 'Escolha pelo jeito que você treina. As condições de pagamento, cancelamento e congelamento estão escritas logo abaixo.' },
+  { id: 'horarios', pagina: 'horarios', nome: 'Horários', nav: true, titulo: 'A semana inteira, | aula por aula.', texto: 'Escolha o dia. As aulas mostram o professor, a unidade e as vagas da turma.' },
+  { id: 'equipe', pagina: 'equipe', nome: 'Equipe', nav: true, titulo: 'Quem cuida | do seu treino.', texto: 'Professores contratados, registrados no CREF e em formação contínua.' },
+  { id: 'galeria', pagina: 'modalidades', nome: 'Estrutura e galeria', titulo: 'Por dentro | do clube.', texto: 'Salão, studios, ringue, piscina de recuperação e vestiários. Escolha a categoria, arraste para o lado e toque na foto para ampliar.' },
+  { id: 'evolucao', pagina: 'evolucao', nome: 'Evolução', nav: true, titulo: 'Menos peso. | Mais saúde.', texto: 'Arraste o controle para comparar o começo e o agora. Histórias publicadas só com autorização por escrito do aluno e sempre com acompanhamento profissional.' },
+  { id: 'imc', pagina: 'evolucao', nome: 'Calculadora de IMC', titulo: 'Calcule | o seu IMC.', texto: 'Uma referência rápida para adultos. Informativa, não é diagnóstico.' },
+  { id: 'depoimentos', pagina: 'index', nome: 'Depoimentos', titulo: 'Eles vieram. | Eles ficaram.', texto: '' },
+  { id: 'conteudos', pagina: 'equipe', nome: 'Conteúdos', titulo: 'Para ler entre | um treino e outro.', texto: 'Textos curtos da equipe sobre treino, recuperação e rotina.' },
+  { id: 'experimental', pagina: 'horarios', nome: 'Aula experimental', titulo: 'Venha treinar | um dia com a gente.', texto: 'Escolha a modalidade, o professor, o dia e o horário. A recepção confirma pelo WhatsApp.', img: 'aula-caixa' },
+  { id: 'instagram', pagina: 'index', nome: 'Instagram', titulo: '@cerne.clube', texto: '' },
+  { id: 'duvidas', pagina: 'planos', nome: 'Dúvidas', titulo: 'Antes da | primeira visita.', texto: 'Não achou a sua? Pergunte no WhatsApp.' },
+  { id: 'contato', pagina: 'index', nome: 'Contato', titulo: 'Fale com | a recepção.', texto: 'Deixe o pedido e respondemos no mesmo dia, pelo canal que você escolher.' },
+];
+
+// páginas do site: a home apresenta e as outras aprofundam. secao = a seção principal da página (se o painel desligar,
+// a página some do menu e dos atalhos). chamada, foto e meta aparecem nos atalhos da home.
+const paginas = [
+  { id: 'index', arquivo: 'index.html', nome: 'Início', titulo: 'Cerne Clube de Treino | Academia premium nos Jardins, Pinheiros e Vila Nova Conceição', descricao: 'Clube de treino em São Paulo: musculação, pilates, Muay Thai, boxe, dança, CrossFit e personal trainer em turmas pequenas. Três unidades e aula experimental grátis.' },
+  { id: 'modalidades', arquivo: 'modalidades.html', nome: 'Modalidades', secao: 'modalidades', titulo: 'Modalidades | Musculação, pilates, lutas, dança e CrossFit na Cerne', descricao: 'Sete modalidades com professor responsável, horários, o que inclui e valor, mais a estrutura das três unidades da Cerne em São Paulo.', chamada: 'Musculação, pilates, lutas, dança, CrossFit e personal, com a estrutura do clube.', foto: 'mod-crossfit', meta: '7 modalidades' },
+  { id: 'planos', arquivo: 'planos.html', nome: 'Planos', secao: 'planos', titulo: 'Planos e preços | Cerne Clube de Treino', descricao: 'Planos Livre, Completo, Studio e Personal da Cerne, com benefícios, modalidades incluídas, condições de pagamento, cancelamento e congelamento.', chamada: 'Quatro planos sem letra miúda, com o mapa das modalidades de cada um.', foto: 'est-lounge', meta: 'A partir de R$ 349' },
+  { id: 'horarios', arquivo: 'horarios.html', nome: 'Horários', secao: 'horarios', titulo: 'Horários das aulas e aula experimental | Cerne Clube de Treino', descricao: 'Grade semanal das aulas de pilates, lutas, dança e CrossFit da Cerne e agendamento da aula experimental grátis.', chamada: 'A grade da semana e o agendamento da aula experimental.', foto: 'aula-danca', meta: 'Aula grátis' },
+  { id: 'equipe', arquivo: 'equipe.html', nome: 'Equipe', secao: 'equipe', titulo: 'Professores e equipe | Cerne Clube de Treino', descricao: 'Conheça os professores da Cerne: formação, registro no CREF, especialidades e os conteúdos que eles escrevem.', chamada: 'Professores contratados, registrados no CREF, e o que eles escrevem.', foto: 'prof-helio', meta: '6 professores' },
+  { id: 'evolucao', arquivo: 'evolucao.html', nome: 'Evolução', secao: 'evolucao', titulo: 'Evolução dos alunos e calculadora de IMC | Cerne Clube de Treino', descricao: 'Histórias de alunos da Cerne, com antes e depois autorizados, e a calculadora de IMC para adultos.', chamada: 'Histórias de quem treina aqui e a calculadora de IMC.', foto: 'evo-rodrigo-depois', meta: 'Antes e depois' },
 ];
 
 // perfis prontos de negócio: o painel liga só estas seções (o resto fica desligado, nada é apagado)
 // unidades, Portal do Aluno e regras não são seções: ficam no rodapé, no menu e na janela de regras
-const BASE = ['capa', 'sobre', 'modalidades', 'planos', 'horarios', 'equipe', 'galeria', 'evolucao', 'imc', 'depoimentos', 'conteudos', 'experimental', 'instagram', 'duvidas', 'contato'];
+const BASE = ['capa', 'sobre', 'atalhos', 'modalidades', 'planos', 'horarios', 'equipe', 'galeria', 'evolucao', 'imc', 'depoimentos', 'conteudos', 'experimental', 'instagram', 'duvidas', 'contato'];
 const perfis = [
   { id: 'completa', nome: 'Academia completa', texto: 'Todas as modalidades, planos, horários, estrutura e equipe.', ativas: [...BASE, 'musculacao', 'pilates', 'muay-thai', 'boxe', 'danca', 'crossfit', 'personal'] },
   { id: 'pilates', nome: 'Studio de Pilates', texto: 'Pilates, professores, horários, planos e agendamento.', ativas: [...BASE.filter((s) => s !== 'galeria'), 'pilates'] },
@@ -345,4 +357,4 @@ const sobre = {
 
 };
 
-module.exports = { marca, secoes, perfis, segmentos, modalidades, planos, condicoes, equipe, unidades, horario, grade, galeria, evolucao, depoimentos, conteudos, instagram, faq, politicas, area, acentos, destaques, sobre };
+module.exports = { marca, secoes, paginas, perfis, segmentos, modalidades, planos, condicoes, equipe, unidades, horario, grade, galeria, evolucao, depoimentos, conteudos, instagram, faq, politicas, area, acentos, destaques, sobre };

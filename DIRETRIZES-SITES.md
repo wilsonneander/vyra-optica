@@ -160,6 +160,14 @@ Escolha da fonte:
 - Imagens e fotos mantêm a proporção (`object-fit: contain` para produto recortado, `cover` para foto de ambiente) e nunca aparecem esticadas ou achatadas.
 - Conferir o site em pelo menos três larguras antes de entregar: computador (1440px), tablet (768px) e celular (390px e 360px). Em nenhuma delas pode haver rolagem horizontal, texto cortado ou bloco desalinhado.
 
+## Álbuns, galerias e carrosséis: foto sempre no centro da tela
+- Toda foto aberta em tamanho grande (foto ampliada da galeria, álbum, lightbox, carrossel em tela cheia) aparece **centralizada na tela**, na horizontal e na vertical, com a mesma sobra dos dois lados e em cima e embaixo. Nunca encostada num canto.
+- Vale no computador, no tablet e no celular, e com a página rolada em qualquer ponto.
+- A foto inteira cabe na tela, sem cortar (`object-fit: contain` e altura máxima menor que a tela, ex.: `max-height: calc(100dvh - 120px)`), com a legenda e o botão de fechar visíveis.
+- Nos carrosséis da página, a foto da vez fica no centro do quadro do carrossel; as setas e os marcadores ficam alinhados a ela.
+- Cuidado com o `<dialog>`: ele se centraliza sozinho com `margin: auto`, e o reset `* { margin: 0 }` desfaz isso e joga a janela no canto superior esquerdo. Toda janela (`.janela`, `dialog`) leva `margin: auto` de volta, ou é posicionada com `position: fixed; inset: 0; margin: auto` / grade com `place-items: center`.
+- Conferir abrindo a foto ampliada com a página rolada até o meio, no computador e no celular.
+
 ## Modelos Standard: padrão obrigatório
 Todo pedido de template **Standard** começa por esta seção: primeiro se monta tudo o que está aqui, depois se acrescenta o que o pedido trouxer a mais. Nada daqui sai do modelo, mesmo que o pedido não mencione.
 
@@ -234,10 +242,21 @@ Todo modelo novo do catálogo sai com os quatro itens abaixo. Não é opcional p
 - O modelo original em `templates/<nicho>/` e as cópias de cliente em `clientes/` **não** levam o adaptador.
 - Nada fixo do site pode ficar no canto inferior esquerdo além do aviso de cookies (o controle sobe sozinho acima dele).
 
+### Menu do celular
+Todo menu do celular (o que abre pelo botão de menu) tem só três coisas, nesta ordem:
+- **A navegação normal**: os mesmos links do menu do computador, podendo acrescentar atalhos para seções que não cabem no topo (ex.: contato, agendamento).
+- **Um único botão personalizado da marca**, com a ação principal do site, na largura toda (ex.: "Matricule-se já", "Agendar horário", "Pedir agora").
+- **O botão de tema claro e escuro**, com um texto curto ao lado ("Tema claro ou escuro").
+
+Sem repetição:
+- **Nada de botão de WhatsApp no menu**: o WhatsApp flutuante já está na tela o tempo todo.
+- **No celular, o botão de tema fica só no menu**, não no topo também.
+- Nada de número de telefone, e-mail ou endereço soltos no menu: o contato fica no WhatsApp flutuante, no rodapé e na seção de contato.
+
 ### Botão de tema claro e escuro
 - Todo modelo tem os dois temas completos (fundo, texto, cartões, fotos com sobreposição, mapa, formulários, menu do celular e `meta theme-color`), não só a troca do fundo.
 - O tema padrão de cada modelo vem em `<html data-tema="claro|escuro">`. A escolha fica salva em `localStorage` e é aplicada por um script no `<head>` antes de pintar (sem piscar o tema errado). `?tema=claro` ou `?tema=escuro` no link também vale.
-- Botão com sol e lua, `role="group"` e `aria-pressed`; no computador fica fixo na lateral e no celular vai para o menu ou para o topo. A troca é suave (as cores passam de um tema para o outro), e com `prefers-reduced-motion` troca sem animação.
+- Botão com sol e lua, `role="group"` e `aria-pressed`; no computador fica fixo na lateral e no celular fica **só dentro do menu** (veja "Menu do celular"). A troca é suave (as cores passam de um tema para o outro), e com `prefers-reduced-motion` troca sem animação.
 - Reaproveitar as peças de `templates/_comum/` (`tema-pilula.js`, `tema-lanches.js`, `tema-tampinha.js`) ou criar uma nova lá com o mesmo formato (`pilula`/`head`/`js`/`css`), com o marcador ligado à identidade do nicho.
 
 ### Aviso de cookies
@@ -293,6 +312,8 @@ E conferir visualmente:
 - O nicho continua com pelo menos 4 templates.
 - Botões, chips e etiquetas com fundo que aparecem em grupo têm todos a mesma largura e altura (a do item mais longo).
 - No celular, grupos e grades ocupam 100% da largura útil, sem espaço vazio sobrando ao lado; cards e componentes proporcionais em 1440px, 768px, 390px e 360px.
+- Menu do celular só com a navegação, um botão personalizado da marca e o botão de tema; sem WhatsApp, sem telefone e sem o tema repetido no topo.
+- Foto ampliada da galeria, álbum ou carrossel abrindo no centro da tela (mesma sobra dos dois lados e em cima e embaixo), no computador e no celular, com a página rolada.
 - Botão de tema claro e escuro funcionando, com o tema salvo ao recarregar e as duas versões conferidas por inteiro.
 - Aviso de cookies na primeira visita, os dois botões do mesmo tamanho, e "Preferências de cookies" no rodapé reabrindo.
 - Mapa do OpenStreetMap no footer, botão de WhatsApp fixo no canto inferior direito (só ícone no celular) e CNPJ `00.000.000/0001-00` no footer.

@@ -154,13 +154,13 @@ const secModalidades = secao('modalidades', `<div class="sec-in">
 // ---------- planos ----------
 const secPlanos = secao('planos', `<div class="sec-in">
   ${cab('planos')}
-  <div data-render="planos">${R.planos(C.planos, ctx)}</div>
+  <div class="pl" data-render="planos">${R.planos(C.planos, ctx)}</div>
   <dl class="pl-condicoes">
     <div><dt>Pagamento</dt><dd>${esc(C.condicoes.pagamento)}</dd></div>
     <div><dt>Cancelamento</dt><dd>${esc(C.condicoes.cancelamento)}</dd></div>
     <div><dt>Congelamento</dt><dd>${esc(C.condicoes.congelamento)}</dd></div>
   </dl>
-  <p class="pl-mais"><a href="#politicas" class="link-seta" data-pol="cancelamento">Ler todas as regras de matrícula${I.seta}</a></p>
+  <p class="pl-mais"><button type="button" class="link-seta" data-legal="regras">Ler as regras de matrícula, aulas e saúde${I.seta}</button></p>
 </div>`);
 
 // ---------- horários (o funcionamento das unidades fica só no rodapé) ----------
@@ -229,12 +229,6 @@ const secImc = secao('imc', `<div class="sec-in imc-grade">
 const secDepoimentos = secao('depoimentos', `<div class="sec-in">${cab('depoimentos')}</div>
 <div class="dep-faixa" data-render="depoimentos">${R.depoimentos(C.depoimentos, ctx)}</div>`);
 
-// ---------- unidades ----------
-const secUnidades = secao('unidades', `<div class="sec-in">
-  ${cab('unidades')}
-  <div class="uns" data-render="unidades">${R.unidades(C.unidades, ctx)}</div>
-</div>`);
-
 // ---------- conteúdos ----------
 const secConteudos = secao('conteudos', `<div class="sec-in">
   ${cab('conteudos')}
@@ -265,28 +259,14 @@ const secExperimental = secao('experimental', `<div class="exp-faixa">
         <label class="campo"><span>Nome</span><input name="nome" autocomplete="name" required maxlength="80"></label>
         <label class="campo"><span>WhatsApp</span><input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(11) 90000-0000" data-mascara required></label>
       </div>
-      <label class="aceite"><input type="checkbox" name="lgpd" required><span>Li e aceito a <button type="button" class="link" data-legal="privacidade">Política de privacidade</button> e as <a href="#politicas" data-pol="aulas">regras de aulas</a>.</span></label>
+      <label class="aceite"><input type="checkbox" name="lgpd" required><span>Li e aceito a <button type="button" class="link" data-legal="privacidade">Política de privacidade</button> e as <button type="button" class="link" data-legal="regras">regras do clube</button>.</span></label>
       ${R.btn(ctx, '', 'Enviar pelo WhatsApp', { tag: 'button', ic: 'whats' }).replace('type="button"', 'type="submit"')}
       <p class="form-msg" data-msg role="status"></p>
     </form>
   </div>
 </div>`);
 
-// ---------- chamada do Portal do Aluno ----------
-const secArea = secao('area', `<div class="sec-in area-grade">
-  ${cab('area', { extra: `<ul class="area-lista">${['Plano, matrícula e renovação', 'Reserva e cancelamento de aulas', 'Peso, medidas e gráficos de evolução', 'Histórico de IMC, só se você quiser guardar', 'Avisos do clube e WhatsApp da recepção'].map((t) => `<li>${I.check}<span>${t}</span></li>`).join('')}</ul>
-    <div class="area-btns">${btn('aluno.html', 'Entrar no Portal do Aluno', { attrs: ' data-cursor="Entrar"', ic: 'cadeado' })}${btn('aluno.html#demo', 'Ver a demonstração', { cls: 'btn-texto' })}</div>` })}
-  <div class="area-tela" aria-hidden="true">
-    <div class="at-topo"><span>${simbolo('simbolo at-simb')}</span><b>Olá, Marina</b><i>Plano Completo, ativo</i></div>
-    <div class="at-grade">
-      <div class="at-card at-prox"><small>Próxima aula</small><b>Pilates, terça 7h</b><span>Jardins, com Júlia</span></div>
-      <div class="at-card at-imc"><small>IMC</small><b>23,8</b><span>Peso adequado</span></div>
-      <div class="at-card at-graf"><small>Cintura (cm)</small><svg viewBox="0 0 200 70"><polyline points="8,14 70,26 132,46 194,54" /><circle cx="8" cy="14" r="4"/><circle cx="70" cy="26" r="4"/><circle cx="132" cy="46" r="4"/><circle cx="194" cy="54" r="4"/></svg><span>79 para 74 em 9 meses</span></div>
-    </div>
-  </div>
-</div>`);
-
-// ---------- Instagram, dúvidas e regras ----------
+// ---------- Instagram e dúvidas ----------
 const secInstagram = secao('instagram', `<div class="sec-in">
   <header class="sec-cab insta-cab"><p class="apoio" data-campo="nome">Instagram</p>${tituloAnim(S('instagram').titulo, 't-instagram')}${btn(M.instagram, 'Seguir no Instagram', { cls: 'btn-linha', ic: 'insta', attrs: ' target="_blank" rel="noopener"' })}</header>
   <ul class="insta-grade">${C.instagram.map((p) => `<li><a href="${M.instagram}" target="_blank" rel="noopener" aria-label="Post no Instagram: ${esc(p.texto)}" data-cursor="Ver"><img src="${foto(p.foto)}" alt="" width="1500" height="1000" loading="lazy"><span>${esc(p.texto)}</span></a></li>`).join('')}</ul>
@@ -295,14 +275,6 @@ const secInstagram = secao('instagram', `<div class="sec-in">
 const secDuvidas = secao('duvidas', `<div class="sec-in faq-grade">
   ${cab('duvidas', { extra: btn(wa(`Olá! Vim pelo site da ${M.completo} e tenho uma dúvida.`), 'Perguntar no WhatsApp', { cls: 'btn-linha', ic: 'whats', attrs: ' target="_blank" rel="noopener"' }) })}
   <div class="faq">${C.faq.map(([p, r]) => `<details class="faq-item"><summary>${esc(p)}<span class="faq-ic">${I.mais}</span></summary><div class="faq-resp"><p>${esc(r)}</p></div></details>`).join('')}</div>
-</div>`);
-
-const secPoliticas = secao('politicas', `<div class="sec-in">
-  ${cab('politicas')}
-  <div class="pol">
-    <div class="pol-lista" role="tablist" aria-label="Regras do clube">${C.politicas.map((p, i) => `<button type="button" role="tab" id="pt-${p.id}" aria-controls="pp-${p.id}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}" data-pol-aba="${p.id}"${p.destaque ? ' class="pol-destaque"' : ''}>${esc(p.titulo)}</button>`).join('')}</div>
-    ${C.politicas.map((p, i) => `<div class="pol-painel${p.destaque ? ' pol-destaque' : ''}" role="tabpanel" id="pp-${p.id}" aria-labelledby="pt-${p.id}" tabindex="0"${i ? ' hidden' : ''}>${p.destaque ? '<p class="pol-alerta">Leia com atenção</p>' : ''}<h3>${esc(p.titulo)}</h3><ul class="lista-check">${p.itens.map((x) => `<li>${I.check}<span>${esc(x)}</span></li>`).join('')}</ul></div>`).join('')}
-  </div>
 </div>`);
 
 // ---------- contato ----------
@@ -376,7 +348,7 @@ const rodape = (pg) => {
       <ul class="rod-links">
         <li><button type="button" class="link" data-legal="uso">Termos de uso</button></li>
         <li><button type="button" class="link" data-legal="privacidade">Política de privacidade</button></li>
-        <li><a href="${ini}#politicas">Regras do clube</a></li>
+        <li><button type="button" class="link" data-legal="regras">Regras do clube</button></li>
         <li><button type="button" class="link" data-cookies>Preferências de cookies</button></li>
       </ul>
       <p>© 2026 ${M.completo}. Modelo de site com marca, pessoas, registros, preços e relatos fictícios.</p>
@@ -393,7 +365,9 @@ const rodape = (pg) => {
 <div class="toast" data-toast role="status" aria-live="polite"></div>`;
 };
 
+// regras do clube: janela aberta pelo rodapé, pelos planos e pelos formulários (não é seção da página)
 const LEGAIS = {
+  regras: ['Regras do clube', C.politicas.map((p) => `<h3>${p.destaque ? 'Leia com atenção: ' : ''}${esc(p.titulo)}</h3><ul class="lista-check">${p.itens.map((x) => `<li>${I.check}<span>${esc(x)}</span></li>`).join('')}</ul>`).join('')],
   uso: ['Termos de uso', `
     <p>Ao usar este site, você concorda com estes termos. O site da ${M.completo} apresenta o clube, os planos e as aulas, e serve para marcar a aula experimental, falar com a recepção e acessar o Portal do Aluno.</p>
     <h3>Preços e condições</h3><p>Preços e planos valem nas condições informadas e podem mudar para novas matrículas. O que vale para cada aluno é o contrato assinado.</p>
@@ -499,13 +473,10 @@ ${secGaleria}
 ${secEvolucao}
 ${secImc}
 ${secDepoimentos}
-${secUnidades}
 ${secConteudos}
 ${secExperimental}
-${secArea}
 ${secInstagram}
 ${secDuvidas}
-${secPoliticas}
 ${secContato}
 </main>
 ${cfgCorpo}

@@ -71,30 +71,32 @@
       }).join('\n');
     },
 
-    // ---------- planos: colunas que se abrem; só aparecem os planos com alguma modalidade ligada ----------
+    // ---------- planos: os nomes viram abas com o preço; o plano escolhido abre com o mapa das modalidades ----------
+    // o mapa lista todas as modalidades ligadas: as do plano acendem, as de fora ficam riscadas (comparação na hora)
     planos(planos, ctx) {
       const vis = planos.filter((p) => nomesMods(ctx, p.mods).length);
       if (!vis.length) return '<p class="vazio">Nenhum plano com modalidades ligadas.</p>';
-      return `<ul class="pl-lista" style="--n:${vis.length}">${vis.map((p) => {
+      const aberto = (vis.find((p) => p.destaque) || vis[0]).id;
+      const todas = ctx.d.modalidades.filter((m) => liga(ctx, m.id));
+      return `<div class="pl-abas" role="tablist" aria-label="Planos" style="--n:${vis.length}">${vis.map((p) => `<button type="button" role="tab" id="pa-${esc(p.id)}" aria-controls="pp-${esc(p.id)}" aria-selected="${p.id === aberto}" tabindex="${p.id === aberto ? 0 : -1}"><b>${esc(p.nome)}</b><span>R$ ${esc(String(p.preco).split(',')[0])}<small> ${esc(p.periodo.split(',')[0])}</small></span>${p.destaque ? `<i>${esc(p.destaque)}</i>` : ''}</button>`).join('')}</div>
+${vis.map((p) => {
         const [reais, cent = '00'] = String(p.preco).split(',');
-        return `<li class="plano${p.destaque ? ' plano-destaque' : ''}" data-plano="${esc(p.id)}" tabindex="-1">
-  <div class="pl-topo">
-    ${p.destaque ? `<p class="pl-selo">${esc(p.destaque)}</p>` : ''}
-    <h3 class="pl-nome">${esc(p.nome)}</h3>
+        return `<article class="pl-painel" role="tabpanel" id="pp-${esc(p.id)}" aria-labelledby="pa-${esc(p.id)}"${p.id === aberto ? '' : ' hidden'}>
+  <div class="pl-esq">
+    <p class="pl-fid">${esc(p.fidelidade)}</p>
+    <p class="pl-preco" aria-label="R$ ${esc(p.preco)} ${esc(p.periodo)}"><small>R$</small><b>${esc(reais)}</b><span>,${esc(cent)}</span><em>${esc(p.periodo)}</em></p>
     <p class="pl-res">${esc(p.resumo)}</p>
-  </div>
-  <p class="pl-preco" aria-label="R$ ${esc(p.preco)} ${esc(p.periodo)}"><small>R$</small><b>${esc(reais)}</b><span>,${esc(cent)}<em>${esc(p.periodo)}</em></span></p>
-  <p class="pl-fid">${esc(p.fidelidade)}</p>
-  <div class="pl-corpo">
-    <p class="pl-rot">Modalidades incluídas</p>
-    <p class="pl-mods">${esc(listaE(nomesMods(ctx, p.mods)))}</p>
-    <p class="pl-rot">Benefícios</p>
     <ul class="lista-check">${(p.beneficios || []).map((b) => `<li>${ctx.I.check}<span>${esc(b)}</span></li>`).join('')}</ul>
     <p class="pl-cond">${esc(p.condicoes)}</p>
+    ${btn(ctx, ctx.wa(`Olá! Vim pelo site da Cerne e quero me matricular no plano ${p.nome} (R$ ${p.preco} ${p.periodo}).`), `Matricular no ${p.nome}`, { ic: 'whats', attrs: ' target="_blank" rel="noopener" data-cursor="Matrícula"' })}
   </div>
-  ${btn(ctx, ctx.wa(`Olá! Vim pelo site da Cerne e quero me matricular no plano ${p.nome} (R$ ${p.preco} ${p.periodo}).`), 'Matricular', { cls: p.destaque ? 'btn-cheio' : 'btn-linha', ic: 'whats', attrs: ' target="_blank" rel="noopener" data-cursor="Matrícula"' })}
-</li>`;
-      }).join('')}</ul>`;
+  <div class="pl-dir">
+    <p class="pl-rot">Mapa das modalidades</p>
+    <ul class="pl-mapa">${todas.map((m) => { const tem = p.mods.includes(m.id); return `<li class="${tem ? 'tem' : 'fora'}"><span>${esc(m.nome)}</span><small>${tem ? 'Incluída' : 'Fora do plano'}</small></li>`; }).join('')}</ul>
+    <p class="pl-conta"><b>${p.mods.filter((id) => liga(ctx, id)).length}</b> de ${todas.length} modalidades</p>
+  </div>
+</article>`;
+      }).join('')}`;
     },
 
     // ---------- horários: abas por dia e filtro por unidade (texto sublinhado) ----------
@@ -177,20 +179,6 @@ ${vis.map((h, i) => {
       const um = dep.map((d) => `<li class="dep"><p class="dep-nota" aria-label="Nota ${d.nota} de 5">${ctx.I.nota.repeat(d.nota)}</p><blockquote>${esc(d.texto)}</blockquote><p class="dep-quem"><b>${esc(d.nome)}</b><span>${esc(d.sobre)}</span></p></li>`).join('');
       // a lista se repete para a faixa correr sem emenda; a cópia fica escondida dos leitores de tela
       return `<ul class="dep-trilho">${um}</ul><ul class="dep-trilho" aria-hidden="true">${um}</ul>`;
-    },
-
-    // ---------- unidades: nomes à esquerda, foto e dados da escolhida à direita ----------
-    unidades(uns, ctx) {
-      return `<div class="un-nomes" role="tablist" aria-label="Unidades">${uns.map((u, i) => `<button type="button" role="tab" id="ut-${esc(u.id)}" aria-controls="up-${esc(u.id)}" aria-selected="${i === 0}" tabindex="${i ? -1 : 0}"><span>${esc(u.nome)}</span><small>${esc(u.bairro)}</small></button>`).join('')}</div>
-<div class="un-palco">${uns.map((u, i) => `<article class="un" role="tabpanel" id="up-${esc(u.id)}" aria-labelledby="ut-${esc(u.id)}"${i ? ' hidden' : ''}>
-  <figure class="un-foto"><img src="${ctx.foto(u.foto)}" alt="Unidade ${esc(u.nome)} da Cerne" width="1500" height="1000" loading="lazy"></figure>
-  <div class="un-txt">
-    <p class="un-end">${ctx.I.pino}<span>${esc(u.rua)}, ${esc(u.bairro)}<br>São Paulo, SP, CEP ${esc(u.cep)}</span></p>
-    <p>${esc(u.nota)}</p>
-    <p class="un-mods"><b>Modalidades:</b> ${esc(listaE(nomesMods(ctx, u.tem)))}</p>
-    <div class="un-btns">${btn(ctx, `https://www.openstreetmap.org/directions?to=${u.lat}%2C${u.lon}`, 'Como chegar', { cls: 'btn-linha', ic: 'rota', attrs: ' target="_blank" rel="noopener"' })}${btn(ctx, '#experimental', 'Agendar aqui', { cls: 'btn-texto', attrs: ` data-exp-un="${esc(u.id)}"` })}</div>
-  </div>
-</article>`).join('')}</div>`;
     },
 
     // ---------- conteúdos: lista editorial; o texto completo abre numa janela ----------

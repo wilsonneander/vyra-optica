@@ -305,7 +305,7 @@ Símbolo: um anel aberto (o C de Cerne e o corte de um tronco) com o cerne, uma 
 | Grafite | #18181A / #232326 | superfícies das faixas escuras |
 | Roxo | #7C4DFF | só nos detalhes: botões, cápsula do símbolo, marcadores, medidor do IMC, gráficos e cursor (trocável no painel) |
 
-O roxo usado como texto sobre fundo claro escurece sozinho (`--acento-tinta`) para manter o contraste. Fotos da equipe e vídeos em preto e branco; a cor volta na foto da equipe ao passar o mouse. Acentos alternativos no painel: Violeta #9D5CF0, Índigo #4F46E5, Grafite #52525B e Âmbar #D2833A.
+O roxo usado como texto sobre fundo claro escurece sozinho (`--acento-tinta`) para manter o contraste. Fotos e vídeos em cor; a interface fica em preto, branco e cinza. Acentos alternativos no painel: Violeta #9D5CF0, Índigo #4F46E5, Grafite #52525B e Âmbar #D2833A.
 
 ## Tipografia
 

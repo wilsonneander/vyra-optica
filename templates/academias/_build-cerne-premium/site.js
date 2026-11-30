@@ -12,7 +12,7 @@
     const c = K.ctx();
     $$('[data-render]').forEach((el) => {
       const tipo = el.dataset.render;
-      const fonte = { capitulos: c.d.modalidades, planos: c.d.planos, grade: c.d.grade, equipe: c.d.equipe, galeria: c.d.galeria, evolucao: c.d.evolucao, depoimentos: c.d.depoimentos, unidades: c.d.unidades, conteudos: c.d.conteudos }[tipo];
+      const fonte = { capitulos: c.d.modalidades, planos: c.d.planos, grade: c.d.grade, equipe: c.d.equipe, galeria: c.d.galeria, evolucao: c.d.evolucao, depoimentos: c.d.depoimentos, conteudos: c.d.conteudos }[tipo];
       if (fonte && R[tipo]) el.innerHTML = R[tipo](fonte, c);
     });
     K.ligaMagneticos();
@@ -29,7 +29,7 @@
   const dados = K.dados();
   const por = (lista, id) => lista.find((x) => x.id === id);
 
-  // ===================== ABAS (horários, evolução, unidades, regras) =====================
+  // ===================== ABAS (planos, horários e evolução) =====================
   const ativaAba = (aba, foco = false) => {
     const lista = aba.closest('[role="tablist"]');
     $$('[role="tab"]', lista).forEach((a) => {
@@ -54,8 +54,6 @@
     e.preventDefault();
     ativaAba(abas[(k + d + abas.length) % abas.length], true);
   });
-  // links "ler as regras" abrem a aba certa
-  document.addEventListener('click', (e) => { const l = e.target.closest('[data-pol]'); if (l) { const aba = $(`[data-pol-aba="${l.dataset.pol}"]`); if (aba) ativaAba(aba); } });
 
   // ===================== CAPA: o vídeo se afasta na rolagem =====================
   const capa = $('.capa');
@@ -223,9 +221,6 @@
     fImc.addEventListener('submit', (e) => e.preventDefault());
     calcula();
   }
-
-  // ===================== UNIDADES: troca de foto com cortina =====================
-  // (as abas usam o mesmo ativaAba; a classe "entra" dispara a máscara no CSS)
 
   // ===================== AULA EXPERIMENTAL: modalidade, professor, dia e horário =====================
   const fExp = $('[data-exp]');

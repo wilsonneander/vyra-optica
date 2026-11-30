@@ -44,18 +44,16 @@ const secoes = [
   { id: 'evolucao', nome: 'Evolução', nav: true, titulo: 'Menos peso. | Mais saúde.', texto: 'Arraste o controle para comparar o começo e o agora. Histórias publicadas só com autorização por escrito do aluno e sempre com acompanhamento profissional.' },
   { id: 'imc', nome: 'Calculadora de IMC', titulo: 'Calcule | o seu IMC.', texto: 'Uma referência rápida para adultos. Informativa, não é diagnóstico.' },
   { id: 'depoimentos', nome: 'Depoimentos', titulo: 'Eles vieram. | Eles ficaram.', texto: '' },
-  { id: 'unidades', nome: 'Unidades', nav: true, titulo: 'Três endereços | em São Paulo.', texto: 'No plano Completo, a matrícula vale nas três.' },
   { id: 'conteudos', nome: 'Conteúdos', titulo: 'Para ler entre | um treino e outro.', texto: 'Textos curtos da equipe sobre treino, recuperação e rotina.' },
   { id: 'experimental', nome: 'Aula experimental', titulo: 'Venha treinar | um dia com a gente.', texto: 'Escolha a modalidade, o professor, o dia e o horário. A recepção confirma pelo WhatsApp.', img: 'aula-caixa' },
-  { id: 'area', nome: 'Área do Cliente', titulo: 'O seu treino | também fica com você.', texto: 'No Portal do Aluno você acompanha o plano, reserva aulas, registra medidas e vê a sua evolução em gráficos.' },
   { id: 'instagram', nome: 'Instagram', titulo: '@cerne.clube', texto: '' },
   { id: 'duvidas', nome: 'Dúvidas', titulo: 'Antes da | primeira visita.', texto: 'Não achou a sua? Pergunte no WhatsApp.' },
-  { id: 'politicas', nome: 'Regras do clube', titulo: 'Combinados | por escrito.', texto: 'Matrícula, aulas, saúde e uso de imagem.' },
   { id: 'contato', nome: 'Contato', titulo: 'Fale com | a recepção.', texto: 'Deixe o pedido e respondemos no mesmo dia, pelo canal que você escolher.' },
 ];
 
 // perfis prontos de negócio: o painel liga só estas seções (o resto fica desligado, nada é apagado)
-const BASE = ['capa', 'sobre', 'modalidades', 'planos', 'horarios', 'equipe', 'galeria', 'evolucao', 'imc', 'depoimentos', 'unidades', 'conteudos', 'experimental', 'area', 'instagram', 'duvidas', 'politicas', 'contato'];
+// unidades, Portal do Aluno e regras não são seções: ficam no rodapé, no menu e na janela de regras
+const BASE = ['capa', 'sobre', 'modalidades', 'planos', 'horarios', 'equipe', 'galeria', 'evolucao', 'imc', 'depoimentos', 'conteudos', 'experimental', 'instagram', 'duvidas', 'contato'];
 const perfis = [
   { id: 'completa', nome: 'Academia completa', texto: 'Todas as modalidades, planos, horários, estrutura e equipe.', ativas: [...BASE, 'musculacao', 'pilates', 'muay-thai', 'boxe', 'danca', 'crossfit', 'personal'] },
   { id: 'pilates', nome: 'Studio de Pilates', texto: 'Pilates, professores, horários, planos e agendamento.', ativas: [...BASE.filter((s) => s !== 'galeria'), 'pilates'] },
@@ -220,16 +218,16 @@ const galeria = [
   { id: 'f16', foto: 'aula-caixa', cat: 'Aulas', legenda: 'Saltos na caixa com acompanhamento' },
 ];
 
-// histórias de evolução [EXEMPLO]: fotos ilustrativas em preto e branco, sem rosto e de pessoas diferentes.
+// histórias de evolução [EXEMPLO]: fotos ilustrativas, sem rosto e de pessoas diferentes.
 // No site real, só com termo de autorização de imagem assinado (autorizado: true) e sem promessa de resultado.
 const evolucao = [
   {
-    id: 'carla', nome: 'Carla M.', idade: 36, mod: 'musculacao', prof: 'rafael', antes: 'evo-carla-antes', depois: 'evo-carla-depois',
-    rotAntes: 'Março', rotDepois: 'Novembro', autorizado: true,
-    resumo: 'Menos 14 kg em oito meses, sem dieta da moda.',
-    jornada: 'Treino de força três vezes por semana, caminhada nos outros dias e acompanhamento com a nutricionista parceira. A balança mudou devagar; a disposição, já no primeiro mês.',
-    marcos: [['Peso', '-14 kg'], ['Cintura', '-11 cm'], ['Tempo', '8 meses']],
-    depoimento: 'Eu já tinha começado e parado muitas vezes. Aqui alguém percebia quando eu faltava.',
+    id: 'rodrigo', nome: 'Rodrigo T.', idade: 34, mod: 'musculacao', prof: 'rafael', antes: 'evo-rodrigo-antes', depois: 'evo-rodrigo-depois',
+    rotAntes: 'Janeiro', rotDepois: 'Dezembro', autorizado: true,
+    resumo: 'Menos 22 kg em onze meses, com força e paciência.',
+    jornada: 'Chegou com dor nas costas e pressão alta. Musculação quatro vezes por semana com o Rafael, cardio leve nos outros dias e acompanhamento médico e nutricional. O abdômen apareceu no fim; a saúde mudou bem antes.',
+    marcos: [['Peso', '-22 kg'], ['Cintura', '-18 cm'], ['Tempo', '11 meses']],
+    depoimento: 'Ninguém me prometeu tanquinho. Me prometeram acompanhamento, e foi isso que fez diferença.',
   },
   {
     id: 'sofia', nome: 'Sofia R.', idade: 29, mod: 'crossfit', prof: 'thiago', antes: 'evo-sofia-antes', depois: 'evo-sofia-depois',
@@ -273,6 +271,7 @@ const faq = [
   ['Tem estacionamento?', 'Nos Jardins e na Vila Nova Conceição há manobrista conveniado com 2 horas grátis para alunos. Em Pinheiros, bicicletário coberto.'],
 ];
 
+// regras do clube: abrem numa janela (rodapé, planos e formulários), não são seção da página
 const politicas = [
   { id: 'matricula', titulo: 'Matrícula e pagamento', itens: ['A matrícula é feita na recepção ou pelo WhatsApp, com documento com foto.', condicoes.pagamento, 'Preços e condições podem mudar para novas matrículas; vale o contrato assinado.'] },
   { id: 'cancelamento', titulo: 'Cancelamento e congelamento', itens: [condicoes.cancelamento, condicoes.congelamento, 'O pedido gera protocolo e a confirmação chega por e-mail em até 2 dias úteis.'] },

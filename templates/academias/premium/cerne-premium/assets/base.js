@@ -223,12 +223,12 @@
   // cada bloco recebe --p (entrada pela borda de baixo) e --q (saída pela borda de cima), de 0 a 1, pela posição
   const CENAS = [
     ['.sec-cab > *', 'cena'], ['.sobre-txt > *, .numeros li, .metodo-cab > *, .metodo-passos li', 'cena'], ['.metodo-foto', 'cena-zoom'],
-    ['.mi-grupo', 'cena'], ['.plano', 'cena-var'], ['.pl-condicoes > div, .pl-mais', 'cena'],
+    ['.mi-grupo', 'cena'], ['.pl-abas, .pl-painel, .pl-condicoes > div, .pl-mais', 'cena'],
     ['.gr-filtros, .gr-aula, .funcionamento > *', 'cena'], ['.eq-card', 'cena-var'], ['.eq-resp', 'cena'],
     ['.gal-cats, .carrossel', 'cena'], ['.evo-nomes', 'cena'], ['.comp', 'cena-zoom'], ['.evo-txt > *, .evo-aviso', 'cena'],
-    ['.imc-painel, .imc-aviso', 'cena'], ['.imc-res', 'cena-zoom'], ['.un-nomes button', 'cena-lado'], ['.un-palco', 'cena-zoom'],
-    ['.post', 'cena'], ['.exp-form', 'cena-lado'], ['.area-tela', 'cena-zoom'], ['.area-lista li, .area-btns', 'cena'],
-    ['.insta-grade li', 'cena-var'], ['.faq-item', 'cena'], ['.pol-lista, .pol-painel', 'cena'], ['.contato-canais li, .form', 'cena'],
+    ['.imc-painel, .imc-aviso', 'cena'], ['.imc-res', 'cena-zoom'],
+    ['.post', 'cena'], ['.exp-form', 'cena-lado'],
+    ['.insta-grade li', 'cena-var'], ['.faq-item', 'cena'], ['.contato-canais li, .form', 'cena'],
     ['.rod-topo > *, .mapa-linha > *, .rod-legal', 'cena'],
     ['.app-corpo .cena-app', 'cena'],
   ];

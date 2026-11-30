@@ -46,11 +46,11 @@ const FOTOS = [
   ['aula-danca', '3ckWUnaCxzc', 'Danielle Cerullo', 'paisagem'],
   ['aula-kettlebell', 'SMaujCcYGHo', 'Vitaly Gariev', 'paisagem'],
   ['aula-caixa', 'wy_L8W0zcpI', 'Meghan Holmes', 'paisagem'],
-  // evolução: fotos ilustrativas em preto e branco, sem rosto, de pessoas diferentes (no site real, só fotos autorizadas do mesmo aluno)
-  ['evo-carla-antes', 'Fu7RNjl-pW0', 'Fuu J', 'evolucao', { area: [0.12, 0, 0.62, 1], cinza: true }],
-  ['evo-carla-depois', 'die0bUSQ4js', 'Alexander Krivitskiy', 'evolucao', { area: [0, 0, 0.82, 1], cinza: true }],
-  ['evo-sofia-antes', 'KswNFGi1s44', 'Sasun Bughdaryan', 'evolucao', { area: [0, 0.18, 1, 0.62], cinza: true }],
-  ['evo-sofia-depois', 'v3jlOMgK6V8', 'Alexander Krivitskiy', 'evolucao', { area: [0, 0.12, 1, 0.75], cinza: true }],
+  // evolução: fotos ilustrativas, sem rosto e de pessoas diferentes (no site real, só fotos autorizadas do mesmo aluno)
+  ['evo-rodrigo-antes', 'J6g_szOtMF4', 'Towfiqu Barbhuiya', 'evolucao', { area: [0.18, 0, 0.64, 1] }],
+  ['evo-rodrigo-depois', 'xXofYCc3hqc', 'Charles Gaudreault', 'evolucao', { area: [0, 0.28, 1, 0.66] }],
+  ['evo-sofia-antes', 'KswNFGi1s44', 'Sasun Bughdaryan', 'evolucao', { area: [0, 0.18, 1, 0.62] }],
+  ['evo-sofia-depois', 'v3jlOMgK6V8', 'Alexander Krivitskiy', 'evolucao', { area: [0, 0.12, 1, 0.75] }],
   ['blog-comeco', 'gWQNG2wMLwA', 'Sincerely Media', 'paisagem'],
   ['blog-descanso', 'wRV4i6LhRoE', 'Gabbiistudios', 'paisagem'],
 ];
@@ -70,7 +70,6 @@ const MEDIDAS = { alto: [1000, 1400], largo: [1920, 1080], capitulo: [1100, 1400
       const [x, y, lw, lh] = op.area;
       img = sharp(await img.extract({ left: Math.round(x * m.width), top: Math.round(y * m.height), width: Math.round(lw * m.width), height: Math.round(lh * m.height) }).toBuffer());
     }
-    if (op.cinza) img = img.grayscale();
     await img.resize(w, h, { fit: 'cover', position: op.pos || 'attention' }).webp({ quality: formato === 'largo' ? 70 : 74 }).toFile(path.join(destino, `${nome}.webp`));
     creditos.push({ arq: nome, autor, fonte: 'Unsplash', url: `https://unsplash.com/photos/${id}` });
     console.log('ok', nome);

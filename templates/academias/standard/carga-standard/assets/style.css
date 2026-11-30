@@ -123,7 +123,11 @@ section { position: relative; }
 .menu-cel[hidden] { display: none; }
 .menu-cel nav { display: grid; }
 .menu-cel nav a { padding: 12px 0; border-bottom: 1px solid var(--linha); font: italic 800 28px/1 var(--f-tit); font-stretch: 75%; text-transform: uppercase; color: var(--tinta); text-decoration: none; }
-.menu-info { display: flex; align-items: center; gap: 10px; }
+.menu-acoes { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
+.menu-acoes .btn { padding-inline: 10px; white-space: nowrap; }
+.btn-whats { background: #1F8A4C; color: #fff; --btn-cheio: #25A55B; }
+.menu-tema { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding-top: 18px; border-top: 1px solid var(--linha); color: var(--tinta); font-weight: 700; }
+.tema-menu { --ta-l: 96px; --ta-a: 46px; --ta-d: 36px; }
 @keyframes desce { from { opacity: 0; translate: 0 -12px; } }
 .tema-topo { display: none; }
 .tema-anilha.tema-lado { position: fixed; right: -9px; top: 50%; z-index: 45; translate: 0 -50%; rotate: 90deg; } /* em pé na lateral, fora do conteúdo */
@@ -236,6 +240,15 @@ section { position: relative; }
 .dif h3 { font-size: 27px; margin-bottom: 12px; }
 .dif:hover { background: var(--lima); }
 .dif:hover h3, .dif:hover p { color: #000; }
+
+/* ---------- lista suspensa do celular: substitui os filtros em botões e as opções de modalidade e unidade ---------- */
+.sel-cel { display: none; }
+.sel-rot { display: block; margin-bottom: 8px; color: var(--suave); font-weight: 700; font-size: 13px; letter-spacing: .1em; text-transform: uppercase; }
+.form .sel-rot { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; } /* a legenda do grupo já diz o que é */
+.sel-caixa { position: relative; display: block; }
+.sel-caixa select { width: 100%; height: 52px; padding: 0 48px 0 16px; border: 2px solid var(--linha-forte); border-radius: var(--raio); background: var(--sup); color: var(--tinta); font-weight: 700; font-size: 16px; appearance: none; cursor: pointer; transition: border-color .25s; }
+.sel-caixa select:focus { outline: none; border-color: var(--lima); }
+.sel-caixa .ic { position: absolute; right: 14px; top: 50%; translate: 0 -50%; color: var(--destaque); pointer-events: none; }
 
 /* ---------- filtros (grupo de botões do mesmo tamanho) ---------- */
 .filtros { display: flex; flex-wrap: wrap; gap: 8px; }
@@ -688,8 +701,8 @@ section { position: relative; }
   .insta-grade { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .form-grade { grid-template-columns: 1fr; }
   .opcoes { grid-template-columns: repeat(2, minmax(0, 1fr)); }
-  .exp-uns { grid-template-columns: repeat(3, minmax(0, 1fr)); }
-  .exp-uns label > span { padding: 8px 4px; font-size: 14px; }
+  .sel-cel { display: block; width: 100%; }
+  .filtros.tem-sel, .opcoes.tem-sel { display: none; }
   .opcoes-grupo .opcoes { grid-template-columns: repeat(3, 1fr); }
   .exp-profs { grid-template-columns: 1fr; }
   .exp-dias { grid-template-columns: repeat(4, minmax(0, 1fr)); }

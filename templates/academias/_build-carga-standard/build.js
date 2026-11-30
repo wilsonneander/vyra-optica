@@ -43,6 +43,12 @@ const usadas = new Set([
 const creditos = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'creditos.json'), 'utf8')).filter((c) => usadas.has(c.arq));
 
 const btn = (href, txt, cls = 'btn-lima', extra = '') => `<a class="btn ${cls}" href="${href}"${extra}><span>${txt}</span>${I.dir}</a>`;
+// filtro em botões no computador e em lista suspensa no celular; a lista só aciona o botão ou a opção que espelha
+const listaCel = (rotulo, alvo, opcoes, nome = '') => `<label class="sel-cel"><span class="sel-rot">${rotulo}</span><span class="sel-caixa"><select data-espelho="${alvo}"${nome ? ` data-nome="${nome}"` : ''}>${opcoes.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>${I.baixo}</span></label>`;
+const filtro = (grupo, chave, rotulo, curto, itens, cls = '') => `<div class="filtros tem-sel${cls}" data-${grupo} data-iguais role="group" aria-label="${rotulo}">
+        ${itens.map(([v, n], i) => `<button type="button" data-${chave}="${v}" aria-pressed="${i === 0}">${n}</button>`).join('')}
+      </div>
+      ${listaCel(curto, `[data-${grupo}]`, itens.map(([, n], i) => [i, n]))}`;
 const cabecalho = (apoio, id, titulo, texto = '') => `<div class="sec-cab" data-rev>
       <p class="apoio">${apoio}</p>
       <h2 id="${id}">${titulo}</h2>
@@ -116,8 +122,11 @@ const topo = `<a class="pular" href="#conteudo">Pular para o conteúdo</a>
   </div>
   <div class="menu-cel" id="menu-cel" hidden>
     <nav aria-label="Menu do celular">${NAV.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}<a href="#experimental">Aula experimental</a><a href="#contato">Contato</a></nav>
-    <a class="btn btn-lima" href="#planos"><span>Matricule-se já</span>${I.dir}</a>
-    <p class="menu-info">${I.fone}<a href="tel:${M.telefoneLink}">${M.telefone}</a></p>
+    <div class="menu-acoes">
+      <a class="btn btn-lima" href="#planos"><span>Matricule-se</span>${I.dir}</a>
+      <a class="btn btn-whats" href="${WA_PADRAO}" target="_blank" rel="noopener"><span>WhatsApp</span>${I.whats}</a>
+    </div>
+    <div class="menu-tema"><span>Tema claro ou escuro</span>${T.anilha('tema-menu', 'escuro')}</div>
   </div>
 </header>
 ${T.anilha('tema-lado', 'escuro')}`;
@@ -206,9 +215,7 @@ const secModalidades = `<section class="modalidades" id="modalidades" aria-label
   <div class="sec-in">
     <div class="mod-cab">
       ${cabecalho('Modalidades', 'mod-tit', 'Seis jeitos de treinar. Um plano só.', 'Misture na semana ou escolha uma e fique bom de verdade. Toda aula tem professor do começo ao fim.')}
-      <div class="filtros" data-filtro-mod data-iguais role="group" aria-label="Filtrar modalidades">
-        ${[['todas', 'Todas'], ...C.segmentos.map((s) => [s.id, s.nome])].map(([id, n], i) => `<button type="button" data-seg="${id}" aria-pressed="${i === 0}">${n}</button>`).join('')}
-      </div>
+      ${filtro('filtro-mod', 'seg', 'Filtrar modalidades', 'Tipo de treino', [['todas', 'Todas'], ...C.segmentos.map((s) => [s.id, s.nome])])}
     </div>
     <div class="mod-grade">${C.modalidades.map(cartaoMod).join('')}</div>
   </div>
@@ -237,9 +244,7 @@ const secAulas = `<section class="aulas" id="aulas" aria-labelledby="aulas-tit">
         <div class="dias" data-grade-dias role="group" aria-label="Escolha o dia">
           ${diasComAula.map((d) => `<button type="button" data-dia="${d}" aria-pressed="false"><b>${CURTO[d]}</b><small data-hoje-txt></small></button>`).join('')}
         </div>
-        <div class="filtros filtros-un" data-filtro-un data-iguais role="group" aria-label="Filtrar por unidade">
-          ${[['todas', 'Todas as unidades'], ...C.unidades.map((u) => [u.id, u.nome])].map(([id, n], i) => `<button type="button" data-un="${id}" aria-pressed="${i === 0}">${n}</button>`).join('')}
-        </div>
+        ${filtro('filtro-un', 'un', 'Filtrar por unidade', 'Unidade', [['todas', 'Todas as unidades'], ...C.unidades.map((u) => [u.id, u.nome])], ' filtros-un')}
       </div>
     </div>
     <p class="aulas-dia" aria-live="polite" data-aulas-dia></p>
@@ -275,9 +280,7 @@ const secEstrutura = `<section class="estrutura" id="estrutura" aria-labelledby=
   <div class="sec-in">
     <div class="gal-cab">
       ${cabecalho('Estrutura', 'est-tit', 'Por dentro da Carga.', 'Musculação, equipamentos, salas de aula, recepção e vestiário. Toque na foto para ampliar.')}
-      <div class="filtros" data-filtro-gal data-iguais role="group" aria-label="Filtrar fotos por categoria">
-        ${['todas', ...new Set(C.galeria.map((g) => g.cat))].map((c, i) => `<button type="button" data-cat="${c}" aria-pressed="${i === 0}">${c === 'todas' ? 'Todas' : c}</button>`).join('')}
-      </div>
+      ${filtro('filtro-gal', 'cat', 'Filtrar fotos por categoria', 'Categoria', ['todas', ...new Set(C.galeria.map((g) => g.cat))].map((c) => [c, c === 'todas' ? 'Todas' : c]))}
     </div>
     <ul class="gal-grade">
       ${C.galeria.map((g, i) => `<li data-cat="${g.cat}" class="gal-${i}"><button type="button" data-ampliar="${foto(g.foto)}" data-leg="${esc(g.legenda)}" aria-label="Ampliar: ${esc(g.legenda)}"><img src="${foto(g.foto)}" alt="${g.legenda}" width="1500" height="1000" loading="lazy"><span>${g.legenda}</span></button></li>`).join('')}
@@ -378,10 +381,12 @@ const secExperimental = `<section class="experimental" id="experimental" aria-la
     </div>
     <form class="form exp-form" data-exp novalidate>
       <fieldset><legend>Modalidade</legend>
-        <div class="opcoes exp-mods" data-iguais>${C.modalidades.map((m) => `<label><input type="radio" name="mod" value="${m.id}" required><span>${m.nome}</span></label>`).join('')}</div>
+        <div class="opcoes exp-mods tem-sel" data-iguais>${C.modalidades.map((m) => `<label><input type="radio" name="mod" value="${m.id}" required><span>${m.nome}</span></label>`).join('')}</div>
+        ${listaCel('Modalidade', '[data-exp]', [['', 'Escolha a modalidade'], ...C.modalidades.map((m) => [m.id, m.nome])], 'mod')}
       </fieldset>
       <fieldset><legend>Unidade</legend>
-        <div class="opcoes exp-uns" data-iguais>${C.unidades.map((u) => `<label><input type="radio" name="un" value="${u.id}" required><span>${u.nome}</span></label>`).join('')}</div>
+        <div class="opcoes exp-uns tem-sel" data-iguais>${C.unidades.map((u) => `<label><input type="radio" name="un" value="${u.id}" required><span>${u.nome}</span></label>`).join('')}</div>
+        ${listaCel('Unidade', '[data-exp]', [['', 'Escolha a unidade'], ...C.unidades.map((u) => [u.id, u.nome])], 'un')}
       </fieldset>
       <fieldset><legend>Professor</legend><div class="opcoes exp-profs" data-exp-profs><p class="dica">Escolha a modalidade e a unidade para ver quem dá a aula.</p></div></fieldset>
       <fieldset><legend>Dia</legend><div class="exp-dias" data-exp-dias><p class="dica">Escolha o professor para ver os dias.</p></div></fieldset>

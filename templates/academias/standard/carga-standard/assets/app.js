@@ -23,7 +23,8 @@
   // ---------- grupos de botões com a mesma largura (a do item mais longo) ----------
   const iguala = () => $$('[data-iguais]').forEach((g) => {
     g.style.removeProperty('--larg-item');
-    if (getComputedStyle(g).display.includes('grid')) return; // na grade as colunas já são iguais
+    const exibe = getComputedStyle(g).display;
+    if (exibe.includes('grid') || exibe === 'none') return; // na grade as colunas já são iguais; escondido (no celular vira lista) não mede
     const maior = Math.max(...[...g.children].map((c) => c.getBoundingClientRect().width));
     g.style.setProperty('--larg-item', `${Math.ceil(maior)}px`);
   });
@@ -452,6 +453,27 @@
     window.open(wa(texto), '_blank', 'noopener');
   });
   monta();
+
+  // ---------- listas suspensas do celular: espelham os filtros em botões e as opções do agendamento ----------
+  // a lista só aciona o botão ou a opção correspondente, então a lógica continua num lugar só
+  const espelhos = $$('[data-espelho]');
+  const sincEspelhos = () => espelhos.forEach((sel) => {
+    const alvo = $(sel.dataset.espelho);
+    if (sel.dataset.nome) {
+      const radios = $$(`input[name="${sel.dataset.nome}"]`, alvo);
+      [...sel.options].forEach((o) => { const r = radios.find((x) => x.value === o.value); if (r) o.disabled = r.disabled; });
+      sel.value = radios.find((r) => r.checked)?.value || '';
+    } else {
+      sel.value = String($$('button', alvo).findIndex((b) => b.getAttribute('aria-pressed') === 'true'));
+    }
+  });
+  espelhos.forEach((sel) => sel.addEventListener('change', () => {
+    const alvo = $(sel.dataset.espelho);
+    if (sel.dataset.nome) $(`input[name="${sel.dataset.nome}"][value="${sel.value}"]`, alvo)?.click();
+    else $$('button', alvo)[Number(sel.value)]?.click();
+  }));
+  ['click', 'change'].forEach((tipo) => document.addEventListener(tipo, () => requestAnimationFrame(sincEspelhos)));
+  sincEspelhos();
 
   // ---------- cookies ----------
   const ck = $('#cookies');

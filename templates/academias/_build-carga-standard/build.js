@@ -44,7 +44,18 @@ const creditos = JSON.parse(fs.readFileSync(path.join(__dirname, 'img', 'credito
 
 const btn = (href, txt, cls = 'btn-lima', extra = '') => `<a class="btn ${cls}" href="${href}"${extra}><span>${txt}</span>${I.dir}</a>`;
 // filtro em botões no computador e em lista suspensa no celular; a lista só aciona o botão ou a opção que espelha
-const listaCel = (rotulo, alvo, opcoes, nome = '') => `<label class="sel-cel"><span class="sel-rot">${rotulo}</span><span class="sel-caixa"><select data-espelho="${alvo}"${nome ? ` data-nome="${nome}"` : ''}>${opcoes.map(([v, t]) => `<option value="${v}">${t}</option>`).join('')}</select>${I.baixo}</span></label>`;
+// lista própria (botão + listbox), porque a lista nativa do celular não aceita estilo; o primeiro item com valor '' é só o texto de "escolha"
+let nLista = 0;
+const listaCel = (rotulo, alvo, opcoes, nome = '') => {
+  const n = ++nLista;
+  const vazio = opcoes[0][0] === '' ? opcoes[0][1] : '';
+  const itens = vazio ? opcoes.slice(1) : opcoes;
+  return `<div class="sel-cel" data-espelho="${alvo}"${nome ? ` data-nome="${nome}"` : ''}${vazio ? ` data-vazio="${vazio}"` : ''}>
+        <span class="sel-rot" id="sr-${n}">${rotulo}</span>
+        <button type="button" class="sel-btn" aria-haspopup="listbox" aria-expanded="false" aria-controls="sl-${n}" aria-labelledby="sr-${n} sv-${n}"><span class="sel-valor" id="sv-${n}">${vazio || itens[0][1]}</span>${I.baixo}</button>
+        <ul class="sel-lista" id="sl-${n}" role="listbox" aria-labelledby="sr-${n}" hidden>${itens.map(([v, t]) => `<li role="option" tabindex="-1" data-v="${v}" aria-selected="false"><span>${t}</span>${I.check}</li>`).join('')}</ul>
+      </div>`;
+};
 const filtro = (grupo, chave, rotulo, curto, itens, cls = '') => `<div class="filtros tem-sel${cls}" data-${grupo} data-iguais role="group" aria-label="${rotulo}">
         ${itens.map(([v, n], i) => `<button type="button" data-${chave}="${v}" aria-pressed="${i === 0}">${n}</button>`).join('')}
       </div>
@@ -117,15 +128,11 @@ const topo = `<a class="pular" href="#conteudo">Pular para o conteúdo</a>
     ${logo('sb-topo')}
     <nav class="nav" aria-label="Seções da página">${NAV.map(([h, n]) => `<a href="${h}" data-spy>${n}</a>`).join('')}</nav>
     <a class="btn btn-lima btn-p topo-cta" href="#planos"><span>Matricule-se</span>${I.dir}</a>
-    ${T.anilha('tema-topo', 'escuro')}
     <button type="button" class="menu-btn" data-menu aria-expanded="false" aria-controls="menu-cel" aria-label="Abrir menu">${I.menu}</button>
   </div>
   <div class="menu-cel" id="menu-cel" hidden>
     <nav aria-label="Menu do celular">${NAV.map(([h, n]) => `<a href="${h}">${n}</a>`).join('')}<a href="#experimental">Aula experimental</a><a href="#contato">Contato</a></nav>
-    <div class="menu-acoes">
-      <a class="btn btn-lima" href="#planos"><span>Matricule-se</span>${I.dir}</a>
-      <a class="btn btn-whats" href="${WA_PADRAO}" target="_blank" rel="noopener"><span>WhatsApp</span>${I.whats}</a>
-    </div>
+    <a class="btn btn-lima menu-cta" href="#planos"><span>Matricule-se já</span>${I.dir}</a>
     <div class="menu-tema"><span>Tema claro ou escuro</span>${T.anilha('tema-menu', 'escuro')}</div>
   </div>
 </header>

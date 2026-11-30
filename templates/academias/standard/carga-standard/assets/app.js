@@ -456,24 +456,62 @@
 
   // ---------- listas suspensas do celular: espelham os filtros em botões e as opções do agendamento ----------
   // a lista só aciona o botão ou a opção correspondente, então a lógica continua num lugar só
-  const espelhos = $$('[data-espelho]');
-  const sincEspelhos = () => espelhos.forEach((sel) => {
-    const alvo = $(sel.dataset.espelho);
-    if (sel.dataset.nome) {
-      const radios = $$(`input[name="${sel.dataset.nome}"]`, alvo);
-      [...sel.options].forEach((o) => { const r = radios.find((x) => x.value === o.value); if (r) o.disabled = r.disabled; });
-      sel.value = radios.find((r) => r.checked)?.value || '';
+  const listas = $$('[data-espelho]');
+  const fechaLista = (c, foco) => {
+    const btn = $('.sel-btn', c);
+    btn.setAttribute('aria-expanded', 'false');
+    $('.sel-lista', c).hidden = true;
+    if (foco) btn.focus();
+  };
+  const abreLista = (c) => {
+    listas.forEach((o) => { if (o !== c) fechaLista(o); });
+    $('.sel-btn', c).setAttribute('aria-expanded', 'true');
+    $('.sel-lista', c).hidden = false;
+    ($('[aria-selected="true"]:not([aria-disabled="true"])', c) || $('[role="option"]:not([aria-disabled="true"])', c))?.focus();
+  };
+  const escolheItem = (c, li) => {
+    if (li.getAttribute('aria-disabled') === 'true') return;
+    const alvo = $(c.dataset.espelho);
+    if (c.dataset.nome) $(`input[name="${c.dataset.nome}"][value="${li.dataset.v}"]`, alvo)?.click();
+    else $$('button', alvo)[Number(li.dataset.v)]?.click();
+    fechaLista(c, true);
+  };
+  const sincListas = () => listas.forEach((c) => {
+    const alvo = $(c.dataset.espelho);
+    let valor;
+    const itens = $$('[role="option"]', c);
+    if (c.dataset.nome) {
+      const radios = $$(`input[name="${c.dataset.nome}"]`, alvo);
+      itens.forEach((li) => li.setAttribute('aria-disabled', String(Boolean(radios.find((r) => r.value === li.dataset.v)?.disabled))));
+      valor = radios.find((r) => r.checked)?.value;
     } else {
-      sel.value = String($$('button', alvo).findIndex((b) => b.getAttribute('aria-pressed') === 'true'));
+      valor = String($$('button', alvo).findIndex((b) => b.getAttribute('aria-pressed') === 'true'));
     }
+    const atual = itens.find((li) => li.dataset.v === valor);
+    itens.forEach((li) => li.setAttribute('aria-selected', String(li === atual)));
+    $('.sel-valor', c).textContent = atual ? atual.textContent : c.dataset.vazio;
+    c.classList.toggle('sel-sem', !atual);
   });
-  espelhos.forEach((sel) => sel.addEventListener('change', () => {
-    const alvo = $(sel.dataset.espelho);
-    if (sel.dataset.nome) $(`input[name="${sel.dataset.nome}"][value="${sel.value}"]`, alvo)?.click();
-    else $$('button', alvo)[Number(sel.value)]?.click();
-  }));
-  ['click', 'change'].forEach((tipo) => document.addEventListener(tipo, () => requestAnimationFrame(sincEspelhos)));
-  sincEspelhos();
+  listas.forEach((c) => {
+    const btn = $('.sel-btn', c), lista = $('.sel-lista', c);
+    btn.addEventListener('click', () => (lista.hidden ? abreLista(c) : fechaLista(c)));
+    btn.addEventListener('keydown', (e) => { if (['ArrowDown', 'ArrowUp'].includes(e.key)) { e.preventDefault(); abreLista(c); } });
+    lista.addEventListener('click', (e) => { const li = e.target.closest('[role="option"]'); if (li) escolheItem(c, li); });
+    lista.addEventListener('keydown', (e) => {
+      const livres = $$('[role="option"]:not([aria-disabled="true"])', c);
+      const i = livres.indexOf(document.activeElement);
+      const passo = { ArrowDown: 1, ArrowUp: -1 }[e.key];
+      if (passo) { e.preventDefault(); livres[(i + passo + livres.length) % livres.length]?.focus(); }
+      if (e.key === 'Home' || e.key === 'End') { e.preventDefault(); livres.at(e.key === 'Home' ? 0 : -1)?.focus(); }
+      if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); if (i >= 0) escolheItem(c, livres[i]); }
+      if (e.key === 'Escape') { e.preventDefault(); fechaLista(c, true); }
+      if (e.key === 'Tab') fechaLista(c);
+    });
+  });
+  // clique fora fecha; depois de qualquer clique ou troca, as listas mostram o que está escolhido
+  document.addEventListener('click', (e) => { listas.forEach((c) => { if (!c.contains(e.target)) fechaLista(c); }); requestAnimationFrame(sincListas); });
+  document.addEventListener('change', () => requestAnimationFrame(sincListas));
+  sincListas();
 
   // ---------- cookies ----------
   const ck = $('#cookies');

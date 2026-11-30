@@ -606,7 +606,8 @@ section { position: relative; }
 .ck-btns { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; }
 .ck-btns .btn { height: 46px; padding: 0 10px; font-size: 13px; }
 @keyframes sobe { from { opacity: 0; translate: 0 20px; } }
-.janela { max-width: min(720px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 0; border-radius: var(--raio-g); background: var(--fundo); color: var(--texto); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
+.janela { margin: auto; max-width: min(720px, calc(100% - 32px)); max-height: calc(100dvh - 48px); padding: 0; border: 0; border-radius: var(--raio-g); background: var(--fundo); color: var(--texto); box-shadow: 0 40px 80px -30px rgba(0, 0, 0, .8); }
+/* o reset "* { margin: 0 }" tira a margin: auto que centraliza o dialog: aqui ela volta, e a janela abre no meio da tela */
 .janela::backdrop { background: rgba(0, 0, 0, .72); backdrop-filter: blur(4px); }
 .janela[open] { animation: sobe .4s var(--suave-in); }
 .jan-in { position: relative; padding: clamp(26px, 4vw, 44px); border-top: 6px solid var(--lima); }

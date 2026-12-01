@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://floradaclube.com.br/sitemap.xml

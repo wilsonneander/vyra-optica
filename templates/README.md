@@ -40,7 +40,7 @@ O nome segue a ordem **marca, nível, título**: `vyra-standard`, `vyra-standard
 | [barbearia/](barbearia/) | `mecha-standard`, `cobre-standard` | `pente-fino-premium` (+ Área do Cliente), `cobre-premium` | `node templates/barbearia/_build-<pasta do modelo>/build.js`; o Pente Fino é Vite: `npm install` e `npm run catalogo` em `_build-pente-fino-premium/` |
 | [clinicas/](clinicas/) | `lume-standard`, `raiz-standard` (dentista) | `sorrisus-premium` (dentista), `salvi-premium` (nutrição, + Área do Cliente) | `node templates/clinicas/_build-<pasta do modelo>/build.js` |
 | [escritorios/](escritorios/) | `vilela-standard` (advocacia), `vilela-standard-atendimento` (advocacia, página única) | `ortiva-premium` (contabilidade), `cotavia-premium` (consultoria e planejamento) | `node templates/escritorios/_build-<pasta do modelo>/build.js` |
-| [academias/](academias/) | `carga-standard` (página única, Black Friday), `arranque-standard` (página única, capa em carrossel) | `cerne-premium` (seções liga/desliga, IMC, antes e depois, painel; + Área do Cliente) | `node templates/academias/_build-<pasta do modelo>/build.js` |
+| [academias/](academias/) | `carga-standard` (página única, Black Friday), `arranque-standard` (página única, capa em carrossel) | `cerne-premium` (seções liga/desliga, IMC, antes e depois, painel; + Área do Cliente), `florada-premium` (clube feminino, capa guiada pela rolagem, Monte o seu dia, pausa de respiração) | `node templates/academias/_build-<pasta do modelo>/build.js` |
 
 ## O que falta para o padrão (situação em 2026-11-25)
 
@@ -55,7 +55,6 @@ O padrão obrigatório está em [DIRETRIZES-SITES.md](../DIRETRIZES-SITES.md): n
 | autosservicos | 3 | 1 |
 | lava-car | 1 | 3 |
 | turismo | 1 | 3 |
-| academias | 3 | 1 |
 
 **Tema claro e escuro.** Todos os modelos têm os dois temas desde 2026-11-25.
 

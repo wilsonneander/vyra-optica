@@ -1,6 +1,6 @@
 # Carga Academia (marca fictícia)
 
-O nicho tem três marcas de demonstração: a **Carga Academia** (Campinas, `carga-standard`), nesta primeira parte, a **Arranque Academia** (Goiânia, `arranque-standard`), na segunda, e o **Cerne Clube de Treino** (São Paulo, `cerne-premium`), na terceira. A Arranque e o Cerne foram criados a pedido do cliente para cada modelo ter identidade própria.
+O nicho tem quatro marcas de demonstração: a **Carga Academia** (Campinas, `carga-standard`), nesta primeira parte, a **Arranque Academia** (Goiânia, `arranque-standard`), na segunda, o **Cerne Clube de Treino** (São Paulo, `cerne-premium`), na terceira, e o **Florada Clube Feminino** (Florianópolis, `florada-premium`), na quarta. A Arranque, o Cerne e o Florada foram criados a pedido do cliente para cada modelo ter identidade própria.
 
 ## Nome e slogan
 
@@ -410,3 +410,105 @@ Exemplos:
 **Etiquetas**: Novo contato, Aula experimental marcada, Matrícula feita, Aluno, Personal, Cancelamento.
 
 > Telefones, endereços, CREF, preços e CNPJ desta parte são de demonstração. Na cópia de cliente, trocar pelos dados reais antes de publicar qualquer perfil.
+
+---
+
+# Florada Clube Feminino (marca fictícia)
+
+Marca do `florada-premium`, criada para o segundo Premium do nicho: um clube só de mulheres, com ioga, pilates, dança ao ar livre, natação, saunas e nutrição, e muito espaço externo.
+
+## Nome e slogan
+
+**Florada** é a época em que os ipês florescem de uma vez, rosa e amarelo, e o chão fica coberto de pétalas. O nome fala de florescer no próprio tempo, sem pressa, e traz as cores da marca. Antes de escolher, conferimos: "Ipê Clube" já é o nome de um clube real em São Paulo, por isso ficou de fora.
+
+- Nome completo: Florada Clube Feminino
+- Razão social fictícia: Florada Clube Feminino de Bem-Estar Ltda., CNPJ 00.000.000/0001-00
+- Slogan: **Seu tempo de florescer.**
+- Assinaturas de apoio: "Um clube só de mulheres, com o céu como teto." e "Sem pressa, sem espelho por todo lado, sem cobrança."
+
+## Logo
+
+Símbolo: a flor do ipê vista de frente, cinco pétalas rosa com a ponta levemente franzida e o miolo amarelo, girada como se estivesse caindo. Ao lado, **Florada** em Ibarra Real Nova itálica, com "clube feminino" pequeno e espaçado embaixo. O desenho está em `_build-florada-premium/icons.js` (`flor`, `logo`, `favicon`).
+
+- Sobre fundo claro: pétalas rosa #D94F82, miolo amarelo, nome em vinho.
+- Sobre foto ou faixa vinho: pétalas e nome em branco, miolo amarelo.
+- Ícone de perfil das redes: a flor sobre quadrado rosa-claro (o mesmo do `favicon.svg`).
+- A flor é a forma da marca: carregamento, botão de tema (haste com a flor que abre no sol e fecha na lua, em `templates/_comum/tema-florada.js`), pausa de respiração, pétalas que caem na capa e a 404. As fotos nunca entram em moldura com forma: são retangulares, sangradas ou com cantos de até 12px.
+
+## Paleta
+
+| Nome | Hex | Uso |
+|---|---|---|
+| Branco | #FFFFFF | fundo do tema claro |
+| Rosa-claro | #FCEEF2 / #F7DCE5 | faixas de fundo, superfícies e campos |
+| Rosa | #D94F82 | pétalas, cursor, sublinhados e detalhes (não é cor de texto pequeno) |
+| Rosa de destaque | #B8336A | palavras em itálico nos títulos e textos de apoio |
+| Rosa-escuro | #6E1840 | botões do tema claro |
+| Vinho | #4A0F2C | títulos, faixas escuras, plano em destaque e rodapé |
+| Amarelo ipê | #F2C230 / #FBE7A6 | a pétala que sobe nos botões, o sol, marcadores e o botão do plano em destaque |
+| Noite | #1A0912 / #24101B | fundo e superfícies do tema escuro |
+
+No tema escuro, o rosa clareia (#F07AA5) e vira a cor dos botões, com texto em noite; o amarelo continua igual.
+
+## Tipografia
+
+- Títulos: **Ibarra Real Nova** (400 a 600), serifada e elegante, com a palavra de destaque em itálico rosa.
+- Texto: **Hanken Grotesk** (400 a 700). Rótulos pequenos em caixa-alta espaçada, sem caixa nem borda.
+
+## Tom de voz e posicionamento
+
+Clube de bem-estar só de mulheres, de frente para a lagoa, para quem quer cuidar do corpo com calma, ao ar livre e perto de outras mulheres. O luxo é o espaço e o tempo: turma pequena, céu aberto, água morna e ninguém olhando.
+
+Fala de "você", com delicadeza e frases curtas. Convida em vez de cobrar, não fala de corpo ideal nem de quilos e trata a saúde com seriedade (gestantes, sauna e natação têm cuidados escritos). Sem exclamação, a não ser na conversa do WhatsApp.
+
+Exemplos:
+- "Ninguém precisa saber dançar: a aula começa soltando o corpo."
+- "Parece férias, mas é uma terça-feira."
+- "Respire com a flor."
+
+## Dados de demonstração
+
+Sede única na Lagoa da Conceição, em Florianópolis (Rua Henrique Veras do Nascimento, 640, CEP 88062-020), aberta de segunda a sexta das 6h às 22h, sábado das 7h às 18h e domingo das 8h às 13h. WhatsApp (48) 90000-0000, telefone (48) 3000-0000, ola@floradaclube.com.br. Equipe: Lívia Ramos (ioga), Helena Duarte (fisioterapeuta, pilates e responsável técnica), Bianca Sá (dança), Marina Kowalski (natação), Júlia Prates (nutrição) e Carolina Mendes (saunas e recuperação). Registros profissionais, preços, números do clube e CNPJ são de demonstração.
+
+## Presença digital (perfis de exemplo)
+
+### Instagram (@floradaclube)
+
+- Nome: Florada Clube Feminino
+- Categoria: Centro de bem-estar
+- Bio:
+  > Clube só de mulheres na Lagoa da Conceição.
+  > Ioga no deck, pilates, dança no gramado,
+  > natação, saunas e nutrição.
+  > Aula experimental no link.
+- Link: floradaclube.com.br
+- Destaques: Seu dia, Modalidades, Planos, Equipe, Ipês (agosto e setembro), Cozinha-escola
+- Linha de posts: o dia no clube em três fotos (manhã, tarde e fim de tarde), a florada dos ipês do gramado, receitas da cozinha-escola, respiração de um minuto em vídeo, a grade da semana em fundo rosa-claro com a hora em itálico.
+- Publicação fixada: como funciona a aula experimental.
+
+### Facebook (Florada Clube Feminino)
+
+- Categoria: Centro de bem-estar
+- Sobre: "Clube feminino de bem-estar na Lagoa da Conceição, em Florianópolis. Ioga no deck, pilates com fisioterapeuta, dança ao ar livre, natação em piscina externa aquecida, circuito de saunas e consultas de nutrição. Aula experimental grátis."
+- Botão de ação: Enviar mensagem pelo WhatsApp
+- Horário: segunda a sexta, das 6h às 22h; sábado, das 7h às 18h; domingo, das 8h às 13h
+- Uso: eventos (aula aberta de dança no último sábado do mês, florada dos ipês), avaliações e álbuns dos espaços.
+
+### WhatsApp Business
+
+- Nome: Florada Clube Feminino
+- Descrição: "Clube só de mulheres na Lagoa. Ioga, pilates, dança ao ar livre, natação, saunas e nutrição."
+- Catálogo: Plano Essencial, Plano Inteiro, Plano Florada, Aula experimental (grátis), Circuito de saunas avulso, Consulta de nutrição.
+- Mensagem de boas-vindas:
+  > Oi, que bom ter você aqui. Sou da recepção do Florada. Quer agendar uma aula experimental, conhecer os planos ou tirar uma dúvida?
+- Mensagem de ausência:
+  > Estamos fora do horário agora, mas já vimos a sua mensagem. Respondemos a partir das 6h. Enquanto isso, monte o seu dia no clube em floradaclube.com.br.
+- Respostas rápidas:
+  - `/experimental`: "Uma aula grátis por modalidade. Me conta qual quer experimentar e o melhor dia, que eu reservo."
+  - `/planos`: "São três: Essencial (R$ 289), Inteiro (R$ 449) e Florada (R$ 649), por mês no plano anual. Quer que eu explique a diferença?"
+  - `/chuva`: "Quando chove, a ioga vai para a sala de vidro e a dança para o salão coberto. A piscina é aquecida e continua funcionando."
+  - `/sauna`: "O circuito tem sauna seca, vapor e ofurô frio, até 15 minutos por sessão. Não é indicado para gestantes nem para pressão alta sem controle."
+
+**Etiquetas**: Novo contato, Aula experimental marcada, Matrícula feita, Aluna, Nutrição, Cancelamento.
+
+> Telefones, endereço, registros, preços e CNPJ desta parte são de demonstração. Na cópia de cliente, trocar pelos dados reais antes de publicar qualquer perfil.

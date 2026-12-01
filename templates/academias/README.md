@@ -1,6 +1,6 @@
 # Academias
 
-Categoria das academias de ginástica, estúdios e centros de treinamento. Aberta em 2026-11-30 com o primeiro modelo Standard. O nicho tem duas marcas de demonstração: a **Carga Academia** (Campinas) e a **Arranque Academia** (Goiânia), cada uma com três unidades; identidade, tom de voz e perfis digitais de exemplo (Instagram, Facebook, LinkedIn e WhatsApp Business com catálogo, boas-vindas e respostas rápidas) estão em [MARCA.md](MARCA.md).
+Categoria das academias de ginástica, estúdios e centros de treinamento. Aberta em 2026-11-30 com o primeiro modelo Standard. O nicho tem quatro marcas de demonstração: a **Carga Academia** (Campinas), a **Arranque Academia** (Goiânia), o **Cerne Clube de Treino** (São Paulo) e o **Florada Clube Feminino** (Florianópolis); identidade, tom de voz e perfis digitais de exemplo (Instagram, Facebook, LinkedIn e WhatsApp Business com catálogo, boas-vindas e respostas rápidas) estão em [MARCA.md](MARCA.md).
 
 - **Carga Standard**: página única (o "Standard 1" do briefing), com a campanha de Black Friday na capa ("Pague só em 2027", de 26/11 a 30/11, botão "Matricule-se já!"). Referências enviadas pelo cliente (ironside.framer.media: blocos grandes, grade "no salão hoje", planos simples com o mais popular em destaque; smartfit.com.br: planos com fidelidade e condições), refeitas com marca, textos e composição próprios.
 
@@ -24,7 +24,14 @@ Categoria das academias de ginástica, estúdios e centros de treinamento. Abert
 | `_build-cerne-premium/` | Código-fonte: `content.js` (dados), `render.js` (listas, usado no build e no navegador), `base.js` (efeitos e armazenamento), `site.js`, `aluno.js`, `painel.js`, `style.css`, `icons.js`, fotos e mapa |
 | `premium/cerne-premium/` | **Site pronto**: `index.html`, `aluno.html` (Portal do Aluno), `painel.html` (painel), `404.html`, `sitemap.xml` e `robots.txt` |
 
-Falta 1 modelo para o mínimo de 4 da categoria.
+- **Florada Premium**: o segundo Premium, um clube feminino de bem-estar com marca própria (**Florada Clube Feminino**, Lagoa da Conceição, Florianópolis, identidade e perfis na quarta parte do [MARCA.md](MARCA.md)). Ioga, pilates, dança ao ar livre, natação, saunas e nutrição, com fotos de mulheres treinando dentro e fora do clube. Referência de desenho: luxury-spa.framer.website (serifada grande e centralizada, capa guiada pela rolagem, serviços em faixa de fotos, chamada sobre foto, marca gigante no rodapé), refeita com marca, textos e composição próprios.
+
+| Pasta | O que é |
+|---|---|
+| `_build-florada-premium/` | Código-fonte: `content.js` (dados), `build.js`, `app.js`, `style.css`, `icons.js`, `preparar-imagens.js`, `gerar-mapa.js`, fotos e créditos |
+| `premium/florada-premium/` | **Site pronto**: `index.html` (página única), `404.html`, `sitemap.xml` e `robots.txt` |
+
+Com o Florada, a categoria chega ao mínimo de 4 modelos (2 Standard e 2 Premium).
 
 ## Gerar
 
@@ -32,6 +39,7 @@ Falta 1 modelo para o mínimo de 4 da categoria.
 node templates/academias/_build-cerne-premium/build.js
 node templates/academias/_build-carga-standard/build.js
 node templates/academias/_build-arranque-standard/build.js
+node templates/academias/_build-florada-premium/build.js
 ```
 
 Fotos e mapa (só quando mudarem; precisam do `sharp` instalado fora do projeto):
@@ -89,3 +97,24 @@ Páginas (cada item do menu é uma página; o campo `pagina` de cada seção no 
 - **Segurança e integração**: nesta demonstração tudo fica no `localStorage` do aparelho, e as senhas criadas são guardadas só como resumo SHA-256. O ponto de troca para o site real é o objeto `Banco` em `base.js` (API com login no servidor, HTTPS e dados físicos com acesso por papel). Chaves: `cerne-tema`, `cerne-cookies`, `cerne-config`, `cerne-contas` e `cerne-aluno-*`.
 - SEO: título e descrição, Open Graph, `canonical`, `sitemap.xml`, `robots.txt` (portal e painel fora da busca), dados estruturados `ExerciseGym` por unidade e `FAQPage`.
 - Fotos do Unsplash com créditos em `img/creditos.json` e no rodapé (`NODE_PATH=<pasta com node_modules> node preparar-imagens.js <pasta com os jpg>`). Mapa: `node gerar-mapa.js cerne img/mapa_jardins.webp` (apague a pasta `tiles/` depois). Preços, endereços, CREF, telefones, alunos e CNPJ são de demonstração (`// [EXEMPLO]` no `content.js`).
+
+## Florada Premium
+
+Página única contada como um dia no clube, da ioga ao nascer do sol à sauna no fim da tarde. Tema claro como padrão (branco e rosa-claro, com faixas vinho na pausa, no agendamento e no rodapé) e escuro completo (noite #1A0912 com o rosa clareado). Rosa-claro, rosa, rosa-escuro, vinho, branco e amarelo de ipê. Títulos em Ibarra Real Nova com a palavra de destaque em itálico rosa, texto em Hanken Grotesk. Fotos sempre retangulares. Botão de tema novo em `templates/_comum/tema-florada.js`: uma haste com a flor do ipê, aberta junto do sol e fechada em botão junto da lua. Chaves do navegador: `florada-tema`, `florada-cookies` e `florada-abertura` (só na visita).
+
+Seções, na ordem: capa, manifesto com três fotos em volta e os números do clube, Monte o seu dia (sobre foto), modalidades por segmento, o clube (carrossel dos espaços), uma pausa de um minuto (sobre foto), planos com a foto da turma ao lado, faixa de foto com uma frase, equipe, galeria por categoria, depoimentos (sobre foto), dúvidas com as políticas do clube, aula experimental (sobre foto), Instagram, contato com foto e rodapé com mapa do OpenStreetMap e CNPJ fictício. Desde o primeiro ajuste, as seções alternam foto sangrada (com véu e parallax) e fundo claro, para a página ter mais imagem e menos cor lisa.
+
+Camada Premium:
+- **Carregamento**: a flor do ipê se abre pétala por pétala, o nome sobe letra por letra e a tela se fecha num círculo. Só na primeira página da visita (`sessionStorage`).
+- **Capa guiada pela rolagem**: a foto já abre cheia (alunas na postura da árvore na beira da lagoa), com o título e os botões; rolando, o dia passa em três quadros (6h40 ioga na beira da lagoa, 12h10 piscina, 17h30 dança no gramado), com um sol que atravessa o arco. Pétalas rosa e amarelas caem num `canvas` só enquanto a capa aparece.
+- **Monte o seu dia** (a experiência dentro do site): a visitante escolhe como quer se sentir (com energia, em calma, mais leve, mais forte) e recebe um roteiro de três passos pelo clube; a cor do céu, o sol no arco, a hora e a foto mudam com o passo. "Quero viver este dia" leva ao agendamento com a modalidade, o dia e o horário já escolhidos. Os roteiros ficam em `dias` no `content.js`.
+- **Uma pausa de um minuto**: respiração guiada com a flor (inspira 4 s abrindo, segura 4 s, solta 6 s fechando, quatro ciclos), com o anel amarelo contando o tempo e o texto lido por leitor de tela.
+- **Modalidades em faixa de fotos**: no computador, cada modalidade é uma coluna de foto que se abre ao passar o mouse e mostra o que inclui, duração, valor avulso, professora, horários e cuidados (sauna e natação); no celular, acordeão vertical. Filtro por segmento em texto sublinhado.
+- **Equipe em leque**: as cartas se abrem como cartas na mão conforme a rolagem; a escolhida sobe e a ficha aparece num painel parado embaixo. No celular, faixa lateral.
+- Barra de rolagem da marca (alça rosa que fica amarela ao passar o mouse; no Firefox, barra fina nas cores da marca). Troca de tema com o tema novo se espalhando num círculo a partir do botão (View Transitions; sem suporte, as cores passam suavemente). Dúvidas e modalidades no celular abrem e fecham com a altura animada; janelas, aviso de cookies, abas das políticas e filtro da galeria entram e saem com movimento.
+- Cursor próprio com palavras, botões magnéticos com o preenchimento amarelo que nasce onde o mouse entra (e encolhe para onde ele sai), o texto que troca letra por letra numa onda e um leve aperto ao clicar, palavras dos títulos que sobem uma a uma, fotos reveladas por máscara, manifesto que ganha cor com a rolagem, depoimentos em duas faixas que correm em sentidos opostos e rolagem com direção (monta descendo, desfaz e refaz subindo). Sem modelo 3D. Com movimento reduzido, tudo fica parado e a capa abre no primeiro quadro.
+
+- **Agendamento**: modalidade, professora (ou sem preferência), dia (os próximos 8 dias com aula, pela `grade` do `content.js`) e horário, nome, WhatsApp e consentimento LGPD; fecha no WhatsApp com a mensagem pronta. Dias e horários em texto com sublinhado amarelo, sem caixas.
+- **Políticas do clube** em abas (agendamento, atraso, cancelamento e remarcação, cuidados de saúde em destaque amarelo, garantia), com link a partir dos planos.
+- SEO: título e descrição, Open Graph, `canonical`, `sitemap.xml`, `robots.txt` e dados estruturados `ExerciseGym` e `FAQPage`.
+- Fotos do Unsplash (licença gratuita) com créditos em `img/creditos.json` e no rodapé (`NODE_PATH=<pasta com node_modules> node preparar-imagens.js <pasta com os jpg>`; os originais saem de `https://unsplash.com/photos/<id>/download?w=2400`). Mapa: `node gerar-mapa.js florada img/mapa_lagoa.webp` (apague a pasta `tiles/` depois). Preços, endereço, registros profissionais, telefones, números do clube e CNPJ são de demonstração (`// [EXEMPLO]` no `content.js`).

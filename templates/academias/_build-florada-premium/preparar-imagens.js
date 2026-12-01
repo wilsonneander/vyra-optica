@@ -14,8 +14,8 @@ if (!ORIGEM) { console.error('uso: node preparar-imagens.js <pasta com os jpg>')
 // nome final, id no Unsplash, autor, formato e enquadramento (pos) ou área aproveitada (x, y, largura e altura em fração)
 const FOTOS = [
   // capa: um dia no clube (manhã, tarde e fim de tarde), na versão larga e na em pé do celular
-  ['capa-manha', 'ZvuK8YAJK0Y', 'Maksim Chernishev', 'largo'],
-  ['capa-manha-cel', 'ZvuK8YAJK0Y', 'Maksim Chernishev', 'alto'],
+  ['capa-manha', 'GaprWyIw66o', 'Kaylee Garrett', 'largo'],
+  ['capa-manha-cel', 'GaprWyIw66o', 'Kaylee Garrett', 'alto'],
   ['capa-tarde', 'GA2sc8nIOsk', 'Drew Dau', 'largo'],
   ['capa-tarde-cel', 'GA2sc8nIOsk', 'Drew Dau', 'alto'],
   ['capa-noite', 'zdSoe8za6Hs', 'Levi Guzman', 'largo'],
@@ -37,6 +37,19 @@ const FOTOS = [
   // galeria por categoria
   ['gal-gramado', 'dQm-kS_l1dg', 'Abhayaranya Yoga Ashram', 'retrato'],
   ['gal-meditacao', 'rOn57CBgyMo', 'Benjamin Child', 'paisagem'],
+  ['gal-cachorro', 'OzmSK5OnQrw', 'Vitaly Gariev', 'paisagem'],
+  ['gal-guerreira', 'k-sCcKy6ED4', 'Vitaly Gariev', 'paisagem'],
+  ['gal-arvores', 'V22ox7acPRQ', 'Vitaly Gariev', 'paisagem'],
+  // fotos das seções (manifesto, fundos, faixa, planos e contato)
+  ['manif-dupla', 'q5Ngc7auKJI', 'Vitaly Gariev', 'retrato', { area: [0.25, 0, 0.5, 1] }],
+  ['manif-deck', 'CBHwsbwpTKA', 'Rodrigo Rodrigues, WOLF ART', 'retrato'],
+  ['manif-estudio', 'snM3yEpvklU', 'SUNDAY II SUNDAY', 'retrato'],
+  ['dia-fundo', '5jFgXl7JTec', 'Annegret Kammer', 'banda'],
+  ['pausa-fundo', '3QDlhW8Sr6s', 'Benjamin Child', 'banda', { area: [0, 0.18, 1, 0.6] }],
+  ['faixa-parque', 'iS8HtwKw_SY', 'Vitaly Gariev', 'banda'],
+  ['depo-fundo', '2cSiUpeySm0', 'Marcos Paulo Prado', 'banda', { area: [0, 0.32, 1, 0.42] }],
+  ['planos-turma', 'gJtDg6WfMlQ', 'bruce mars', 'retrato', { area: [0.2, 0, 0.6, 1] }],
+  ['contato-foto', 'jBPn5_4kfO4', 'Kira Severinova', 'retrato'],
   ['gal-flores', 'MMlGbX9BmAo', 'Roxxie Blackham', 'paisagem'],
   ['gal-turma', 'uttmX1JMdKU', 'Vitaly Gariev', 'paisagem'],
   ['gal-salto', 'eNj4Kw4qu2g', 'Dynamic Wang', 'retrato'],

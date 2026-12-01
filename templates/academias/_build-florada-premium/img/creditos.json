@@ -1,9 +1,9 @@
 [
  {
   "arq": "capa-manha",
-  "autor": "Maksim Chernishev",
+  "autor": "Kaylee Garrett",
   "fonte": "Unsplash",
-  "url": "https://unsplash.com/photos/ZvuK8YAJK0Y"
+  "url": "https://unsplash.com/photos/GaprWyIw66o"
  },
  {
   "arq": "capa-tarde",
@@ -100,6 +100,78 @@
   "autor": "Benjamin Child",
   "fonte": "Unsplash",
   "url": "https://unsplash.com/photos/rOn57CBgyMo"
+ },
+ {
+  "arq": "gal-cachorro",
+  "autor": "Vitaly Gariev",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/OzmSK5OnQrw"
+ },
+ {
+  "arq": "gal-guerreira",
+  "autor": "Vitaly Gariev",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/k-sCcKy6ED4"
+ },
+ {
+  "arq": "gal-arvores",
+  "autor": "Vitaly Gariev",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/V22ox7acPRQ"
+ },
+ {
+  "arq": "manif-dupla",
+  "autor": "Vitaly Gariev",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/q5Ngc7auKJI"
+ },
+ {
+  "arq": "manif-deck",
+  "autor": "Rodrigo Rodrigues, WOLF ART",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/CBHwsbwpTKA"
+ },
+ {
+  "arq": "manif-estudio",
+  "autor": "SUNDAY II SUNDAY",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/snM3yEpvklU"
+ },
+ {
+  "arq": "dia-fundo",
+  "autor": "Annegret Kammer",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/5jFgXl7JTec"
+ },
+ {
+  "arq": "pausa-fundo",
+  "autor": "Benjamin Child",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/3QDlhW8Sr6s"
+ },
+ {
+  "arq": "faixa-parque",
+  "autor": "Vitaly Gariev",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/iS8HtwKw_SY"
+ },
+ {
+  "arq": "depo-fundo",
+  "autor": "Marcos Paulo Prado",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/2cSiUpeySm0"
+ },
+ {
+  "arq": "planos-turma",
+  "autor": "bruce mars",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/gJtDg6WfMlQ"
+ },
+ {
+  "arq": "contato-foto",
+  "autor": "Kira Severinova",
+  "fonte": "Unsplash",
+  "url": "https://unsplash.com/photos/jBPn5_4kfO4"
  },
  {
   "arq": "gal-flores",

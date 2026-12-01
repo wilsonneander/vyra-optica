@@ -199,6 +199,9 @@ const galeria = [
   { foto: 'gal-petalas', cat: 'agua', alt: 'Aluna relaxando na água com pétalas brancas em volta', alto: true },
   { foto: 'gal-suco', cat: 'bem-estar', alt: 'Suco verde com canudo nas mãos da nutricionista', alto: true },
   { foto: 'gal-meditacao', cat: 'ar-livre', alt: 'Aluna meditando sentada na grama' },
+  { foto: 'gal-cachorro', cat: 'ar-livre', alt: 'Turma na postura do cachorro olhando para baixo, no gramado' },
+  { foto: 'gal-guerreira', cat: 'ar-livre', alt: 'Duas alunas em postura de prece sobre os tapetes, no parque' },
+  { foto: 'gal-arvores', cat: 'ar-livre', alt: 'Quatro alunas na postura da árvore, equilibradas num pé só' },
 ];
 
 // depoimentos fictícios

@@ -54,6 +54,8 @@ const cab = (apoio, tit, id, texto = '', extra = '') => `<header class="sec-cab"
     ${texto ? `<p class="sec-texto">${esc(texto)}</p>` : ''}${extra}
   </header>`;
 const img = (n, alt, w, h, extra = '') => `<img src="${foto(n)}" alt="${esc(alt)}" width="${w}" height="${h}" loading="lazy" decoding="async"${extra}>`;
+// foto de fundo sangrada da seção, que anda mais devagar que a página (parallax)
+const fundoFoto = (n) => `<div class="sec-fundo" data-parallax="-0.14" aria-hidden="true">${img(n, '', 1920, 1100)}</div>`;
 
 // ---------- abertura, cortina e cursor ----------
 const PETALA = 'M60 60C47 49 43 26 53 15C56 18 58 18.5 60 16C62 18.5 64 18 67 15C77 26 73 49 60 60Z';
@@ -86,7 +88,7 @@ ${T.capsula('tema-lado', 'claro')}`;
 
 // ---------- capa: um dia no clube, da manhã ao fim da tarde, guiado pela rolagem ----------
 const QUADROS = [
-  ['capa-manha', '6h40', 'Ioga no deck', 'Aluna meditando de pernas cruzadas no deck da piscina, com o mar ao fundo'],
+  ['capa-manha', '6h40', 'Ioga na beira da lagoa', 'Cinco alunas na postura da árvore na areia, de braços para cima, com a água ao fundo'],
   ['capa-tarde', '12h10', 'Nado na piscina externa', 'Aluna boiando de braços abertos na piscina azul, vista de cima'],
   ['capa-noite', '17h30', 'Dança no gramado', 'Silhuetas de alunas dançando de braços para cima no pôr do sol'],
 ];
@@ -107,16 +109,26 @@ const secCapa = `<section class="capa" id="capa" aria-labelledby="t-capa" data-c
       ${btn('#agendar', 'Agendar aula experimental', { attrs: ' data-cursor="Agendar"' })}
       ${btn('#seu-dia', 'Montar o meu dia', { cls: 'btn-claro', ic: 'baixo', attrs: ' data-cursor="Montar"' })}
     </div>
-    <p class="capa-role" aria-hidden="true">Role para viver o dia</p>
   </div>
 </section>`;
 
 // ---------- manifesto: as palavras ganham cor com a rolagem, e os números do clube ----------
 const MANIFESTO = 'Um clube só de mulheres, com o céu como teto. Aqui o treino respira: ioga com a lagoa na frente, pilates com quem entende de corpo, dança na grama, água morna, calor da sauna e comida de verdade. Sem pressa, sem espelho por todo lado, sem cobrança. Só o seu tempo.';
+// três fotos em volta do texto, em alturas diferentes, que andam em velocidades diferentes na rolagem
+const MANIF_FOTOS = [
+  ['manif-deck', 'Aluna alongando a perna no deck, de frente para o mar'],
+  ['manif-dupla', 'Duas alunas em postura de guerreira no gramado'],
+  ['manif-estudio', 'Aluna fazendo agachamento no estúdio com luz natural'],
+];
 const secManifesto = `<section class="sec manifesto" id="manifesto" aria-labelledby="t-manifesto">
   <div class="sec-in">
-    <p class="apoio" data-r>Desde ${M.desde}, na Lagoa da Conceição</p>
-    <h2 class="manif-txt" id="t-manifesto" aria-label="${esc(MANIFESTO)}" data-manifesto><span aria-hidden="true">${MANIFESTO.split(' ').map((p) => `<span class="mw">${esc(p)}</span>`).join(' ')}</span></h2>
+    <div class="manif-grade">
+      ${MANIF_FOTOS.map(([n, alt], k) => `<figure class="manif-foto mf-${k}" data-parallax="${[0.18, -0.12, 0.08][k]}">${img(n, alt, 900, 1200, ' data-mascara')}</figure>`).join('')}
+      <div class="manif-centro">
+        <p class="apoio" data-r>Desde ${M.desde}, na Lagoa da Conceição</p>
+        <h2 class="manif-txt" id="t-manifesto" aria-label="${esc(MANIFESTO)}" data-manifesto><span aria-hidden="true">${MANIFESTO.split(' ').map((p) => `<span class="mw">${esc(p)}</span>`).join(' ')}</span></h2>
+      </div>
+    </div>
     <ul class="numeros">${C.numeros.map((n, k) => `<li data-r style="--d:${k}"><b><span data-conta-ate="${n.valor}">${n.valor.toLocaleString('pt-BR')}</span>${n.fim}</b><span>${esc(n.texto)}</span></li>`).join('')}</ul>
   </div>
 </section>`;
@@ -129,7 +141,8 @@ const passoHtml = (p) => {
   return `<li class="passo" data-passo data-mod="${m.id}" data-hora="${p.hora}" data-foto="${foto(m.foto)}" tabindex="0"><time>${hora(p.hora)}</time><div><h4>${esc(p.titulo)}</h4><p>${esc(p.texto)}</p><span class="passo-lugar">${esc(m.nome)} ${esc(m.lugar)}</span></div></li>`;
 };
 const D0 = C.dias[0];
-const secDia = `<section class="sec dia" id="seu-dia" aria-labelledby="t-dia">
+const secDia = `<section class="sec dia com-foto" id="seu-dia" aria-labelledby="t-dia">
+  ${fundoFoto('dia-fundo')}
   <div class="sec-in">
     ${cab('Experimente antes de vir', 'Monte o seu *dia* no clube.', 't-dia', 'Escolha como você quer se sentir hoje. A gente desenha um roteiro pelo clube, da primeira aula ao último chá.')}
     <div class="dia-grade">
@@ -205,7 +218,8 @@ const secEspacos = `<section class="sec espacos" id="espacos" aria-labelledby="t
 </section>`;
 
 // ---------- uma pausa de um minuto: respirar com a flor ----------
-const secPausa = `<section class="sec pausa escura" id="pausa" aria-labelledby="t-pausa">
+const secPausa = `<section class="sec pausa escura com-foto" id="pausa" aria-labelledby="t-pausa">
+  ${fundoFoto('pausa-fundo')}
   <div class="sec-in pausa-in">
     <div class="pausa-txt" data-r>
       <p class="apoio">Antes de seguir</p>
@@ -233,17 +247,26 @@ const secPlanos = `<section class="sec planos" id="planos" aria-labelledby="t-pl
       <button type="button" role="radio" aria-checked="true" data-periodo="anual">Plano anual</button>
       <button type="button" role="radio" aria-checked="false" data-periodo="mensal">Plano mensal</button>
     </div>`)}
+    <div class="pl-corpo">
+    <figure class="pl-foto" data-r>${img('planos-turma', 'Turma de alunas fazendo exercício no solo, sobre tapetes rosa', 900, 1200, ' data-mascara')}<figcaption>Aula de solo, sábado às 9h</figcaption></figure>
     <ul class="pl-lista">${C.planos.map((p, k) => `<li class="plano${p.destaque ? ' destaque' : ''}" data-r style="--d:${k}">
       <div class="pl-nome"><h3>${esc(p.nome)}</h3>${p.destaque ? '<p class="pl-selo">O mais escolhido</p>' : ''}<p>${esc(p.frase)}</p></div>
       <ul class="pl-itens">${p.itens.map((x) => `<li>${I.folha}${esc(x)}</li>`).join('')}</ul>
       <div class="pl-preco"><p><small>R$</small><b data-preco data-anual="${p.anual}" data-mensal="${p.mensal}">${p.anual}</b><small>por mês</small></p><p class="pl-obs" data-preco-obs>no plano anual</p>
         ${btn(wa(`Olá! Vim pelo site e quero o plano ${p.nome} do ${M.completo}.`), `Quero o ${p.nome}`, { cls: p.destaque ? 'btn-amarelo' : '', attrs: ' target="_blank" rel="noopener" data-cursor="WhatsApp"' })}</div>
     </li>`).join('')}</ul>
+    </div>
     <div class="condicoes" data-r>
       <div><h3>Formas de pagamento</h3><ul>${C.condicoes.pagamento.map((x) => `<li>${esc(x)}</li>`).join('')}</ul></div>
       <div><h3>Cancelamento e congelamento</h3><ul>${C.condicoes.cancelamento.map((x) => `<li>${esc(x)}</li>`).join('')}</ul><a class="link-seta" href="#politicas">Ler as políticas do clube${I.seta}</a></div>
     </div>
   </div>
+</section>`;
+
+// ---------- faixa de foto entre os planos e a equipe: um respiro com uma frase ----------
+const secFaixa = `<section class="faixa-foto" aria-label="O clube ao ar livre">
+  ${fundoFoto('faixa-parque')}
+  <div class="sec-in"><p class="faixa-frase" data-r>Treinar com o céu em cima <em>muda o humor do dia.</em></p></div>
 </section>`;
 
 // ---------- equipe: leque de retratos que se abre com a rolagem ----------
@@ -276,7 +299,8 @@ const secGaleria = `<section class="sec galeria" id="galeria" aria-labelledby="t
 // ---------- depoimentos: duas faixas que correm em sentidos opostos ----------
 const citacao = (d) => `<figure class="cita"><blockquote>${esc(d.texto)}</blockquote><figcaption><b>${esc(d.nome)}</b>, ${esc(d.info)}</figcaption></figure>`;
 const faixa = (lista, cls) => `<div class="faixa ${cls}"><div class="faixa-trilho">${lista.map(citacao).join('')}<div class="faixa-copia" aria-hidden="true">${lista.map(citacao).join('')}</div></div></div>`;
-const secDepoimentos = `<section class="sec depo" id="depoimentos" aria-labelledby="t-depo">
+const secDepoimentos = `<section class="sec depo escura com-foto" id="depoimentos" aria-labelledby="t-depo">
+  ${fundoFoto('depo-fundo')}
   <div class="sec-in">${cab('Quem treina aqui', 'Contado por *elas.*', 't-depo')}</div>
   <div class="faixas" data-r>${faixa(C.depoimentos.slice(0, 3), 'f-ida')}${faixa(C.depoimentos.slice(3), 'f-volta')}</div>
 </section>`;
@@ -334,6 +358,7 @@ const secInsta = `<section class="sec insta" id="instagram" aria-labelledby="t-i
 // ---------- contato ----------
 const secContato = `<section class="sec contato" id="contato" aria-labelledby="t-contato">
   <div class="sec-in ct-in">
+    <figure class="ct-foto" data-r>${img('contato-foto', 'Aluna em equilíbrio com a perna estendida para o alto, no jardim', 900, 1200, ' data-mascara')}</figure>
     <div class="ct-txt">
       ${cab('Contato', 'Fale com a *recepção.*', 't-contato', 'Conte o que você procura. A gente responde no mesmo dia, de segunda a sábado.')}
       <ul class="ct-lista" data-r>
@@ -507,11 +532,12 @@ ${secModalidades}
 ${secEspacos}
 ${secPausa}
 ${secPlanos}
+${secFaixa}
 ${secEquipe}
 ${secGaleria}
 ${secDepoimentos}
-${secAgendar}
 ${secDuvidas}
+${secAgendar}
 ${secInsta}
 ${secContato}
 </main>

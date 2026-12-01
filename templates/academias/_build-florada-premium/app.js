@@ -101,27 +101,23 @@
   const capa = $('[data-capa]');
   const momentos = $$('.capa-dia li');
   const sol = $('.capa-sol circle');
-  const capaBtns = $('.capa-btns');
-  let capaE = 0, naCapa = true;
+  let naCapa = true;
   const pintaCapa = () => {
     const r = capa.getBoundingClientRect();
     const total = r.height - innerHeight;
-    // com movimento reduzido, a capa fica parada no primeiro quadro, já aberta, com o título e os botões
-    const p = quieto ? .3 : limita(-r.top / total);
-    capaE = quieto ? 1 : limita(p / .3);
-    capa.style.setProperty('--e', capaE.toFixed(4));
-    capa.style.setProperty('--f2', limita((p - .4) / .1).toFixed(3));
-    capa.style.setProperty('--f3', limita((p - .64) / .1).toFixed(3));
-    const s = quieto ? 0 : limita((p - .84) / .12);
-    capa.style.setProperty('--s', s.toFixed(3));
-    capaBtns.classList.toggle('ativos', quieto || s > .6);
-    const k = p < .45 ? 0 : p < .69 ? 1 : 2;
+    // a foto já abre cheia; rolando, passam a tarde e o fim de tarde. Com movimento reduzido, fica no primeiro quadro
+    const p = quieto ? 0 : limita(-r.top / total);
+    capa.style.setProperty('--p', p.toFixed(4));
+    capa.style.setProperty('--f2', limita((p - .28) / .1).toFixed(3));
+    capa.style.setProperty('--f3', limita((p - .58) / .1).toFixed(3));
+    capa.style.setProperty('--s', limita((p - .86) / .12).toFixed(3));
+    const k = p < .33 ? 0 : p < .63 ? 1 : 2;
     momentos.forEach((li, i) => li.classList.toggle('agora', i === k));
-    const ang = Math.PI * (1 - limita((p - .2) / .8));
+    const ang = Math.PI * (1 - p);
     sol.setAttribute('cx', (100 + 92 * Math.cos(ang)).toFixed(1));
     sol.setAttribute('cy', (56 - 92 * Math.sin(ang)).toFixed(1));
     naCapa = r.bottom > 0;
-    topo.classList.toggle('sobre-foto', naCapa && capaE > .55 && r.bottom > 84);
+    topo.classList.toggle('sobre-foto', naCapa && r.bottom > 84);
   };
 
   /* pétalas de ipê caindo sobre a capa (rosa e amarelo), só enquanto ela aparece */
@@ -159,6 +155,7 @@
   const leque = $('[data-leque]');
   const agFundo = $('[data-ag-fundo]');
   const rod = $('[data-rod]');
+  const parallax = $$('[data-parallax]');
   let ultimoY = scrollY, pedido = false;
   const pinta = () => {
     pedido = false;
@@ -189,6 +186,12 @@
     }
     if (agFundo) { const r = agFundo.getBoundingClientRect(); agFundo.style.setProperty('--v', limita((vh - r.top) / (vh * .6)).toFixed(3)); }
     if (rod) { const r = rod.getBoundingClientRect(); rod.style.setProperty('--v', limita((vh - r.top) / (vh + r.height)).toFixed(3)); }
+    // fotos de fundo e do manifesto andam em velocidade diferente da página, conforme a distância do centro da tela
+    parallax.forEach((el) => {
+      const r = el.getBoundingClientRect();
+      if (r.bottom < -200 || r.top > vh + 200) return;
+      el.style.translate = `0 ${((r.top + r.height / 2 - vh / 2) * parseFloat(el.dataset.parallax)).toFixed(1)}px`;
+    });
   };
   const pede = () => { if (!pedido) { pedido = true; requestAnimationFrame(pinta); } };
   addEventListener('scroll', pede, { passive: true });

@@ -30,7 +30,7 @@ const css = `/* Vyra · modelo Intermediário */
   --bg: #FFFFFF; --surface: #FFFFFF; --text: var(--ink); --accent-text: var(--orange-700); --accent-strong: var(--orange-600);
   --max: 1220px; --ease: cubic-bezier(.2,.7,.2,1);
 }
-${themeCss({ bg: '#140E0C', surface: '#1E1613', mist: '#1A1210', line: '#33251F', muted: '#B9A69D', text: '#F5ECE7', ink: '#0B0706', 'accent-text': '#FF8A5C', 'accent-strong': '#FF7A45', peach: '#FFD9C7' })}
+${themeCss({ bg: '#140E0C', surface: '#1E1613', mist: '#1A1210', line: '#33251F', muted: '#B9A69D', text: '#F5ECE7', ink: '#0B0706', 'accent-text': '#FF8A5C', 'accent-strong': '#FF7A45', peach: '#FFD9C7' }, { cor: '#FF5A1F', menu: 1060 })}
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--f-body); overflow-x: hidden; }
@@ -795,8 +795,8 @@ function header(c, page) {
         <a class="btn btn-wa" href="${c.contact.whatsappLink}" target="_blank" rel="noopener">${socialIcon('whatsapp')}WhatsApp</a>
         <a class="btn btn-red" href="assine.html"${page === 'assine' ? ' aria-current="page"' : ''}>Assine já</a>
       </div>
+      ${themeToggle()}
     </nav>
-    ${themeToggle()}
   </div>
 </header>`;
 }

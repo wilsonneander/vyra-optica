@@ -100,7 +100,6 @@ function header(slug) {
       <img src="${asset(slug, 'img/logo-simbolo.png')}" alt="THD Engenharia, consultoria de provedores de internet" width="360" height="217">
     </a>
     <nav class="nav" aria-label="Principal">${items}</nav>
-    ${TH.themeNav()}
     <a class="btn btn-o btn-sm" href="${C.waOrcamento}" target="_blank" rel="noopener" data-magnetic><span>Solicitar orçamento</span>${I.seta}</a>
     <button class="menu-btn" data-menu aria-controls="mmenu" aria-expanded="false" aria-label="Abrir menu"><span></span><span></span><span></span></button>
   </div>
@@ -174,7 +173,7 @@ function layout({ slug, title, desc, body, jsonld = '' }) {
 <script async src="https://www.googletagmanager.com/gtag/js?id=${C.ga4}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${C.ga4}');</script>` : '';
   return `<!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -200,6 +199,7 @@ function layout({ slug, title, desc, body, jsonld = '' }) {
 ${headScript}${TH.head}${ga}${jsonld}
 </head>
 <body>
+${TH.lado}
 ${header(slug)}
 <main id="conteudo">
 ${body}

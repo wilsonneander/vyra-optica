@@ -93,7 +93,6 @@ function header(slug) {
   </a>
   <nav class="rail-nav" aria-label="Principal">${PAGES.map((p) => `<a href="${link(slug, p.slug)}"${p.slug === AREA ? ' class="rn-acc"' : ''}${p.slug === slug ? ' aria-current="page"' : ''}>${IC[p.ico]}<span class="rn-tip">${p.tip}</span></a>`).join('')}</nav>
   <span class="rail-prog" aria-hidden="true"><i></i></span>
-  ${TH.themeNav()}
   ${slug === AREA ? '' : `<a class="rail-acc" href="${link(slug, AREA)}">${IC.navCliente}<span>Área do Cliente</span></a>`}
   <button class="menu-btn" data-menu aria-controls="mmenu" aria-expanded="false" aria-label="Abrir menu"><span class="mb-t">Menu</span><span class="mb-i"><i></i><i></i></span></button>
 </header>
@@ -175,7 +174,7 @@ function layout({ slug, title, desc, body, jsonld = '', noindex = false }) {
 <script async src="https://www.googletagmanager.com/gtag/js?id=${C.ga4}"></script>
 <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','${C.ga4}');</script>` : '';
   return `<!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -201,6 +200,7 @@ function layout({ slug, title, desc, body, jsonld = '', noindex = false }) {
 ${headScript}${TH.head}${ga}${jsonld}
 </head>
 <body>
+${TH.lado}
 ${header(slug)}
 <main id="conteudo">
 ${body}

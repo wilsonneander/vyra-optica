@@ -1,27 +1,33 @@
 // THD · tema claro/escuro
+
+/* ---------- tema claro ou escuro (pílula na lateral e no menu do celular) ---------- */
+(() => {
+  const raiz = document.documentElement;
+  const meta = document.querySelector('meta[name="theme-color"]');
+  let fim;
+  const marca = () => {
+    document.querySelectorAll('[data-tema-ir]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.temaIr === raiz.dataset.tema)));
+    if (meta) meta.content = raiz.dataset.tema === 'claro' ? '#021430' : '#021430';
+  };
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-tema-ir]');
+    if (!b || b.dataset.temaIr === raiz.dataset.tema) return;
+    // tema-anim liga a passagem suave das cores só durante a troca
+    raiz.classList.add('tema-anim');
+    raiz.dataset.tema = b.dataset.temaIr;
+    try { localStorage.setItem('thd-tema', raiz.dataset.tema); } catch (err) { /* sem armazenamento, vale só nesta visita */ }
+    marca();
+    clearTimeout(fim);
+    fim = setTimeout(() => raiz.classList.remove('tema-anim'), 800);
+  });
+  marca();
+})();
+
 (function () {
   var root = document.documentElement;
-  function sync() {
-    var dark = root.getAttribute('data-theme') === 'dark';
-    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
-      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      b.setAttribute('aria-label', dark ? 'Ativar tema claro' : 'Ativar tema escuro');
-      if (b.classList.contains('th-btn')) b.title = dark ? 'Tema claro' : 'Tema escuro';
-      var l = b.querySelector('[data-theme-label]'); if (l) l.textContent = dark ? 'Tema claro' : 'Tema escuro';
-    });
-  }
-  sync();
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-theme-toggle]');
-    if (!b) return;
-    var dark = root.getAttribute('data-theme') !== 'dark';
-    root.classList.add('th-anim');
-    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-    try { localStorage.setItem('thd-tema', dark ? 'dark' : 'light'); } catch (err) {}
-    sync();
-    document.dispatchEvent(new CustomEvent('thd:tema', { detail: { dark: dark } }));
-    setTimeout(function () { root.classList.remove('th-anim'); }, 450);
-  });
+  new MutationObserver(function () {
+    document.dispatchEvent(new CustomEvent('thd:tema', { detail: { dark: root.dataset.tema === 'escuro' } }));
+  }).observe(root, { attributes: true, attributeFilter: ['data-tema'] });
 })();
 /* THD Engenharia, modelo Fibra. Gerado por _build-fibra/build.js (edite _build-fibra/script.js) */
 (function () {

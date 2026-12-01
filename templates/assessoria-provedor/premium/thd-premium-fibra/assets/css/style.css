@@ -1048,35 +1048,58 @@ body:has(.ft-modal[open]){overflow:hidden}
 }
 
 /* ---------- tema claro/escuro (gerado por _build/theme.js) ---------- */
-html[data-theme="dark"]{color-scheme:dark}
-html.th-anim,html.th-anim *,html.th-anim *::before,html.th-anim *::after{transition:background-color .4s ease,color .4s ease,border-color .4s ease,box-shadow .4s ease,fill .4s ease,stroke .4s ease!important}
-.th-ico{width:20px;height:20px;overflow:visible}
-.th-ico g{transform-box:view-box;transform-origin:12px 12px;transition:transform .6s cubic-bezier(.2,.85,.2,1),opacity .35s}
-.th-sun{opacity:0;transform:rotate(-90deg) scale(.5)}
-html[data-theme="dark"] .th-moon{opacity:0;transform:rotate(90deg) scale(.5)}
-html[data-theme="dark"] .th-sun{opacity:1;transform:none}
-.th-btn{flex:none;display:grid;place-items:center;width:38px;height:38px;padding:0;border-radius:50%;border:1px solid rgba(255,255,255,.16);background:transparent;color:#C9D4EA;cursor:pointer;opacity:.85;transition:opacity .25s,color .25s,border-color .25s,background .25s,transform .25s}
-.th-btn:hover,.th-btn:focus-visible{opacity:1;color:#fff;border-color:var(--orange);background:rgba(255,255,255,.05)}
-.th-btn:active{transform:scale(.92)}
-.th-row{display:inline-flex;align-items:center;gap:10px;width:fit-content;margin-top:6px;padding:11px 18px 11px 14px;border-radius:999px;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.04);color:#fff;font:600 .95rem/1 var(--f-body);cursor:pointer;transition:border-color .25s,background .25s}
-.th-row:hover,.th-row:focus-visible{border-color:var(--orange);background:rgba(255,255,255,.08)}
-.th-row .th-ico{color:var(--orange)}
-@media (max-width:920px),(max-height:700px){.th-btn{display:none}}
+html{--tema-cor:#FE5710;--tema-halo:rgba(254,87,16,.22)}
+html[data-tema="escuro"]{color-scheme:dark}
+
+/* ---------- seletor de tema: pílula com sol e lua e um marcador que desliza como gota ---------- */
+/* position com especificidade zero: a lateral fixa (.tema-lado) de cada modelo continua valendo */
+:where(.tema-pilula) { position: relative; }
+.tema-pilula { --tb: 40px; --tg: 6px; --tp: 6px; --x: 0; --y: 1; --d: 0px; display: inline-grid; gap: var(--tg); padding: var(--tp); background: #fff; border-radius: 30px; box-shadow: 0 10px 30px -10px rgba(0,0,0,.45), 0 0 0 1px rgba(0,0,0,.05); }
+/* pílula deitada (menu do celular e barras horizontais) */
+.tema-pilula.deitada { --x: 1; --y: 0; grid-auto-flow: column; }
+[data-tema="escuro"] .tema-pilula { --d: calc(var(--tb) + var(--tg)); }
+.tema-pilula button { position: relative; z-index: 1; display: grid; place-items: center; width: var(--tb); height: var(--tb); padding: 0; border: 0; border-radius: 50%; background: transparent; color: #8a8a8a; cursor: pointer; transition: color .45s ease, transform .4s cubic-bezier(.34, 1.5, .5, 1); }
+.tema-pilula button svg { width: 52%; height: 52%; transition: transform .7s cubic-bezier(.34, 1.5, .5, 1); }
+.tema-pilula button:hover { transform: scale(1.1); color: var(--tema-cor); }
+.tema-pilula button[aria-pressed="true"] { color: #fff; }
+.tema-pilula button[aria-pressed="true"]:hover { transform: none; }
+.tema-pilula button[data-tema-ir="claro"][aria-pressed="true"] svg { transform: rotate(90deg); }
+.tema-pilula button[data-tema-ir="escuro"][aria-pressed="true"] svg { transform: rotate(-24deg); }
+.tema-marca { position: absolute; left: var(--tp); top: var(--tp); width: var(--tb); height: var(--tb); border-radius: 50%; background: var(--tema-cor); box-shadow: 0 0 0 4px var(--tema-halo), 0 8px 16px -8px var(--tema-cor); pointer-events: none;
+  translate: calc(var(--x) * var(--d)) calc(var(--y) * var(--d)); transition: translate .7s cubic-bezier(.6, -.05, .2, 1.25); }
+/* a gota: estica no sentido do caminho, achata ao chegar e volta ao redondo */
+.tema-pilula { --g1: .84 1.3; --g2: 1.14 .86; --g3: .97 1.04; }
+.tema-pilula.deitada { --g1: 1.3 .84; --g2: .86 1.14; --g3: 1.04 .97; }
+@keyframes temaGotaA { 0% { scale: 1; } 30% { scale: var(--g1); } 72% { scale: var(--g2); } 88% { scale: var(--g3); } 100% { scale: 1; } }
+@keyframes temaGotaB { 0% { scale: 1; } 30% { scale: var(--g1); } 72% { scale: var(--g2); } 88% { scale: var(--g3); } 100% { scale: 1; } }
+.tema-anim[data-tema="escuro"] .tema-marca { animation: temaGotaA .7s cubic-bezier(.45, 0, .2, 1); }
+.tema-anim[data-tema="claro"] .tema-marca { animation: temaGotaB .7s cubic-bezier(.45, 0, .2, 1); }
+/* a página inteira troca de cor junto, sem piscar */
+html.tema-anim *:not(.tema-pilula, .tema-pilula *),
+html.tema-anim *:not(.tema-pilula, .tema-pilula *)::before,
+html.tema-anim *:not(.tema-pilula, .tema-pilula *)::after { transition: background-color .6s ease, color .6s ease, border-color .6s ease, outline-color .6s ease, box-shadow .6s ease, fill .6s ease, stroke .6s ease, -webkit-text-stroke-color .6s ease !important; }
+html.tema-anim body { transition: background-color .6s ease, color .6s ease !important; }
+@media (prefers-reduced-motion: reduce) {
+  .tema-marca, .tema-pilula button, .tema-pilula button svg { transition: none !important; animation: none !important; }
+}
+
+.tema-lado{position:fixed;right:16px;top:50%;z-index:70;transform:translateY(-50%)}
+.tema-menu{display:flex;margin-top:6px}
+@media (max-width:920px),(max-height:700px){.tema-pilula.tema-lado{display:none}}
 /* mapa do rodapé (mapa-css.js, comum aos três): ruas em tom escuro e cartão escuro */
-html[data-theme="dark"] .mapc{background:#0B1A36}
-html[data-theme="dark"] .mapc .map-img{filter:invert(.9) hue-rotate(180deg) saturate(.55) brightness(.92) contrast(.95)}
-html[data-theme="dark"] .mapc .map-info{background:var(--surface);color:var(--text)}
-html[data-theme="dark"] .mapc .map-info b{color:var(--ink)}
-html[data-theme="dark"] .mapc .map-info span{color:var(--muted)}
-html[data-theme="dark"] .mapc .map-pin b{color:var(--orange);text-shadow:0 0 4px #07152F,0 0 4px #07152F,0 0 2px #07152F}
-html[data-theme="dark"] .mapc .mbtns a.sq{background:rgba(254,87,16,.16);color:var(--orange)}
-html[data-theme="dark"] .mapc .map-attr{background:rgba(7,21,47,.75);color:var(--muted)}
-@media (prefers-reduced-motion:reduce){.th-ico g{transition:none}}
+html[data-tema="escuro"] .mapc{background:#0B1A36}
+html[data-tema="escuro"] .mapc .map-img{filter:invert(.9) hue-rotate(180deg) saturate(.55) brightness(.92) contrast(.95)}
+html[data-tema="escuro"] .mapc .map-info{background:var(--surface);color:var(--text)}
+html[data-tema="escuro"] .mapc .map-info b{color:var(--ink)}
+html[data-tema="escuro"] .mapc .map-info span{color:var(--muted)}
+html[data-tema="escuro"] .mapc .map-pin b{color:var(--orange);text-shadow:0 0 4px #07152F,0 0 4px #07152F,0 0 2px #07152F}
+html[data-tema="escuro"] .mapc .mbtns a.sq{background:rgba(254,87,16,.16);color:var(--orange)}
+html[data-tema="escuro"] .mapc .map-attr{background:rgba(7,21,47,.75);color:var(--muted)}
 
 :root{--surface:#fff;--solid:var(--ink)}
-html[data-theme="dark"]{
+html[data-tema="escuro"]{
   --paper:#081833; --surface:#0E2247; --line:#1F3763;
   --ink:#EEF2FA; --text:#B6C2D9; --muted:#8C99B4; --solid:var(--orange); --orange-dd:#FF7A3D;
 }
-html[data-theme="dark"] .cmp-b{background:linear-gradient(160deg,#241C2E 20%,#3A2420)}
-html[data-theme="dark"] .ac-eye,html[data-theme="dark"] .ac-help a{color:var(--sky)}
+html[data-tema="escuro"] .cmp-b{background:linear-gradient(160deg,#241C2E 20%,#3A2420)}
+html[data-tema="escuro"] .ac-eye,html[data-tema="escuro"] .ac-help a{color:var(--sky)}

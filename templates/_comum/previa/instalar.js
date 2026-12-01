@@ -37,6 +37,7 @@ const PADRAO = { fundo: '#101012', texto: '#EEEBE6', apoio: '#9C978F', acento: '
 const TEMAS = {
   'templates/assessoria-provedor/_apresentacao': { fundo: '#021430', texto: '#F3F5F9', apoio: '#8E9AB4', acento: '#FE5710', sobre: '#FFFFFF' },
   'templates/provedor-internet/_apresentacao': { fundo: '#1E1512', texto: '#FFF8F4', apoio: '#A8968D', acento: '#FF5A1F', sobre: '#FFFFFF' },
+  'templates/academias/_vitrine': { fundo: '#0B0B0C', texto: '#F4F4F5', apoio: '#A1A1AA', acento: '#7C4DFF', sobre: '#FFFFFF' },
   'templates/barbearia/_vitrine': { fundo: '#121110', texto: '#F4F1EC', apoio: '#A59E96', acento: '#E9A46B', sobre: '#1A1206' },
   'templates/clinicas/_vitrine': { fundo: '#FFFFFF', texto: '#1F1D1A', apoio: '#67615A', acento: '#3E7F78', sobre: '#FFFFFF', cena: '#F6F4F0', claro: true },
   'templates/escritorios/_vitrine': { fundo: '#FFFFFF', texto: '#15191C', apoio: '#5F635F', acento: '#8A1F45', sobre: '#FFFFFF', cena: '#F3F1EC', claro: true },

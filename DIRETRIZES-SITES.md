@@ -168,6 +168,13 @@ Escolha da fonte:
 - Cuidado com o `<dialog>`: ele se centraliza sozinho com `margin: auto`, e o reset `* { margin: 0 }` desfaz isso e joga a janela no canto superior esquerdo. Toda janela (`.janela`, `dialog`) leva `margin: auto` de volta, ou é posicionada com `position: fixed; inset: 0; margin: auto` / grade com `place-items: center`.
 - Conferir abrindo a foto ampliada com a página rolada até o meio, no computador e no celular.
 
+## Fotos sem moldura em formato de janela
+- **Proibido colocar foto dentro de uma forma "encapsulada"**: arco ou janela (cantos de cima muito arredondados, como `border-radius: 400px 400px 20px 20px`), cápsula, pílula, círculo, oval, gota, losango ou qualquer recorte por `clip-path` em forma de moldura. Isso vale para capa, cards, equipe, unidades, galeria, carrossel e fotos que seguem o mouse.
+- A foto aparece **retangular**: sangrada (de ponta a ponta da tela ou do bloco) ou num retângulo com cantos discretos (até `12px`).
+- A forma da marca (símbolo, botão, cursor, carregamento) pode ser arredondada; a foto, não.
+- Única exceção: avatar pequeno (até 64px) de quem dá depoimento ou de quem atende, que pode ser redondo.
+- Revelações por máscara durante a animação (cortina que abre de baixo para cima) são permitidas, desde que a foto termine retangular.
+
 ## Modelos Standard: padrão obrigatório
 Todo pedido de template **Standard** começa por esta seção: primeiro se monta tudo o que está aqui, depois se acrescenta o que o pedido trouxer a mais. Nada daqui sai do modelo, mesmo que o pedido não mencione.
 
@@ -313,6 +320,7 @@ E conferir visualmente:
 - Botões, chips e etiquetas com fundo que aparecem em grupo têm todos a mesma largura e altura (a do item mais longo).
 - No celular, grupos e grades ocupam 100% da largura útil, sem espaço vazio sobrando ao lado; cards e componentes proporcionais em 1440px, 768px, 390px e 360px.
 - Menu do celular só com a navegação, um botão personalizado da marca e o botão de tema; sem WhatsApp, sem telefone e sem o tema repetido no topo.
+- Nenhuma foto dentro de arco, janela, cápsula, círculo ou outra moldura em forma: foto retangular, sangrada ou com cantos de até 12px (só avatar pequeno pode ser redondo).
 - Foto ampliada da galeria, álbum ou carrossel abrindo no centro da tela (mesma sobra dos dois lados e em cima e embaixo), no computador e no celular, com a página rolada.
 - Botão de tema claro e escuro funcionando, com o tema salvo ao recarregar e as duas versões conferidas por inteiro.
 - Aviso de cookies na primeira visita, os dois botões do mesmo tamanho, e "Preferências de cookies" no rodapé reabrindo.

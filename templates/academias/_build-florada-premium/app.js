@@ -62,7 +62,7 @@
   /* ---------- botões magnéticos: chegam perto do mouse e voltam com mola ---------- */
   if (mouse && !quieto) {
     $$('[data-magnetic]').forEach((el) => {
-      el.style.transition = 'translate .5s cubic-bezier(.34,1.56,.64,1), color .45s, box-shadow .45s, background-color .3s';
+      el.style.transition = 'translate .5s cubic-bezier(.34,1.56,.64,1), color .5s, box-shadow .45s, background-color .3s, scale .4s cubic-bezier(.34,1.56,.64,1)';
       el.addEventListener('pointermove', (e) => {
         const r = el.getBoundingClientRect();
         el.style.translate = `${(e.clientX - r.left - r.width / 2) * .28}px ${(e.clientY - r.top - r.height / 2) * .34}px`;
@@ -70,6 +70,46 @@
       el.addEventListener('pointerleave', () => { el.style.translate = ''; });
     });
   }
+
+  /* ---------- botões: o preenchimento nasce onde o mouse entra e encolhe para onde ele sai ---------- */
+  const pontoDoMouse = (e) => {
+    const b = e.target.closest('.btn');
+    if (!b || (e.relatedTarget && b.contains(e.relatedTarget))) return;
+    const r = b.getBoundingClientRect();
+    b.style.setProperty('--mx', `${e.clientX - r.left}px`);
+    b.style.setProperty('--my', `${e.clientY - r.top}px`);
+    b.style.setProperty('--bw', `${Math.max(r.width, r.height)}px`);
+  };
+  document.addEventListener('pointerover', pontoDoMouse);
+  document.addEventListener('pointerout', pontoDoMouse);
+  // pelo teclado, o preenchimento nasce do centro
+  document.addEventListener('focusin', (e) => { const b = e.target.closest('.btn'); if (b && !b.matches(':hover')) { b.style.removeProperty('--mx'); b.style.removeProperty('--my'); b.style.setProperty('--bw', `${b.offsetWidth}px`); } });
+
+  /* ---------- abrir e fechar com a altura animada (dúvidas e modalidades no celular) ---------- */
+  const DUR_ALTURA = quieto ? 0 : 520;
+  const anima = (el, de, para, fim) => {
+    if (!DUR_ALTURA) return fim && fim();
+    const a = el.animate([{ height: `${de}px` }, { height: `${para}px` }], { duration: DUR_ALTURA, easing: 'cubic-bezier(.22,.8,.24,1)' });
+    a.onfinish = () => fim && fim();
+  };
+  $$('.faq details').forEach((d) => {
+    const sum = $('summary', d);
+    sum.addEventListener('click', (e) => {
+      e.preventDefault();
+      if (d.classList.contains('abrindo') || d.classList.contains('fechando')) return;
+      const fechada = sum.offsetHeight;
+      if (d.open) {
+        const aberta = d.offsetHeight;
+        d.classList.add('fechando');
+        anima(d, aberta, fechada, () => { d.open = false; d.classList.remove('fechando'); });
+      } else {
+        d.open = true; d.classList.add('abrindo');
+        const aberta = d.offsetHeight;
+        requestAnimationFrame(() => d.classList.remove('abrindo'));
+        anima(d, fechada, aberta);
+      }
+    });
+  });
 
   /* ---------- componentes iguais: mede o maior e aplica a todos ---------- */
   const iguala = () => $$('[data-iguais]').forEach((g) => {
@@ -277,9 +317,15 @@
 
   /* ---------- modalidades: acordeão de fotos e filtro por segmento ---------- */
   const cards = $$('[data-mod-card]');
+  // no computador a faixa se abre pelo CSS; no celular, a ficha que fecha encolhe e a que abre cresce
   const abreMod = (card) => cards.forEach((c) => {
-    const sim = c === card; c.classList.toggle('aberta', sim);
+    const sim = c === card;
+    if (sim === c.classList.contains('aberta')) return;
     $('.mod-cab', c).setAttribute('aria-expanded', String(sim));
+    const info = $('.mod-info', c);
+    if (innerWidth > 960) return c.classList.toggle('aberta', sim);
+    if (sim) { c.classList.add('aberta'); anima(info, 0, info.offsetHeight); }
+    else anima(info, info.offsetHeight, 0, () => c.classList.remove('aberta'));
   });
   cards.forEach((c) => {
     $('.mod-cab', c).addEventListener('click', () => abreMod(c));
@@ -340,7 +386,11 @@
     const FASES = [['Inspire', 4000, true], ['Segure', 4000, true], ['Solte o ar', 6000, false]];
     const CICLOS = 4, TOTAL = CICLOS * 14000, PERIM = 704;
     let rodando = false, timers = [], t0 = 0, raf;
-    const rotulo = (t) => { $$('.btn-txt span', pBtn).forEach((s) => { s.textContent = t; }); };
+    const rotulo = (t) => {
+      $('.sr', pBtn).textContent = t;
+      const html = [...t].map((l, i) => `<span class="lt" style="--i:${i}">${l}</span>`).join('');
+      $$('.btn-txt > span', pBtn).forEach((s) => { s.innerHTML = html; });
+    };
     const para = (fim) => {
       rodando = false; timers.forEach(clearTimeout); timers = []; cancelAnimationFrame(raf);
       flor.classList.remove('rodando', 'abre'); fase.textContent = ''; tempo.style.strokeDashoffset = PERIM;
@@ -395,7 +445,16 @@
   const galItens = $$('[data-gal] li');
   $$('[data-cat-ir]').forEach((b) => b.addEventListener('click', () => {
     $$('[data-cat-ir]').forEach((x) => x.setAttribute('aria-selected', String(x === b)));
-    galItens.forEach((li) => li.classList.toggle('some', b.dataset.catIr !== 'todas' && li.dataset.cat !== b.dataset.catIr));
+    // as fotos da categoria entram uma depois da outra
+    const grade = $('[data-gal]');
+    grade.classList.remove('filtrando'); void grade.offsetWidth;
+    let n = 0;
+    galItens.forEach((li) => {
+      const some = b.dataset.catIr !== 'todas' && li.dataset.cat !== b.dataset.catIr;
+      li.classList.toggle('some', some);
+      if (!some) li.style.setProperty('--n', n++);
+    });
+    grade.classList.add('filtrando');
   }));
   const janFoto = $('[data-jan-foto]'), jfImg = $('[data-jf-img]'), jfLeg = $('[data-jf-leg]');
   let fotoAtual = 0;
@@ -408,8 +467,16 @@
   janFoto.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') andaFoto(1); if (e.key === 'ArrowLeft') andaFoto(-1); });
 
   /* ---------- janelas: fechar no botão e clicando fora ---------- */
+  // ao fechar, a janela desce e o fundo clareia antes de sumir (também pelo Esc)
+  const fechaJanela = (d) => {
+    if (!d.open || d.classList.contains('saindo')) return;
+    if (quieto) return d.close();
+    d.classList.add('saindo');
+    setTimeout(() => { d.close(); d.classList.remove('saindo'); }, 380);
+  };
   $$('dialog').forEach((d) => {
-    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-fechar]')) d.close(); });
+    d.addEventListener('click', (e) => { if (e.target === d || e.target.closest('[data-fechar]')) fechaJanela(d); });
+    d.addEventListener('cancel', (e) => { e.preventDefault(); fechaJanela(d); });
   });
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-legal]');
@@ -533,7 +600,8 @@
   if (!le(CK)) setTimeout(() => { ck.hidden = false; iguala(); }, pulaAbertura ? 600 : 2600);
   $$('[data-ck]', ck).forEach((b) => b.addEventListener('click', () => {
     guarda(CK, JSON.stringify({ escolha: b.dataset.ck, data: new Date().toISOString() }));
-    ck.hidden = true;
+    ck.classList.add('saindo');
+    setTimeout(() => { ck.hidden = true; ck.classList.remove('saindo'); }, quieto ? 0 : 450);
     toast(b.dataset.ck === 'todos' ? 'Obrigada! Cookies de medição ligados.' : 'Combinado: só os essenciais.');
   }));
   $$('[data-cookies]').forEach((b) => b.addEventListener('click', () => { ck.hidden = false; iguala(); }));

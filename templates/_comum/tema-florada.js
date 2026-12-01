@@ -34,13 +34,30 @@ const js = (chave, corClaro, corEscuro) => `
     document.querySelectorAll('[data-tema-ir]').forEach((b) => b.setAttribute('aria-pressed', String(b.dataset.temaIr === raiz.dataset.tema)));
     if (meta) meta.content = raiz.dataset.tema === 'claro' ? '${corClaro}' : '${corEscuro}';
   };
+  const troca = (tema) => {
+    raiz.dataset.tema = tema;
+    try { localStorage.setItem('${chave}', tema); } catch (err) { /* sem armazenamento, vale só nesta visita */ }
+    marca();
+  };
   document.addEventListener('click', (e) => {
     const b = e.target.closest('[data-tema-ir]');
     if (!b || b.dataset.temaIr === raiz.dataset.tema) return;
+    const quieto = matchMedia('(prefers-reduced-motion: reduce)').matches;
+    // onde há View Transitions, o tema novo se espalha num círculo a partir do botão clicado
+    if (document.startViewTransition && !quieto) {
+      const r = b.getBoundingClientRect();
+      const x = r.left + r.width / 2, y = r.top + r.height / 2;
+      const raio = Math.hypot(Math.max(x, innerWidth - x), Math.max(y, innerHeight - y));
+      const vt = document.startViewTransition(() => troca(b.dataset.temaIr));
+      vt.ready.then(() => raiz.animate(
+        { clipPath: [\`circle(0px at \${x}px \${y}px)\`, \`circle(\${raio}px at \${x}px \${y}px)\`] },
+        { duration: 900, easing: 'cubic-bezier(.7, 0, .2, 1)', pseudoElement: '::view-transition-new(root)' },
+      ));
+      return;
+    }
+    // sem View Transitions, as cores passam de um tema para o outro
     raiz.classList.add('tema-anim');
-    raiz.dataset.tema = b.dataset.temaIr;
-    try { localStorage.setItem('${chave}', raiz.dataset.tema); } catch (err) { /* sem armazenamento, vale só nesta visita */ }
-    marca();
+    troca(b.dataset.temaIr);
     clearTimeout(fim);
     fim = setTimeout(() => raiz.classList.remove('tema-anim'), 900);
   });
@@ -63,7 +80,12 @@ const css = `
 .tf-lado[aria-pressed="false"]:hover { scale: 1.18; }
 .tf-lado:focus-visible { outline: 2px solid var(--tema-petala); outline-offset: 2px; }
 /* a flor: aberta e rosa no claro; no escuro, desce e fecha em botão */
-.tf-flor { position: absolute; left: var(--tf-p); top: var(--tf-p); width: var(--tf-c); height: var(--tf-c); overflow: visible; transition: top .7s cubic-bezier(.6, 0, .25, 1), rotate .7s cubic-bezier(.6, 0, .25, 1); }
+.tf-flor { position: absolute; left: var(--tf-p); top: var(--tf-p); width: var(--tf-c); height: var(--tf-c); overflow: visible; transition: top .8s cubic-bezier(.5, 1.5, .4, 1), left .8s cubic-bezier(.5, 1.5, .4, 1), rotate .9s cubic-bezier(.6, 0, .25, 1), scale .5s cubic-bezier(.34, 1.56, .64, 1); }
+.tema-florada:hover .tf-flor { scale: 1.14; }
+/* a troca de tema por View Transitions: só o círculo do tema novo se move, sem o esmaecer padrão */
+::view-transition-old(root), ::view-transition-new(root) { animation: none; mix-blend-mode: normal; }
+::view-transition-old(root) { z-index: 1; }
+::view-transition-new(root) { z-index: 2; }
 .tf-petala { fill: var(--tema-petala); transform-origin: 20px 20px; rotate: var(--g); scale: 1; transition: scale .5s .15s cubic-bezier(.34, 1.4, .64, 1), rotate .7s cubic-bezier(.6, 0, .25, 1), fill .5s; }
 .tf-miolo { fill: var(--tema-miolo); transition: r .5s .15s; }
 [data-tema="escuro"] .tf-flor { top: calc(var(--tf-a) - var(--tf-c) - var(--tf-p)); rotate: 144deg; }
@@ -76,7 +98,7 @@ const css = `
 .tf-deitada .tf-lado { top: var(--tf-p); bottom: auto; }
 .tf-deitada .tf-lado[data-tema-ir="claro"] { left: var(--tf-p); }
 .tf-deitada .tf-lado[data-tema-ir="escuro"] { left: auto; right: var(--tf-p); }
-.tf-deitada .tf-flor { transition: left .7s cubic-bezier(.6, 0, .25, 1), rotate .7s cubic-bezier(.6, 0, .25, 1); }
+
 [data-tema="escuro"] .tf-deitada .tf-flor { top: var(--tf-p); left: calc(var(--tf-l) - var(--tf-c) - var(--tf-p)); }
 @media (prefers-reduced-motion: reduce) { .tf-flor, .tf-petala, .tf-miolo, .tf-lado { transition: none; } }
 `;

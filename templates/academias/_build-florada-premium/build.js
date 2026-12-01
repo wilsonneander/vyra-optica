@@ -27,9 +27,11 @@ const PROF = Object.fromEntries(C.equipe.map((p) => [p.id, p]));
 const fontes = '<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:ital,wght@0,400;0,500;0,600;0,700;1,400&family=Ibarra+Real+Nova:ital,wght@0,400;0,500;0,600;1,400;1,500&display=swap" rel="stylesheet">';
 
 // ---------- peças comuns ----------
-// botão da marca: o texto aparece duas vezes para trocar no hover, enquanto a pétala amarela sobe por trás
+// botão da marca: o texto aparece duas vezes, letra por letra, para trocar numa onda no hover, enquanto o
+// preenchimento amarelo nasce no ponto onde o mouse entra (o app.js mede esse ponto)
+const letras = (txt) => [...txt].map((l, i) => `<span class="lt" style="--i:${i}">${l}</span>`).join('');
 const btn = (href, txt, { cls = '', ic = 'seta', attrs = '', tag = 'a' } = {}) => {
-  const dentro = `<span class="btn-petala" aria-hidden="true"></span><span class="btn-txt"><span>${txt}</span><span aria-hidden="true">${txt}</span></span>${ic ? I[ic] : ''}`;
+  const dentro = `<span class="btn-petala" aria-hidden="true"></span><span class="sr">${txt}</span><span class="btn-txt" aria-hidden="true"><span>${letras(txt)}</span><span aria-hidden="true">${letras(txt)}</span></span>${ic ? I[ic] : ''}`;
   return tag === 'a'
     ? `<a class="btn ${cls}" href="${href}" data-magnetic${attrs}>${dentro}</a>`
     : `<button type="button" class="btn ${cls}" data-magnetic${attrs}>${dentro}</button>`;

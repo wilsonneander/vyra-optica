@@ -1,6 +1,6 @@
 # Carga Academia (marca fictícia)
 
-O nicho tem duas marcas de demonstração: a **Carga Academia** (Campinas, `carga-standard`), nesta primeira parte, e a **Arranque Academia** (Goiânia, `arranque-standard`), na segunda parte do arquivo. A Arranque foi criada a pedido do cliente para o segundo Standard ter identidade própria; os próximos modelos do nicho escolhem uma das duas.
+O nicho tem três marcas de demonstração: a **Carga Academia** (Campinas, `carga-standard`), nesta primeira parte, a **Arranque Academia** (Goiânia, `arranque-standard`), na segunda, e o **Cerne Clube de Treino** (São Paulo, `cerne-premium`), na terceira. A Arranque e o Cerne foram criados a pedido do cliente para cada modelo ter identidade própria.
 
 ## Nome e slogan
 
@@ -271,3 +271,142 @@ Direto, animado e sem exagero. Fala com quem ainda não começou: "você", frase
 **Etiquetas**: Novo contato, Aula experimental marcada, Black Friday, Matrícula feita, Aluno, Cancelamento.
 
 > Telefones, endereços, CREF e CNPJ desta parte também são de demonstração. Na cópia de cliente, trocar pelos dados reais antes de publicar qualquer perfil.
+
+# Cerne Clube de Treino (marca fictícia)
+
+Marca do `cerne-premium`, criada para o Premium do nicho com identidade própria, sem reaproveitar a Carga nem a Arranque.
+
+## Nome e slogan
+
+**Cerne** é a parte mais firme do tronco de uma árvore, a que sustenta o resto. No treino, é o centro do corpo (o core) e o que é essencial. O nome diz o posicionamento sem gritar: força que vem de dentro, método antes de promessa.
+
+- Nome completo: Cerne Clube de Treino
+- Razão social fictícia: Cerne Clube de Treino Ltda., CNPJ 00.000.000/0001-00
+- Slogan: **Treine o que sustenta você.**
+- Assinaturas de apoio: "Um clube pequeno de propósito." e "Professor perto, turma pequena."
+
+## Logo
+
+Símbolo: um anel aberto (o C de Cerne e o corte de um tronco) com o cerne, uma cápsula roxa, de pé no centro. Ao lado, **CERNE** em Archivo expandida e pesada, caixa-alta, com "clube de treino" pequeno em Fragment Mono embaixo. O desenho está em `_build-cerne-premium/icons.js` (`simbolo`, `logo`, `favicon`).
+
+- Sobre fundo escuro: anel branco, cápsula roxa. Sobre fundo claro: anel preto, cápsula roxa.
+- A cápsula segue a cor de acento escolhida no painel; o anel nunca muda de cor.
+- Ícone de perfil das redes: o símbolo sobre quadrado breu (o mesmo do `favicon.svg`).
+- A cápsula é a forma da marca: botão de tema, cursor, carregamento e cortina entre páginas. As fotos nunca entram em moldura com forma: são retangulares, sangradas ou com cantos discretos.
+
+## Paleta
+
+| Nome | Hex | Uso |
+|---|---|---|
+| Preto | #0A0A0A | fundo do tema escuro, texto do tema claro, faixas escuras |
+| Branco | #FFFFFF / #FAFAFA | cartões do tema claro, texto do tema escuro |
+| Cinza claro | #F5F5F5 / #EBEBEB | fundo e superfícies do tema claro |
+| Cinza médio | #71717A / #A1A1AA | texto de apoio e títulos em dois tons |
+| Grafite | #18181A / #232326 | superfícies das faixas escuras |
+| Roxo | #7C4DFF | só nos detalhes: botões, cápsula do símbolo, marcadores, medidor do IMC, gráficos e cursor (trocável no painel) |
+
+O roxo usado como texto sobre fundo claro escurece sozinho (`--acento-tinta`) para manter o contraste. Fotos e vídeos em cor; a interface fica em preto, branco e cinza. Acentos alternativos no painel: Violeta #9D5CF0, Índigo #4F46E5, Grafite #52525B e Âmbar #D2833A.
+
+## Tipografia
+
+- Títulos: **Archivo** expandida (largura 125, peso 800), em caixa-alta e em dois tons: a parte final do título fica em cinza.
+- Texto: **Wix Madefor Text** (400 a 700).
+- Números, preços, IMC, medidas e rótulos: **Fragment Mono**, o tom de medição e acompanhamento.
+
+## Tom de voz e posicionamento
+
+Clube de treino premium para quem quer acompanhamento de verdade: turmas pequenas, professor perto e evolução medida. O luxo é o tempo do professor, não o mármore.
+
+Fala de "você", com calma e precisão. Explica o porquê, não promete corpo novo nem prazo de resultado e trata a saúde com seriedade (IMC é referência, não diagnóstico). Sem exclamação, a não ser na conversa do WhatsApp.
+
+Exemplos:
+- "Duas vezes bem feitas valem mais que cinco que não se sustentam."
+- "Limitamos o número de alunos por horário."
+- "Resultados variam de pessoa para pessoa e não são promessa."
+
+## Presença digital (perfis de exemplo)
+
+### Instagram (@cerne.clube)
+
+- Nome: Cerne Clube de Treino
+- Categoria: Academia
+- Bio:
+  > Clube de treino em São Paulo.
+  > Jardins, Pinheiros e Vila Nova Conceição.
+  > Turma pequena, professor perto.
+  > Aula experimental no link.
+- Link: cerneclube.com.br
+- Destaques: Modalidades, Planos, Horários, Equipe, Histórias (só com autorização), Portal do Aluno
+- Linha de posts: técnica em vídeo curto com o professor, a grade da semana (fundo breu e números em Fragment Mono), bastidores do studio, histórias de alunos com termo de autorização e sem números de emagrecimento, textos dos Conteúdos do site.
+- Publicação fixada: como funciona a aula experimental.
+
+### Facebook (Cerne Clube de Treino)
+
+- Categoria: Academia de ginástica
+- Sobre: "Clube de treino em São Paulo com três unidades: Jardins, Pinheiros e Vila Nova Conceição. Musculação, pilates, Muay Thai, boxe, dança, CrossFit e personal trainer, em turmas pequenas e com avaliação física a cada três meses. Aula experimental grátis."
+- Botão de ação: Enviar mensagem pelo WhatsApp
+- Horário: segunda a sexta, das 5h30 às 23h; sábado, das 7h às 19h; domingo, das 8h às 14h
+- Uso: eventos (mostra de dança, desafio de CrossFit), avaliações e álbuns da estrutura.
+
+### LinkedIn (Cerne Clube de Treino)
+
+- Setor: Bem-estar e fitness
+- Tamanho: 51 a 200 funcionários
+- Sede: São Paulo, SP
+- Sobre: "O Cerne nasceu nos Jardins em 2014 com uma ideia simples: treino bom é treino acompanhado. Hoje são três unidades, sete modalidades e um portal em que cada aluno acompanha a própria evolução. Todo o time técnico é contratado, registrado no CREF e tem formação paga pelo clube a cada semestre."
+- Uso: vagas para professores e recepção, plano corporativo para empresas da região e bastidores da formação da equipe.
+
+### WhatsApp Business
+
+- Nome: Cerne Clube de Treino
+- Categoria: Academia
+- Descrição comercial:
+  > Clube de treino em São Paulo, com unidades nos Jardins, em Pinheiros e na Vila Nova Conceição. Musculação, pilates, Muay Thai, boxe, dança, CrossFit e personal trainer. Planos a partir de R$ 349 por mês e aula experimental grátis. Atendimento das 6h às 22h.
+- Endereço: Alameda Lorena, 1.300, Jardim Paulista, São Paulo, SP (sede)
+- Horário de atendimento: todos os dias, das 6h às 22h
+- E-mail e site: ola@cerneclube.com.br, cerneclube.com.br
+
+**Catálogo de planos**
+
+| Item | Preço | Descrição |
+|---|---|---|
+| Plano Livre | R$ 349,00 por mês | Mensal, sem fidelidade. Musculação e dança em uma unidade. Avaliação física na entrada e Portal do Aluno. |
+| Plano Completo | R$ 459,00 por mês | Anual. Todas as modalidades de turma nas três unidades, reavaliação a cada 3 meses, 1 convidado por mês, toalha e armário. |
+| Plano Studio | R$ 520,00 por mês | Semestral. Pilates 2 vezes por semana em turma de até 4, dança e salão de musculação. |
+| Plano Personal | a partir de R$ 1.290,00 por mês | 8 sessões por mês com o mesmo professor, plano Completo incluído e planejamento por ciclos no portal. |
+| Aula experimental | Grátis | Uma aula por modalidade, com professor e horário confirmados pela recepção. |
+
+**Mensagem de boas-vindas** (primeiro contato)
+
+> Olá! Aqui é a recepção do Cerne Clube de Treino.
+> Posso ajudar com planos, horários, modalidades, unidades ou a sua aula experimental grátis.
+> Me conta: qual modalidade você quer conhecer e qual unidade fica melhor para você?
+
+**Mensagem de ausência** (fora do horário)
+
+> Olá! A recepção atende das 6h às 22h e responde assim que abrir. Para adiantar, mande a modalidade, a unidade e o melhor horário para você treinar.
+
+**Respostas rápidas**
+
+- `/planos`
+  > Temos quatro planos: Livre, R$ 349 por mês sem fidelidade; Completo, R$ 459 por mês no anual, com todas as modalidades de turma nas três unidades; Studio, R$ 520 por mês no semestral, com pilates 2 vezes por semana; e Personal, a partir de R$ 1.290 por mês. Quer o catálogo com os detalhes?
+- `/experimental`
+  > A aula experimental é grátis e sem compromisso. Me passa a modalidade, a unidade e o melhor dia e horário que eu confirmo com o professor. Traga roupa de treino, tênis fechado e água. Você também pode marcar pelo site, na seção Aula experimental.
+- `/matricula`
+  > Para a matrícula eu preciso do seu nome completo, CPF, data de nascimento, e-mail e da unidade. No primeiro dia você responde ao questionário de saúde e faz a avaliação física. Depois recebe o código para ativar o Portal do Aluno.
+- `/horarios`
+  > As três unidades abrem de segunda a sexta das 5h30 às 23h, sábado das 7h às 19h e domingo das 8h às 14h. Me diz a modalidade que eu te mando os horários das turmas.
+- `/modalidades`
+  > Musculação, pilates, Muay Thai, boxe, dança, CrossFit e personal trainer. Nos Jardins tem tudo; em Pinheiros, musculação, lutas, CrossFit e personal; na Vila Nova Conceição, musculação, pilates, dança e personal.
+- `/portal`
+  > No Portal do Aluno você vê o plano, reserva e cancela aulas, registra peso e medidas e acompanha a evolução em gráficos. O acesso é pelo site, com o código de matrícula.
+- `/cancelamento`
+  > No plano Livre, o cancelamento é com 30 dias de aviso, sem multa. Nos planos com fidelidade, a multa é de 10% sobre as mensalidades restantes, e dá para congelar até 60 dias por ano no Completo e 30 no Studio.
+- `/saude`
+  > Antes do primeiro treino todo aluno responde ao questionário de saúde (PAR-Q). Para lutas e CrossFit, pedimos liberação médica. Gestantes e pessoas em pós-operatório treinam só com liberação por escrito.
+- `/endereco`
+  > Jardins: Alameda Lorena, 1.300. Pinheiros: Rua dos Pinheiros, 900. Vila Nova Conceição: Rua Afonso Braz, 600. Quer o link do mapa de alguma delas?
+
+**Etiquetas**: Novo contato, Aula experimental marcada, Matrícula feita, Aluno, Personal, Cancelamento.
+
+> Telefones, endereços, CREF, preços e CNPJ desta parte são de demonstração. Na cópia de cliente, trocar pelos dados reais antes de publicar qualquer perfil.

@@ -1,0 +1,331 @@
+/* Cerne Premium: comportamento do site público (index.html). Usa window.Cerne (base.js) e window.CerneRender (render.js). */
+(() => {
+  'use strict';
+  const K = window.Cerne;
+  if (!K) return;
+  const { $, $$, R, reduz, fino, limita } = K;
+  const raiz = document.documentElement;
+
+  // ===================== CONFIGURAÇÃO DO PAINEL: redesenha as listas =====================
+  // sem configuração salva, fica o HTML gerado no build; com ela, cada lista é redesenhada com os dados e as seções ligadas
+  const desenha = () => {
+    const c = K.ctx();
+    $$('[data-render]').forEach((el) => {
+      const tipo = el.dataset.render;
+      const fonte = { capitulos: c.d.modalidades, planos: c.d.planos, grade: c.d.grade, equipe: c.d.equipe, galeria: c.d.galeria, evolucao: c.d.evolucao, depoimentos: c.d.depoimentos, conteudos: c.d.conteudos }[tipo];
+      if (fonte && R[tipo]) el.innerHTML = R[tipo](fonte, c);
+    });
+    K.ligaMagneticos();
+  };
+  if (K.temConfig()) desenha();
+  else {
+    // o build marca segunda-feira; aqui a aba de horários abre no dia de hoje
+    const hoje = new Date().getDay();
+    $(`.gr-dias [role="tab"][aria-controls="gp-${hoje}"]`)?.click();
+  }
+  // mudou no painel (outra aba)? recarrega para aplicar tudo antes de pintar
+  addEventListener('storage', (e) => { if (e.key === `${K.P}-config`) location.reload(); });
+  const ativas = K.ativas();
+  const dados = K.dados();
+  const por = (lista, id) => lista.find((x) => x.id === id);
+
+  // ===================== ABAS (planos, horários e evolução) =====================
+  const ativaAba = (aba, foco = false) => {
+    const lista = aba.closest('[role="tablist"]');
+    $$('[role="tab"]', lista).forEach((a) => {
+      const sim = a === aba;
+      a.setAttribute('aria-selected', String(sim));
+      a.tabIndex = sim ? 0 : -1;
+      const painel = document.getElementById(a.getAttribute('aria-controls'));
+      if (!painel) return;
+      painel.hidden = !sim;
+      if (sim) { painel.classList.remove('entra'); void painel.offsetWidth; painel.classList.add('entra'); }
+    });
+    if (foco) aba.focus();
+    K.coletaCenas(); K.rola();
+  };
+  document.addEventListener('click', (e) => { const a = e.target.closest('[role="tab"]'); if (a && !a.closest('.app')) ativaAba(a); });
+  document.addEventListener('keydown', (e) => {
+    const a = e.target.closest?.('[role="tab"]');
+    if (!a) return;
+    const abas = $$('[role="tab"]', a.closest('[role="tablist"]')), k = abas.indexOf(a);
+    const d = { ArrowRight: 1, ArrowDown: 1, ArrowLeft: -1, ArrowUp: -1, Home: -k, End: abas.length - 1 - k }[e.key];
+    if (d === undefined) return;
+    e.preventDefault();
+    ativaAba(abas[(k + d + abas.length) % abas.length], true);
+  });
+
+  // ===================== CAPA: o vídeo se afasta na rolagem =====================
+  const capa = $('.capa');
+  if (capa && !reduz) K.posRolagem.push((y, vh) => capa.style.setProperty('--h', limita(y / (vh * 0.9)).toFixed(3)));
+
+  // ===================== VÍDEOS: tocam só enquanto aparecem; com movimento reduzido, fica o pôster =====================
+  const videos = $$('[data-video]');
+  if (reduz) videos.forEach((v) => { v.removeAttribute('autoplay'); v.pause(); });
+  else if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver((ents) => ents.forEach(({ target: v, isIntersecting: vis }) => {
+      if (vis) { if (v.preload === 'none') v.preload = 'auto'; v.play().catch(() => { /* sem permissão para tocar: fica o pôster */ }); } else v.pause();
+    }), { threshold: 0.15 });
+    videos.forEach((v) => io.observe(v));
+  }
+
+  // ===================== MODALIDADES: o cartão de baixo cobre o de cima, que recua =====================
+  if (!reduz) {
+    K.posRolagem.push(() => {
+      const caps = $$('.cap');
+      caps.forEach((c, i) => {
+        const prox = caps[i + 1];
+        if (!prox) return;
+        const a = c.getBoundingClientRect(), b = prox.getBoundingClientRect();
+        c.style.setProperty('--recua', limita(1 - (b.top - a.top) / Math.max(1, a.height)).toFixed(3));
+      });
+    });
+  }
+
+  // ===================== HORÁRIOS: filtro por unidade e "aberto agora" =====================
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-gr-un]');
+    if (!b) return;
+    $$('[data-gr-un]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $$('.gr-aula').forEach((li) => { li.hidden = b.dataset.grUn !== 'todas' && li.dataset.un !== b.dataset.grUn; });
+    K.rola();
+  });
+  const aberto = () => {
+    const ag = new Date(), [a, f] = dados.horario[ag.getDay()];
+    const min = ag.getHours() * 60 + ag.getMinutes(), m = (t) => { const [h, mm] = t.split(':').map(Number); return h * 60 + mm; };
+    const txt = min >= m(a) && min < m(f) ? `Aberto agora, até ${R.fala(f)}.` : `Fechado agora. Hoje abre ${R.fala(a)} e fecha ${R.fala(f)}.`;
+    $$('[data-aberto]').forEach((p) => { p.textContent = txt; });
+  };
+  aberto();
+
+  // ===================== CONTEÚDOS: a foto do texto acompanha o mouse na lista =====================
+  const postFlutua = $('.post-flutua'), postImg = $('.post-flutua img');
+  if (fino && !reduz && postFlutua) {
+    document.addEventListener('pointermove', (e) => {
+      const li = e.target.closest?.('.post, .at-item');
+      if (!li) { postFlutua.classList.remove('mostra'); return; }
+      if (postImg.getAttribute('src') !== li.dataset.foto) postImg.src = li.dataset.foto;
+      postFlutua.classList.add('mostra');
+      postFlutua.style.translate = `${e.clientX + 24}px ${e.clientY - 110}px`;
+    }, { passive: true });
+  }
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-post]');
+    if (!b) return;
+    const li = b.closest('.post'), j = $('[data-jan-post]');
+    $('[data-jp-meta]', j).textContent = $('.post-meta', li).textContent.trim().replace(/\s+/g, ' ');
+    $('[data-jp-tit]', j).textContent = $('.post-tit', li).textContent;
+    $('[data-jp-corpo]', j).innerHTML = $('.post-corpo', li).innerHTML;
+    K.abreJanela(j);
+  });
+
+  // ===================== ESTRUTURA E GALERIA: carrossel com setas, arraste e pausa no mouse =====================
+  $$('[data-carrossel]').forEach((car) => {
+    const tr = $('.car-trilho', car), barra = $('[data-car-prog]', car);
+    const passo = () => ($('.gal-item:not([hidden])', tr)?.getBoundingClientRect().width || 400) + 16;
+    const vai = (d) => {
+      const fim = tr.scrollLeft + tr.clientWidth >= tr.scrollWidth - 4;
+      tr.scrollTo({ left: d > 0 && fim ? 0 : tr.scrollLeft + d * passo(), behavior: reduz ? 'auto' : 'smooth' });
+    };
+    $('[data-car-ant]', car).addEventListener('click', () => vai(-1));
+    $('[data-car-prox]', car).addEventListener('click', () => vai(1));
+    tr.addEventListener('keydown', (e) => { if (e.key === 'ArrowRight') { e.preventDefault(); vai(1); } if (e.key === 'ArrowLeft') { e.preventDefault(); vai(-1); } });
+    tr.addEventListener('scroll', () => barra?.style.setProperty('--k', (tr.scrollLeft / Math.max(1, tr.scrollWidth - tr.clientWidth)).toFixed(4)), { passive: true });
+    // arrastar com o mouse (no toque, a rolagem lateral já é nativa)
+    let x0 = 0, s0 = 0, arrasta = false, moveu = false;
+    tr.addEventListener('pointerdown', (e) => { if (e.pointerType !== 'mouse' || e.button !== 0) return; arrasta = true; moveu = false; x0 = e.clientX; s0 = tr.scrollLeft; tr.setPointerCapture(e.pointerId); });
+    tr.addEventListener('pointermove', (e) => { if (!arrasta) return; const dx = e.clientX - x0; if (Math.abs(dx) > 5) { moveu = true; tr.classList.add('arrastando'); } tr.scrollLeft = s0 - dx; });
+    const solta = () => { arrasta = false; tr.classList.remove('arrastando'); };
+    tr.addEventListener('pointerup', solta); tr.addEventListener('pointercancel', solta);
+    tr.addEventListener('click', (e) => { if (moveu) { e.preventDefault(); e.stopPropagation(); moveu = false; } }, true);
+    // avança sozinho só enquanto aparece na tela, sem o mouse em cima e sem foco dentro
+    if (!reduz) {
+      let visivel = false, pausa = false;
+      new IntersectionObserver(([en]) => { visivel = en.isIntersecting; }, { threshold: 0.4 }).observe(car);
+      car.addEventListener('pointerenter', () => { pausa = true; });
+      car.addEventListener('pointerleave', () => { pausa = false; });
+      car.addEventListener('focusin', () => { pausa = true; });
+      car.addEventListener('focusout', () => { pausa = false; });
+      setInterval(() => { if (visivel && !pausa && !document.hidden) vai(1); }, 5200);
+    }
+  });
+
+  // ===================== GALERIA: filtro por categoria (o carrossel volta ao começo) =====================
+  document.addEventListener('click', (e) => {
+    const b = e.target.closest('[data-cat]');
+    if (!b || !b.closest('.gal-cats')) return;
+    $$('.gal-cats [data-cat]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
+    $$('.gal-item').forEach((li) => {
+      const mostra = b.dataset.cat === 'todas' || li.dataset.cat === b.dataset.cat;
+      if (mostra && li.hidden) { li.hidden = false; li.classList.remove('entra'); void li.offsetWidth; li.classList.add('entra'); } else if (!mostra) li.hidden = true;
+    });
+    $('.sec-galeria .car-trilho')?.scrollTo({ left: 0 });
+    K.rola();
+  });
+
+  // ===================== EVOLUÇÃO: comparar antes e depois =====================
+  const posComp = (comp, v) => { comp.style.setProperty('--pos', `${limita(v, 0, 100)}%`); const r = $('.comp-range', comp); if (r && +r.value !== Math.round(v)) r.value = Math.round(v); };
+  document.addEventListener('input', (e) => { if (e.target.matches('.comp-range')) posComp(e.target.closest('[data-comp]'), +e.target.value); });
+  // arrastar em qualquer ponto da foto (mouse ou toque); o range continua para teclado e leitores de tela
+  let compAtivo = null;
+  document.addEventListener('pointerdown', (e) => {
+    const comp = e.target.closest('[data-comp]');
+    if (!comp) return;
+    compAtivo = comp;
+    const r = comp.getBoundingClientRect();
+    posComp(comp, ((e.clientX - r.left) / r.width) * 100);
+    comp.classList.add('arrastando');
+  });
+  addEventListener('pointermove', (e) => { if (!compAtivo) return; const r = compAtivo.getBoundingClientRect(); posComp(compAtivo, ((e.clientX - r.left) / r.width) * 100); }, { passive: true });
+  addEventListener('pointerup', () => { compAtivo?.classList.remove('arrastando'); compAtivo = null; });
+  // primeira vez que a comparação aparece, o controle faz um vai e vem curto para mostrar que dá para arrastar
+  if (!reduz && 'IntersectionObserver' in window) {
+    const io = new IntersectionObserver((ents) => ents.forEach((en) => {
+      if (!en.isIntersecting) return;
+      io.unobserve(en.target);
+      const comp = en.target, ini = performance.now();
+      const anda = (t) => { const k = (t - ini) / 1400; if (k >= 1 || compAtivo) return posComp(comp, 50); posComp(comp, 50 + Math.sin(k * Math.PI * 2) * 18 * (1 - k)); requestAnimationFrame(anda); };
+      requestAnimationFrame(anda);
+    }), { threshold: 0.6 });
+    $$('[data-comp]').forEach((c) => io.observe(c));
+  }
+
+  // ===================== IMC: réguas e medidor em tempo real =====================
+  // arrastar a régua ou digitar o número atualiza o outro, o ponteiro, a faixa acesa e o texto, sem botão
+  const fImc = $('[data-imc]');
+  if (fImc) {
+    const msg = $('[data-msg]', fImc), ponteiro = $('[data-imc-ponteiro]'), valor = $('[data-imc-valor]');
+    const LIM = { peso: [35, 200], altura: [140, 210] };
+    const calcula = () => {
+      const peso = parseFloat(String(fImc.peso.value).replace(',', '.')), alt = parseFloat(String(fImc.altura.value).replace(',', '.'));
+      const ruim = Object.entries({ peso, altura: alt }).find(([k, v]) => !(v >= LIM[k][0] && v <= LIM[k][1]));
+      $$('[data-imc-num]', fImc).forEach((i) => i.toggleAttribute('aria-invalid', ruim?.[0] === i.dataset.imcNum));
+      if (ruim) { msg.textContent = ruim[0] === 'peso' ? 'Digite o peso entre 35 e 200 kg.' : 'Digite a altura entre 140 e 210 cm.'; return; }
+      msg.textContent = 'Arraste as réguas ou digite os números. O resultado muda na hora.';
+      const r = K.imc(peso, alt);
+      valor.textContent = r.texto;
+      ponteiro.style.setProperty('--ang', `${(r.pos * 180).toFixed(1)}deg`);
+      const faixa = [18.5, 25, 30, 35, 40].filter((lim) => r.valor >= lim).length;
+      $$('.imc-arco').forEach((a) => a.classList.toggle('acesa', +a.dataset.faixa === faixa));
+      $('[data-imc-classe]').textContent = r.classe;
+      $('[data-imc-msg]').textContent = `${r.explica} O IMC é uma referência geral e não avalia sozinho a composição corporal ou a condição física.`;
+      // preenchimento da régua até o ponto escolhido
+      $$('[data-imc-regua]', fImc).forEach((rg) => rg.style.setProperty('--enche', `${((rg.value - rg.min) / (rg.max - rg.min)) * 100}%`));
+    };
+    fImc.addEventListener('input', (e) => {
+      const t = e.target;
+      if (t.dataset.imcRegua) $(`[data-imc-num="${t.dataset.imcRegua}"]`, fImc).value = t.value;
+      if (t.dataset.imcNum) { const rg = $(`[data-imc-regua="${t.dataset.imcNum}"]`, fImc); rg.value = t.value; }
+      calcula();
+    });
+    fImc.addEventListener('submit', (e) => e.preventDefault());
+    calcula();
+  }
+
+  // ===================== AULA EXPERIMENTAL: modalidade, professor, dia e horário =====================
+  const fExp = $('[data-exp]');
+  if (fExp) {
+    const selMod = $('[data-exp-sel="mod"]'), selProf = $('[data-exp-sel="prof"]');
+    const boxDias = $('[data-exp-dias]'), boxHoras = $('[data-exp-horas]');
+    const mods = dados.modalidades.filter((m) => ativas.has(m.id));
+    selMod.insertAdjacentHTML('beforeend', mods.map((m) => `<option value="${m.id}">${R.esc(m.nome)}</option>`).join(''));
+    const DIA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
+    const resumo = (k, v) => { $(`[data-r="${k}"]`).textContent = v; };
+    // horários possíveis: as turmas da grade; sem turma (musculação e personal), horas cheias do funcionamento
+    const horasDo = (mod, prof, dt) => {
+      const turmas = dados.grade.filter((g) => g.mod === mod && g.prof === prof && g.dias.includes(dt.getDay()));
+      if (turmas.length) return turmas.map((g) => ({ hora: g.hora, un: g.un }));
+      if (dados.grade.some((g) => g.mod === mod)) return [];
+      const [a, f] = dados.horario[dt.getDay()];
+      const h0 = Math.ceil(+a.split(':')[0] + (+a.split(':')[1] ? 1 : 0)), h1 = +f.split(':')[0] - 1;
+      return Array.from({ length: Math.max(0, h1 - h0 + 1) }, (_, i) => ({ hora: `${String(h0 + i).padStart(2, '0')}:00`, un: dados.unidades.find((u) => u.tem.includes(mod))?.id }));
+    };
+    const pintaProfs = (pre) => {
+      const m = selMod.value;
+      const profs = dados.equipe.filter((p) => p.mods.includes(m));
+      selProf.innerHTML = m ? `<option value="">Escolha o professor</option>${profs.map((p) => `<option value="${p.id}">${R.esc(p.nome)}</option>`).join('')}` : '<option value="">Escolha a modalidade primeiro</option>';
+      selProf.disabled = !m;
+      if (pre && profs.some((p) => p.id === pre)) selProf.value = pre;
+      else if (profs.length === 1) selProf.value = profs[0].id;
+      resumo('mod', m ? por(dados.modalidades, m).nome : 'Escolha a modalidade');
+      pintaDias();
+    };
+    const pintaDias = () => {
+      const m = selMod.value, p = selProf.value;
+      resumo('prof', p ? por(dados.equipe, p).nome : 'Escolha o professor');
+      resumo('quando', 'Escolha dia e horário'); resumo('un', 'Definido pela aula');
+      boxHoras.innerHTML = '<p class="dica">Escolha o dia.</p>';
+      if (!m || !p) { boxDias.innerHTML = '<p class="dica">Escolha o professor para ver os próximos dias.</p>'; return; }
+      const dias = [];
+      for (let i = 1; i <= 21 && dias.length < 8; i++) { const dt = new Date(); dt.setDate(dt.getDate() + i); if (horasDo(m, p, dt).length) dias.push(dt); }
+      boxDias.innerHTML = dias.length ? `<div class="opcoes opcoes-dias">${dias.map((dt) => `<label><input type="radio" name="dia" value="${K.chave(dt)}" required><span><b>${dt.getDate()}/${dt.getMonth() + 1}</b><small>${DIA[dt.getDay()]}</small></span></label>`).join('')}</div>` : '<p class="dica">Sem turmas nas próximas semanas. Fale com a recepção pelo WhatsApp.</p>';
+    };
+    boxDias.addEventListener('change', () => {
+      const v = $('[name="dia"]:checked', boxDias)?.value;
+      if (!v) return;
+      const [a, mm, d] = v.split('-').map(Number), dt = new Date(a, mm - 1, d);
+      const horas = horasDo(selMod.value, selProf.value, dt);
+      boxHoras.innerHTML = `<div class="opcoes opcoes-horas">${horas.map((h) => `<label><input type="radio" name="hora" value="${h.hora}" data-un="${h.un}" required><span>${R.fala(h.hora)}</span></label>`).join('')}</div>`;
+      resumo('quando', `${DIA[dt.getDay()]}, ${d}/${mm}`);
+    });
+    boxHoras.addEventListener('change', () => {
+      const h = $('[name="hora"]:checked', boxHoras);
+      if (!h) return;
+      const dia = $('[name="dia"]:checked', boxDias).value.split('-');
+      resumo('quando', `${R.CURTO[new Date(+dia[0], dia[1] - 1, +dia[2]).getDay()]} ${+dia[2]}/${+dia[1]} às ${R.fala(h.value)}`);
+      resumo('un', por(dados.unidades, h.dataset.un)?.nome || 'A combinar');
+    });
+    selMod.addEventListener('change', () => pintaProfs());
+    selProf.addEventListener('change', pintaDias);
+    const escolhe = (mod, prof) => { if (mod && ativas.has(mod)) { selMod.value = mod; pintaProfs(prof); } };
+    // vindo de outra página (modalidades, equipe): a modalidade e o professor chegam no endereço
+    const pedido = new URLSearchParams(location.search);
+    if (pedido.get('mod')) escolhe(pedido.get('mod'), pedido.get('prof'));
+    // botões "aula experimental" da própria página já preenchem a modalidade e o professor
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-exp-mod], [data-exp-prof]');
+      if (!b || b.closest('form')) return;
+      e.preventDefault();
+      escolhe(b.dataset.expMod, b.dataset.expProf);
+      $('#experimental')?.scrollIntoView({ behavior: reduz ? 'auto' : 'smooth' });
+      setTimeout(() => (selMod.value ? selProf : selMod).focus({ preventScroll: true }), reduz ? 0 : 700);
+    });
+    fExp.addEventListener('submit', (e) => {
+      e.preventDefault();
+      if (!K.valida(fExp)) return;
+      const f = new FormData(fExp);
+      const m = por(dados.modalidades, f.get('mod')), p = por(dados.equipe, f.get('prof'));
+      const h = $('[name="hora"]:checked', boxHoras), [a, mm, d] = String(f.get('dia')).split('-');
+      const un = por(dados.unidades, h.dataset.un);
+      const texto = `Olá! Quero agendar uma aula experimental pela Cerne.\nModalidade: ${m.nome}\nProfessor: ${p.nome}\nDia: ${+d}/${+mm}/${a} às ${R.fala(f.get('hora'))}\nUnidade: ${un?.nome || 'a combinar'}\nNome: ${String(f.get('nome')).trim()}\nWhatsApp: ${f.get('fone')}`;
+      open(K.wa(texto), '_blank', 'noopener');
+      $('[data-msg]', fExp).textContent = `Pedido montado no WhatsApp. A recepção confirma a aula de ${m.nome} em até 2 horas, no horário de funcionamento.`;
+      K.toast('Abrimos o WhatsApp com o seu pedido pronto.');
+    });
+  } else {
+    // nas outras páginas, o botão leva aos Horários com a modalidade e o professor no endereço
+    document.addEventListener('click', (e) => {
+      const b = e.target.closest('[data-exp-mod], [data-exp-prof]');
+      if (!b || b.tagName === 'A') return; // links já levam a modalidade no endereço
+      e.preventDefault();
+      const q = new URLSearchParams();
+      if (b.dataset.expMod) q.set('mod', b.dataset.expMod);
+      if (b.dataset.expProf) q.set('prof', b.dataset.expProf);
+      location.href = `horarios.html?${q}#experimental`;
+    });
+  }
+
+  // ===================== CONTATO =====================
+  const fCt = $('[data-contato]');
+  fCt?.addEventListener('submit', (e) => {
+    e.preventDefault();
+    if (!K.valida(fCt)) return;
+    const protocolo = `CRN-${Date.now().toString(36).slice(-6).toUpperCase()}`;
+    $('[data-protocolo]', fCt).textContent = protocolo;
+    $('[data-ok]', fCt).hidden = false;
+    $$('.form-grade, .retorno, .campo, .aceite, button[type="submit"]', fCt).forEach((x) => { x.hidden = true; });
+    K.toast(`Pedido ${protocolo} recebido.`);
+  });
+
+  raiz.classList.add('site-pronto');
+})();

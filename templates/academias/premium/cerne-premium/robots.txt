@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /aluno.html
+Disallow: /painel.html
+Sitemap: https://cerneclube.com.br/sitemap.xml

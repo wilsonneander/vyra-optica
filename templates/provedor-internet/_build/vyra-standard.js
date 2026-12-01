@@ -37,7 +37,7 @@ const css = `/* Vyra · modelo Básico (fotos + ofertas) */
   --bg: #FFFFFF; --surface: #FFFFFF; --text: var(--ink); --accent-text: var(--orange-700); --accent-strong: var(--orange-600);
   --max: 1200px; --radius: 18px;
 }
-${themeCss({ bg: '#0A1222', surface: '#111C31', mist: '#0E1829', line: '#22304A', muted: '#9DAAC2', text: '#E7EDF8', ink: '#060C18', 'accent-text': '#8DB6FF', 'accent-strong': '#79A7FF', peach: '#BFDBFE' })}
+${themeCss({ bg: '#0A1222', surface: '#111C31', mist: '#0E1829', line: '#22304A', muted: '#9DAAC2', text: '#E7EDF8', ink: '#060C18', 'accent-text': '#8DB6FF', 'accent-strong': '#79A7FF', peach: '#BFDBFE' }, { cor: '#2563EB', menu: 1020 })}
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; }
 body { margin: 0; background: var(--bg); color: var(--text); font: 400 16px/1.6 var(--f-body); }
@@ -603,8 +603,8 @@ function header(c, page) {
         <a class="btn btn-wa" href="${c.contact.whatsappLink}" target="_blank" rel="noopener">${socialIcon('whatsapp')}WhatsApp</a>
         <a class="btn btn-red" href="assine.html"${page === 'assine' ? ' aria-current="page"' : ''}>Assine já</a>
       </div>
+      ${themeToggle()}
     </nav>
-    ${themeToggle()}
   </div>
 </header>`;
 }

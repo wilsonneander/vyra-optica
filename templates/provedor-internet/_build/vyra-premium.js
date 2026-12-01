@@ -39,7 +39,7 @@ const css = `/* Vyra · modelo Premium */
   --bg: #FFFFFF; --surface: #FFFFFF; --text: var(--ink); --accent-text: var(--orange-700); --accent-strong: var(--orange-600); --track: #F6EFEB;
   --max: 1240px; --ease: cubic-bezier(.16,1,.3,1); --d0: .1s;
 }
-${themeCss({ bg: '#140E0C', surface: '#1E1613', mist: '#1A1210', line: '#33251F', muted: '#B9A69D', text: '#F5ECE7', ink: '#0B0706', night: '#0C0807', 'night-2': '#1A1210', track: '#1A1210', 'accent-text': '#FF8A5C', 'accent-strong': '#FF7A45', peach: '#FFD9C7' })}
+${themeCss({ bg: '#140E0C', surface: '#1E1613', mist: '#1A1210', line: '#33251F', muted: '#B9A69D', text: '#F5ECE7', ink: '#0B0706', night: '#0C0807', 'night-2': '#1A1210', track: '#1A1210', 'accent-text': '#FF8A5C', 'accent-strong': '#FF7A45', peach: '#FFD9C7' }, { cor: '#FF5A1F', menu: 1100 })}
 html.loading { --d0: 1.3s; }
 * { box-sizing: border-box; }
 html { -webkit-text-size-adjust: 100%; scrollbar-color: #FF5A1F var(--track); scrollbar-width: thin; }
@@ -169,7 +169,7 @@ html.from-nav .curtain { transform: scaleY(1); transform-origin: top; animation:
 @media (max-width: 1100px) { .nav, .hdr .wa-link, .hdr .right .btn { display: none; } .burger { display: grid; } }
 .mmenu { position: fixed; inset: 0; z-index: 150; background: var(--surface); padding: calc(110px + env(safe-area-inset-top)) max(24px, env(safe-area-inset-left)) 36px; display: flex; flex-direction: column; justify-content: space-between; gap: 24px; clip-path: circle(0 at calc(100% - 50px) 42px); visibility: hidden; transition: clip-path .7s cubic-bezier(.7,0,.3,1), visibility 0s linear .7s; }
 .mmenu.open { clip-path: circle(150% at calc(100% - 50px) 42px); visibility: visible; transition: clip-path .8s var(--ease), visibility 0s; }
-.mmenu nav { display: grid; }
+.mmenu nav { display: grid; } .mmenu .tema-menu { justify-content: flex-start; margin-top: 0; }
 .mmenu nav a { font: 300 clamp(36px, 10vw, 56px)/1.15 var(--f-display); letter-spacing: -0.04em; color: var(--text); text-decoration: none; opacity: 0; transform: translateY(26px); transition: opacity .3s, transform .4s var(--ease); }
 .mmenu.open nav a { opacity: 1; transform: none; transition: opacity .6s var(--ease), transform .6s var(--ease); }
 .mmenu.open nav a:nth-child(2) { transition-delay: .05s; } .mmenu.open nav a:nth-child(3) { transition-delay: .1s; } .mmenu.open nav a:nth-child(4) { transition-delay: .15s; } .mmenu.open nav a:nth-child(5) { transition-delay: .2s; } .mmenu.open nav a:nth-child(6) { transition-delay: .25s; } .mmenu.open nav a:nth-child(7) { transition-delay: .3s; }
@@ -1395,7 +1395,6 @@ function chrome(c, page) {
     <a class="brand" href="index.html" aria-label="Vyra, página inicial">${logo()}</a>
     <nav class="nav" aria-label="Principal">${c.basicNav.map(n => `<a href="${n.href}"${n.id === page ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}</nav>
     <div class="right">
-      ${themeToggle()}
       <a class="btn btn-client sm" href="cliente.html"${page === 'cliente' ? ' aria-current="page"' : ''} aria-label="Área do cliente" data-magnetic>${USER_ICO}<span>Área do cliente</span></a>
       <a class="btn btn-primary sm" href="assine.html" data-magnetic>Assine já ${icon('arrow')}</a>
       <button class="burger" data-menu aria-label="Abrir menu" aria-expanded="false" aria-controls="mmenu">${icon('menu')}</button>
@@ -1405,6 +1404,7 @@ function chrome(c, page) {
 <div class="mmenu" id="mmenu">
   <button class="close" data-menu aria-label="Fechar menu" aria-expanded="false">${icon('close')}</button>
   <nav aria-label="Menu">${c.basicNav.map(n => `<a href="${n.href}"${n.id === page ? ' aria-current="page"' : ''}>${n.label}</a>`).join('')}<a href="cliente.html"${page === 'cliente' ? ' aria-current="page"' : ''}>Área do cliente</a><a href="assine.html" style="color:var(--accent-text);font-weight:700">Assine já</a></nav>
+  ${themeToggle()}
   <div class="social light">${socialLinks(c).replace(/^<div class="social">|<\/div>$/g, '')}</div>
 </div>`;
 }

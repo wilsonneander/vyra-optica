@@ -1,4 +1,5 @@
 // Peças compartilhadas pelos três modelos de site.
+const T = require('../../_comum/tema-pilula');
 const LOGO_PATH = 'M35.20 0L19.80 0L-0.10-48.90L18.50-48.90L27.60-19.30L36.70-48.90L55.10-48.90L35.20 0ZM84.60 20.70L67.10 20.70L77.70-2.50L59.10-48.90L77.70-48.90L86.10-20.80L94.50-48.90L113.10-48.90L93 0.10L84.60 20.70ZM132.40 0L115 0L115-48.90L132.40-48.90L132.40-45.80Q137.20-49.90 144.80-49.90L144.80-49.90Q148.30-49.90 150.85-49Q153.40-48.10 155.20-46.20L155.20-46.20L145.10-32.70Q144.30-33.60 142.85-34.15Q141.40-34.70 139.60-34.70L139.60-34.70Q136.20-34.70 134.30-32.65Q132.40-30.60 132.40-26.60L132.40-26.60L132.40 0ZM175.70 1L175.70 1Q168.90 1 163.60-2.30Q158.30-5.60 155.30-11.35Q152.30-17.10 152.30-24.40L152.30-24.40Q152.30-31.80 155.30-37.60Q158.30-43.40 163.60-46.65Q168.90-49.90 175.70-49.90L175.70-49.90Q180.30-49.90 184.10-48.30L184.10-48.30Q186.50-47.20 188.30-45.70L188.30-45.70L188.30-48.90L205.40-48.90L205.40 0L188.30 0L188.30-3.30Q186.50-1.800 184.10-0.70L184.10-0.70Q180.30 1 175.70 1ZM179.40-14.50L179.40-14.50Q183.70-14.50 186.35-17.30Q189.00-20.10 189.00-24.50L189.00-24.50Q189.00-27.40 187.80-29.60Q186.60-31.80 184.45-33.10Q182.30-34.40 179.50-34.40Q176.70-34.40 174.55-33.10Q172.40-31.80 171.15-29.55Q169.90-27.30 169.90-24.50L169.90-24.50Q169.90-21.60 171.10-19.35Q172.30-17.10 174.50-15.80Q176.70-14.50 179.40-14.50Z';
 
 // Logo vetorial: a cor do texto vem de `color` (currentColor); o ponto é sempre vermelho, salvo `dot`.
@@ -75,7 +76,7 @@ const PAGE_TITLES = { index: 'Internet fibra óptica no interior', sobre: 'Sobre
 function shell({ c, page, fonts, css = 'assets/style.css', bodyClass = '', body, scripts = ['assets/main.js'], head = '', theme = '#FF5A1F' }) {
   const title = page === 'index' ? `Vyra · ${PAGE_TITLES.index}` : `${PAGE_TITLES[page]} · Vyra`;
   return `<!doctype html>
-<html lang="pt-BR">
+<html lang="pt-BR" data-tema="claro">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -90,6 +91,7 @@ function shell({ c, page, fonts, css = 'assets/style.css', bodyClass = '', body,
 ${THEME_HEAD}${head}</head>
 <body class="${bodyClass}" data-page="${page}">
 ${body}
+${T.pilula('tema-lado', 'claro')}
 ${scripts.map(s => `<script src="${s}"></script>`).join('\n')}
 </body>
 </html>
@@ -108,69 +110,43 @@ const DUO_CSS = `
 .ico-grad { background: linear-gradient(145deg, #FF7A3D 0%, #FF5A1F 40%, #E11D2E 100%); }
 `;
 
-// Tema claro/escuro, comum aos três modelos.
-// O site abre sempre no claro (identidade da marca); o escuro só entra quando o visitante escolhe,
-// e a escolha fica salva em localStorage 'vyra-tema'. ?tema=escuro ou ?tema=claro no link também vale.
-// O script vai no <head> para aplicar o tema antes da primeira pintura (sem piscar branco).
-const THEME_HEAD = `<script>(function(){try{var q=/[?&]tema=(escuro|claro)/.exec(location.search),t=q?(q[1]==='escuro'?'dark':'light'):localStorage.getItem('vyra-tema');if(q)localStorage.setItem('vyra-tema',t);if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
-`;
+// Tema claro/escuro, comum aos três modelos: a mesma pílula de sol e lua do vyra-standard-roxo
+// (templates/_comum/tema-pilula.js). Fica na lateral no computador e deitada dentro do menu no celular.
+// O site abre sempre no claro (identidade da marca); a escolha fica salva em localStorage 'vyra-tema',
+// e ?tema=escuro ou ?tema=claro no link também vale. O script vai no <head> para aplicar o tema
+// antes da primeira pintura (sem piscar branco).
+const CHAVE_TEMA = 'vyra-tema';
+const THEME_HEAD = T.head(CHAVE_TEMA) + '\n';
 
-// Ícone próprio: o disco da marca dividido ao meio. A metade cheia é a cor da marca e gira 180° no escuro.
-function themeToggle(cls = 'theme-btn') {
-  return `<button class="${cls}" type="button" data-theme-toggle aria-pressed="false" aria-label="Ativar tema escuro" title="Tema escuro"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="8.2" fill="none" stroke="currentColor" stroke-width="1.7"/><path class="half" d="M12 5.6a6.4 6.4 0 0 1 0 12.8z"/><circle class="led" cx="12" cy="12" r="1.9"/></svg></button>`;
+// Pílula deitada que cada modelo põe dentro do seu menu do celular.
+function themeToggle() {
+  return `<div class="tema-menu">${T.pilula('deitada', 'claro')}</div>`;
 }
 
 // Tokens semânticos: os modelos usam --bg, --surface, --text, --accent-text e --accent-strong.
 // O escuro só redefine os tokens; as cores da marca (laranja, vermelho, gradiente) não mudam.
-function themeCss(dark, { hover = 'var(--orange)' } = {}) {
+// cor: marcador da pílula. menu: largura em que o modelo passa para o menu do celular
+// (até ela a pílula sai da lateral e aparece dentro do menu).
+function themeCss(dark, { cor = 'var(--orange)', menu = 1060 } = {}) {
   const vars = Object.entries(dark).map(([k, v]) => `--${k}: ${v};`).join(' ');
   return `
-html { color-scheme: light; }
-html[data-theme="dark"] { color-scheme: dark; ${vars} }
-html.theme-anim, html.theme-anim *, html.theme-anim *::before, html.theme-anim *::after { transition: background-color .35s ease, color .35s ease, border-color .35s ease, box-shadow .35s ease, fill .35s ease !important; }
-.theme-btn { flex: none; width: 40px; height: 40px; padding: 0; border-radius: 50%; display: grid; place-items: center; cursor: pointer; background: transparent; color: inherit; border: 1px solid color-mix(in srgb, currentColor 24%, transparent); opacity: .8; transition: opacity .2s, border-color .2s, transform .2s; }
-.theme-btn:hover { opacity: 1; border-color: ${hover}; }
-.theme-btn:active { transform: scale(.92); }
-.theme-btn svg { width: 20px; height: 20px; display: block; transition: transform .6s cubic-bezier(.2,.8,.2,1); }
-.theme-btn .half { fill: var(--orange); }
-.theme-btn .led { fill: var(--red); transition: fill .3s; }
-html[data-theme="dark"] .theme-btn svg { transform: rotate(180deg); }
-html[data-theme="dark"] .theme-btn .led { fill: var(--surface); }
-@media (prefers-reduced-motion: reduce) { .theme-btn svg { transition: none; } }
+html { color-scheme: light; --tema-cor: ${cor}; --tema-halo: color-mix(in srgb, ${cor} 20%, transparent); }
+html[data-tema="escuro"] { color-scheme: dark; ${vars} }
+${T.css}
+.tema-lado { position: fixed; right: 16px; top: 50%; z-index: 45; transform: translateY(-50%); }
+.tema-menu { display: none; }
+@media (max-width: ${menu}px) {
+  .tema-pilula.tema-lado { display: none; }
+  .tema-menu { display: flex; justify-content: center; margin-top: 18px; }
+}
 `;
 }
 
-// Liga o botão: troca data-theme no <html>, salva a escolha e ajusta theme-color e o rótulo acessível.
-const THEME_JS = `// Vyra · tema claro/escuro
-(function () {
-  var root = document.documentElement, meta = document.querySelector('meta[name="theme-color"]');
-  var light = meta && meta.content;
-  function sync() {
-    var dark = root.getAttribute('data-theme') === 'dark';
-    document.querySelectorAll('[data-theme-toggle]').forEach(function (b) {
-      b.setAttribute('aria-pressed', dark ? 'true' : 'false');
-      b.setAttribute('aria-label', dark ? 'Ativar tema claro' : 'Ativar tema escuro');
-      b.title = dark ? 'Tema claro' : 'Tema escuro';
-    });
-    if (meta) meta.content = dark ? getComputedStyle(root).getPropertyValue('--bg').trim() || light : light;
-  }
-  sync();
-  document.addEventListener('click', function (e) {
-    var b = e.target.closest('[data-theme-toggle]');
-    if (!b) return;
-    var dark = root.getAttribute('data-theme') !== 'dark';
-    root.classList.add('theme-anim');
-    if (dark) root.setAttribute('data-theme', 'dark'); else root.removeAttribute('data-theme');
-    try { localStorage.setItem('vyra-tema', dark ? 'dark' : 'light'); } catch (err) {}
-    sync();
-    document.dispatchEvent(new CustomEvent('vyra:tema', { detail: { dark: dark } }));
-    setTimeout(function () { root.classList.remove('theme-anim'); }, 400);
-  });
-})();
-`;
+// Liga a pílula: troca data-tema no <html>, salva a escolha e ajusta a cor da barra do navegador.
+const themeJs = (claro, escuro) => T.js(CHAVE_TEMA, claro, escuro);
 
 function socialIcon(k, cls = 'ico') {
   return `<svg class="${cls}" viewBox="0 0 16 16" fill="currentColor" aria-hidden="true">${SOCIAL_SOLID[k]}</svg>`;
 }
 
-module.exports = { THEME_HEAD, THEME_JS, themeToggle, themeCss, DUO_CSS, logo, icon, duo, socialIcon, socialLinks, esc, navLinks, shell, PAGE_TITLES };
+module.exports = { THEME_HEAD, themeJs, themeToggle, themeCss, DUO_CSS, logo, icon, duo, socialIcon, socialLinks, esc, navLinks, shell, PAGE_TITLES };

@@ -81,6 +81,10 @@ const CAPA = [
   ['capa-torta', 'Torta de massa podre com recheio de tomate e queijo gratinado', 'Feito na casa', '50% 92%'],
 ];
 
+// tira dos mais vendidos (itens com fav no content.js): dois grupos iguais, e o trilho anda metade para o laço não dar salto
+const MAIS_VENDIDOS = [...new Set(C.itens.filter((i) => i.fav).map((i) => i.nome))];
+const fitaGrupo = `<div class="fita-grupo">${Array(2).fill([['Mais vendidos', ' class="fita-rotulo"'], ...MAIS_VENDIDOS.map((n) => [n, ''])]).flat().map(([t, classe]) => `<span${classe}>${esc(t)}</span>${I.empadaMini}`).join('')}</div>`;
+
 const dados = {
   marca: { nome: M.nome, whatsapp: M.whatsapp, minimo: M.entregaMinima },
   itens: C.itens.map(({ id, cat, sabor, nome, peso, preco, tags: t, desc }) => ({ id, cat, sabor, nome, peso, preco, tags: t, desc })),
@@ -131,8 +135,8 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
 
 <!-- carregando: o John aparece de olhos abertos, dá uma piscadela como na logo e a cortina verde abre o site -->
 <div class="abertura" data-abertura aria-hidden="true">
-  ${rostoVivo}
   <img class="ab-nome" src="assets/img/nome.png" alt="" width="380" height="122">
+  ${rostoVivo}
   <span class="ab-cortina"></span>
 </div>
 
@@ -190,6 +194,11 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
           <div class="capa-pontos" data-pontos>${CAPA.map((_, k) => `<button type="button" aria-label="Ver foto ${k + 1}"${k ? '' : ' aria-current="true"'}><i></i></button>`).join('')}</div>
           <button type="button" class="capa-seta" data-slide="1" aria-label="Próxima foto">${I.seta}</button>
         </div>
+      </div>
+
+      <!-- tira que corre sem parar com os sabores mais vendidos -->
+      <div class="fita" role="img" aria-label="Mais vendidos: ${esc(MAIS_VENDIDOS.join(', '))}">
+        <div class="fita-trilho" aria-hidden="true">${fitaGrupo.repeat(2)}</div>
       </div>
 
       <!-- quem somos: faixa verde com o John desenhado ao fundo e o vídeo inclinado saindo da faixa -->

@@ -966,3 +966,23 @@ html[data-theme="dark"] .aval-pessoas button[aria-selected="true"] { background:
   .logo-mini .logo-pilha .logo-nome { height: 16px; }
   .logo-mini .logo-pilha .logo-rosto { width: 30px; height: auto; }
 }
+
+/* ---------- tira inclinada que corre com os sabores mais vendidos, logo abaixo da capa ---------- */
+.fita { --fita-dir: var(--gut); margin: 26px calc(var(--fita-dir) * -1 - 12px) 0 calc(var(--gut) * -1 - 12px); padding: 14px 0; overflow: hidden; background: var(--breu); color: var(--creme); transform: rotate(-1.4deg); }
+.fita-trilho { display: flex; width: max-content; animation: fitaCorre 52s linear infinite; }
+.fita-grupo { display: flex; align-items: center; gap: 24px; padding-right: 24px; font: 500 clamp(21px, 2vw, 30px)/1.1 var(--f-t); white-space: nowrap; }
+.fita-rotulo { color: var(--dourado); }
+.fita .empada-mini { width: 32px; height: 32px; flex: none; animation: fitaGira 6s linear infinite; }
+.fita:hover .fita-trilho { animation-play-state: paused; }
+@keyframes fitaCorre { to { transform: translateX(-50%); } }
+@keyframes fitaGira { to { transform: rotate(360deg); } }
+html[data-theme="dark"] .fita { background: var(--verde); }
+/* no computador a capa fica mais baixa para a tira caber na primeira tela, acima do botão do WhatsApp */
+@media (min-width: 1001px) {
+  .capa { height: min(100vh - 248px, 740px); }
+  .fita { --fita-dir: calc(var(--gut) + 62px); margin-top: 20px; }
+}
+@media (prefers-reduced-motion: reduce) { .fita-trilho, .fita .empada-mini { animation: none; } }
+
+/* ---------- carregando com a logo principal: o nome em cima e o John embaixo ---------- */
+.abertura { gap: 0; }

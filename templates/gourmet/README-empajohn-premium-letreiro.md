@@ -1,0 +1,49 @@
+# Gourmet: modelo Premium "Empajohn Letreiro"
+
+Segundo Premium do nicho gourmet, da mesma **Empajohn Empadaria Artesanal** (CLS 209 Sul, Brasília) do primeiro modelo. Mesmo conteúdo, outro desenho: página única que abre como a porta da loja. Referência de composição: santancafe.framer.website (só a composição; textos, fotos e marca são da Empajohn).
+
+| Pasta | O que é |
+|---|---|
+| `_build-empajohn-premium-letreiro/content.js` | Só os textos próprios deste desenho. Marca, cardápio, preços, horários, avaliações, FAQ e políticas vêm de `_build-empajohn-premium/content.js` (fonte única: mudou lá, muda aqui no próximo build) |
+| `_build-empajohn-premium-letreiro/build.js` | Gera `index.html` e `404.html`; usa os ícones e as fotos do primeiro modelo |
+| `_build-empajohn-premium-letreiro/style.css`, `app.js` | Design e interação (o `app.js` publicado leva junto o tema de `_comum/tema-lanches.js`) |
+| `_build-empajohn-premium-letreiro/fotos/fachada-larga.png` | Foto da fachada enviada pelo cliente; `imagens.js` gera `img/fachada-larga.webp` |
+| `premium/empajohn-premium-letreiro/` | **Site pronto** (abre pelo `index.html`) |
+
+## Gerar
+
+```bash
+node templates/gourmet/_build-empajohn-premium-letreiro/build.js
+```
+
+A foto da fachada só precisa ser convertida de novo se mudar (precisa do `sharp` instalado fora do projeto):
+
+```bash
+NODE_PATH=<pasta com node_modules> node templates/gourmet/_build-empajohn-premium-letreiro/imagens.js
+```
+
+## Como é
+
+- **Carregando**: o John pisca como na logo e a cortina verde abre o site (o mesmo avatar animado do primeiro modelo)
+- **Capa, a porta que abre**: quadro palha com o letreiro EMPAJOHN em verde de ponta a ponta e cinco fotos de empada inclinadas por cima, dividido por uma fresta no meio. Ao rolar, as duas folhas correm para os lados como a porta da loja, as fotos voam para fora e aparece a foto das três empadas (MiniJohn, Empajohn e BigJohn) com o letreiro em creme, "Empada não... Empajohn!", o horário de hoje e os botões. O letreiro é um SVG com `textLength`, então ocupa a largura exata em qualquer tela
+- **Mais pedidos**: quatro cards desencontrados e inclinados, que se alinham conforme a rolagem; foto abre o produto, o + põe na sacola
+- **Assinatura do John**: bloco verde com a garfada da Carne na Cerveja, a troca MiniJohn/Empajohn/BigJohn com o preço e a foto de cada tamanho, os ingredientes em linha pontilhada e "Pôr na sacola"
+- **A loja**: a fachada em tela cheia (com leve paralaxe) e o cartão "Senta, pede e fica à vontade"
+- **Nossa história**: o vídeo do John na cozinha com "Ouvir o John" e o selo girando, e os três fatos em linhas
+- **Galeria por categoria** (Tudo, Salgadas, Doces, A loja): fotos em degraus com legenda em itálico, ampliadas no centro da tela
+- **Avaliações**: as avaliações reais do Google em duas fitas que correm em sentidos opostos (pausam com o mouse)
+- **Instagram** em faixa inclinada
+- **Cardápio em quadro**: cada recheio numa linha e os três tamanhos em colunas fixas (MiniJohn, Empajohn, BigJohn); tocar no preço põe na sacola, tocar no nome abre o produto. No computador a foto do recheio segue o mouse sobre a linha. Abas Salgadas, Doces, Vegetarianas e Bebidas com sublinhado que desliza
+- **Visite**: comanda de papel com o status da loja, horários com o dia de hoje, endereço, entrega, pagamento e o carimbo "Aberto até 20h" (ou "Forno descansando")
+- Card do iFood, perguntas com os combinados ao lado, mapa padrão do OpenStreetMap com "Onde entregamos", rodapé verde com o Grupo VIP do John
+- **Premium**: cursor de empada com a ação, botões magnéticos com o preenchimento que escorre, títulos que sobem palavra por palavra, fotos reveladas por máscara e rolagem com direção (monta descendo e desfaz subindo)
+
+## Identidade
+
+- Mesmas cores do cliente (verde `#055434`, `#2A5237` e branco) com creme `#F4ECD6`, palha `#ECDDB0`, dourado da massa `#E9A94B` e o laranja do toldo `#E0661F` só em detalhes (status e carimbo)
+- Fontes: **Bricolage Grotesque** (títulos e letreiro) + **Figtree** (texto), diferentes do primeiro modelo
+- Tema claro e escuro com o botão do forno na lateral (`_comum/tema-lanches.js`), escolha salva em `empajohn-letreiro-tema`
+
+## Pendências com o cliente
+
+As mesmas do primeiro modelo (ver `README-empajohn-premium.md`), mais o link do Grupo VIP do John (`marca.grupoVip`; hoje o botão abre o WhatsApp) e o texto do grupo (`rodape.clubeTexto`, `[EXEMPLO]`).

@@ -2,8 +2,9 @@
    Colocado pelo instalador (templates/_comum/previa/instalar.js) só nas cópias dos sites que ficam nas vitrines
    do catálogo. Os modelos originais em templates/<nicho>/ não recebem este arquivo.
 
-   Mostra um controle discreto no canto inferior esquerdo: Celular, Tablet e Computador. Ele fica sempre no
-   mesmo lugar, no site e com o aparelho aberto (só ganha o girar e a medida à direita), nas cores do nicho.
+   Mostra um controle discreto no canto inferior esquerdo: Celular, Tablet e Computador, nas cores do nicho.
+   A alça à esquerda dele arrasta o controle para qualquer lugar da tela (ou setas do teclado); a posição fica
+   guardada no navegador e um duplo clique na alça devolve ao canto. Com o aparelho aberto só ganha o girar e a medida.
    Celular e Tablet abrem o próprio site por cima, dentro do aparelho, num iframe com a medida real
    (os breakpoints e o vh são os do aparelho). Trocar entre eles não recarrega. Computador (ou Esc) volta ao site.
    Tudo fica num shadow DOM: o CSS do site não muda o controle e o controle não muda o site. */
@@ -26,8 +27,10 @@
     celular: '<svg viewBox="0 0 24 24"><rect x="7" y="2.8" width="10" height="18.4" rx="2.4"/><path d="M10.6 18.2h2.8"/></svg>',
     tablet: '<svg viewBox="0 0 24 24"><rect x="4.2" y="3" width="15.6" height="18" rx="2.2"/><path d="M11 18.2h2"/></svg>',
     computador: '<svg viewBox="0 0 24 24"><rect x="2.6" y="4" width="18.8" height="12.4" rx="1.6"/><path d="M9 20h6M12 16.4V20"/></svg>',
-    girar: '<svg viewBox="0 0 24 24"><rect x="8" y="7.5" width="8.5" height="13" rx="1.6"/><path d="M4 9.5a8 8 0 0 1 8-6.6M12 2.9l-2.3-1.4M12 2.9l-1.5 2.3"/></svg>'
+    girar: '<svg viewBox="0 0 24 24"><rect x="8" y="7.5" width="8.5" height="13" rx="1.6"/><path d="M4 9.5a8 8 0 0 1 8-6.6M12 2.9l-2.3-1.4M12 2.9l-1.5 2.3"/></svg>',
+    alca: '<svg viewBox="0 0 12 18"><circle cx="3.5" cy="4" r="1.3"/><circle cx="8.5" cy="4" r="1.3"/><circle cx="3.5" cy="9" r="1.3"/><circle cx="8.5" cy="9" r="1.3"/><circle cx="3.5" cy="14" r="1.3"/><circle cx="8.5" cy="14" r="1.3"/></svg>'
   };
+  var CHAVE_POSICAO = 'previa-aparelhos-posicao'; /* posição escolhida ao arrastar, em fração da tela */
 
   var MOLA = 'cubic-bezier(.22,.8,.24,1)';
   var CSS = [
@@ -37,6 +40,12 @@
     '.ui{font:600 13px/1.2 "Schibsted Grotesk","Segoe UI",Arial,sans-serif;color:' + T.texto + ';-webkit-font-smoothing:antialiased}',
     /* controle: sempre no mesmo canto, no site e com o aparelho aberto, por cima de tudo */
     '.dock{position:fixed;left:16px;bottom:16px;z-index:2147483647;display:flex;align-items:center;padding:4px;border-radius:13px;background:' + T.fundo + ';border:1px solid ' + T.linha + ';box-shadow:0 14px 34px -14px rgba(0,0,0,.55);transition:left .45s ' + MOLA + ',bottom .45s ' + MOLA + '}',
+    /* alça de arrastar: o controle pode ir para qualquer lugar da tela */
+    '.alca{display:inline-grid;place-items:center;width:22px;height:36px;margin-right:2px;padding:0;border:0;border-radius:8px;background:none;color:' + T.apoio + ';cursor:grab;touch-action:none;flex:none}',
+    '.alca svg{width:12px;height:18px;fill:currentColor;stroke:none}',
+    '.alca:hover{color:' + T.texto + '}',
+    '.alca:focus-visible{outline:2px solid ' + T.acento + ';outline-offset:2px}',
+    '.arrastando{transition:none!important;cursor:grabbing}.arrastando .alca{cursor:grabbing}',
     '.sel{position:relative;display:inline-grid;grid-auto-flow:column;grid-auto-columns:1fr}',
     '.sel button{position:relative;z-index:1;display:inline-grid;place-items:center;width:40px;height:36px;border:0;border-radius:9px;background:none;color:' + T.apoio + ';cursor:pointer;transition:color .3s}',
     '.sel button[aria-checked="true"]{color:' + T.sobre + '}',
@@ -98,7 +107,9 @@
             '<div class="carr"><span></span></div>' +
           '</div></div></div></div>' +
         '</div>' +
-        '<div class="dock">' + seletor() +
+        '<div class="dock">' +
+          '<button type="button" class="alca" title="Arraste para mover o controle (duplo clique volta ao canto)" aria-label="Mover o controle: arraste ou use as setas do teclado; duplo clique volta ao canto">' + ICONE.alca + '</button>' +
+          seletor() +
           '<div class="extra" aria-hidden="true">' +
             '<span class="sep"></span>' +
             '<button type="button" class="girar" title="Girar o aparelho" aria-label="Girar o aparelho" tabindex="-1">' + ICONE.girar + '</button>' +
@@ -226,7 +237,69 @@
       }
       return null;
     }
+    /* Posição livre: depois de arrastado, o controle fica onde a pessoa deixou (guardado no navegador,
+       vale nas outras páginas e ao recarregar) e para de desviar sozinho. Duplo clique na alça volta ao canto. */
+    var livre = null;
+    try { livre = JSON.parse(localStorage.getItem(CHAVE_POSICAO)); } catch (e) { livre = null; }
+    function posicionar(x, y) {
+      var d = dock.getBoundingClientRect();
+      var px = Math.max(8, Math.min(innerWidth - d.width - 8, x));
+      var py = Math.max(8, Math.min(innerHeight - d.height - 8, y));
+      dock.style.left = px + 'px';
+      dock.style.top = py + 'px';
+      dock.style.bottom = 'auto';
+      return [px, py];
+    }
+    function aplicarLivre() { if (livre) posicionar(livre.x * innerWidth, livre.y * innerHeight); }
+    function guardar(px, py) {
+      livre = { x: px / innerWidth, y: py / innerHeight };
+      try { localStorage.setItem(CHAVE_POSICAO, JSON.stringify(livre)); } catch (e) { /* sem armazenamento */ }
+    }
+    var alca = q('.alca'), arraste = null, ultimoToque = 0;
+    alca.addEventListener('pointerdown', function (e) {
+      var d = dock.getBoundingClientRect();
+      arraste = { dx: e.clientX - d.left, dy: e.clientY - d.top, x0: e.clientX, y0: e.clientY, moveu: false };
+      alca.setPointerCapture(e.pointerId);
+      dock.classList.add('arrastando');
+      e.preventDefault();
+    });
+    alca.addEventListener('pointermove', function (e) {
+      if (!arraste) return;
+      if (Math.abs(e.clientX - arraste.x0) + Math.abs(e.clientY - arraste.y0) > 4) arraste.moveu = true;
+      if (arraste.moveu) posicionar(e.clientX - arraste.dx, e.clientY - arraste.dy);
+    });
+    function soltar() {
+      if (!arraste) return;
+      var moveu = arraste.moveu;
+      arraste = null;
+      dock.classList.remove('arrastando');
+      if (moveu) { ultimoToque = 0; var d = dock.getBoundingClientRect(); guardar(d.left, d.top); return; }
+      /* dois toques rápidos na alça, sem arrastar: volta ao canto */
+      var agora = Date.now();
+      if (agora - ultimoToque < 400) { ultimoToque = 0; voltarAoCanto(); } else ultimoToque = agora;
+    }
+    alca.addEventListener('pointerup', soltar);
+    alca.addEventListener('pointercancel', soltar);
+    alca.addEventListener('keydown', function (e) {
+      var passo = e.shiftKey ? 60 : 20, mov = { ArrowLeft: [-passo, 0], ArrowRight: [passo, 0], ArrowUp: [0, -passo], ArrowDown: [0, passo] }[e.key];
+      if (!mov) return;
+      e.preventDefault();
+      var d = dock.getBoundingClientRect();
+      var p = posicionar(d.left + mov[0], d.top + mov[1]);
+      guardar(p[0], p[1]);
+    });
+    function voltarAoCanto() {
+      livre = null;
+      try { localStorage.removeItem(CHAVE_POSICAO); } catch (e) { /* sem armazenamento */ }
+      dock.style.top = '';
+      dock.style.left = '16px';
+      dock.style.bottom = '16px';
+      desviar();
+    }
+    window.addEventListener('resize', aplicarLivre);
+
     function desviar() {
+      if (livre) return aplicarLivre();
       if (estado.aparelho !== 'computador' || !dock.offsetWidth) return;
       var vh = innerHeight, d = dock.getBoundingClientRect();
       var base = { left: 16, bottom: 16 };

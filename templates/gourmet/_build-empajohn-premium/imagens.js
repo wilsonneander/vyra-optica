@@ -86,8 +86,10 @@ async function recortarBranco(arq, { extrair, largura, saida, apagar }) {
   await recortar('logo-verde.png', { cor: VERDE, largura: 720, saida: 'mascote.png', extrair: { left: 540, top: 690, width: 1460, height: 1330 }, apagar: [{ x: 0, y: 0, w: 260, h: 120 }, { x: 1200, y: 0, w: 260, h: 120 }] });
   await recortar('rosto-preto.png', { cor: VERDE, largura: 260, saida: 'rosto.png' });
   await recortarBranco('rosto-contorno.png', { largura: 260, saida: 'rosto-branco.png' });
-  // rosto sem o olho aberto (o direito, à direita de quem olha): na abertura o olho é desenhado em CSS e pisca
-  await recortar('rosto-preto.png', { cor: VERDE, largura: 520, saida: 'rosto-abertura.png', apagar: [{ x: 1700, y: 1352, w: 118, h: 128 }] });
+  // avatar animado (abertura e troca de tela): rosto sem os dois olhos + a piscadela recortada da logo;
+  // os olhos abertos são desenhados em CSS por cima. Coordenadas no arquivo da marca (2527 x 2527)
+  await recortar('rosto-preto.png', { cor: VERDE, largura: 520, saida: 'rosto-sem-olhos.png', apagar: [{ x: 1238, y: 1398, w: 270, h: 122 }, { x: 1700, y: 1352, w: 118, h: 128 }] });
+  await recortar('rosto-preto.png', { cor: VERDE, largura: 56, saida: 'piscada.png', extrair: { left: 1238, top: 1398, width: 270, height: 122 } });
   // fotos do carrossel da capa, enviadas pelo cliente (fotos/capa-*.png)
   for (const f of fs.readdirSync(path.join(__dirname, 'fotos')).filter((x) => /^capa-.*\.png$/.test(x))) {
     await sharp(path.join(__dirname, 'fotos', f)).resize({ width: 1000 }).webp({ quality: 80 }).toFile(path.join(OUT, f.replace('.png', '.webp')));

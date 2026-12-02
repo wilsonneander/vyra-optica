@@ -49,6 +49,8 @@ const prato = (it, i) => `
 
 const palavra = [...M.nome.toUpperCase()].map((l, i) => `<span style="--l:${i}">${l}</span>`).join('');
 const logo = `<img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122">`;
+// avatar animado do John: rosto sem olhos, os dois olhos abertos em CSS e a piscadela da logo por cima
+const rostoVivo = `<div class="rosto-vivo"><img class="rv-base" src="assets/img/rosto-sem-olhos.png" alt="" width="520" height="520"><i class="rv-olho rv-olho-e"></i><i class="rv-olho rv-olho-d"></i><img class="rv-piscada" src="assets/img/piscada.png" alt="" width="56" height="25"></div>`;
 
 // galeria: faixa de fotos reais (cardápio, loja e as fotos enviadas pelo cliente); `alta` = foto em retrato
 const FOTO_LOJA = {
@@ -124,18 +126,15 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
 <body data-vista="inicio">
 <a class="pular" href="#palco">Pular para o conteúdo</a>
 
-<!-- carregando: o John pisca o olho direito e a cortina verde abre o site -->
+<!-- carregando: o John aparece de olhos abertos, dá uma piscadela como na logo e a cortina verde abre o site -->
 <div class="abertura" data-abertura aria-hidden="true">
-  <div class="ab-rosto">
-    <img src="assets/img/rosto-abertura.png" alt="" width="520" height="520">
-    <i class="ab-olho"></i>
-  </div>
+  ${rostoVivo}
   <img class="ab-nome" src="assets/img/nome.png" alt="" width="380" height="122">
   <span class="ab-cortina"></span>
 </div>
 
 <!-- cortina da troca de tela -->
-<div class="troca" data-troca aria-hidden="true"><img src="assets/img/rosto-branco.png" alt="" width="260" height="260"></div>
+<div class="troca" data-troca aria-hidden="true">${rostoVivo}</div>
 
 <div class="app">
   <div class="barra">

@@ -596,19 +596,6 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .menu-acao { width: 100%; }
 .menu-tema { display: flex; align-items: center; gap: 14px; font: 600 16px var(--f-t); }
 
-/* ---------- cursor: anel em forma de empada que mostra a ação ---------- */
-.cursor { position: fixed; left: 0; top: 0; z-index: 120; pointer-events: none; display: none; }
-.com-cursor .cursor { display: block; }
-.com-cursor, .com-cursor a, .com-cursor button, .com-cursor label, .com-cursor summary, .com-cursor [data-cursor] { cursor: none; }
-.com-cursor input, .com-cursor textarea, .com-cursor select { cursor: auto; }
-.cursor-anel { position: absolute; left: -14px; top: -14px; display: grid; place-items: center; width: 28px; height: 28px; transition: transform .35s var(--mola), opacity .3s; }
-.cursor-anel svg { width: 100%; height: 100%; animation: none; filter: drop-shadow(0 2px 0 rgba(14,31,22,.4)); }
-.cursor.sobre .cursor-anel { transform: scale(1.5) rotate(40deg); }
-.cursor.palavra .cursor-anel { transform: scale(3.2); opacity: .95; }
-.cursor.aperta .cursor-anel { transform: scale(.8); }
-.cursor.fora .cursor-anel { opacity: 0; }
-.cursor-txt { position: absolute; left: 0; top: 0; translate: -50% -50%; font: 500 13px var(--f-t); color: var(--breu); white-space: nowrap; opacity: 0; transition: opacity .2s; }
-.cursor.palavra .cursor-txt { opacity: 1; }
 
 /* ---------- carregando: o rosto do John pisca o olho direito ---------- */
 .abertura { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; align-content: center; gap: 18px; background: var(--creme); overflow: hidden; }
@@ -683,7 +670,7 @@ html[data-theme="dark"] .cookies { box-shadow: 0 6px 0 var(--dourado), 0 24px 40
   .cena, .cena-lado, .cena-zoom { opacity: 1 !important; translate: none !important; scale: none !important; }
   .capa-txt, .capa-john { opacity: 1; translate: none; }
   .slide { transition: none; }
-  .troca, .cursor { display: none !important; }
+  .troca { display: none !important; }
 }
 
 /* computador: espaço à direita para a pílula de tema não cobrir o conteúdo */
@@ -963,3 +950,17 @@ html[data-theme="dark"] .aval-pessoas button[aria-selected="true"] { background:
   .ifood-btn { width: 100%; justify-content: center; }
 }
 @media (prefers-reduced-motion: reduce) { .ifood-moto { animation: none; left: 20px; } .ifood { rotate: 0deg; } }
+
+/* ---------- logo como a da fachada: o nome em arco em cima do rosto, e a navegação na mesma linha ---------- */
+.painel-topo { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 18px; }
+.logo { padding: 8px 16px 6px; }
+.logo-pilha { display: flex; flex-direction: column; align-items: center; }
+.logo-pilha .logo-nome { width: auto; height: 30px; margin-bottom: -1px; }
+.logo-pilha .logo-rosto { width: 58px; height: 58px; }
+.rodape .logo-pilha .logo-nome { height: 26px; }
+.rodape .logo-pilha .logo-rosto { width: 52px; height: 52px; }
+@media (max-width: 1000px) {
+  .logo-mini { padding: 4px 10px 3px; }
+  .logo-mini .logo-pilha .logo-nome { height: 13px; }
+  .logo-mini .logo-pilha .logo-rosto { width: 30px; height: 30px; }
+}

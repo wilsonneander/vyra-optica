@@ -37,7 +37,7 @@
 
 <div class="app">
   <div class="barra">
-    <a class="logo logo-mini" href="#inicio" data-ir="inicio" aria-label="Empajohn Empadaria Artesanal, início"><img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"></a>
+    <a class="logo logo-mini" href="#inicio" data-ir="inicio" aria-label="Empajohn Empadaria Artesanal, início"><span class="logo-pilha"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122"><img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"></span></a>
     <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="menu-cel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h16"/></svg><span>Menu</span></button>
     <p class="forno" data-forno>Conferindo o horário...</p>
     <button class="sacola-btn" type="button" data-sacola data-magnetic aria-label="Abrir sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5h14l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M8.8 10.8V7.2a3.2 3.2 0 0 1 6.4 0v3.6"/></svg><b data-qtd>0</b><span data-total>Sacola</span></button>
@@ -45,7 +45,7 @@
 
   <aside class="painel" aria-label="Empajohn Empadaria Artesanal">
     <div class="painel-topo">
-      <a class="logo" href="#inicio" data-ir="inicio" aria-label="Empajohn Empadaria Artesanal, início"><img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122"></a>
+      <a class="logo" href="#inicio" data-ir="inicio" aria-label="Empajohn Empadaria Artesanal, início"><span class="logo-pilha"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122"><img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"></span></a>
       <nav class="nav" aria-label="Principal">
         <a href="#inicio" data-ir="inicio">Início</a>
         <a href="#cardapio" data-ir="cardapio">Cardápio</a>
@@ -60,7 +60,7 @@
 
     <!-- no Início, a fachada da loja; no Cardápio, o vídeo da fachada -->
     <figure class="painel-midia">
-      <img class="midia-inicio" src="assets/img/fachada.webp" alt="Fachada da Empajohn na CLS 209 Sul, com o letreiro verde, toldo laranja e mesas na calçada" width="900" height="1350">
+      <img class="midia-inicio" src="assets/img/fachada.webp" alt="Fachada da Empajohn na CLS 209 Sul, com o letreiro verde, o toldo laranja e o balcão" width="900" height="1200">
       <video class="midia-cardapio" data-video-painel muted loop playsinline preload="none" poster="assets/img/video-cardapio.webp" aria-label="Vídeo do John em frente à loja da Empajohn">
         <source src="assets/img/video-cardapio.mp4" type="video/mp4">
       </video>
@@ -74,11 +74,11 @@
     <!-- INÍCIO -->
     <section class="vista" id="inicio" data-vista="inicio" aria-label="Início">
       <div class="capa sobe" data-carrossel aria-roledescription="carrossel" aria-label="Empadas da casa">
-        <div class="capa-slides" data-slides data-cursor="Arrastar">
+        <div class="capa-slides" data-slides>
           <figure class="slide ativo" aria-roledescription="slide" aria-label="1 de 4: Empajohn na mesa"><img src="assets/img/capa-mesa.webp" alt="Empajohn servida na mesa, com suco e refrigerante" width="1000" height="1250"><figcaption>Empajohn na mesa</figcaption></figure>
           <figure class="slide" aria-roledescription="slide" aria-label="2 de 4: Recheio até a borda" aria-hidden="true"><img src="assets/img/capa-recheio.webp" alt="Garfada de empadão com recheio de carne desfiada" width="1000" height="1250" loading="lazy"><figcaption>Recheio até a borda</figcaption></figure>
           <figure class="slide" aria-roledescription="slide" aria-label="3 de 4: Tem doce também" aria-hidden="true"><img src="assets/img/capa-doce.webp" alt="Empada doce de brownie com creme e paçoca por cima" width="1000" height="1250" loading="lazy"><figcaption>Tem doce também</figcaption></figure>
-          <figure class="slide" aria-roledescription="slide" aria-label="4 de 4: Feito na casa" aria-hidden="true"><img src="assets/img/capa-torta.webp" alt="Torta de massa podre com recheio de tomate e queijo gratinado" width="1000" height="1250" loading="lazy"><figcaption>Feito na casa</figcaption></figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="4 de 4: Feito na casa" aria-hidden="true"><img src="assets/img/capa-torta.webp" style="object-position:50% 92%" alt="Torta de massa podre com recheio de tomate e queijo gratinado" width="1000" height="1250" loading="lazy"><figcaption>Feito na casa</figcaption></figure>
         </div>
         <div class="capa-txt">
           <p class="capa-grito">Empada não...</p>
@@ -109,7 +109,7 @@
           <video data-video-historia muted loop playsinline preload="none" poster="assets/img/video-historia.webp" aria-label="O John conta a história da Empajohn na cozinha da loja">
             <source src="assets/img/video-historia.mp4" type="video/mp4">
           </video>
-          <button type="button" class="som" data-som aria-pressed="false" data-cursor="Ouvir">Ouvir o John</button>
+          <button type="button" class="som" data-som aria-pressed="false">Ouvir o John</button>
           <svg class="selo" viewBox="0 0 200 200" aria-hidden="true">
             <defs><path id="giro" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
             <circle cx="100" cy="100" r="97"/>
@@ -129,15 +129,15 @@
             </div>
             <div class="gal-janela" data-gal-janela>
               <div class="gal-trilho" data-gal-trilho>
-                <button type="button" class="gal-item alta" data-foto="0" data-cursor="Ver" aria-label="Ampliar: Empajohn servida na mesa, com suco e refrigerante"><img src="assets/img/capa-mesa.webp" alt="Empajohn servida na mesa, com suco e refrigerante" width="800" height="1000" loading="lazy"></button>
-                <button type="button" class="gal-item" data-foto="1" data-cursor="Ver" aria-label="Ampliar: Carne na Cerveja Empajohn 700g"><img src="assets/img/ej-carne-cerveja.webp" alt="Carne na Cerveja Empajohn 700g" width="760" height="760" loading="lazy"></button>
-                <button type="button" class="gal-item alta" data-foto="2" data-cursor="Ver" aria-label="Ampliar: Fachada da Empajohn na CLS 209 Sul, com toldo laranja e mesas na calçada"><img src="assets/img/fachada.webp" alt="Fachada da Empajohn na CLS 209 Sul, com toldo laranja e mesas na calçada" width="800" height="1000" loading="lazy"></button>
-                <button type="button" class="gal-item" data-foto="3" data-cursor="Ver" aria-label="Ampliar: Caipira MiniJohn 200g"><img src="assets/img/mj-caipira.webp" alt="Caipira MiniJohn 200g" width="760" height="760" loading="lazy"></button>
-                <button type="button" class="gal-item alta" data-foto="4" data-cursor="Ver" aria-label="Ampliar: Garfada de empadão com recheio de carne desfiada"><img src="assets/img/capa-recheio.webp" alt="Garfada de empadão com recheio de carne desfiada" width="800" height="1000" loading="lazy"></button>
-                <button type="button" class="gal-item" data-foto="5" data-cursor="Ver" aria-label="Ampliar: Caipira BigJohn 1,5kg"><img src="assets/img/bj-caipira.webp" alt="Caipira BigJohn 1,5kg" width="760" height="760" loading="lazy"></button>
-                <button type="button" class="gal-item alta" data-foto="6" data-cursor="Ver" aria-label="Ampliar: Empada doce de brownie com creme e paçoca"><img src="assets/img/capa-doce.webp" alt="Empada doce de brownie com creme e paçoca" width="800" height="1000" loading="lazy"></button>
-                <button type="button" class="gal-item" data-foto="7" data-cursor="Ver" aria-label="Ampliar: JohnnyBrown Empajohn 700g"><img src="assets/img/ej-johnnybrown.webp" alt="JohnnyBrown Empajohn 700g" width="760" height="760" loading="lazy"></button>
-                <button type="button" class="gal-item alta" data-foto="8" data-cursor="Ver" aria-label="Ampliar: Torta de massa podre com tomate e queijo gratinado"><img src="assets/img/capa-torta.webp" alt="Torta de massa podre com tomate e queijo gratinado" width="800" height="1000" loading="lazy"></button>
+                <button type="button" class="gal-item alta" data-foto="0" aria-label="Ampliar: Empajohn servida na mesa, com suco e refrigerante"><img src="assets/img/capa-mesa.webp" alt="Empajohn servida na mesa, com suco e refrigerante" width="800" height="1000" loading="lazy"></button>
+                <button type="button" class="gal-item" data-foto="1" aria-label="Ampliar: Carne na Cerveja Empajohn 700g"><img src="assets/img/ej-carne-cerveja.webp" alt="Carne na Cerveja Empajohn 700g" width="760" height="760" loading="lazy"></button>
+                <button type="button" class="gal-item alta" data-foto="2" aria-label="Ampliar: Fachada da Empajohn na CLS 209 Sul, com o letreiro verde, o toldo laranja e o balcão"><img src="assets/img/fachada.webp" alt="Fachada da Empajohn na CLS 209 Sul, com o letreiro verde, o toldo laranja e o balcão" width="800" height="1000" loading="lazy"></button>
+                <button type="button" class="gal-item" data-foto="3" aria-label="Ampliar: Caipira MiniJohn 200g"><img src="assets/img/mj-caipira.webp" alt="Caipira MiniJohn 200g" width="760" height="760" loading="lazy"></button>
+                <button type="button" class="gal-item alta" data-foto="4" aria-label="Ampliar: Garfada de empadão com recheio de carne desfiada"><img src="assets/img/capa-recheio.webp" alt="Garfada de empadão com recheio de carne desfiada" width="800" height="1000" loading="lazy"></button>
+                <button type="button" class="gal-item" data-foto="5" aria-label="Ampliar: Caipira BigJohn 1,5kg"><img src="assets/img/bj-caipira.webp" alt="Caipira BigJohn 1,5kg" width="760" height="760" loading="lazy"></button>
+                <button type="button" class="gal-item alta" data-foto="6" aria-label="Ampliar: Empada doce de brownie com creme e paçoca"><img src="assets/img/capa-doce.webp" alt="Empada doce de brownie com creme e paçoca" width="800" height="1000" loading="lazy"></button>
+                <button type="button" class="gal-item" data-foto="7" aria-label="Ampliar: JohnnyBrown Empajohn 700g"><img src="assets/img/ej-johnnybrown.webp" alt="JohnnyBrown Empajohn 700g" width="760" height="760" loading="lazy"></button>
+                <button type="button" class="gal-item alta" data-foto="8" aria-label="Ampliar: Torta de massa podre com tomate e queijo gratinado"><img src="assets/img/capa-torta.webp" alt="Torta de massa podre com tomate e queijo gratinado" width="800" height="1000" loading="lazy"></button>
               </div>
             </div>
             <div class="gal-barra" aria-hidden="true"><i data-gal-prog></i></div>
@@ -152,7 +152,7 @@
           <figcaption class="aval-placar">
             <span class="aval-nota">5,0</span>
             <span class="aval-meta"><span class="estrelas" aria-label="5 de 5 estrelas" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg></span><small>22 avaliações no Google</small></span>
-            <a class="aval-link" href="https://www.google.com/maps?cid=16129628864695017539" target="_blank" rel="noopener" data-cursor="Abrir">Ver no Google <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+            <a class="aval-link" href="https://www.google.com/maps?cid=16129628864695017539" target="_blank" rel="noopener">Ver no Google <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/></svg></a>
           </figcaption>
         </figure>
         <div class="aval-txt">
@@ -194,7 +194,7 @@
       <section class="insta" aria-labelledby="t-insta">
         <div class="sec-cab"><h2 id="t-insta">No Instagram <em>@empajohn</em></h2></div>
         <div class="insta-grade">
-          <a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post" data-cursor="Abrir"><img src="assets/img/ej-carne-cerveja.webp" alt="Post do Instagram da Empajohn: Carne na Cerveja" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a><a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post" data-cursor="Abrir"><img src="assets/img/mj-cheesecake.webp" alt="Post do Instagram da Empajohn: Cheesecake" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a><a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post" data-cursor="Abrir"><img src="assets/img/fachada.webp" alt="Post do Instagram da Empajohn: a fachada da loja" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a><a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post" data-cursor="Abrir"><img src="assets/img/ej-funghi.webp" alt="Post do Instagram da Empajohn: Funghi" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a><a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post" data-cursor="Abrir"><img src="assets/img/mj-caipira.webp" alt="Post do Instagram da Empajohn: Caipira" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a><a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post" data-cursor="Abrir"><img src="assets/img/ej-johnnybrown.webp" alt="Post do Instagram da Empajohn: JohnnyBrown" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a>
+          <a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post"><img src="assets/img/ej-carne-cerveja.webp" alt="Post do Instagram da Empajohn: Carne na Cerveja" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a><a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post"><img src="assets/img/mj-cheesecake.webp" alt="Post do Instagram da Empajohn: Cheesecake" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a><a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post"><img src="assets/img/fachada.webp" alt="Post do Instagram da Empajohn: a fachada da loja" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a><a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post"><img src="assets/img/ej-funghi.webp" alt="Post do Instagram da Empajohn: Funghi" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a><a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post"><img src="assets/img/mj-caipira.webp" alt="Post do Instagram da Empajohn: Caipira" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a><a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" class="insta-post"><img src="assets/img/ej-johnnybrown.webp" alt="Post do Instagram da Empajohn: JohnnyBrown" width="760" height="760" loading="lazy"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a>
         </div>
       </section>
 
@@ -216,7 +216,7 @@
       </div>
 
       <!-- card do iFood: logo oficial em branco sobre o vermelho do iFood e a motinha levando a empada pela rua -->
-      <a class="ifood" href="https://www.ifood.com.br/" target="_blank" rel="noopener" data-cursor="Pedir" aria-label="Pedir a Empajohn no iFood">
+      <a class="ifood" href="https://www.ifood.com.br/" target="_blank" rel="noopener" aria-label="Pedir a Empajohn no iFood">
         <svg class="ifood-logo" role="img" aria-label="iFood" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1004 530.58"><path d="M-4,529.31H72.41l42.46-211.2H38.45ZM42.66,292.92h76.73L132,229.73H55.3Zm59.47,295.82h76.42l46.69-228.18h57.31L291,318.11H234.79l2.13-9.55c3.18-18,9.55-38.21,38.2-38.21,17,0,32.91,1.06,48.82,8.49l8.5-44.57a167.8,167.8,0,0,0-55.19-9.56c-61.56,0-104,36.09-119.93,93.4H130.79l-8.49,42.45h26.53Z" transform="translate(4 -224.71)" fill="currentColor"/><path d="M344.11,533.56c90.21,0,152.83-81.73,152.83-148.59,0-49.88-45.64-71.11-90.21-71.11C308,313.86,253.9,402,253.9,462.45c0,49.88,46.7,71.11,90.21,71.11m242,0c90.21,0,152.83-81.73,152.83-148.59,0-49.88-46.7-71.11-91.28-71.11-98.7,0-152.82,88.09-152.82,148.59,0,49.88,47.76,71.11,91.27,71.11m277-4.25h75.35L1000,229H923.59l-18.05,89.15-31.84-3.18c-74.29,0-142.21,95.51-142.21,163.44,0,27.59,18,55.19,48.82,55.19,43.51,0,74.29-21.23,87-42.46h4.24ZM627.48,687.45a295,295,0,0,1-212.26,66.86c-100.83-6.37-173-83.85-185.73-165.57h4.24c23.35,51,79.6,98.71,148.59,106.13,70,8.49,153.89-23.34,199.52-66.86L530.9,588.74H684.79l-34,163.45-22.29-63.68Z" transform="translate(4 -224.71)" fill="currentColor"/></svg>
         <span class="ifood-txt"><b>Também entregamos pelo iFood</b><span>A mesma Empajohn, quentinha, com o app que você já usa.</span></span>
         <span class="ifood-btn">Pedir no iFood <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/></svg></span>
@@ -265,7 +265,7 @@
       <h1 class="so-leitor">Cardápio da Empajohn</h1>
       <div class="grade" data-grade>
         <article class="prato" data-id="ej-frango-caipira" data-grupos="salgada" style="--i:0">
-          <button class="prato-foto" type="button" data-abrir="ej-frango-caipira" data-cursor="Ver" aria-label="Ver Frango Caipira Empajohn 700g">
+          <button class="prato-foto" type="button" data-abrir="ej-frango-caipira" aria-label="Ver Frango Caipira Empajohn 700g">
             <img src="assets/img/ej-frango-caipira.webp" alt="Frango Caipira Empajohn 700g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -273,10 +273,10 @@
             <span class="preco">R$ 49</span>
           </div>
           <span class="tags"><span class="tag tag-semporco" title="Sem carne suína"><span>Sem carne suína</span></span></span>
-          <button class="prato-mais" type="button" data-rapido="ej-frango-caipira" data-cursor="Pôr" aria-label="Pôr Frango Caipira na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="ej-frango-caipira" aria-label="Pôr Frango Caipira na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="ej-frango-requeijao" data-grupos="salgada" style="--i:1">
-          <button class="prato-foto" type="button" data-abrir="ej-frango-requeijao" data-cursor="Ver" aria-label="Ver Frango com Requeijão Empajohn 700g">
+          <button class="prato-foto" type="button" data-abrir="ej-frango-requeijao" aria-label="Ver Frango com Requeijão Empajohn 700g">
             <img src="assets/img/ej-frango-requeijao.webp" alt="Frango com Requeijão Empajohn 700g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -284,10 +284,10 @@
             <span class="preco">R$ 49</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="ej-frango-requeijao" data-cursor="Pôr" aria-label="Pôr Frango com Requeijão na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="ej-frango-requeijao" aria-label="Pôr Frango com Requeijão na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="ej-carne-sol" data-grupos="salgada" style="--i:2">
-          <button class="prato-foto" type="button" data-abrir="ej-carne-sol" data-cursor="Ver" aria-label="Ver Carne de Sol com Nata Empajohn 700g">
+          <button class="prato-foto" type="button" data-abrir="ej-carne-sol" aria-label="Ver Carne de Sol com Nata Empajohn 700g">
             <img src="assets/img/ej-carne-sol.webp" alt="Carne de Sol com Nata Empajohn 700g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -295,10 +295,10 @@
             <span class="preco">R$ 60</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="ej-carne-sol" data-cursor="Pôr" aria-label="Pôr Carne de Sol com Nata na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="ej-carne-sol" aria-label="Pôr Carne de Sol com Nata na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="ej-carne-cerveja" data-grupos="salgada" style="--i:3">
-          <button class="prato-foto" type="button" data-abrir="ej-carne-cerveja" data-cursor="Ver" aria-label="Ver Carne na Cerveja Empajohn 700g">
+          <button class="prato-foto" type="button" data-abrir="ej-carne-cerveja" aria-label="Ver Carne na Cerveja Empajohn 700g">
             <img src="assets/img/ej-carne-cerveja.webp" alt="Carne na Cerveja Empajohn 700g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -306,10 +306,10 @@
             <span class="preco">R$ 60</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="ej-carne-cerveja" data-cursor="Pôr" aria-label="Pôr Carne na Cerveja na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="ej-carne-cerveja" aria-label="Pôr Carne na Cerveja na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="ej-funghi" data-grupos="salgada" style="--i:4">
-          <button class="prato-foto" type="button" data-abrir="ej-funghi" data-cursor="Ver" aria-label="Ver Funghi Empajohn 700g">
+          <button class="prato-foto" type="button" data-abrir="ej-funghi" aria-label="Ver Funghi Empajohn 700g">
             <img src="assets/img/ej-funghi.webp" alt="Funghi Empajohn 700g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -317,10 +317,10 @@
             <span class="preco">R$ 60</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="ej-funghi" data-cursor="Pôr" aria-label="Pôr Funghi na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="ej-funghi" aria-label="Pôr Funghi na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="ej-palmijohn" data-grupos="salgada veg" style="--i:5">
-          <button class="prato-foto" type="button" data-abrir="ej-palmijohn" data-cursor="Ver" aria-label="Ver PalmiJohn Empajohn 700g">
+          <button class="prato-foto" type="button" data-abrir="ej-palmijohn" aria-label="Ver PalmiJohn Empajohn 700g">
             <img src="assets/img/ej-palmijohn.webp" alt="PalmiJohn Empajohn 700g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -328,10 +328,10 @@
             <span class="preco">R$ 49</span>
           </div>
           <span class="tags"><span class="tag tag-veg" title="Vegetariana"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 4.5-13.5 14-14 .4 9.2-5 14-12.4 14z"/><path d="M5 19c2.6-3.6 5.4-6.1 9-8"/></svg><span>Vegetariana</span></span></span>
-          <button class="prato-mais" type="button" data-rapido="ej-palmijohn" data-cursor="Pôr" aria-label="Pôr PalmiJohn na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="ej-palmijohn" aria-label="Pôr PalmiJohn na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="ej-caprese" data-grupos="salgada" style="--i:6">
-          <button class="prato-foto" type="button" data-abrir="ej-caprese" data-cursor="Ver" aria-label="Ver Caprese com Brócolis Empajohn 700g">
+          <button class="prato-foto" type="button" data-abrir="ej-caprese" aria-label="Ver Caprese com Brócolis Empajohn 700g">
             <img src="assets/img/ej-caprese.webp" alt="Caprese com Brócolis Empajohn 700g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -339,10 +339,10 @@
             <span class="preco">R$ 49</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="ej-caprese" data-cursor="Pôr" aria-label="Pôr Caprese com Brócolis na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="ej-caprese" aria-label="Pôr Caprese com Brócolis na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="ej-johnnybrown" data-grupos="doce" style="--i:7">
-          <button class="prato-foto" type="button" data-abrir="ej-johnnybrown" data-cursor="Ver" aria-label="Ver JohnnyBrown Empajohn 700g">
+          <button class="prato-foto" type="button" data-abrir="ej-johnnybrown" aria-label="Ver JohnnyBrown Empajohn 700g">
             <img src="assets/img/ej-johnnybrown.webp" alt="JohnnyBrown Empajohn 700g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -350,10 +350,10 @@
             <span class="preco">R$ 60</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="ej-johnnybrown" data-cursor="Pôr" aria-label="Pôr JohnnyBrown na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="ej-johnnybrown" aria-label="Pôr JohnnyBrown na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="mj-frango-requeijao" data-grupos="salgada" style="--i:8">
-          <button class="prato-foto" type="button" data-abrir="mj-frango-requeijao" data-cursor="Ver" aria-label="Ver Frango com Requeijão MiniJohn 200g">
+          <button class="prato-foto" type="button" data-abrir="mj-frango-requeijao" aria-label="Ver Frango com Requeijão MiniJohn 200g">
             <img src="assets/img/mj-frango-requeijao.webp" alt="Frango com Requeijão MiniJohn 200g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -361,10 +361,10 @@
             <span class="preco">R$ 16</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="mj-frango-requeijao" data-cursor="Pôr" aria-label="Pôr Frango com Requeijão na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="mj-frango-requeijao" aria-label="Pôr Frango com Requeijão na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="mj-carne-sol" data-grupos="salgada" style="--i:9">
-          <button class="prato-foto" type="button" data-abrir="mj-carne-sol" data-cursor="Ver" aria-label="Ver Carne de Sol com Nata MiniJohn 200g">
+          <button class="prato-foto" type="button" data-abrir="mj-carne-sol" aria-label="Ver Carne de Sol com Nata MiniJohn 200g">
             <img src="assets/img/mj-carne-sol.webp" alt="Carne de Sol com Nata MiniJohn 200g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -372,10 +372,10 @@
             <span class="preco">R$ 19</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="mj-carne-sol" data-cursor="Pôr" aria-label="Pôr Carne de Sol com Nata na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="mj-carne-sol" aria-label="Pôr Carne de Sol com Nata na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="mj-carne-cerveja" data-grupos="salgada" style="--i:10">
-          <button class="prato-foto" type="button" data-abrir="mj-carne-cerveja" data-cursor="Ver" aria-label="Ver Carne na Cerveja MiniJohn 200g">
+          <button class="prato-foto" type="button" data-abrir="mj-carne-cerveja" aria-label="Ver Carne na Cerveja MiniJohn 200g">
             <img src="assets/img/mj-carne-cerveja.webp" alt="Carne na Cerveja MiniJohn 200g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -383,10 +383,10 @@
             <span class="preco">R$ 19</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="mj-carne-cerveja" data-cursor="Pôr" aria-label="Pôr Carne na Cerveja na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="mj-carne-cerveja" aria-label="Pôr Carne na Cerveja na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="mj-caipira" data-grupos="salgada" style="--i:11">
-          <button class="prato-foto" type="button" data-abrir="mj-caipira" data-cursor="Ver" aria-label="Ver Caipira MiniJohn 200g">
+          <button class="prato-foto" type="button" data-abrir="mj-caipira" aria-label="Ver Caipira MiniJohn 200g">
             <img src="assets/img/mj-caipira.webp" alt="Caipira MiniJohn 200g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -394,10 +394,10 @@
             <span class="preco">R$ 16</span>
           </div>
           <span class="tags"><span class="tag tag-semporco" title="Sem carne suína"><span>Sem carne suína</span></span></span>
-          <button class="prato-mais" type="button" data-rapido="mj-caipira" data-cursor="Pôr" aria-label="Pôr Caipira na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="mj-caipira" aria-label="Pôr Caipira na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="mj-palmijohn" data-grupos="salgada veg" style="--i:12">
-          <button class="prato-foto" type="button" data-abrir="mj-palmijohn" data-cursor="Ver" aria-label="Ver PalmiJohn MiniJohn 200g">
+          <button class="prato-foto" type="button" data-abrir="mj-palmijohn" aria-label="Ver PalmiJohn MiniJohn 200g">
             <img src="assets/img/mj-palmijohn.webp" alt="PalmiJohn MiniJohn 200g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -405,10 +405,10 @@
             <span class="preco">R$ 16</span>
           </div>
           <span class="tags"><span class="tag tag-veg" title="Vegetariana"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 19c0-8 4.5-13.5 14-14 .4 9.2-5 14-12.4 14z"/><path d="M5 19c2.6-3.6 5.4-6.1 9-8"/></svg><span>Vegetariana</span></span></span>
-          <button class="prato-mais" type="button" data-rapido="mj-palmijohn" data-cursor="Pôr" aria-label="Pôr PalmiJohn na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="mj-palmijohn" aria-label="Pôr PalmiJohn na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="mj-caprese" data-grupos="salgada" style="--i:13">
-          <button class="prato-foto" type="button" data-abrir="mj-caprese" data-cursor="Ver" aria-label="Ver Caprese com Brócolis MiniJohn 200g">
+          <button class="prato-foto" type="button" data-abrir="mj-caprese" aria-label="Ver Caprese com Brócolis MiniJohn 200g">
             <img src="assets/img/mj-caprese.webp" alt="Caprese com Brócolis MiniJohn 200g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -416,10 +416,10 @@
             <span class="preco">R$ 16</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="mj-caprese" data-cursor="Pôr" aria-label="Pôr Caprese com Brócolis na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="mj-caprese" aria-label="Pôr Caprese com Brócolis na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="mj-funghi" data-grupos="salgada" style="--i:14">
-          <button class="prato-foto" type="button" data-abrir="mj-funghi" data-cursor="Ver" aria-label="Ver Funghi MiniJohn 200g">
+          <button class="prato-foto" type="button" data-abrir="mj-funghi" aria-label="Ver Funghi MiniJohn 200g">
             <img src="assets/img/mj-funghi.webp" alt="Funghi MiniJohn 200g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -427,10 +427,10 @@
             <span class="preco">R$ 19</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="mj-funghi" data-cursor="Pôr" aria-label="Pôr Funghi na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="mj-funghi" aria-label="Pôr Funghi na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="mj-cheesecake" data-grupos="doce" style="--i:15">
-          <button class="prato-foto" type="button" data-abrir="mj-cheesecake" data-cursor="Ver" aria-label="Ver Cheesecake MiniJohn 200g">
+          <button class="prato-foto" type="button" data-abrir="mj-cheesecake" aria-label="Ver Cheesecake MiniJohn 200g">
             <img src="assets/img/mj-cheesecake.webp" alt="Cheesecake MiniJohn 200g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -438,10 +438,10 @@
             <span class="preco">R$ 16</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="mj-cheesecake" data-cursor="Pôr" aria-label="Pôr Cheesecake na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="mj-cheesecake" aria-label="Pôr Cheesecake na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="mj-johnnybrown" data-grupos="doce" style="--i:16">
-          <button class="prato-foto" type="button" data-abrir="mj-johnnybrown" data-cursor="Ver" aria-label="Ver JohnnyBrown MiniJohn 200g">
+          <button class="prato-foto" type="button" data-abrir="mj-johnnybrown" aria-label="Ver JohnnyBrown MiniJohn 200g">
             <img src="assets/img/mj-johnnybrown.webp" alt="JohnnyBrown MiniJohn 200g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -449,10 +449,10 @@
             <span class="preco">R$ 19</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="mj-johnnybrown" data-cursor="Pôr" aria-label="Pôr JohnnyBrown na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="mj-johnnybrown" aria-label="Pôr JohnnyBrown na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="bj-frango-requeijao" data-grupos="salgada" style="--i:17">
-          <button class="prato-foto" type="button" data-abrir="bj-frango-requeijao" data-cursor="Ver" aria-label="Ver Frango com Requeijão BigJohn 1,5kg">
+          <button class="prato-foto" type="button" data-abrir="bj-frango-requeijao" aria-label="Ver Frango com Requeijão BigJohn 1,5kg">
             <img src="assets/img/bj-frango-requeijao.webp" alt="Frango com Requeijão BigJohn 1,5kg" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -460,10 +460,10 @@
             <span class="preco">R$ 100</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="bj-frango-requeijao" data-cursor="Pôr" aria-label="Pôr Frango com Requeijão na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="bj-frango-requeijao" aria-label="Pôr Frango com Requeijão na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="bj-carne-cerveja" data-grupos="salgada" style="--i:18">
-          <button class="prato-foto" type="button" data-abrir="bj-carne-cerveja" data-cursor="Ver" aria-label="Ver Carne na Cerveja BigJohn 1,5kg">
+          <button class="prato-foto" type="button" data-abrir="bj-carne-cerveja" aria-label="Ver Carne na Cerveja BigJohn 1,5kg">
             <img src="assets/img/bj-carne-cerveja.webp" alt="Carne na Cerveja BigJohn 1,5kg" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -471,10 +471,10 @@
             <span class="preco">R$ 125</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="bj-carne-cerveja" data-cursor="Pôr" aria-label="Pôr Carne na Cerveja na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="bj-carne-cerveja" aria-label="Pôr Carne na Cerveja na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="bj-caipira" data-grupos="salgada" style="--i:19">
-          <button class="prato-foto" type="button" data-abrir="bj-caipira" data-cursor="Ver" aria-label="Ver Caipira BigJohn 1,5kg">
+          <button class="prato-foto" type="button" data-abrir="bj-caipira" aria-label="Ver Caipira BigJohn 1,5kg">
             <img src="assets/img/bj-caipira.webp" alt="Caipira BigJohn 1,5kg" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -482,10 +482,10 @@
             <span class="preco">R$ 100</span>
           </div>
           <span class="tags"><span class="tag tag-semporco" title="Sem carne suína"><span>Sem carne suína</span></span></span>
-          <button class="prato-mais" type="button" data-rapido="bj-caipira" data-cursor="Pôr" aria-label="Pôr Caipira na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="bj-caipira" aria-label="Pôr Caipira na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="cafe-especial" data-grupos="bebida" style="--i:20">
-          <button class="prato-foto" type="button" data-abrir="cafe-especial" data-cursor="Ver" aria-label="Ver Café Especial 250g">
+          <button class="prato-foto" type="button" data-abrir="cafe-especial" aria-label="Ver Café Especial 250g">
             <img src="assets/img/cafe-especial.webp" alt="Café Especial 250g" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -493,10 +493,10 @@
             <span class="preco">R$ 50</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="cafe-especial" data-cursor="Pôr" aria-label="Pôr Café Especial na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="cafe-especial" aria-label="Pôr Café Especial na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="agua-gas" data-grupos="bebida" style="--i:21">
-          <button class="prato-foto" type="button" data-abrir="agua-gas" data-cursor="Ver" aria-label="Ver Água com Gás ">
+          <button class="prato-foto" type="button" data-abrir="agua-gas" aria-label="Ver Água com Gás ">
             <img src="assets/img/agua-gas.webp" alt="Água com Gás" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -504,10 +504,10 @@
             <span class="preco">R$ 5</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="agua-gas" data-cursor="Pôr" aria-label="Pôr Água com Gás na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="agua-gas" aria-label="Pôr Água com Gás na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="coca" data-grupos="bebida" style="--i:22">
-          <button class="prato-foto" type="button" data-abrir="coca" data-cursor="Ver" aria-label="Ver Coca-Cola 350ml">
+          <button class="prato-foto" type="button" data-abrir="coca" aria-label="Ver Coca-Cola 350ml">
             <img src="assets/img/coca.webp" alt="Coca-Cola 350ml" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -515,10 +515,10 @@
             <span class="preco">R$ 7</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="coca" data-cursor="Pôr" aria-label="Pôr Coca-Cola na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="coca" aria-label="Pôr Coca-Cola na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="coca-zero" data-grupos="bebida" style="--i:23">
-          <button class="prato-foto" type="button" data-abrir="coca-zero" data-cursor="Ver" aria-label="Ver Coca-Cola Zero 350ml">
+          <button class="prato-foto" type="button" data-abrir="coca-zero" aria-label="Ver Coca-Cola Zero 350ml">
             <img src="assets/img/coca-zero.webp" alt="Coca-Cola Zero 350ml" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -526,10 +526,10 @@
             <span class="preco">R$ 7</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="coca-zero" data-cursor="Pôr" aria-label="Pôr Coca-Cola Zero na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="coca-zero" aria-label="Pôr Coca-Cola Zero na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="guarana" data-grupos="bebida" style="--i:24">
-          <button class="prato-foto" type="button" data-abrir="guarana" data-cursor="Ver" aria-label="Ver Guaraná Antarctica 350ml">
+          <button class="prato-foto" type="button" data-abrir="guarana" aria-label="Ver Guaraná Antarctica 350ml">
             <img src="assets/img/guarana.webp" alt="Guaraná Antarctica 350ml" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -537,10 +537,10 @@
             <span class="preco">R$ 7</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="guarana" data-cursor="Pôr" aria-label="Pôr Guaraná Antarctica na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="guarana" aria-label="Pôr Guaraná Antarctica na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
         <article class="prato" data-id="guarana-zero" data-grupos="bebida" style="--i:25">
-          <button class="prato-foto" type="button" data-abrir="guarana-zero" data-cursor="Ver" aria-label="Ver Guaraná Antarctica Zero 350ml">
+          <button class="prato-foto" type="button" data-abrir="guarana-zero" aria-label="Ver Guaraná Antarctica Zero 350ml">
             <img src="assets/img/guarana-zero.webp" alt="Guaraná Antarctica Zero 350ml" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
@@ -548,7 +548,7 @@
             <span class="preco">R$ 7</span>
           </div>
           
-          <button class="prato-mais" type="button" data-rapido="guarana-zero" data-cursor="Pôr" aria-label="Pôr Guaraná Antarctica Zero na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
+          <button class="prato-mais" type="button" data-rapido="guarana-zero" aria-label="Pôr Guaraná Antarctica Zero na sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></button>
         </article>
       </div>
     </section>
@@ -576,7 +576,7 @@
         </div>
       </div>
       <div class="rodape-cols">
-        <div class="rodape-marca"><span class="logo" role="img" aria-label="Empajohn Empadaria Artesanal"><img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122"></span><p>A empada mais amada de BSB.</p></div>
+        <div class="rodape-marca"><span class="logo" role="img" aria-label="Empajohn Empadaria Artesanal"><span class="logo-pilha"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122"><img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"></span></span><p>A empada mais amada de BSB.</p></div>
         <div><h3>Navegue</h3><ul><li><a href="#inicio" data-ir="inicio">Início</a></li><li><a href="#cardapio" data-ir="cardapio">Cardápio</a></li><li><a href="#quem-somos">Quem somos</a></li><li><a href="#faq">Perguntas</a></li></ul></div>
         <div><h3>Fale com a gente</h3><ul><li>WhatsApp (61) 90000-0000</li><li>CLS 209, Asa Sul</li><li>Brasília, DF</li></ul></div>
         <div><h3>Siga o John</h3><div class="redes"><a href="https://www.instagram.com/empajohn/" target="_blank" rel="noopener" aria-label="Instagram da Empajohn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/></svg></a><a href="https://www.facebook.com/" target="_blank" rel="noopener" aria-label="Facebook da Empajohn"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="4" width="16" height="16" rx="5"/><path d="M13.4 20v-7.2h2.3M13.4 20v-8.6c0-1.8.9-2.8 2.7-2.8h.9M10.8 12.8h2.6"/></svg></a><a href="https://wa.me/5561900000000?text=Oi%2C%20Empajohn!%20Tudo%20bem%3F" target="_blank" rel="noopener" aria-label="WhatsApp"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 20l1.2-3.8A8.4 8.4 0 1 1 8.6 19z"/><path d="M9.2 8.6c-.4 2.4 2 5.8 5.6 6.4l1.2-1.6-2-1.2-.9.9c-1-.4-1.9-1.3-2.4-2.4l.9-.9-1.2-2z"/></svg></a></div><p class="user">@empajohn</p></div>
@@ -704,7 +704,6 @@
 
 <div class="aviso" data-aviso role="status" aria-live="polite"></div>
 <a class="whats-flut" href="https://wa.me/5561900000000?text=Oi%2C%20Empajohn!%20Vim%20pelo%20site%20e%20quero%20fazer%20um%20pedido." target="_blank" rel="noopener" aria-label="Pedir pelo WhatsApp" data-magnetic><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.2 20l1.2-3.8A8.4 8.4 0 1 1 8.6 19z"/><path d="M9.2 8.6c-.4 2.4 2 5.8 5.6 6.4l1.2-1.6-2-1.2-.9.9c-1-.4-1.9-1.3-2.4-2.4l.9-.9-1.2-2z"/></svg><span>Pedir no WhatsApp</span></a>
-<div class="cursor" data-cursor-el aria-hidden="true"><span class="cursor-anel"><svg class="empada-mini" viewBox="-60 -60 120 120" aria-hidden="true"><g class="emp-borda"><circle cx="46.0" cy="0.0" r="6.0"/><circle cx="44.1" cy="13.0" r="6.0"/><circle cx="38.7" cy="24.9" r="6.0"/><circle cx="30.1" cy="34.8" r="6.0"/><circle cx="19.1" cy="41.8" r="6.0"/><circle cx="6.5" cy="45.5" r="6.0"/><circle cx="-6.5" cy="45.5" r="6.0"/><circle cx="-19.1" cy="41.8" r="6.0"/><circle cx="-30.1" cy="34.8" r="6.0"/><circle cx="-38.7" cy="24.9" r="6.0"/><circle cx="-44.1" cy="13.0" r="6.0"/><circle cx="-46.0" cy="0.0" r="6.0"/><circle cx="-44.1" cy="-13.0" r="6.0"/><circle cx="-38.7" cy="-24.9" r="6.0"/><circle cx="-30.1" cy="-34.8" r="6.0"/><circle cx="-19.1" cy="-41.8" r="6.0"/><circle cx="-6.5" cy="-45.5" r="6.0"/><circle cx="6.5" cy="-45.5" r="6.0"/><circle cx="19.1" cy="-41.8" r="6.0"/><circle cx="30.1" cy="-34.8" r="6.0"/><circle cx="38.7" cy="-24.9" r="6.0"/><circle cx="44.1" cy="-13.0" r="6.0"/></g><circle class="emp-massa" r="46"/><g class="emp-trelica"><path d="M-27.599999999999998 -13.799999999999999L13.799999999999999 27.599999999999998M-13.799999999999999 -27.599999999999998L27.599999999999998 13.799999999999999M-27.599999999999998 13.799999999999999L13.799999999999999 -27.599999999999998M-13.799999999999999 27.599999999999998L27.599999999999998 -13.799999999999999"/></g></svg></span><b class="cursor-txt"></b></div>
 
 <!-- tema claro e escuro (lateral, só no computador): o forno vira de dia para noite -->
 <div class="tema-lado" role="group" aria-label="Tema do site"><span class="tl-forno" aria-hidden="true"><i></i></span><b class="tl-rot" aria-hidden="true">Forno</b><div class="tl-trilho"><button class="tl-op" type="button" data-tema="claro" data-rot="Dia" aria-pressed="true" aria-label="Tema claro" title="Tema claro"><svg class="tl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" aria-hidden="true"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.6v2.1M12 19.3v2.1M2.6 12h2.1M19.3 12h2.1M5.4 5.4l1.5 1.5M17.1 17.1l1.5 1.5M5.4 18.6l1.5-1.5M17.1 6.9l1.5-1.5"/></svg></button><button class="tl-op" type="button" data-tema="escuro" data-rot="Noite" aria-pressed="false" aria-label="Tema escuro" title="Tema escuro"><svg class="tl-ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 14.6A8 8 0 0 1 9.4 4a8 8 0 1 0 10.6 10.6z"/></svg></button><i class="tl-marca" aria-hidden="true"></i></div></div>

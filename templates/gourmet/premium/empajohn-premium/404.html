@@ -1,0 +1,47 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada | Empajohn Empadaria Artesanal</title>
+<meta name="description" content="Essa página não existe. Volte ao início da Empajohn.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#055434" data-escuro="#033B24">
+<script>(function(){try{var q=/[?&]tema=(escuro|claro)/.exec(location.search),t=q?(q[1]==='escuro'?'dark':'light'):localStorage.getItem('empajohn-tema');if(q)localStorage.setItem('empajohn-tema',t);if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,400..700&family=Gabarito:wght@400;500;700;800&display=swap" rel="stylesheet">
+<style>
+:root { --verde: #055434; --creme: #F5EEDF; --breu: #0E1F16; --dourado: #E9A94B; --apoio: #56655B; }
+html[data-theme="dark"] { --creme: #0B1912; --breu: #F5EEDF; --apoio: #B5C4B9; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--creme); color: var(--breu); font: 400 17px/1.5 'Gabarito', 'Segoe UI', sans-serif; text-align: center; overflow-x: hidden; }
+main { max-width: 620px; }
+.num { display: flex; align-items: center; justify-content: center; gap: .1em; margin: 0; font: 700 clamp(110px, 24vw, 200px)/1 'Fredoka', 'Arial Rounded MT Bold', sans-serif; color: var(--verde); }
+html[data-theme="dark"] .num { color: #7FD3A6; }
+.num img { width: .95em; height: .95em; object-fit: contain; animation: corre 1.1s ease-in-out infinite alternate; }
+@keyframes corre { from { transform: translateX(-6px) rotate(-4deg); } to { transform: translateX(6px) rotate(3deg); } }
+h1 { margin: 10px 0 8px; font: 700 clamp(28px, 5vw, 42px)/1.05 'Fredoka', sans-serif; }
+p { margin: 0 auto 26px; max-width: 42ch; color: var(--apoio); }
+.acoes { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+a { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 12px; font: 700 17px 'Fredoka', sans-serif; text-decoration: none; }
+.prim { background: var(--verde); color: #fff; box-shadow: 0 5px 0 #033B24; }
+.sec { background: var(--dourado); color: #0E1F16; box-shadow: 0 5px 0 #0E1F16; }
+@media (max-width: 480px) { .acoes { grid-auto-flow: row; width: 100%; } }
+html[data-theme="dark"] .num img { filter: brightness(0) invert(.88); }
+@media (prefers-reduced-motion: reduce) { .num img { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <p class="num" aria-hidden="true">4<img src="/assets/img/rosto.png" alt="">4</p>
+  <h1>O John passou correndo e levou essa página junto.</h1>
+  <p>O endereço que você abriu não existe ou mudou de lugar. A empada, essa continua quentinha no cardápio.</p>
+  <div class="acoes">
+    <a class="prim" href="/">Voltar ao início</a>
+    <a class="sec" href="/#cardapio">Ver o cardápio</a>
+  </div>
+</main>
+</body>
+</html>

@@ -431,6 +431,17 @@
     mostrarFoto();
   }));
 
+  /* ---------- vídeo da capa: só toca com a capa na tela ---------- */
+  (() => {
+    const v = $('[data-video-capa]');
+    if (calmo || (navigator.connection && navigator.connection.saveData) || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) { v.pause(); return; }
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    }).observe(v);
+  })();
+
   /* ---------- vídeo do John: toca quando aparece na tela ---------- */
   (() => {
     const economia = navigator.connection && navigator.connection.saveData;

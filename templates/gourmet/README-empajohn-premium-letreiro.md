@@ -7,7 +7,8 @@ Segundo Premium do nicho gourmet, da mesma **Empajohn Empadaria Artesanal** (CLS
 | `_build-empajohn-premium-letreiro/content.js` | Só os textos próprios deste desenho. Marca, cardápio, preços, horários, avaliações, FAQ e políticas vêm de `_build-empajohn-premium/content.js` (fonte única: mudou lá, muda aqui no próximo build) |
 | `_build-empajohn-premium-letreiro/build.js` | Gera `index.html` e `404.html`; usa os ícones e as fotos do primeiro modelo |
 | `_build-empajohn-premium-letreiro/style.css`, `app.js` | Design e interação (o `app.js` publicado leva junto o tema de `_comum/tema-lanches.js`) |
-| `_build-empajohn-premium-letreiro/fotos/capa-aberta.png` | Foto do fundo da capa, enviada pelo cliente; `imagens.js` gera `img/capa-aberta.webp` |
+| `_build-empajohn-premium-letreiro/fotos/` | Fotos enviadas pelo cliente; `imagens.js` gera os `.webp` de `img/`. As que têm o nome de um item do cardápio (`ej-caprese`, `ej-frango-caipira`, `ej-frango-requeijao`) entram no lugar da foto antiga |
+| `_build-empajohn-premium-letreiro/img/video-capa.mp4` | Vídeo da capa aberta (post DTd-AmhCZPI do Instagram do cliente), girado para a horizontal, sem som |
 | `premium/empajohn-premium-letreiro/` | **Site pronto** (abre pelo `index.html`) |
 
 ## Gerar
@@ -25,7 +26,7 @@ NODE_PATH=<pasta com node_modules> node templates/gourmet/_build-empajohn-premiu
 ## Como é
 
 - **Carregando**: a logo padrão (nome em cima do avatar) em fundo verde; o John pisca e a cortina abre o site
-- **Capa, a porta que abre**: quadro palha com o letreiro EMPAJOHN em verde de ponta a ponta e cinco fotos de empada inclinadas por cima, dividido por uma fresta no meio. Ao rolar, as duas folhas correm para os lados como a porta da loja, as fotos voam para fora e aparece a foto do cliente (Empajohn com o selo do John e o empadão na tábua, `fotos/capa-aberta.png`) com o letreiro em creme, "Empada não... Empajohn!", o horário de hoje e os botões. Com o mouse, as fotos e o letreiro acompanham de leve (cada foto numa profundidade) e, com o mouse perto da fresta do meio, as duas folhas giram nas dobradiças e a porta fica entreaberta. O letreiro é um SVG com `textLength`, então ocupa a largura exata em qualquer tela
+- **Capa, a porta que abre**: quadro palha com o letreiro EMPAJOHN em verde de ponta a ponta e cinco fotos de empada inclinadas por cima, dividido por uma fresta no meio. Ao rolar, as duas folhas correm para os lados como a porta da loja, as fotos voam para fora e aparece o vídeo horizontal das três empadas com o letreiro em creme, "Empada não... Empajohn!", o horário de hoje e os botões. Com o mouse, as fotos e o letreiro acompanham de leve (cada foto numa profundidade) e, com o mouse perto da fresta do meio, as duas folhas giram nas dobradiças e a porta fica entreaberta. O letreiro é um SVG com `textLength`, então ocupa a largura exata em qualquer tela
 - **Mais pedidos**: quatro cards desencontrados e inclinados, que se alinham conforme a rolagem; foto abre o produto, o + põe na sacola
 - **Assinatura do John**: bloco verde com a garfada da Carne na Cerveja, a troca MiniJohn/Empajohn/BigJohn com o preço e a foto de cada tamanho, os ingredientes em linha pontilhada e "Pôr na sacola"
 - **A loja**: metade foto horizontal da fachada (`fotos/fachada-horizontal.png`), metade cartão com título, lista e botão
@@ -33,7 +34,7 @@ NODE_PATH=<pasta com node_modules> node templates/gourmet/_build-empajohn-premiu
 - **Galeria por categoria** (Tudo, Salgadas, Doces, A loja): fotos em degraus com legenda em itálico, ampliadas no centro da tela
 - **Avaliações**: as avaliações reais do Google em duas fitas que correm em sentidos opostos (pausam com o mouse)
 - **Instagram** em faixa inclinada
-- **Cardápio em vitrine**: à esquerda, uma foto grande que troca como uma cortina conforme o mouse ou a rolagem; à direita, cada recheio com a própria foto e um botão de preço para cada tamanho. A foto abre o produto. No celular fica só a lista com fotos. `fotoCardapio` no `content.js` troca a foto de um recheio
+- **Cardápio em vitrine**: à esquerda, uma foto grande que troca como uma cortina conforme o mouse ou a rolagem; à direita, cada recheio com a própria foto e um botão de preço para cada tamanho. A foto abre o produto. No celular fica só a lista com fotos.
 - **Visite**: comanda de papel com o status da loja, horários com o dia de hoje, endereço, entrega, pagamento e o carimbo "Aberto até 20h" (ou "Forno descansando")
 - Card do iFood; "Antes de pedir" em conversa (a pergunta escolhida sobe, o John digita e responde) com os três combinados embaixo; mapa padrão do OpenStreetMap com "Onde entregamos", rodapé verde baixo com logo, navegação, Grupo VIP e contato
 - **Premium**: cursor padrão do sistema (pedido do cliente), botões magnéticos com o preenchimento que escorre, títulos que sobem palavra por palavra, fotos reveladas por máscara e rolagem com direção (monta descendo e desfaz subindo)
@@ -43,7 +44,7 @@ NODE_PATH=<pasta com node_modules> node templates/gourmet/_build-empajohn-premiu
 - Logo: sempre o nome em cima do avatar preto e branco com contorno branco (`rosto-logo.png`), no topo, no carregando e no rodapé
 - Mesmas cores do cliente (verde `#055434`, `#2A5237` e branco) com creme `#F4ECD6`, palha `#ECDDB0`, dourado da massa `#E9A94B` e o laranja do toldo `#E0661F` só em detalhes (status e carimbo)
 - Fontes: **Bricolage Grotesque** (títulos e letreiro) + **Figtree** (texto), diferentes do primeiro modelo
-- Tema claro e escuro com o botão do forno na lateral (`_comum/tema-lanches.js`), escolha salva em `empajohn-letreiro-tema`
+- Tema claro e escuro num disco redondo em degradê que vira lua (troca feita por `_comum/tema-lanches.js`), escolha salva em `empajohn-letreiro-tema`
 
 ## Pendências com o cliente
 

@@ -65,6 +65,33 @@ async function recortarBranco(arq, { extrair, largura, saida, apagar }) {
   console.log('ok', saida);
 }
 
+// avatar da logo: preto e branco com o contorno branco (marca/rosto-contorno.png). Só o fundo preto de fora
+// do contorno fica transparente (preenchimento a partir das bordas); cabelo, bigode e traços continuam pretos.
+async function rostoLogo() {
+  const { data, info } = await sharp(path.join(MARCA, 'rosto-contorno.png')).ensureAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { width: W, height: H } = info;
+  const escuro = (i) => data[i * 4] + data[i * 4 + 1] + data[i * 4 + 2] < 3 * 110;
+  const visto = new Uint8Array(W * H);
+  const fila = [];
+  for (let x = 0; x < W; x++) fila.push(x, (H - 1) * W + x);
+  for (let y = 0; y < H; y++) fila.push(y * W, y * W + W - 1);
+  while (fila.length) {
+    const i = fila.pop();
+    if (visto[i] || !escuro(i)) continue;
+    visto[i] = 1;
+    data[i * 4 + 3] = 0;
+    const x = i % W;
+    if (x > 0) fila.push(i - 1);
+    if (x < W - 1) fila.push(i + 1);
+    if (i >= W) fila.push(i - W);
+    if (i < W * (H - 1)) fila.push(i + W);
+  }
+  // o arquivo tem uma linha fina de moldura nas bordas: some junto com o fundo
+  for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) if (x < 8 || y < 8 || x >= W - 8 || y >= H - 8) data[(y * W + x) * 4 + 3] = 0;
+  await sharp(data, { raw: info }).trim().resize({ width: 260 }).png({ compressionLevel: 9 }).toFile(path.join(OUT, 'rosto-logo.png'));
+  console.log('ok rosto-logo.png');
+}
+
 (async () => {
   fs.mkdirSync(OUT, { recursive: true });
 
@@ -86,6 +113,7 @@ async function recortarBranco(arq, { extrair, largura, saida, apagar }) {
   await recortar('logo-verde.png', { cor: VERDE, largura: 720, saida: 'mascote.png', extrair: { left: 540, top: 690, width: 1460, height: 1330 }, apagar: [{ x: 0, y: 0, w: 260, h: 120 }, { x: 1200, y: 0, w: 260, h: 120 }] });
   await recortar('rosto-preto.png', { cor: VERDE, largura: 260, saida: 'rosto.png' });
   await recortarBranco('rosto-contorno.png', { largura: 260, saida: 'rosto-branco.png' });
+  await rostoLogo();
   // avatar animado (abertura e troca de tela): rosto sem os dois olhos + a piscadela recortada da logo;
   // os olhos abertos são desenhados em CSS por cima. Coordenadas no arquivo da marca (2527 x 2527)
   await recortar('rosto-preto.png', { cor: VERDE, largura: 520, saida: 'rosto-sem-olhos.png', apagar: [{ x: 1238, y: 1398, w: 270, h: 122 }, { x: 1700, y: 1352, w: 118, h: 128 }] });

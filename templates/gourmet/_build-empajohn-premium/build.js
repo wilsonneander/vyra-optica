@@ -48,8 +48,8 @@ const prato = (it, i) => `
         </article>`;
 
 const palavra = [...M.nome.toUpperCase()].map((l, i) => `<span style="--l:${i}">${l}</span>`).join('');
-// logo igual à da fachada: o nome em arco em cima do rosto do John
-const logo = `<span class="logo-pilha"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122"><img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"></span>`;
+// logo igual à da fachada: o nome em arco (branco) em cima do rosto do John em preto e branco com contorno branco
+const logo = `<span class="logo-pilha"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122"><img class="logo-rosto" src="assets/img/rosto-logo.png" alt="" width="260" height="316"></span>`;
 // logo oficial do iFood (Wikimedia Commons, marca/ifood.svg) pintado com currentColor para ficar branco no card
 const logoIfood = fs.readFileSync(path.join(__dirname, 'marca', 'ifood.svg'), 'utf8').replace(/<title>.*?<\/title>/, '').replace(/fill="#ea1d2c"/g, 'fill="currentColor"').replace('<svg ', '<svg class="ifood-logo" role="img" aria-label="iFood" ');
 // avatar animado do John: rosto sem olhos, os dois olhos abertos em CSS e a piscadela da logo por cima

@@ -73,7 +73,7 @@ h1 em, h2 em { font-style: normal; }
 
 
 /* letreiro gigante: cada letra estica com o mouse */
-.marca-gigante { display: flex; justify-content: space-between; margin: 0 calc(var(--gut) * -.4) -.12em; font: 500 var(--tam, 150px)/.86 var(--f-t); color: var(--creme); user-select: none; white-space: nowrap; cursor: default; }
+.marca-gigante { display: flex; justify-content: space-between; margin: 0 calc(var(--gut) * -.4) .08em; font: 500 var(--tam, 150px)/.92 var(--f-t); color: var(--creme); user-select: none; white-space: nowrap; cursor: default; }
 .marca-gigante span { display: inline-block; font-variation-settings: 'wdth' var(--w, 100); text-shadow: .035em .035em 0 var(--breu); transition: font-variation-settings .5s var(--suave), transform .5s var(--mola), color .3s; transform-origin: 50% 100%; animation: letra .9s var(--mola) both; animation-delay: calc(var(--l) * 70ms + .2s); }
 .marca-gigante span.pula { animation: pula .6s var(--mola); }
 .marca-gigante span:hover { color: var(--dourado); }
@@ -954,15 +954,15 @@ html[data-theme="dark"] .aval-pessoas button[aria-selected="true"] { background:
 /* ---------- logo como a da fachada: o nome em arco em cima do rosto, e a navegação na mesma linha ---------- */
 .painel-topo { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 18px; }
 .logo { padding: 0; }
-/* logo branca direto no fundo verde (painel, barra do celular e rodapé), sem a placa branca */
-.logo-pilha img { filter: brightness(0) invert(1); }
+/* logo direto no fundo verde (painel, barra do celular e rodapé): nome branco e o John preto e branco com contorno branco */
+.logo-pilha .logo-nome { filter: brightness(0) invert(1); }
 .logo-pilha { display: flex; flex-direction: column; align-items: center; }
-.logo-pilha .logo-nome { width: auto; height: 30px; margin-bottom: -1px; }
-.logo-pilha .logo-rosto { width: 58px; height: 58px; }
+.logo-pilha .logo-nome { width: auto; height: 30px; margin-bottom: 2px; }
+.logo-pilha .logo-rosto { width: 52px; height: auto; }
 .rodape .logo-pilha .logo-nome { height: 26px; }
-.rodape .logo-pilha .logo-rosto { width: 52px; height: 52px; }
+.rodape .logo-pilha .logo-rosto { width: 48px; height: auto; }
 @media (max-width: 1000px) {
   .logo-mini { padding: 0; }
   .logo-mini .logo-pilha .logo-nome { height: 16px; }
-  .logo-mini .logo-pilha .logo-rosto { width: 34px; height: 34px; }
+  .logo-mini .logo-pilha .logo-rosto { width: 30px; height: auto; }
 }

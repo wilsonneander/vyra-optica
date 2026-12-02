@@ -34,7 +34,8 @@ const grupos = (it) => {
 const TAGS = { veg: 'vegetariana', semporco: 'sem carne suína' };
 const tagsTxt = (t) => t.filter((k) => TAGS[k]).map((k) => `<small class="selo-${k}">${TAGS[k]}</small>`).join('');
 
-// cardápio em quadro: cada recheio numa linha, com os três tamanhos em colunas fixas
+// cardápio em vitrine: cada recheio numa linha com foto e os tamanhos lado a lado; no computador,
+// o palco à esquerda mostra a foto grande do recheio que está no meio da tela ou sob o mouse
 const linhas = [];
 for (const it of C.itens) {
   const chave = it.sabor || it.id;
@@ -42,19 +43,19 @@ for (const it of C.itens) {
   const tams = it.sabor ? C.itens.filter((x) => x.sabor === it.sabor).sort((a, b) => ORDEM.indexOf(a.cat) - ORDEM.indexOf(b.cat)) : [it];
   linhas.push({ chave, tams, capa: tams.find((x) => x.cat === 'empajohn') || tams[0] });
 }
+const curta = (t) => t.replace('Massa podre especial do John, recheada', 'Recheada').replace('Massa podre doce especial do John, recheada', 'Doce, recheada');
+const resumo = (l) => lista(l.tams.map((x) => `${ORDEM.includes(x.cat) ? NOME_CAT[x.cat] + ' ' : ''}${brl(x.preco)}`));
 const linha = (l) => {
   const c = l.capa;
-  const bebida = grupos(c).includes('bebida');
-  const colunas = bebida ? [c] : ORDEM.map((cat) => l.tams.find((x) => x.cat === cat) || null);
   const tagsLinha = [...new Set(l.tams.flatMap((x) => x.tags))];
   return `
-          <article class="linha${bebida ? ' linha-bebida' : ''}" data-grupos="${grupos(c).join(' ')}" data-foto="${img(c.id)}">
-            <img class="linha-mini" src="${img(c.id)}" alt="" width="760" height="760" loading="lazy">
+          <article class="linha" data-grupos="${grupos(c).join(' ')}" data-chave="${l.chave}" data-nome="${esc(c.nome)}" data-det="${esc(resumo(l))}">
+            <button class="linha-foto" type="button" data-abrir="${c.id}" data-cursor="Ver" aria-label="Ver ${esc(c.nome)}"><img src="${img(c.id)}" alt="" width="760" height="760" loading="lazy"></button>
             <div class="linha-txt">
-              <h3><button type="button" data-abrir="${c.id}" data-cursor="Ver">${esc(c.nome)}</button>${tagsTxt(tagsLinha)}</h3>
-              <p>${esc(c.desc)}</p>
+              <h3>${esc(c.nome)}${tagsTxt(tagsLinha)}</h3>
+              <p>${esc(curta(c.desc))}</p>
+              <div class="linha-tams">${l.tams.map((x) => `<button type="button" data-rapido="${x.id}" data-cursor="Pôr" aria-label="Pôr ${esc(`${x.nome} ${tamanhoDe(x)}`.trim())} na sacola, ${brl(x.preco)}"><span>${ORDEM.includes(x.cat) ? NOME_CAT[x.cat] : esc(x.peso || 'unidade')}<small>${ORDEM.includes(x.cat) ? x.peso : ''}</small></span><b>${brl(x.preco)}</b>${I.mais}</button>`).join('')}</div>
             </div>
-            <div class="linha-tams">${colunas.map((x, k) => (x ? `<button type="button" data-rapido="${x.id}" data-cursor="Pôr" aria-label="Pôr ${esc(`${x.nome} ${tamanhoDe(x)}`.trim())} na sacola, ${brl(x.preco)}"><small>${bebida ? esc(x.peso || 'unidade') : `${NOME_CAT[x.cat]} ${x.peso}`}</small><b>${brl(x.preco)}</b>${I.mais}</button>` : `<span class="vazio" aria-hidden="true" data-col="${k}"></span>`)).join('')}</div>
           </article>`;
 };
 
@@ -230,41 +231,51 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
     </div>
   </section>
 
-  <!-- A LOJA: a fachada em tela cheia e o cartão do que tem por lá -->
+  <!-- A LOJA: a fachada da loja em pé, com o texto e o cartão do que tem por lá -->
   <section class="loja" id="loja" aria-labelledby="t-loja">
-    <img class="loja-foto" src="assets/img/fachada-larga.webp" alt="Fachada da Empajohn na CLS 209 Sul: letreiro verde com o John, toldo laranja, guarda-sóis e mesas de madeira na calçada" width="1672" height="941" loading="lazy">
     <div class="loja-txt">
       <p class="rotulo">A loja</p>
       <h2 id="t-loja" class="tit">${esc(C.loja.titulo)}</h2>
+      <p class="loja-leg">${esc(C.loja.legenda)}</p>
+      <div class="loja-cartao">
+        <h3>Senta, pede e fica à vontade.</h3>
+        <ul>${C.loja.itens.map((t) => `<li>${I.empadaMini}${t}</li>`).join('')}</ul>
+        <a class="btn-seta btn-seta-verde" href="#visite" data-magnetic><span>Planejar a visita</span><i>${setaBaixo}</i></a>
+      </div>
     </div>
-    <p class="loja-leg">${esc(C.loja.legenda)}</p>
-    <div class="loja-cartao">
-      <h3>Senta, pede e fica à vontade.</h3>
-      <ul>${C.loja.itens.map((t) => `<li>${I.empadaMini}${t}</li>`).join('')}</ul>
-      <a class="btn-seta btn-seta-verde" href="#visite" data-magnetic><span>Planejar a visita</span><i>${setaBaixo}</i></a>
-    </div>
+    <figure class="loja-foto">
+      <img src="assets/img/fachada.webp" alt="Fachada da Empajohn na CLS 209 Sul: letreiro verde com o John, toldo laranja e o balcão com a vitrine de empadas" width="1086" height="1448" loading="lazy">
+      <figcaption>${esc(M.endereco)}, Brasília</figcaption>
+    </figure>
   </section>
 
-  <!-- HISTÓRIA: o vídeo do John na cozinha -->
+  <!-- HISTÓRIA: faixa "feito à mão" que corre com a rolagem, o vídeo do John no meio com duas fotos soltas e os fatos ao lado -->
   <section class="hist" id="historia" aria-labelledby="t-hist">
-    <figure class="hist-video">
-      <video data-video-historia muted loop playsinline preload="none" poster="assets/img/video-historia.webp" aria-label="O John conta a história da Empajohn na cozinha da loja">
-        <source src="assets/img/video-historia.mp4" type="video/mp4">
-      </video>
-      <button type="button" class="som" data-som aria-pressed="false" data-cursor="Ouvir">Ouvir o John</button>
-      <svg class="selo" viewBox="0 0 200 200" aria-hidden="true">
-        <defs><path id="giro" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
-        <circle cx="100" cy="100" r="97"/>
-        <text><textPath href="#giro" textLength="470" lengthAdjust="spacing">a empada mais amada de bsb   a empada mais amada de bsb   </textPath></text>
-        <image href="assets/img/rosto.png" x="58" y="58" width="84" height="84"/>
-      </svg>
-    </figure>
-    <div class="hist-txt">
-      <p class="rotulo">Nossa história</p>
-      <h2 id="t-hist" class="tit">${esc(C.historia.titulo)}</h2>
-      <p class="hist-p">${esc(C.historia.texto)}</p>
+    <div class="hist-faixa" aria-hidden="true"><div class="hist-faixa-trilho" data-hist-faixa>${Array.from({ length: 6 }, () => `<span>Feito à mão</span>${I.empadaMini}<span>Massa da casa</span>${I.empadaMini}<span>Recheio até a borda</span>${I.empadaMini}`).join('')}</div></div>
+    <div class="hist-grade">
+      <div class="hist-txt">
+        <p class="rotulo">Nossa história</p>
+        <h2 id="t-hist" class="tit">${esc(C.historia.titulo)}</h2>
+        <p class="hist-p">${esc(C.historia.texto)}</p>
+      </div>
+      <div class="hist-meio">
+        <img class="hist-solta hist-solta-a" src="assets/img/capa-mesa.webp" alt="Empajohn servida na mesa, com suco e refrigerante" width="1000" height="1298" loading="lazy">
+        <img class="hist-solta hist-solta-b" src="assets/img/mj-cheesecake.webp" alt="MiniJohn de cheesecake com calda" width="760" height="760" loading="lazy">
+        <figure class="hist-video">
+          <video data-video-historia muted loop playsinline preload="none" poster="assets/img/video-historia.webp" aria-label="O John conta a história da Empajohn na cozinha da loja">
+            <source src="assets/img/video-historia.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="som" data-som aria-pressed="false" data-cursor="Ouvir">Ouvir o John</button>
+          <svg class="selo" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="giro" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
+            <circle cx="100" cy="100" r="97"/>
+            <text><textPath href="#giro" textLength="470" lengthAdjust="spacing">a empada mais amada de bsb   a empada mais amada de bsb   </textPath></text>
+            <image href="assets/img/rosto.png" x="58" y="58" width="84" height="84"/>
+          </svg>
+        </figure>
+      </div>
       <dl class="hist-fatos">
-        ${C.historia.fatos.map(([a, b]) => `<div><dt>${a}</dt><dd>${b}</dd></div>`).join('\n        ')}
+        ${C.historia.fatos.map(([a, b]) => `<div>${I.empadaMini}<dt>${a}</dt><dd>${b}</dd></div>`).join('\n        ')}
       </dl>
     </div>
   </section>
@@ -313,24 +324,27 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
     </div>
   </section>
 
-  <!-- CARDÁPIO: quadro com os recheios em linhas e os tamanhos em colunas -->
+  <!-- CARDÁPIO em vitrine: palco com a foto grande à esquerda e os recheios com foto à direita -->
   <section class="cardapio" id="cardapio" aria-labelledby="t-card">
     <div class="cab cab-lado">
       <div>
         <p class="rotulo">Cardápio</p>
         <h2 id="t-card" class="tit">O cardápio inteiro.</h2>
       </div>
-      <p class="cab-frase">Preços do nosso cardápio digital. Toque no tamanho para pôr na sacola; no nome, para ver a foto.</p>
+      <p class="cab-frase">Preços do nosso cardápio digital. Toque no tamanho para pôr na sacola; na foto, para ver de perto.</p>
     </div>
     <div class="abas" role="tablist" aria-label="Categorias do cardápio">
       ${C.grupos.map((g, k) => `<button type="button" role="tab" class="aba" data-grupo="${g.id}" aria-selected="${k === 0}">${g.nome}<small>${linhas.filter((l) => grupos(l.capa).includes(g.id)).length}</small></button>`).join('\n      ')}
       <i class="aba-luz" aria-hidden="true"></i>
     </div>
-    <div class="quadro" data-quadro>
-      <div class="quadro-cab" aria-hidden="true"><span></span><span>MiniJohn<small>200g</small></span><span>Empajohn<small>700g</small></span><span>BigJohn<small>1,5kg</small></span></div>
-      ${linhas.map(linha).join('')}
+    <div class="vitrine" data-quadro>
+      <figure class="palco-foto" aria-hidden="true">
+        <div class="pf-fotos">${linhas.map((l, k) => `<img src="${img(l.capa.id)}" alt="" width="760" height="760" data-palco="${l.chave}"${k ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div>
+        <figcaption><b data-palco-nome>${esc(linhas[0].capa.nome)}</b><small data-palco-det>${esc(resumo(linhas[0]))}</small></figcaption>
+      </figure>
+      <div class="vit-lista">${linhas.map(linha).join('')}
+      </div>
     </div>
-    <img class="linha-flutua" data-flutua alt="" width="760" height="760" aria-hidden="true">
   </section>
 
   <!-- VISITE: a comanda com horário, endereço e entrega -->

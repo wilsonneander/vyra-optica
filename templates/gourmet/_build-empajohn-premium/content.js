@@ -57,12 +57,21 @@ module.exports = {
     { id: 'big', nome: 'BigJohn', peso: '1,5kg', texto: 'Pra festa, almoço de família e reunião que promete.' },
   ],
 
+  // tamanho de cada categoria de empada (o cardápio é filtrado pelos grupos abaixo, não pelo tamanho)
   categorias: [
-    { id: 'empajohn', nome: 'Empajohn', titulo: 'Empajohn, o empadão de 700g' },
-    { id: 'mini', nome: 'MiniJohn', titulo: 'MiniJohn, a de 200g' },
-    { id: 'big', nome: 'BigJohn', titulo: 'BigJohn, o de 1,5kg' },
-    { id: 'cafe', nome: 'Café', titulo: 'Café especial' },
-    { id: 'bebida', nome: 'Bebidas', titulo: 'Bebidas geladas' },
+    { id: 'empajohn', nome: 'Empajohn' },
+    { id: 'mini', nome: 'MiniJohn' },
+    { id: 'big', nome: 'BigJohn' },
+    { id: 'cafe', nome: 'Café' },
+    { id: 'bebida', nome: 'Bebidas' },
+  ],
+
+  // abas do cardápio: cada item entra nos grupos que cabem nele (a PalmiJohn é salgada e vegetariana)
+  grupos: [
+    { id: 'salgada', nome: 'Salgadas' },
+    { id: 'doce', nome: 'Doces' },
+    { id: 'veg', nome: 'Vegetarianas' },
+    { id: 'bebida', nome: 'Bebidas' },
   ],
 
   // tags: veg (vegetariano), doce, semporco (sem carne suína)
@@ -148,19 +157,6 @@ module.exports = {
       lata: ['#0B5C2E', '#F2F2F2'], desc: 'Lata de 350ml, gelada.' },
   ],
 
-  // oito recheios da roleta "Gira a empada" (tamanho Empajohn)
-  roleta: ['ej-frango-requeijao', 'ej-carne-cerveja', 'ej-frango-caipira', 'ej-carne-sol', 'ej-funghi', 'ej-palmijohn', 'ej-caprese', 'ej-johnnybrown'],
-  rotulosRoleta: ['Frango', 'Cerveja', 'Caipira', 'Carne Sol', 'Funghi', 'Palmito', 'Caprese', 'Brownie'],
-
-  ocasioes: ['Aniversário', 'Almoço de família', 'Reunião', 'Presente'],
-
-  // [EXEMPLO] quem faz: funções da cozinha; nomes e fotos reais entram quando o cliente mandar
-  equipe: [
-    { funcao: 'Massa', titulo: 'Quem abre a massa', texto: 'A massa podre do John é feita na casa, aberta na mão e assada até a borda ficar dourada e quebradiça.' },
-    { funcao: 'Recheio', titulo: 'Quem cuida dos recheios', texto: 'Frango desfiado, carne na cerveja preta, carne de sol na nata, bobó de palmito. Recheio generoso e cremoso, do jeito que o John gosta.' },
-    { funcao: 'Balcão', titulo: 'Quem te atende', texto: 'Na loja da CLS 209 Sul ou pelo WhatsApp, a turma separa seu pedido, embala com cuidado e manda pra você.' },
-  ],
-
   // [EXEMPLO] trocar pelas avaliações reais (Google ou Instagram) antes de publicar
   depoimentos: [
     { nome: 'Cliente da Asa Sul', texto: 'A Carne na Cerveja é absurda. A massa desmancha e o recheio vem até a borda.', item: 'ej-carne-cerveja' },
@@ -169,20 +165,17 @@ module.exports = {
   ],
 
   faq: [ // [EXEMPLO] confirmar as respostas com o cliente
-    ['Vocês entregam?', 'Sim. Pelo WhatsApp a gente confere seu endereço, a taxa e o tempo de entrega. O pedido mínimo para entrega é de R$ 30.'],
-    ['Posso encomendar para uma data?', 'Pode e deve, principalmente a BigJohn. Escolha o dia e o horário na página Encomenda e confirme pelo WhatsApp.'],
-    ['Qual tamanho eu peço?', 'A MiniJohn (200g) é individual. A Empajohn (700g) é pra dividir na mesa. A BigJohn (1,5kg) é pra festa e família grande.'],
-    ['Tem opção vegetariana?', 'Tem. A PalmiJohn, de bobó de palmito, é vegetariana. Para outras restrições, pergunte pelo WhatsApp antes de pedir.'],
-    ['Tem empada doce?', 'Tem a JohnnyBrown, de brownie com caramelo e flor de sal, e a MiniJohn de Cheesecake com calda artesanal.'],
-    ['Quais as formas de pagamento?', 'Pix, cartão de crédito ou débito e dinheiro. Na entrega, avise no pedido se precisa de troco.'],
+    ['Vocês entregam?', 'Sim, pelo WhatsApp. Pedido mínimo de R$ 30; a taxa depende do endereço.'],
+    ['Dá para encomendar?', 'Dá. Chame no WhatsApp com 24 horas de antecedência, principalmente para a BigJohn.'],
+    ['Qual tamanho eu peço?', 'MiniJohn (200g) é individual, Empajohn (700g) é pra dividir e BigJohn (1,5kg) é pra festa.'],
+    ['Tem opção vegetariana?', 'Tem a PalmiJohn, de bobó de palmito.'],
   ],
 
   pagamento: ['Pix', 'Cartão de crédito', 'Cartão de débito', 'Dinheiro'], // [PREENCHER] confirmar
 
   politicas: [ // [EXEMPLO] confirmar com o cliente
-    ['Encomendas', 'Encomendas de BigJohn e pedidos grandes pedem pelo menos 24 horas de antecedência. A encomenda fica confirmada depois da resposta da loja no WhatsApp.'],
-    ['Atraso na retirada', 'Seu pedido fica separado até o fim do expediente do dia marcado. Se precisar mudar o horário, avise pelo WhatsApp.'],
-    ['Cancelamento e remarcação', 'Dá para cancelar ou remarcar sem custo até 12 horas antes da retirada. Depois disso a empada já está no forno e o valor não é devolvido.'],
-    ['Garantia', 'Se algo chegar diferente do pedido, mande uma foto pelo WhatsApp no mesmo dia que a gente resolve.'],
+    ['Encomendas', 'Pedem 24 horas de antecedência e ficam confirmadas na resposta da loja pelo WhatsApp.'],
+    ['Cancelamento', 'Sem custo até 12 horas antes da retirada. Depois disso a empada já está no forno.'],
+    ['Garantia', 'Chegou diferente do pedido? Mande uma foto pelo WhatsApp no mesmo dia que a gente resolve.'],
   ],
 };

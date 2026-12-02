@@ -82,15 +82,12 @@ async function recortarBranco(arq, { extrair, largura, saida, apagar }) {
 
   const VERDE = [5, 84, 52]; // #055434
   // arquivos da marca: 2527 x 2527
-  await recortar('logo-verde.png', { cor: VERDE, largura: 900, saida: 'logo.png', extrair: { left: 380, top: 250, width: 1770, height: 2020 } });
   await recortar('logo-verde.png', { cor: VERDE, largura: 380, saida: 'nome.png', extrair: { left: 430, top: 270, width: 1680, height: 540 }, apagar: [{ x: 480, y: 420, w: 640, h: 120 }] });
   await recortar('logo-verde.png', { cor: VERDE, largura: 720, saida: 'mascote.png', extrair: { left: 540, top: 690, width: 1460, height: 1330 }, apagar: [{ x: 0, y: 0, w: 260, h: 120 }, { x: 1200, y: 0, w: 260, h: 120 }] });
-  await recortarBranco('logo-branco.png', { largura: 380, saida: 'nome-branco.png', extrair: { left: 430, top: 270, width: 1680, height: 540 }, apagar: [{ x: 480, y: 400, w: 640, h: 140 }] });
-  await recortarBranco('logo-branco.png', { largura: 720, saida: 'mascote-branco.png', extrair: { left: 520, top: 660, width: 1500, height: 1380 }, apagar: [{ x: 0, y: 0, w: 420, h: 170 }, { x: 1080, y: 0, w: 420, h: 170 }] });
   await recortar('rosto-preto.png', { cor: VERDE, largura: 260, saida: 'rosto.png' });
   await recortarBranco('rosto-contorno.png', { largura: 260, saida: 'rosto-branco.png' });
-  // mascote colorido (fundo branco mantido transparente pela luminância só nas bordas): usado na 404
-  await sharp(path.join(MARCA, 'logo-colorido.png')).extract({ left: 540, top: 690, width: 1460, height: 1330 }).resize({ width: 520 }).webp({ quality: 86 }).toFile(path.join(OUT, 'mascote-colorido.webp'));
+  // foto da fachada enviada pelo cliente (marca/fachada.png)
+  await sharp(path.join(MARCA, 'fachada.png')).resize({ width: 900 }).webp({ quality: 80 }).toFile(path.join(OUT, 'fachada.webp'));
 
   // favicon: rosto verde sobre quadrado claro
   const rosto = await sharp(path.join(OUT, 'rosto.png')).resize(54, 54).toBuffer();

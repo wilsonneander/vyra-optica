@@ -25,21 +25,25 @@ NODE_PATH=<pasta com node_modules> node templates/gourmet/_build-empajohn-premiu
 NODE_PATH=<pasta com node_modules> node gerar-mapa.js img/mapa_asa-sul.webp   # rodar dentro de _build-empajohn-premium/
 ```
 
-`imagens.js` baixa as fotos do cardápio digital do próprio cliente (empajohn.menudino.com) e pula as que já existem; para trocar uma foto, apague o arquivo em `img/` e rode de novo. As duas latas sem foto no cardápio (Coca-Cola Zero e Guaraná Zero) são desenhadas.
+`imagens.js` baixa as fotos do cardápio digital do próprio cliente (empajohn.menudino.com) e pula as que já existem; para trocar uma foto, apague o arquivo em `img/` e rode de novo. As duas latas sem foto no cardápio (Coca-Cola Zero e Guaraná Zero) são desenhadas. A fachada vem de `marca/fachada.png` (foto enviada pelo cliente).
+
+Os dois vídeos vêm dos posts do Instagram do cliente e foram convertidos com ffmpeg (pacote npm `ffmpeg-static`, fora do projeto) para 540px de largura, H.264 com `faststart`:
+- `img/video-cardapio.mp4` (post DePWzXmujMi, o John na frente da loja): sem áudio, toca em loop no painel só na tela Cardápio
+- `img/video-historia.mp4` (post Db6GJDvO1qC, o John na cozinha contando a história): com áudio, começa mudo quando aparece na tela e tem o botão "Ouvir o John"
+- `video-*.webp` são os quadros de capa (poster) de cada um
 
 ## Como é
 
-Mesma estrutura do Fornalha: painel fixo verde da marca à esquerda e três telas à direita (Início, Cardápio, Encomenda) que trocam sem recarregar, agora com uma cortina verde com o rosto do John entre elas.
+Mesma estrutura do Fornalha: painel fixo verde da marca à esquerda e duas telas à direita (Início e Cardápio) que trocam sem recarregar, com uma cortina verde com o rosto do John entre elas. Versão leve a pedido do cliente: fontes finas e menores, pouco texto e muito respiro.
 
 - **Carregando**: o John atravessa a tela correndo com a empada, o nome sobe e a cortina verde abre o site. Uma vez por visita; clique ou tecla pula
-- **Painel**: logo (rosto + nome numa placa clara), navegação, "Empada não... EMPAJOHN!", botões de pedido e encomenda, loja aberta ou fechada calculada no horário de Brasília, carrossel "Mais vendidos" (os mesmos do cardápio digital) e o letreiro EMPAJOHN que estica com o mouse (eixo de largura da Fredoka)
-- **Início**: capa em carrossel com as fotos reais (setas, pontos, arraste, pausa no mouse), selo giratório "a empada mais amada de bsb", o John correndo que sai da tela ao rolar; fita; **tamanhos em escadinha** (MiniJohn 200g, Empajohn 700g, BigJohn 1,5kg, cada um abre a aba certa do cardápio); **roleta "Gira a empada"** com os oito recheios sobre uma empada desenhada; a casa; equipe em leque; galeria por categoria com foto ampliada no centro; depoimentos em bilhetes empilhados; Instagram; horários com o dia de hoje; entrega; pagamento e combinados; FAQ
-- **Cardápio**: as 26 opções reais com preço, abas por tamanho e categoria, busca, filtros Vegetariano e Doce, selo "Sem carne suína" na Caipira. O **prato aberto troca o tamanho do mesmo recheio** (Mini, Empajohn ou Big, com preço e foto de cada um)
-- **Sacola**: a foto voa até a sacola, entrega ou retirada na loja, pedido mínimo de R$ 30 para entrega, taxa "a combinar" (o cliente não informou a taxa) e o pedido vai formatado para o WhatsApp
-- **Encomenda**: calendário a partir de amanhã (sábado fechado), horários de retirada do dia, empada e quantidade, mesa que ganha cadeiras conforme as pessoas (e sugere o tamanho), ocasião, consentimento LGPD e uma comanda que se preenche ao vivo e manda a encomenda pelo WhatsApp
+- **Painel**: logo (rosto + nome numa placa clara), navegação, "Empada não... EMPAJOHN!", frase, loja aberta ou fechada calculada no horário de Brasília, **foto da fachada no Início e o vídeo da fachada no Cardápio** (trocam com um esmaecimento) e o letreiro EMPAJOHN que estica com o mouse (eixo de largura da Fredoka)
+- **Início**: capa em carrossel com as fotos reais (setas, pontos, arraste, pausa no mouse); **Quem somos** com o vídeo do John ao lado da história; tamanhos em escadinha (MiniJohn 200g, Empajohn 700g, BigJohn 1,5kg); galeria por categoria com foto ampliada no centro; depoimentos em bilhetes empilhados; Instagram; horários com o dia de hoje; entrega; pagamento e combinados; FAQ curto
+- **Cardápio**: as 26 opções reais com preço em quatro abas, **Salgadas, Doces, Vegetarianas e Bebidas** (o café entra em Bebidas; a PalmiJohn aparece em Salgadas e Vegetarianas), selo "Sem carne suína" na Caipira. O **prato aberto troca o tamanho do mesmo recheio** (Mini, Empajohn ou Big, com preço e foto de cada um)
+- **Sacola**: a foto voa até a sacola, entrega ou retirada na loja, pedido mínimo de R$ 30 para entrega, taxa "a combinar" (o cliente não informou a taxa) e o pedido vai formatado para o WhatsApp. Encomendas são combinadas pelo WhatsApp (formulário de contato tem o assunto "Encomenda ou pedido grande")
 - **Rodapé**: formulário de contato com LGPD, mapa padrão do OpenStreetMap na CLS 209/210 recolorido em verde, "Onde entregamos", links legais (Termos, Privacidade, Encomendas e cancelamento, Preferências de cookies) e CNPJ fictício
-- **Premium**: cursor em forma de empada que mostra a ação ("Ver", "Pôr", "Girar", "Arrastar"), botões magnéticos com a massa crescendo no hover, rolagem com direção (monta descendo e desfaz subindo), títulos que deslizam de lado
-- Celular: barra verde com rosto, Menu (navegação, "Fazer pedido" e tema) e sacola; WhatsApp só ícone
+- **Premium**: cursor em forma de empada que mostra a ação ("Ver", "Pôr", "Ouvir", "Arrastar"), botões magnéticos com a massa crescendo no hover, rolagem com direção (monta descendo e desfaz subindo), títulos que deslizam de lado
+- Celular: barra verde com rosto, Menu (navegação, "Pedir no WhatsApp" e tema) e sacola; o painel com a fachada ou o vídeo aparece no topo das duas telas; WhatsApp só ícone
 
 ## Identidade
 
@@ -52,7 +56,7 @@ Mesma estrutura do Fornalha: painel fixo verde da marca à esquerda e três tela
 - WhatsApp, telefone, e-mail, domínio, perfil do Instagram, link do Grupo VIP e do Clube do John, bloco e loja na CLS 209, razão social e CNPJ real (`content.js`, marcados `[PREENCHER]`)
 - Confirmar o sábado fechado e a sexta das 10h às 17h (vieram assim nas informações)
 - Área e taxa de entrega, formas de pagamento, regras de encomenda e cancelamento, respostas do FAQ (marcados `[EXEMPLO]`)
-- Depoimentos reais e fotos e nomes da equipe (hoje são exemplos, com aviso na página)
+- Depoimentos reais (hoje são exemplos, com aviso na página). A seção de equipe saiu na versão leve; o vídeo do John faz esse papel
 - No cardápio digital, a Empajohn Frango Caipira (700g) está com a descrição do Frango com Requeijão; aqui usamos a descrição da Caipira
 - Antes de publicar de verdade: tirar o `noindex` e o `robots.txt` que bloqueia buscadores
 

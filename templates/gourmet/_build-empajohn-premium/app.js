@@ -1,4 +1,4 @@
-/* Empajohn Premium: telas, cardápio, tamanhos, sacola, roleta, encomenda, galeria e a camada cinematográfica. */
+/* Empajohn Premium: telas, cardápio, tamanhos, sacola, galeria, vídeos e a camada cinematográfica. */
 (() => {
   const D = window.EMPAJOHN;
   const $ = (s, el = document) => el.querySelector(s);
@@ -97,7 +97,7 @@
   })();
 
   /* ---------- telas: a cortina verde com o rosto do John cobre e descobre ---------- */
-  const VISTAS = ['inicio', 'cardapio', 'encomenda'];
+  const VISTAS = ['inicio', 'cardapio'];
   let vistaAtual = null;
   const luz = $('.nav-luz');
   const cortina = $('[data-troca]');
@@ -137,7 +137,6 @@
       const v = ir.dataset.ir;
       if (location.hash !== '#' + v) history.pushState(null, '', '#' + v);
       mostrar(v, true, true);
-      if (ir.dataset.catIr) setTimeout(() => abas.find((a) => a.dataset.cat === ir.dataset.catIr)?.click(), calmo ? 0 : 600);
       if (ir.hasAttribute('data-fechar-sacola')) fecharSacola();
       fecharMenu();
       return;
@@ -237,14 +236,10 @@
     });
   }
 
-  /* ---------- cardápio ---------- */
+  /* ---------- cardápio: abas Salgadas, Doces, Vegetarianas e Bebidas ---------- */
   const pratos = $$('.prato');
   const abas = $$('.aba');
   const abaLuz = $('.aba-luz');
-  const titulo = $('[data-menu-titulo]');
-  const busca = $('[data-busca]');
-  const vazio = $('[data-vazio]');
-  const filtro = { cat: 'todos', q: '', tags: new Set() };
   function moverAba() {
     const a = abas.find((x) => x.getAttribute('aria-selected') === 'true');
     if (!a || !abaLuz || !a.offsetWidth) return;
@@ -262,50 +257,19 @@
       p.style.animation = '';
     });
   }
-  const semAcento = (s) => s.normalize('NFD').replace(/[̀-ͯ]/g, '').toLowerCase();
-  function filtrar() {
-    const q = semAcento(filtro.q.trim());
-    let n = 0;
-    abas.forEach((x) => x.classList.toggle('apagada', !!q && x.dataset.cat !== 'todos'));
-    pratos.forEach((p) => {
-      // a busca procura no cardápio inteiro, sem olhar a aba
-      const ok = (q || filtro.cat === 'todos' || p.dataset.cat === filtro.cat)
-        && (!q || semAcento(p.dataset.busca).includes(q))
-        && [...filtro.tags].every((t) => p.dataset.tags.split(' ').includes(t));
-      p.hidden = !ok;
-      if (ok) n++;
-    });
-    vazio.hidden = n > 0;
-    const novo = q ? `Achamos ${n} pra "${filtro.q.trim()}"` : D.titulos[filtro.cat];
-    if (titulo.textContent !== novo) {
-      titulo.textContent = novo;
-      titulo.classList.remove('troca'); void titulo.offsetWidth; titulo.classList.add('troca');
-    }
+  function filtrar(grupo) {
+    pratos.forEach((p) => { p.hidden = !p.dataset.grupos.split(' ').includes(grupo); });
     refazerEntrada();
   }
   abas.forEach((a) => a.addEventListener('click', () => {
     abas.forEach((x) => x.setAttribute('aria-selected', x === a ? 'true' : 'false'));
-    filtro.cat = a.dataset.cat;
     moverAba();
     a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calmo ? 'auto' : 'smooth' });
-    filtrar();
+    filtrar(a.dataset.grupo);
     const topo = $('#cardapio').getBoundingClientRect().top + scrollY - 20;
     if (scrollY > topo) window.scrollTo({ top: topo, behavior: calmo ? 'auto' : 'smooth' });
   }));
-  let buscaT;
-  busca.addEventListener('input', () => { clearTimeout(buscaT); buscaT = setTimeout(() => { filtro.q = busca.value; filtrar(); }, 160); });
-  $$('[data-filtro]').forEach((b) => b.addEventListener('click', () => {
-    const t = b.dataset.filtro;
-    const on = !filtro.tags.has(t);
-    if (on) filtro.tags.add(t); else filtro.tags.delete(t);
-    b.setAttribute('aria-pressed', on);
-    filtrar();
-  }));
-  $('[data-limpar]').addEventListener('click', () => {
-    filtro.q = ''; busca.value = ''; filtro.tags.clear();
-    $$('[data-filtro]').forEach((b) => b.setAttribute('aria-pressed', 'false'));
-    abas[0].click();
-  });
+  filtrar(abas[0].dataset.grupo);
 
   /* ---------- sacola ---------- */
   let sacola = guarda.ler('empajohn-sacola', []);
@@ -476,54 +440,6 @@
     }
   });
 
-  /* ---------- roleta: a espátula aponta o recheio sorteado ---------- */
-  const roda = $('[data-roda]');
-  const roletaBox = $('.roleta-roda');
-  const res = $('[data-resultado]');
-  const botaoGirar = $('[data-girar]');
-  let giro = 0, girando = false;
-  function confete(x, y) {
-    if (calmo) return;
-    const cores = ['#055434', '#E9A94B', '#2A5237', '#FFFDF7', '#D98B3A'];
-    for (let i = 0; i < 26; i++) {
-      const p = document.createElement('span');
-      p.className = 'miolo' + (i % 3 === 0 ? ' lasca' : '');
-      p.style.background = cores[i % cores.length];
-      p.style.left = x + 'px'; p.style.top = y + 'px';
-      document.body.appendChild(p);
-      const a = Math.random() * Math.PI * 2, v = 90 + Math.random() * 170;
-      p.animate([
-        { transform: 'translate(0,0) rotate(0)', opacity: 1 },
-        { transform: `translate(${Math.cos(a) * v}px, ${Math.sin(a) * v + 140}px) rotate(${Math.random() * 720}deg)`, opacity: 0 },
-      ], { duration: 1100 + Math.random() * 600, easing: 'cubic-bezier(.2,.7,.4,1)' }).onfinish = () => p.remove();
-    }
-  }
-  function girar() {
-    if (girando) return;
-    girando = true;
-    botaoGirar.disabled = true;
-    roletaBox.classList.add('girando');
-    res.innerHTML = '';
-    const k = Math.floor(Math.random() * D.roleta.length);
-    const resto = ((360 - k * 45) % 360 + 360) % 360;
-    const atual = ((giro % 360) + 360) % 360;
-    giro += (calmo ? 0 : 360 * (5 + Math.floor(Math.random() * 3))) + ((resto - atual + 360) % 360) + (Math.random() * 24 - 12);
-    roda.style.transform = `rotate(${giro}deg)`;
-    const fim = () => {
-      girando = false;
-      botaoGirar.disabled = false;
-      $('span', botaoGirar).textContent = 'Girar de novo';
-      roletaBox.classList.remove('girando');
-      const it = item(D.roleta[k]);
-      res.innerHTML = `<div class="saiu"><img src="assets/img/${it.id}.webp" alt="" width="86" height="86"><div><small>O John escolheu</small><b>${it.nome}</b><button type="button" data-abrir="${it.id}">Quero essa</button></div></div>`;
-      const r = roda.getBoundingClientRect();
-      confete(r.left + r.width / 2, r.top + r.height * .3);
-    };
-    if (calmo) fim(); else setTimeout(fim, 4650);
-  }
-  botaoGirar.addEventListener('click', girar);
-  roda.addEventListener('click', girar);
-
   /* ---------- galeria por categoria e foto ampliada no centro da tela ---------- */
   const galItens = $$('.gal-item');
   $$('[data-gal]').forEach((b) => b.addEventListener('click', () => {
@@ -572,157 +488,27 @@
     pilha.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) prox(); x0 = null; });
   })();
 
-  /* ---------- encomenda ---------- */
-  const R = { dia: null, hora: null, pessoas: 6, qtd: 1 };
-  const fr = $('[data-reserva]');
-  const MESES = ['jan', 'fev', 'mar', 'abr', 'mai', 'jun', 'jul', 'ago', 'set', 'out', 'nov', 'dez'];
-  const hoje = new Date(); hoje.setHours(0, 0, 0, 0);
-  const JANELA = 45; // dias à frente que aceitam encomenda
-  const diaK = (k) => { const d = new Date(hoje); d.setDate(hoje.getDate() + k); return d; };
-  const kDe = (d) => Math.round((d - hoje) / 864e5);
-  const fechadoEm = (d) => !(D.horarios[d.getDay()] || []).length;
-  const marcar = (campo, txt) => {
-    const dd = $(`[data-c="${campo}"]`);
-    if (dd.textContent === txt) return;
-    dd.textContent = txt;
-    dd.classList.remove('muda'); void dd.offsetWidth; dd.classList.add('muda');
-  };
+  /* ---------- vídeos: o do painel toca só no Cardápio; o da história toca quando aparece na tela ---------- */
+  (() => {
+    const economia = navigator.connection && navigator.connection.saveData;
+    const tocar = (v) => { if (calmo || economia) return; if (v.preload === 'none') v.preload = 'auto'; const p = v.play(); if (p && p.catch) p.catch(() => {}); };
+    const painel = $('[data-video-painel]');
+    const sincronizar = () => { if (vistaAtual === 'cardapio') tocar(painel); else painel.pause(); };
+    document.addEventListener('empajohn:tela', sincronizar);
+    sincronizar();
 
-  // calendário: mês inteiro, só a janela de encomenda liberada; amanhã em diante (24 horas de antecedência)
-  const calGrade = $('[data-cal-grade]');
-  const MESES_LONGOS = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
-  const mesDe = (d) => new Date(d.getFullYear(), d.getMonth(), 1);
-  let calMes = mesDe(hoje);
-  const ultimoDia = diaK(JANELA - 1);
-  function desenharCal() {
-    $('[data-cal-titulo]').textContent = `${MESES_LONGOS[calMes.getMonth()]} ${calMes.getFullYear()}`;
-    const total = new Date(calMes.getFullYear(), calMes.getMonth() + 1, 0).getDate();
-    let s = '<span></span>'.repeat(calMes.getDay());
-    for (let n = 1; n <= total; n++) {
-      const d = new Date(calMes.getFullYear(), calMes.getMonth(), n);
-      const k = kDe(d);
-      const fora = k < 1 || k >= JANELA;
-      const fechado = !fora && fechadoEm(d);
-      const sel = !!R.dia && kDe(R.dia) === k;
-      s += `<button type="button" class="cal-dia${k === 0 ? ' hoje' : ''}${fechado ? ' fechado' : ''}" data-k="${k}" aria-pressed="${sel}"${fora || fechado ? ' disabled' : ''} aria-label="${d.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' })}${fechado ? ', fechado' : ''}">${n}</button>`;
+    const historia = $('[data-video-historia]');
+    const som = $('[data-som]');
+    if ('IntersectionObserver' in window) {
+      new IntersectionObserver(([e]) => { if (e.isIntersecting) tocar(historia); else historia.pause(); }, { threshold: 0.4 }).observe(historia);
     }
-    calGrade.innerHTML = s;
-    $('[data-cal-mes="-1"]').disabled = calMes <= mesDe(hoje);
-    $('[data-cal-mes="1"]').disabled = new Date(calMes.getFullYear(), calMes.getMonth() + 1, 1) > ultimoDia;
-  }
-  $$('[data-cal-mes]').forEach((b) => b.addEventListener('click', () => {
-    calMes = new Date(calMes.getFullYear(), calMes.getMonth() + +b.dataset.calMes, 1);
-    desenharCal();
-  }));
-  desenharCal();
-
-  // folhinha ao lado do calendário
-  const SEM_LONGA = ['domingo', 'segunda', 'terça', 'quarta', 'quinta', 'sexta', 'sábado'];
-  const folha = $('[data-folha]');
-  function atualizarFolha(d, k) {
-    const escolhido = d !== null;
-    if (!escolhido) { d = hoje; k = 0; }
-    $('[data-folha-mes]').textContent = MESES[d.getMonth()];
-    $('[data-folha-dia]').textContent = d.getDate();
-    $('[data-folha-sem]').textContent = SEM_LONGA[d.getDay()];
-    folha.classList.toggle('apagada', !escolhido);
-    folha.classList.remove('vira'); void folha.offsetWidth; folha.classList.add('vira');
-    const faixas = D.horarios[d.getDay()] || [];
-    $('[data-folha-conta]').textContent = !escolhido ? 'Toque num dia do calendário' : k === 1 ? 'É amanhã!' : `Faltam ${k} dias pra empada`;
-    $('[data-folha-forno]').textContent = !escolhido ? 'Encomendas com pelo menos um dia de antecedência.' : `Retirada ${faixas.map(([a, z]) => `das ${hFmt(a)} às ${hFmt(z)}`).join(' e ')}`;
-  }
-  atualizarFolha(null);
-
-  function escolherDia(k) {
-    const d = diaK(k);
-    R.dia = d; R.hora = null;
-    $$('.cal-dia', calGrade).forEach((x) => x.setAttribute('aria-pressed', String(+x.dataset.k === k)));
-    marcar('dia', d.toLocaleDateString('pt-BR', { weekday: 'short', day: 'numeric', month: 'short' }).replace(/\./g, ''));
-    marcar('hora', 'a escolher');
-    atualizarFolha(d, k);
-    const slots = [];
-    (D.horarios[d.getDay()] || []).forEach(([a, z]) => { for (let h = a; h <= z - 1; h += 1) slots.push(h); });
-    $('[data-horas]').innerHTML = slots.map((h, i) => `<button type="button" class="hora-btn" style="--o:${i}" data-h="${h}" aria-pressed="false">${Math.floor(h)}:00</button>`).join('');
-  }
-  calGrade.addEventListener('click', (e) => {
-    const b = e.target.closest('[data-k]');
-    if (!b || b.disabled) return;
-    escolherDia(+b.dataset.k);
-  });
-  $('[data-horas]').addEventListener('click', (e) => {
-    const b = e.target.closest('.hora-btn');
-    if (!b) return;
-    $$('.hora-btn').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    R.hora = b.textContent;
-    marcar('hora', R.hora);
-  });
-  const produtoSel = $('[data-enc-produto]');
-  const atualizarEncomenda = () => {
-    const it = item(produtoSel.value);
-    marcar('produto', nomeCompleto(it));
-    marcar('qtd', String(R.qtd));
-    marcar('total', brl(it.preco * R.qtd));
-    $('[data-enc-n]').textContent = R.qtd;
-  };
-  produtoSel.addEventListener('change', atualizarEncomenda);
-  $$('[data-enc-qtd]').forEach((b) => b.addEventListener('click', () => {
-    R.qtd = Math.max(1, Math.min(30, R.qtd + +b.dataset.encQtd));
-    atualizarEncomenda();
-  }));
-  // mesa redonda que ganha cadeiras conforme o número de pessoas
-  const mesa = $('[data-mesa]');
-  function desenharMesa() {
-    const n = R.pessoas;
-    const tampo = n > 10 ? 60 : 50;
-    const raio = tampo + 30;
-    const [cw, ch] = n > 10 ? [20, 14] : [26, 19];
-    let s = `<circle class="mesa-tampo" r="${tampo}"/><g transform="scale(${tampo / 70})">${'<circle class="emp-massa" r="40"/>'}</g>`;
-    for (let i = 0; i < n; i++) {
-      const a = i / n * 360 - 90, rad = a * Math.PI / 180;
-      s += `<rect class="mesa-cadeira" x="${(-cw / 2).toFixed(1)}" y="${(-ch / 2).toFixed(1)}" width="${cw}" height="${ch}" rx="7" transform="translate(${(Math.cos(rad) * raio).toFixed(1)} ${(Math.sin(rad) * raio).toFixed(1)}) rotate(${a + 90})" style="animation-delay:${i === n - 1 ? 0 : -1}s"/>`;
-    }
-    mesa.innerHTML = s;
-    const out = $('[data-pessoas-n]');
-    out.textContent = n;
-    out.classList.remove('pula'); void out.offsetWidth; out.classList.add('pula');
-    marcar('pessoas', n === 1 ? '1 pessoa' : `${n} pessoas`);
-  }
-  $$('[data-pessoas]').forEach((b) => b.addEventListener('click', () => {
-    const n = Math.max(1, Math.min(20, R.pessoas + +b.dataset.pessoas));
-    if (n === R.pessoas) { avisar(n === 20 ? 'Mais de 20 pessoas? Chama no WhatsApp que a gente monta a festa.' : 'Pelo menos uma pessoa vai comer, né?'); return; }
-    R.pessoas = n;
-    desenharMesa();
-    // dica de tamanho conforme a turma
-    const sugere = n >= 7 ? 'bj-frango-requeijao' : n >= 3 ? 'ej-frango-requeijao' : 'mj-frango-requeijao';
-    if (item(produtoSel.value).sabor === 'frango-requeijao' && produtoSel.value !== sugere) { produtoSel.value = sugere; atualizarEncomenda(); }
-  }));
-  desenharMesa();
-  fr.addEventListener('change', (e) => { if (e.target.name === 'ocasiao') marcar('ocasiao', e.target.value); });
-  fr.nome.addEventListener('input', () => marcar('nome', fr.nome.value.trim() || '...'));
-  mascaraFone(fr.fone);
-  fr.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const erro = $('[data-erro]');
-    $$('.invalido', fr).forEach((x) => x.classList.remove('invalido'));
-    let msg = '';
-    if (!R.dia) msg = 'Escolha o dia da encomenda.';
-    else if (!R.hora) msg = 'Escolha o horário de retirada.';
-    else if (fr.nome.value.trim().length < 2) { msg = 'Diz seu nome pra gente separar a encomenda.'; fr.nome.classList.add('invalido'); fr.nome.focus(); }
-    else if (fr.fone.value.replace(/\D/g, '').length < 10) { msg = 'Confere o WhatsApp com DDD.'; fr.fone.classList.add('invalido'); fr.fone.focus(); }
-    else if (!fr.lgpd.checked) msg = 'Para enviar, aceite a Política de privacidade.';
-    erro.textContent = msg;
-    if (msg) return;
-    const it = item(produtoSel.value);
-    const dia = R.dia.toLocaleDateString('pt-BR', { weekday: 'long', day: 'numeric', month: 'long' });
-    abrirWhats([
-      'Oi, Empajohn! Quero fazer uma encomenda:', '',
-      `${R.qtd}x ${nomeCompleto(it)} (${it.peso}): ${brl(it.preco * R.qtd)}`,
-      `Dia: ${dia}`, `Retirada: ${R.hora}`, `Pessoas: ${R.pessoas}`, `Ocasião: ${fr.ocasiao.value}`,
-      `Nome: ${fr.nome.value.trim()}`, `WhatsApp: ${fr.fone.value}`,
-      ...(fr.obs.value.trim() ? [`Observação: ${fr.obs.value.trim()}`] : []),
-    ].join('\n'));
-    avisar('Encomenda pronta no WhatsApp. É só enviar!');
-  });
+    som.addEventListener('click', () => {
+      historia.muted = !historia.muted;
+      if (!historia.muted) { historia.currentTime = 0; historia.preload = 'auto'; historia.play().catch(() => {}); }
+      som.setAttribute('aria-pressed', String(!historia.muted));
+      som.textContent = historia.muted ? 'Ouvir o John' : 'Tirar o som';
+    });
+  })();
 
   /* ---------- contato com consentimento ---------- */
   const fc = $('[data-contato]');
@@ -834,14 +620,12 @@
 
   // a história na rolagem: cada bloco segue a posição da página, nos dois sentidos
   const CENAS = [
-    ['.fita, .sec-cab > *, .roleta-txt > *, .casa-txt > *, .hora > div > *, .entrega > *, .regras-grade > *, .faq details, .contato-txt > *, .contato-form > *, .onde > *, .rodape-cols > div, .insta > .link-seta', 'cena'],
-    ['.degrau, .carta, .gal-item, .insta-post', 'cena'],
-    ['.roleta-roda, .casa-a, .map-box, .pilha', 'cena-zoom'],
-    ['.casa-b', 'cena-lado'],
-    ['.res-campos > *, .comanda', 'cena'],
+    ['.sec-cab > *, .quem-txt > *, .hora > div > *, .entrega > *, .regras-grade > *, .faq details, .contato-txt > *, .contato-form > *, .onde > *, .rodape-cols > div, .insta > .link-seta', 'cena'],
+    ['.degrau, .gal-item, .insta-post', 'cena'],
+    ['.quem-video, .map-box, .pilha', 'cena-zoom'],
   ];
   const cenas = [];
-  const titulosGrandes = calmo ? [] : $$('.sec-cab h2, .roleta h2, .casa h2, .hora h2, .onde h2, .contato h2');
+  const titulosGrandes = calmo ? [] : $$('.sec-cab h2, .quem h2, .hora h2, .onde h2, .contato h2');
   titulosGrandes.forEach((el, k) => { el.dataset.lado = k % 2 ? '-1' : '1'; });
   const montarCenas = () => {
     cenas.length = 0;
@@ -857,7 +641,7 @@
   const limita = (v) => Math.max(0, Math.min(1, v));
   let pedido = false, ultimoY = scrollY;
   raiz.dataset.rolagem = 'desce';
-  const capaTxt = $('.capa-txt'), capaJohn = $('.capa-john');
+  const capaTxt = $('.capa-txt');
   const rola = () => {
     pedido = false;
     const vh = innerHeight;
@@ -879,7 +663,7 @@
     }
     // capa: o texto sobe mais rápido e some; o John sai correndo para a direita
     const h = capaTxt ? limita(-capaTxt.closest('.capa').getBoundingClientRect().top / (vh * 0.9)) : 0;
-    if (capaTxt && !calmo) { capaTxt.style.setProperty('--h', h.toFixed(3)); capaJohn.style.setProperty('--h', h.toFixed(3)); }
+    if (capaTxt && !calmo) capaTxt.style.setProperty('--h', h.toFixed(3));
     if (Math.abs(scrollY - ultimoY) > 2) { raiz.dataset.rolagem = scrollY > ultimoY ? 'desce' : 'sobe'; ultimoY = scrollY; }
   };
   const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(rola); } };
@@ -892,7 +676,6 @@
   /* ---------- começo ---------- */
   $$('[data-ano]').forEach((el) => { el.textContent = new Date().getFullYear(); });
   desenharSacola();
-  atualizarEncomenda();
   mostrar(location.hash.slice(1) || 'inicio', false);
   if (VISTAS.includes(location.hash.slice(1))) requestAnimationFrame(() => window.scrollTo({ top: 0, behavior: 'instant' }));
   if (location.hash && !VISTAS.includes(location.hash.slice(1))) {

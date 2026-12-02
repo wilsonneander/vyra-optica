@@ -41,7 +41,7 @@ O nome segue a ordem **marca, nível, título**: `vyra-standard`, `vyra-standard
 | [clinicas/](clinicas/) | `lume-standard`, `raiz-standard` (dentista) | `sorrisus-premium` (dentista), `salvi-premium` (nutrição, + Área do Cliente) | `node templates/clinicas/_build-<pasta do modelo>/build.js` |
 | [escritorios/](escritorios/) | `vilela-standard` (advocacia), `vilela-standard-atendimento` (advocacia, página única) | `ortiva-premium` (contabilidade), `cotavia-premium` (consultoria e planejamento) | `node templates/escritorios/_build-<pasta do modelo>/build.js` |
 | [academias/](academias/) | `carga-standard` (página única, Black Friday), `arranque-standard` (página única, capa em carrossel) | `cerne-premium` (seções liga/desliga, IMC, antes e depois, painel; + Área do Cliente), `florada-premium` (clube feminino, capa guiada pela rolagem, Monte o seu dia, pausa de respiração) | `node templates/academias/_build-<pasta do modelo>/build.js` |
-| [gourmet/](gourmet/) | | `empajohn-premium` (empadaria, cliente real Empajohn; base Fornalha, encomenda com calendário, roleta, tamanhos Mini/Empajohn/Big) | `node templates/gourmet/_build-empajohn-premium/build.js` |
+| [gourmet/](gourmet/) | | `empajohn-premium` (empadaria, cliente real Empajohn; base Fornalha, fachada e vídeos do cliente, cardápio por Salgadas/Doces/Vegetarianas/Bebidas, tamanhos Mini/Empajohn/Big) | `node templates/gourmet/_build-empajohn-premium/build.js` |
 
 **Gourmet é um caso à parte**: nicho só de Premium (três modelos previstos), fora da regra de 4 templates com Standard e Premium da mesma empresa fictícia.
 

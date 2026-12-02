@@ -17,58 +17,57 @@ const mapsUrl = `https://www.google.com/maps/search/?api=1&query=${encodeURIComp
 const rotaUrl = `https://www.google.com/maps/dir/?api=1&destination=${encodeURIComponent(M.mapsQuery)}`;
 const item = (id) => C.itens.find((i) => i.id === id);
 const img = (id) => `assets/img/${id}.webp`;
+const NOME_CAT = Object.fromEntries(C.categorias.map((c) => [c.id, c.nome]));
 
+// grupos de cada item nas abas do cardápio: salgada ou doce, vegetariana e bebida
+const grupos = (it) => {
+  if (['bebida', 'cafe'].includes(it.cat)) return ['bebida'];
+  return [it.tags.includes('doce') ? 'doce' : 'salgada', ...(it.tags.includes('veg') ? ['veg'] : [])];
+};
 const TAG = {
-  veg: ['Vegetariano', I.folha],
-  doce: ['Doce', I.doce],
+  veg: ['Vegetariana', I.folha],
   semporco: ['Sem carne suína', ''],
 };
-const tags = (t) => t.length ? `<span class="tags">${t.map((k) => `<span class="tag tag-${k}" title="${TAG[k][0]}">${TAG[k][1]}<span>${TAG[k][0]}</span></span>`).join('')}</span>` : '';
+const tags = (t) => {
+  const vis = t.filter((k) => TAG[k]);
+  return vis.length ? `<span class="tags">${vis.map((k) => `<span class="tag tag-${k}" title="${TAG[k][0]}">${TAG[k][1]}<span>${TAG[k][0]}</span></span>`).join('')}</span>` : '';
+};
+const tamanhoDe = (it) => [['mini', 'empajohn', 'big'].includes(it.cat) ? NOME_CAT[it.cat] : '', it.peso].filter(Boolean).join(' ');
 
 const prato = (it, i) => `
-        <article class="prato" data-id="${it.id}" data-cat="${it.cat}" data-tags="${it.tags.join(' ')}" data-busca="${esc((it.nome + ' ' + it.desc + ' ' + (it.peso || '')).toLowerCase())}" style="--i:${i}">
-          <button class="prato-foto" type="button" data-abrir="${it.id}" data-cursor="Ver" aria-label="Ver ${esc(it.nome)}${it.peso ? ' ' + it.peso : ''}">
-            <img src="${img(it.id)}" alt="${esc(it.nome)}" width="760" height="760" loading="lazy" decoding="async">
+        <article class="prato" data-id="${it.id}" data-grupos="${grupos(it).join(' ')}" style="--i:${i}">
+          <button class="prato-foto" type="button" data-abrir="${it.id}" data-cursor="Ver" aria-label="Ver ${esc(it.nome)} ${tamanhoDe(it)}">
+            <img src="${img(it.id)}" alt="${esc(`${it.nome} ${tamanhoDe(it)}`.trim())}" width="760" height="760" loading="lazy" decoding="async">
           </button>
           <div class="prato-info">
-            <h3>${esc(it.nome)}${it.peso ? `<small>${it.peso}</small>` : ''}</h3>
+            <h3>${esc(it.nome)}${tamanhoDe(it) ? `<small>${tamanhoDe(it)}</small>` : ''}</h3>
             <span class="preco">${brl(it.preco)}</span>
           </div>
           ${tags(it.tags)}
           <button class="prato-mais" type="button" data-rapido="${it.id}" data-cursor="Pôr" aria-label="Pôr ${esc(it.nome)} na sacola">${I.mais}</button>
         </article>`;
 
-const favs = C.itens.filter((i) => i.fav);
-const roleta = C.roleta.map(item);
 const menorPreco = (cat) => Math.min(...C.itens.filter((i) => i.cat === cat).map((i) => i.preco));
-
-// oito fatias da roleta: cortes e rótulos sobre a empada desenhada
-const fatias = Array.from({ length: 8 }, (_, k) => {
-  const a = (k * 45 - 90 - 22.5) * Math.PI / 180;
-  return `<line x1="0" y1="0" x2="${(Math.cos(a) * 168).toFixed(1)}" y2="${(Math.sin(a) * 168).toFixed(1)}"/>`;
-}).join('');
-const rotulos = C.rotulosRoleta.map((r, k) => `<g transform="rotate(${k * 45})"><text transform="rotate(-90)" x="52" y="7">${esc(r)}</text></g>`).join('');
-
 const palavra = [...M.nome.toUpperCase()].map((l, i) => `<span style="--l:${i}">${l}</span>`).join('');
 const logo = `<img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122">`;
 
-// galeria por categoria: fotos reais do cardápio
+// galeria por categoria: fotos reais do cardápio e da loja
 const GALERIA = [
-  ['empadao', 'Empadões', ['ej-carne-cerveja', 'ej-frango-requeijao', 'ej-funghi', 'bj-caipira', 'ej-carne-sol']],
-  ['mini', 'MiniJohn', ['mj-caipira', 'mj-carne-sol', 'mj-funghi', 'mj-palmijohn']],
-  ['doce', 'Doces', ['ej-johnnybrown', 'mj-cheesecake', 'mj-johnnybrown']],
-  ['loja', 'Pra levar', ['loja', 'cafe-especial']],
+  ['empadao', 'Empadões', ['ej-carne-cerveja', 'ej-frango-requeijao', 'ej-funghi', 'bj-caipira']],
+  ['mini', 'MiniJohn', ['mj-caipira', 'mj-carne-sol', 'mj-palmijohn']],
+  ['doce', 'Doces', ['ej-johnnybrown', 'mj-cheesecake']],
+  ['loja', 'A loja', ['fachada', 'loja']],
 ];
-const fotoGaleria = (id) => id === 'loja'
-  ? { src: 'assets/img/loja.webp', alt: 'Três tamanhos de empadão da Empajohn lado a lado numa tábua de madeira' }
-  : { src: img(id), alt: `${item(id).nome} ${item(id).peso || ''}`.trim() };
-const galeria = GALERIA.flatMap(([cat, , ids]) => ids.map((id) => ({ cat, ...fotoGaleria(id) })));
+const FOTO_LOJA = {
+  fachada: { src: 'assets/img/fachada.webp', alt: 'Fachada da Empajohn na CLS 209 Sul, com toldo laranja e mesas na calçada' },
+  loja: { src: 'assets/img/loja.webp', alt: 'MiniJohn, Empajohn e BigJohn lado a lado numa tábua' },
+};
+const galeria = GALERIA.flatMap(([cat, , ids]) => ids.map((id) => ({ cat, ...(FOTO_LOJA[id] || { src: img(id), alt: `${item(id).nome} ${tamanhoDe(item(id))}` }) })));
 
 const CAPA = [
-  ['ej-carne-cerveja', 'Empajohn Carne na Cerveja, 700g'],
+  ['ej-carne-cerveja', 'Empajohn Carne na Cerveja'],
   ['loja', 'MiniJohn, Empajohn e BigJohn'],
   ['ej-johnnybrown', 'JohnnyBrown, a doce da casa'],
-  ['ej-frango-caipira', 'Empajohn Frango Caipira, 700g'],
   ['mj-carne-sol', 'MiniJohn Carne de Sol com Nata'],
 ];
 
@@ -77,8 +76,6 @@ const dados = {
   itens: C.itens.map(({ id, cat, sabor, nome, peso, preco, tags: t, desc }) => ({ id, cat, sabor, nome, peso, preco, tags: t, desc })),
   horarios: C.horarios,
   linhaDoDia: C.linhaDoDia,
-  roleta: C.roleta,
-  titulos: Object.fromEntries([['todos', 'O cardápio inteiro'], ...C.categorias.map((c) => [c.id, c.titulo])]),
 };
 
 const ld = {
@@ -89,11 +86,9 @@ const ld = {
   hasMenu: M.url + '#cardapio',
 };
 
-const horasVazio = (txt, dia, rodape) => `<div class="horas-vazio"><p>${txt}</p><div class="folhinha" aria-hidden="true"><span class="folhinha-topo"><i></i><i></i><b>dia</b></span><strong>${dia}</strong><small>${rodape}</small></div></div>`;
-const consentimento = (id) => `<label class="lgpd"><input type="checkbox" name="lgpd" required><span>Li e aceito a <button type="button" class="link-legal" data-legal="privacidade">Política de privacidade</button> e autorizo o contato pelo WhatsApp sobre este pedido.</span></label>`;
+const consentimento = `<label class="lgpd"><input type="checkbox" name="lgpd" required><span>Li e aceito a <button type="button" class="link-legal" data-legal="privacidade">Política de privacidade</button> e autorizo o contato pelo WhatsApp.</span></label>`;
 const navLinks = (extra = '') => `<a href="#inicio" data-ir="inicio">Início</a>
-        <a href="#cardapio" data-ir="cardapio">Cardápio</a>
-        <a href="#encomenda" data-ir="encomenda">Encomenda</a>${extra}`;
+        <a href="#cardapio" data-ir="cardapio">Cardápio</a>${extra}`;
 
 // ---------------------------------------------------------------------------------------------
 const head = (titulo, desc, raiz = '') => `<meta charset="utf-8">
@@ -106,23 +101,23 @@ ${T.head(TEMA_KEY)}
 <link rel="icon" href="${raiz}assets/img/favicon.png" type="image/png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,400..700&family=Gabarito:wght@400;500;700;800&display=swap" rel="stylesheet">`;
+<link href="https://fonts.googleapis.com/css2?family=Fredoka:wdth,wght@75..125,300..600&family=Gabarito:wght@400;500;600&display=swap" rel="stylesheet">`;
 
 const html = `<!doctype html>
 <html lang="pt-BR" class="carregando">
 <head>
-${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.frase} Peça pelo WhatsApp ou encomende a sua BigJohn.`)}
+${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.frase} Peça pelo WhatsApp.`)}
 <link rel="canonical" href="${M.url}">
 <meta property="og:type" content="website">
 <meta property="og:title" content="${M.completo}">
 <meta property="og:description" content="${esc(M.slogan + ' ' + M.frase)}">
 <meta property="og:image" content="assets/img/og.jpg">
 <script>(function(){try{if(sessionStorage.getItem('empajohn-abertura')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.remove('carregando');}catch(e){}})();</script>
-<link rel="preload" as="image" href="${img(CAPA[0][0])}">
+<link rel="preload" as="image" href="assets/img/fachada.webp">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>
 </head>
-<body>
+<body data-vista="inicio">
 <a class="pular" href="#palco">Pular para o conteúdo</a>
 
 <!-- carregando: o John atravessa a tela com a empada quentinha -->
@@ -131,7 +126,6 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
     <img class="ab-john" src="assets/img/mascote.png" alt="" width="720" height="656">
   </div>
   <img class="ab-nome" src="assets/img/nome.png" alt="" width="380" height="122">
-  <p class="ab-frase">Saindo do forno...</p>
   <span class="ab-cortina"></span>
 </div>
 
@@ -157,21 +151,16 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
     <div class="painel-meio">
       <p class="painel-grito">${esc(M.grito)}</p>
       <p class="painel-frase">${esc(M.frase)}</p>
-      <div class="painel-acoes" data-iguais>
-        <a class="btn btn-dourado" href="#cardapio" data-ir="cardapio" data-magnetic><span>Fazer pedido</span></a>
-        <a class="btn btn-linha" href="#encomenda" data-ir="encomenda" data-magnetic><span>Encomendar</span></a>
-      </div>
       <p class="forno" data-forno>Conferindo o forno...</p>
     </div>
 
-    <div class="favs">
-      <h2>Mais vendidos</h2>
-      <div class="favs-trilho" data-cursor="Ver">
-        <div class="favs-fita">
-          ${[...favs, ...favs].map((f, i) => `<button type="button" class="fav" data-abrir="${f.id}"${i >= favs.length ? ' aria-hidden="true" tabindex="-1"' : ''}><img src="${img(f.id)}" alt="${i >= favs.length ? '' : esc(`${f.nome} ${f.peso}`)}" width="760" height="760" loading="lazy"><span>${esc(f.nome)}<small>${f.cat === 'mini' ? 'MiniJohn' : 'Empajohn'} ${f.peso}</small></span></button>`).join('')}
-        </div>
-      </div>
-    </div>
+    <!-- no Início, a fachada da loja; no Cardápio, o vídeo da fachada -->
+    <figure class="painel-midia">
+      <img class="midia-inicio" src="assets/img/fachada.webp" alt="Fachada da Empajohn na CLS 209 Sul, com o letreiro verde, toldo laranja e mesas na calçada" width="900" height="1350">
+      <video class="midia-cardapio" data-video-painel muted loop playsinline preload="none" poster="assets/img/video-cardapio.webp" aria-label="Vídeo do John em frente à loja da Empajohn">
+        <source src="assets/img/video-cardapio.mp4" type="video/mp4">
+      </video>
+    </figure>
 
     <div class="marca-gigante" data-marca aria-hidden="true">${palavra}</div>
   </aside>
@@ -186,99 +175,50 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
         </div>
         <div class="capa-txt">
           <p class="capa-grito">Empada não...</p>
-          <h1><span class="h1-linha">EMPAJOHN!</span><span class="h1-sub">${esc(M.slogan)}</span></h1>
-          <p class="capa-apoio">Massa podre feita na casa, recheio que vai até a borda e três tamanhos: MiniJohn, Empajohn e BigJohn. Na CLS 209 Sul ou na sua casa.</p>
-          <div class="capa-acoes" data-iguais>
-            <a class="btn btn-dourado" href="#cardapio" data-ir="cardapio" data-magnetic><span>Ver o cardápio</span></a>
-            <a class="btn btn-claro" href="#roleta" data-magnetic><span>Me ajuda a escolher</span></a>
-          </div>
+          <h1><span class="h1-linha">Empajohn!</span><span class="h1-sub">${esc(M.slogan)}</span></h1>
+          <a class="btn btn-dourado" href="#cardapio" data-ir="cardapio" data-magnetic><span>Ver o cardápio</span></a>
         </div>
-        <img class="capa-john" src="assets/img/mascote-branco.png" alt="" width="720" height="662" aria-hidden="true">
         <div class="capa-ctrl">
           <button type="button" class="capa-seta capa-volta" data-slide="-1" aria-label="Foto anterior">${I.seta}</button>
           <div class="capa-pontos" data-pontos>${CAPA.map((_, k) => `<button type="button" aria-label="Ver foto ${k + 1}"${k ? '' : ' aria-current="true"'}><i></i></button>`).join('')}</div>
           <button type="button" class="capa-seta" data-slide="1" aria-label="Próxima foto">${I.seta}</button>
         </div>
-        <svg class="selo" viewBox="0 0 200 200" aria-hidden="true">
-          <defs><path id="giro" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
-          <circle cx="100" cy="100" r="97"/>
-          <text><textPath href="#giro" textLength="470" lengthAdjust="spacing">a empada mais amada de bsb   a empada mais amada de bsb   </textPath></text>
-          <image href="assets/img/rosto.png" x="58" y="58" width="84" height="84"/>
-        </svg>
       </div>
 
-      <div class="fita" aria-hidden="true">
-        <div class="fita-trilho">${Array(3).fill(['Massa podre do John', 'Recheio até a borda', 'MiniJohn, Empajohn e BigJohn', 'CLS 209 Sul', 'Empada não... Empajohn!']).flat().map((t) => `<span>${t}</span>${I.empadaMini}`).join('')}</div>
-      </div>
+      <section class="quem" id="quem-somos" aria-labelledby="t-quem">
+        <figure class="quem-video">
+          <video data-video-historia muted loop playsinline preload="none" poster="assets/img/video-historia.webp" aria-label="O John conta a história da Empajohn na cozinha da loja">
+            <source src="assets/img/video-historia.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="som" data-som aria-pressed="false" data-cursor="Ouvir">Ouvir o John</button>
+        </figure>
+        <div class="quem-txt">
+          <p class="rotulo">Quem somos</p>
+          <h2 id="t-quem">Empada não... <em>Empajohn!</em></h2>
+          <p>A Empajohn nasceu de uma teimosia boa: fazer o empadão do jeito que a gente gosta de comer. Massa podre que desmancha e recheio cremoso até a borda, tudo feito na casa, na CLS 209 Sul.</p>
+          <ul class="quem-fatos">
+            <li><b>Massa da casa</b>aberta na mão todo dia</li>
+            <li><b>Três tamanhos</b>200g, 700g e 1,5kg</li>
+            <li><b>Salgadas e doces</b>do frango ao brownie</li>
+          </ul>
+        </div>
+      </section>
 
       <section class="tamanhos" aria-labelledby="t-tam">
-        <div class="sec-cab">
-          <h2 id="t-tam">Escolha o tamanho <em>da fome</em></h2>
-          <p>O mesmo recheio generoso em três tamanhos. Do lanche da tarde à festa da família inteira.</p>
-        </div>
+        <div class="sec-cab"><h2 id="t-tam">Escolha o tamanho <em>da fome</em></h2></div>
         <div class="escada">
           ${C.tamanhos.map((t, k) => {
-            const cat = t.id === 'big' ? 'big' : t.id;
             const foto = { mini: 'mj-carne-sol', empajohn: 'ej-frango-requeijao', big: 'bj-carne-cerveja' }[t.id];
-            return `<a class="degrau degrau-${t.id}" href="#cardapio" data-ir="cardapio" data-cat-ir="${cat}" data-cursor="Ver" style="--k:${k}">
+            return `<a class="degrau degrau-${t.id}" href="#cardapio" data-ir="cardapio" data-cursor="Ver" style="--k:${k}">
             <span class="degrau-foto"><img src="${img(foto)}" alt="${esc(t.nome)} de ${t.peso}" width="760" height="760" loading="lazy"></span>
-            <span class="degrau-txt"><b>${t.nome}</b><span class="degrau-peso">${t.peso}</span><span class="degrau-desc">${t.texto}</span><span class="degrau-preco">a partir de ${brl(menorPreco(cat))}</span></span>
+            <span class="degrau-txt"><b>${t.nome}</b><span class="degrau-peso">${t.peso}</span><span class="degrau-desc">${t.texto}</span><span class="degrau-preco">a partir de ${brl(menorPreco(t.id))}</span></span>
           </a>`;
           }).join('\n          ')}
         </div>
       </section>
 
-      <div class="roleta" id="roleta">
-        <div class="roleta-txt">
-          <h2>Bateu a dúvida? <em>Gira a empada.</em></h2>
-          <p>Oito recheios, uma espátula de servir e zero responsabilidade sua. Se sair o que você já ia pedir, é sinal.</p>
-          <button class="btn btn-verde" type="button" data-girar data-magnetic><span>Girar a empada</span></button>
-          <div class="roleta-res" data-resultado aria-live="polite"></div>
-        </div>
-        <div class="roleta-roda">
-          <svg class="pa" viewBox="0 0 60 120" aria-hidden="true"><path d="M30 118V62"/><path d="M14 6h32l-3 44c-1 7-5 10-13 10s-12-3-13-10z"/></svg>
-          <div class="roda" data-roda data-cursor="Girar">
-            <svg viewBox="-200 -200 400 400" aria-hidden="true">
-              <g transform="scale(3.7)">${I.empada(46)}</g>
-              <g class="cortes">${fatias}</g><g class="rotulos">${rotulos}</g>
-              <circle class="roda-miolo" r="30"/>
-              <image href="assets/img/rosto.png" x="-24" y="-24" width="48" height="48"/>
-            </svg>
-          </div>
-        </div>
-      </div>
-
-      <div class="casa">
-        <figure class="casa-a"><img src="assets/img/mascote.png" alt="O John, mascote da Empajohn, correndo com uma empada quentinha na mão" width="720" height="656" loading="lazy"></figure>
-        <div class="casa-txt">
-          <h2>Empada não... <em>Empajohn!</em></h2>
-          <p>A Empajohn nasceu de uma teimosia boa: fazer o empadão do jeito que a gente gosta de comer. Massa podre especial, que desmancha na boca, e recheio cremoso que vai até a borda, sem economia.</p>
-          <p>Da cozinha da CLS 209 Sul sai tudo feito na casa: a MiniJohn pro lanche, a Empajohn pra dividir na mesa e a BigJohn pras festas. Tem salgada, tem doce e tem fila de quem já virou cliente de toda semana.</p>
-          <a class="link-seta" href="#encomenda" data-ir="encomenda">Encomendar a minha ${I.seta}</a>
-        </div>
-        <figure class="casa-b"><img src="assets/img/loja.webp" alt="MiniJohn, Empajohn e BigJohn lado a lado numa tábua" width="1600" height="900" loading="lazy"></figure>
-      </div>
-
-      <section class="equipe" aria-labelledby="t-equipe">
-        <div class="sec-cab">
-          <h2 id="t-equipe">Quem faz <em>a sua empada</em></h2>
-          <p>Uma cozinha pequena, com gente que leva massa e recheio a sério.</p>
-        </div>
-        <div class="leque">
-          ${C.equipe.map((p, k) => `<article class="carta" style="--k:${k}">
-            <span class="carta-rosto"><img src="assets/img/rosto.png" alt="" width="260" height="260" loading="lazy"></span>
-            <span class="carta-funcao">${p.funcao}</span>
-            <h3>${p.titulo}</h3>
-            <p>${p.texto}</p>
-          </article>`).join('\n          ')}
-        </div>
-      </section>
-
       <section class="galeria" id="galeria" aria-labelledby="t-gal">
-        <div class="sec-cab">
-          <h2 id="t-gal">Direto do <em>forno</em></h2>
-          <p>Toque numa foto para ver de perto.</p>
-        </div>
+        <div class="sec-cab"><h2 id="t-gal">Direto do <em>forno</em></h2></div>
         <div class="gal-filtros" role="group" aria-label="Filtrar galeria" data-iguais>
           <button type="button" data-gal="todas" aria-pressed="true">Todas</button>
           ${GALERIA.map(([id, nome]) => `<button type="button" data-gal="${id}" aria-pressed="false">${nome}</button>`).join('')}
@@ -297,48 +237,41 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
           ${C.depoimentos.map((d, k) => `<figure class="bilhete" style="--k:${k}">
             ${I.aspas}
             <blockquote>${esc(d.texto)}</blockquote>
-            <figcaption><img src="${img(d.item)}" alt="" width="56" height="56" loading="lazy"><span><b>${esc(d.nome)}</b><small>pediu ${esc(item(d.item).nome)} ${item(d.item).peso}</small></span></figcaption>
+            <figcaption><img src="${img(d.item)}" alt="" width="56" height="56" loading="lazy"><span><b>${esc(d.nome)}</b><small>pediu ${esc(item(d.item).nome)} ${tamanhoDe(item(d.item))}</small></span></figcaption>
           </figure>`).join('\n          ')}
         </div>
-        <div class="pilha-ctrl" data-iguais>
+        <div class="pilha-ctrl">
           <button type="button" class="btn btn-verde" data-pilha-prox data-magnetic><span>Próximo bilhete</span></button>
         </div>
       </section>
 
       <section class="insta" aria-labelledby="t-insta">
-        <div class="sec-cab">
-          <h2 id="t-insta">No Instagram <em>${esc(M.instagramUser)}</em></h2>
-          <p>Fornada nova, recheio do dia e bastidor da cozinha.</p>
-        </div>
+        <div class="sec-cab"><h2 id="t-insta">No Instagram <em>${esc(M.instagramUser)}</em></h2></div>
         <div class="insta-grade">
-          ${['ej-carne-cerveja', 'mj-cheesecake', 'loja', 'ej-funghi', 'mj-caipira', 'ej-johnnybrown'].map((id) => `<a href="${M.instagram}" target="_blank" rel="noopener" class="insta-post" data-cursor="Abrir"><img src="${id === 'loja' ? 'assets/img/loja.webp' : img(id)}" alt="Post do Instagram da Empajohn: ${id === 'loja' ? 'os três tamanhos' : esc(item(id).nome)}" width="760" height="760" loading="lazy">${I.insta}</a>`).join('')}
+          ${['ej-carne-cerveja', 'mj-cheesecake', 'fachada', 'ej-funghi', 'mj-caipira', 'ej-johnnybrown'].map((id) => `<a href="${M.instagram}" target="_blank" rel="noopener" class="insta-post" data-cursor="Abrir"><img src="${FOTO_LOJA[id] ? FOTO_LOJA[id].src : img(id)}" alt="Post do Instagram da Empajohn: ${FOTO_LOJA[id] ? 'a fachada da loja' : esc(item(id).nome)}" width="760" height="760" loading="lazy">${I.insta}</a>`).join('')}
         </div>
-        <a class="link-seta" href="${M.instagram}" target="_blank" rel="noopener">Seguir ${esc(M.instagramUser)} ${I.seta}</a>
       </section>
 
       <div class="hora" id="horarios">
         <div>
-          <h2>Quando o forno <em>está ligado</em></h2>
+          <h2>Quando a loja <em>está aberta</em></h2>
           <table class="horarios">
             ${C.horariosTexto.map(([d, h]) => `<tr data-dia="${esc(d)}"><th>${d}</th><td>${h}</td></tr>`).join('\n            ')}
           </table>
         </div>
         <div class="entrega">
           <h3>Pede que a gente leva</h3>
-          <p>Entrega em ${M.tempoEntrega} pela região, com pedido mínimo de ${brl(M.entregaMinima)}. A taxa depende do endereço e sai no fechamento do pedido pelo WhatsApp.</p>
+          <p>Entrega em ${M.tempoEntrega}, pedido mínimo de ${brl(M.entregaMinima)}.</p>
           <a class="btn btn-dourado" href="#cardapio" data-ir="cardapio" data-magnetic><span>Montar meu pedido</span></a>
         </div>
       </div>
 
       <section class="regras" id="politicas" aria-labelledby="t-regras">
-        <div class="sec-cab">
-          <h2 id="t-regras">Pagamento <em>e combinados</em></h2>
-        </div>
+        <div class="sec-cab"><h2 id="t-regras">Pagamento <em>e combinados</em></h2></div>
         <div class="regras-grade">
           <div class="pagar">
             <h3>Formas de pagamento</h3>
             <ul class="pagar-lista" data-iguais>${C.pagamento.map((p) => `<li>${p}</li>`).join('')}</ul>
-            <p>No pedido pelo WhatsApp a gente confirma o total com a entrega e manda a chave Pix.</p>
           </div>
           <dl class="combinados">
             ${C.politicas.map(([t, x]) => `<div><dt>${t}</dt><dd>${x}</dd></div>`).join('\n            ')}
@@ -347,9 +280,7 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
       </section>
 
       <section class="faq" id="faq" aria-labelledby="t-faq">
-        <div class="sec-cab">
-          <h2 id="t-faq">Perguntas <em>de quem tá com fome</em></h2>
-        </div>
+        <div class="sec-cab"><h2 id="t-faq">Perguntas <em>frequentes</em></h2></div>
         <div class="faq-lista">
           ${C.faq.map(([p, r]) => `<details><summary>${p}<i aria-hidden="true"></i></summary><p>${r}</p></details>`).join('\n          ')}
         </div>
@@ -360,141 +291,28 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
     <section class="vista" id="cardapio" data-vista="cardapio" aria-label="Cardápio">
       <div class="menu-topo">
         <div class="abas" role="tablist" aria-label="Categorias">
-          <button type="button" role="tab" class="aba" data-cat="todos" aria-selected="true">Tudo<small>${C.itens.length}</small></button>
-          ${C.categorias.map((c) => `<button type="button" role="tab" class="aba" data-cat="${c.id}" aria-selected="false">${c.nome}<small>${C.itens.filter((i) => i.cat === c.id).length}</small></button>`).join('\n          ')}
+          ${C.grupos.map((g, k) => `<button type="button" role="tab" class="aba" data-grupo="${g.id}" aria-selected="${k === 0}">${g.nome}<small>${C.itens.filter((i) => grupos(i).includes(g.id)).length}</small></button>`).join('\n          ')}
           <span class="aba-luz" aria-hidden="true"></span>
         </div>
-        <div class="filtros" data-iguais=".filtro">
-          <label class="busca">${I.lupa}<input type="search" placeholder="Buscar recheio..." data-busca aria-label="Buscar no cardápio"></label>
-          <button type="button" class="filtro" data-filtro="veg" aria-pressed="false">${I.folha}Vegetariano</button>
-          <button type="button" class="filtro" data-filtro="doce" aria-pressed="false">${I.doce}Doce</button>
-        </div>
       </div>
-      <h1 class="menu-titulo" data-menu-titulo>O cardápio inteiro</h1>
+      <h1 class="so-leitor">Cardápio da Empajohn</h1>
       <div class="grade" data-grade>${C.itens.map(prato).join('')}
       </div>
-      <div class="vazio" data-vazio hidden>
-        ${I.caixa}
-        <p>Nenhuma empada com esse nome. Tenta outro recheio ou limpa os filtros.</p>
-        <button type="button" class="btn btn-verde" data-limpar><span>Limpar filtros</span></button>
-      </div>
-    </section>
-
-    <!-- ENCOMENDA -->
-    <section class="vista" id="encomenda" data-vista="encomenda" aria-label="Encomenda">
-      <div class="res-capa sobe">
-        <img src="assets/img/loja.webp" alt="MiniJohn, Empajohn e BigJohn lado a lado" width="1600" height="900" loading="lazy">
-        <h1>Encomenda a sua <em>BigJohn?</em></h1>
-      </div>
-      <form class="reserva sobe" data-reserva novalidate>
-        <div class="res-campos">
-          <fieldset class="campo-dia">
-            <legend>Pra qual dia?</legend>
-            <div class="cal-area">
-            <div class="cal">
-              <div class="cal-topo">
-                <button type="button" class="cal-nav cal-volta" data-cal-mes="-1" aria-label="Mês anterior">${I.seta}</button>
-                <b data-cal-titulo aria-live="polite"></b>
-                <button type="button" class="cal-nav" data-cal-mes="1" aria-label="Próximo mês">${I.seta}</button>
-              </div>
-              <div class="cal-sem" aria-hidden="true"><span>dom</span><span>seg</span><span>ter</span><span>qua</span><span>qui</span><span>sex</span><span>sáb</span></div>
-              <div class="cal-grade" data-cal-grade></div>
-            </div>
-            <aside class="cal-folha" aria-live="polite">
-              <div class="folhinha folhinha-g" data-folha>
-                <span class="folhinha-topo" aria-hidden="true"><i></i><i></i><b data-folha-mes></b></span>
-                <strong data-folha-dia></strong>
-                <small data-folha-sem></small>
-                <span class="folhinha-empada" aria-hidden="true">${I.empadaMini}</span>
-              </div>
-              <p class="folha-conta" data-folha-conta></p>
-              <p class="folha-forno" data-folha-forno></p>
-              <ul class="cal-legenda" aria-label="Legenda do calendário">
-                <li><i class="lg-hoje"></i>Hoje</li>
-                <li><i class="lg-sel"></i>Escolhido</li>
-                <li><i class="lg-fechado"></i>Fechado</li>
-              </ul>
-            </aside>
-            </div>
-          </fieldset>
-          <fieldset class="campo-produto">
-            <legend>O que vai ser?</legend>
-            <div class="enc-linha">
-              <label class="enc-sabor">Empada<select name="produto" data-enc-produto>
-                ${C.categorias.filter((c) => ['big', 'empajohn', 'mini'].includes(c.id)).map((c) => `<optgroup label="${c.nome}">${C.itens.filter((i) => i.cat === c.id).map((i) => `<option value="${i.id}"${i.id === 'bj-frango-requeijao' ? ' selected' : ''}>${c.nome} ${esc(i.nome)}, ${i.peso} (${brl(i.preco)})</option>`).join('')}</optgroup>`).join('')}
-              </select></label>
-              <div class="enc-qtd"><span>Quantidade</span>
-                <div class="passo">
-                  <button type="button" data-enc-qtd="-1" aria-label="Uma a menos">${I.menos}</button>
-                  <output data-enc-n>1</output>
-                  <button type="button" data-enc-qtd="1" aria-label="Uma a mais">${I.mais}</button>
-                </div>
-              </div>
-            </div>
-          </fieldset>
-          <div class="res-par">
-          <fieldset class="campo-horas">
-            <legend>Retira que horas?</legend>
-            <div class="horas" data-horas>${horasVazio('Escolha o dia primeiro', '?', 'qual dia?')}</div>
-          </fieldset>
-          <fieldset class="pessoas">
-            <legend>Pra quantas pessoas?</legend>
-            <div class="mesa-viz">
-              <svg viewBox="-110 -110 220 220" data-mesa aria-hidden="true"></svg>
-              <div class="passo">
-                <button type="button" data-pessoas="-1" aria-label="Menos uma pessoa">${I.menos}</button>
-                <output data-pessoas-n>6</output>
-                <button type="button" data-pessoas="1" aria-label="Mais uma pessoa">${I.mais}</button>
-              </div>
-            </div>
-          </fieldset>
-          </div>
-          <fieldset>
-            <legend>Qual a ocasião?</legend>
-            <div class="ocasioes">${C.ocasioes.map((o, i) => `<label><input type="radio" name="ocasiao" value="${o}"${i === 0 ? ' checked' : ''}><span>${o}</span></label>`).join('')}</div>
-          </fieldset>
-          <div class="campos">
-            <label>Seu nome<input name="nome" autocomplete="name" required></label>
-            <label>WhatsApp<input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 90000-0000" required></label>
-            <label class="largo">Alguma observação?<textarea name="obs" rows="2" placeholder="Retirada ou entrega, endereço, cartão de presente..."></textarea></label>
-            <div class="largo">${consentimento('enc')}</div>
-          </div>
-        </div>
-        <aside class="comanda" aria-live="polite">
-          <div class="comanda-papel">
-            <img class="comanda-logo" src="assets/img/nome.png" alt="${M.nome}" width="380" height="122">
-            <span class="comanda-sub">Pedido de encomenda</span>
-            <dl data-comanda>
-              <div><dt>Dia</dt><dd data-c="dia">a escolher</dd></div>
-              <div><dt>Retirada</dt><dd data-c="hora">a escolher</dd></div>
-              <div><dt>Empada</dt><dd data-c="produto">BigJohn Frango com Requeijão</dd></div>
-              <div><dt>Quantidade</dt><dd data-c="qtd">1</dd></div>
-              <div><dt>Pessoas</dt><dd data-c="pessoas">6</dd></div>
-              <div><dt>Ocasião</dt><dd data-c="ocasiao">Aniversário</dd></div>
-              <div><dt>Nome</dt><dd data-c="nome">...</dd></div>
-              <div class="comanda-total"><dt>Total</dt><dd data-c="total">R$ 100</dd></div>
-            </dl>
-            <p class="comanda-nota">Encomendas com pelo menos 24 horas de antecedência. A loja confirma pelo WhatsApp.</p>
-            <button class="btn btn-verde" type="submit" data-magnetic><span>${I.whats}Confirmar no WhatsApp</span></button>
-            <p class="erro" data-erro role="alert"></p>
-          </div>
-        </aside>
-      </form>
     </section>
 
     <footer class="rodape">
       <div class="contato" id="contato">
         <div class="contato-txt">
           <h2>Fala com <em>o John</em></h2>
-          <p>Dúvida, pedido grande, evento da empresa ou parceria. Manda aqui que a gente responde pelo WhatsApp.</p>
+          <p>Pedido grande, evento ou parceria. A gente responde pelo WhatsApp.</p>
           <img class="contato-john" src="assets/img/rosto-branco.png" alt="" width="260" height="260" loading="lazy">
         </div>
         <form class="contato-form" data-contato novalidate>
           <label>Nome<input name="nome" autocomplete="name" required></label>
           <label>WhatsApp<input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 90000-0000" required></label>
-          <label>Assunto<select name="assunto"><option>Pedido grande ou evento</option><option>Dúvida sobre o cardápio</option><option>Parceria</option><option>Outro assunto</option></select></label>
+          <label>Assunto<select name="assunto"><option>Encomenda ou pedido grande</option><option>Dúvida sobre o cardápio</option><option>Parceria</option><option>Outro assunto</option></select></label>
           <label class="largo">Mensagem<textarea name="msg" rows="3" required></textarea></label>
-          <div class="largo">${consentimento('contato')}</div>
+          <div class="largo">${consentimento}</div>
           <button class="btn btn-dourado largo" type="submit" data-magnetic><span>${I.whats}Enviar pelo WhatsApp</span></button>
           <p class="erro largo" data-erro-contato role="alert"></p>
         </form>
@@ -510,14 +328,13 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
         </div>
         <div class="onde">
           <h2>Onde <em>entregamos</em></h2>
-          <p>Loja na CLS 209 Sul e entrega pela região. Fora da área? Passa na loja e retira no balcão.</p>
           <ul class="bairros" data-iguais>${C.bairros.map(([b, ok]) => `<li${ok ? ' class="on"' : ''}>${b}${ok ? '' : '<small>consulte</small>'}</li>`).join('')}</ul>
         </div>
       </div>
       <div class="rodape-cols">
-        <div class="rodape-marca"><span class="logo" role="img" aria-label="${M.completo}">${logo}</span><p>${esc(M.slogan + ' ' + M.frase)}</p></div>
-        <div><h3>Navegue</h3><ul><li><a href="#inicio" data-ir="inicio">Início</a></li><li><a href="#cardapio" data-ir="cardapio">Cardápio</a></li><li><a href="#encomenda" data-ir="encomenda">Encomenda</a></li><li><a href="#galeria">Galeria</a></li><li><a href="#faq">Perguntas</a></li></ul></div>
-        <div><h3>Fale com a gente</h3><ul><li>WhatsApp ${M.whatsappTexto}</li><li>${M.endereco}</li><li>${M.cidade}</li><li><a href="${M.cardapioDigital}" target="_blank" rel="noopener">Cardápio digital</a></li></ul></div>
+        <div class="rodape-marca"><span class="logo" role="img" aria-label="${M.completo}">${logo}</span><p>${esc(M.slogan)}</p></div>
+        <div><h3>Navegue</h3><ul><li><a href="#inicio" data-ir="inicio">Início</a></li><li><a href="#cardapio" data-ir="cardapio">Cardápio</a></li><li><a href="#quem-somos">Quem somos</a></li><li><a href="#faq">Perguntas</a></li></ul></div>
+        <div><h3>Fale com a gente</h3><ul><li>WhatsApp ${M.whatsappTexto}</li><li>${M.endereco}</li><li>${M.cidade}</li></ul></div>
         <div><h3>Siga o John</h3><div class="redes"><a href="${M.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${I.insta}</a><a href="${wa('Oi, Empajohn! Tudo bem?')}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.whats}</a></div><p class="user">${M.instagramUser}</p></div>
       </div>
       <div class="rodape-fim">
@@ -532,11 +349,11 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
 <div class="menu-cel" id="menu-cel" data-menu-cel hidden>
   <nav class="menu-nav" aria-label="Menu">
     ${navLinks(`
-        <a href="#galeria" data-fecha-menu>Galeria</a>
+        <a href="#quem-somos" data-fecha-menu>Quem somos</a>
         <a href="#faq" data-fecha-menu>Perguntas</a>
         <a href="#contato" data-fecha-menu>Contato</a>`)}
   </nav>
-  <a class="btn btn-dourado menu-acao" href="#cardapio" data-ir="cardapio"><span>Fazer pedido</span></a>
+  <a class="btn btn-dourado menu-acao" href="${wa('Oi, Empajohn! Vim pelo site e quero fazer um pedido.')}" target="_blank" rel="noopener"><span>Pedir no WhatsApp</span></a>
   <div class="menu-tema">${T.topo()}<span>Tema claro ou escuro</span></div>
 </div>
 
@@ -553,7 +370,7 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
       <div data-m-tags></div>
       <p data-m-desc></p>
       <div class="m-opcoes" data-m-tamanhos>
-        <span class="m-rot">Tamanho <small>Mesmo recheio, outra fome</small></span>
+        <span class="m-rot">Tamanho</span>
         <div class="seg" data-m-tam></div>
       </div>
       <label class="m-obs">Observação<input data-m-obs placeholder="Calda do cheesecake, cortar em fatias..."></label>
@@ -616,15 +433,15 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
   </div>
 </div>
 <template id="legal-termos">
-  <p>Este site apresenta o cardápio, os horários e as formas de pedido da ${esc(M.completo)}. Os preços e a disponibilidade podem mudar sem aviso e valem os informados na confirmação pelo WhatsApp.</p>
-  <p>O pedido só é aceito depois da resposta da loja. Fotos são ilustrativas e o empadão pode variar levemente de tamanho e acabamento, por ser feito à mão.</p>
-  <p>O conteúdo do site, o nome Empajohn, o mascote John e as fotos pertencem à empresa e não podem ser usados sem autorização.</p>
+  <p>Este site apresenta o cardápio, os horários e as formas de pedido da ${esc(M.completo)}. Preços e disponibilidade podem mudar e valem os confirmados pelo WhatsApp.</p>
+  <p>O pedido só é aceito depois da resposta da loja. As fotos são ilustrativas: o empadão é feito à mão e pode variar um pouco.</p>
+  <p>O nome Empajohn, o mascote John, as fotos e os vídeos pertencem à empresa e não podem ser usados sem autorização.</p>
 </template>
 <template id="legal-privacidade">
   <p>Usamos seus dados (nome, WhatsApp, endereço e mensagem) só para responder, preparar e entregar o seu pedido. Não vendemos nem compartilhamos com terceiros, além do necessário para a entrega.</p>
-  <p>Você pode pedir a correção ou a exclusão dos seus dados a qualquer momento pelo WhatsApp ou pelo e-mail ${M.email}, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
+  <p>Você pode pedir a correção ou a exclusão dos seus dados pelo WhatsApp ou pelo e-mail ${M.email}, conforme a Lei Geral de Proteção de Dados (Lei 13.709/2018).</p>
   <h3>Cookies e armazenamento</h3>
-  <p>O site guarda no seu navegador: a sua escolha sobre cookies, o tema claro ou escuro, os itens da sacola e se a abertura já foi vista nesta visita. A medição de visitas só liga se você escolher "Aceitar todos". Não usamos cookies de publicidade.</p>
+  <p>O site guarda no seu navegador a sua escolha sobre cookies, o tema claro ou escuro, os itens da sacola e se a abertura já foi vista nesta visita. A medição de visitas só liga se você escolher "Aceitar todos". Não usamos cookies de publicidade.</p>
 </template>
 <template id="legal-politicas">
   ${C.politicas.map(([t, x]) => `<h3>${t}</h3><p>${x}</p>`).join('\n  ')}
@@ -660,19 +477,19 @@ ${head(`Página não encontrada | ${M.completo}`, 'Essa página não existe. Vol
 html[data-theme="dark"] { --creme: #0B1912; --breu: #F5EEDF; --apoio: #B5C4B9; color-scheme: dark; }
 * { box-sizing: border-box; }
 body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 24px; background: var(--creme); color: var(--breu); font: 400 17px/1.5 'Gabarito', 'Segoe UI', sans-serif; text-align: center; overflow-x: hidden; }
-main { max-width: 620px; }
-.num { display: flex; align-items: center; justify-content: center; gap: .1em; margin: 0; font: 700 clamp(110px, 24vw, 200px)/1 'Fredoka', 'Arial Rounded MT Bold', sans-serif; color: var(--verde); }
+main { max-width: 600px; }
+.num { display: flex; align-items: center; justify-content: center; gap: .1em; margin: 0; font: 500 clamp(96px, 20vw, 170px)/1 'Fredoka', 'Arial Rounded MT Bold', sans-serif; color: var(--verde); }
 html[data-theme="dark"] .num { color: #7FD3A6; }
 .num img { width: .95em; height: .95em; object-fit: contain; animation: corre 1.1s ease-in-out infinite alternate; }
-@keyframes corre { from { transform: translateX(-6px) rotate(-4deg); } to { transform: translateX(6px) rotate(3deg); } }
-h1 { margin: 10px 0 8px; font: 700 clamp(28px, 5vw, 42px)/1.05 'Fredoka', sans-serif; }
-p { margin: 0 auto 26px; max-width: 42ch; color: var(--apoio); }
-.acoes { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
-a { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 12px; font: 700 17px 'Fredoka', sans-serif; text-decoration: none; }
-.prim { background: var(--verde); color: #fff; box-shadow: 0 5px 0 #033B24; }
-.sec { background: var(--dourado); color: #0E1F16; box-shadow: 0 5px 0 #0E1F16; }
-@media (max-width: 480px) { .acoes { grid-auto-flow: row; width: 100%; } }
 html[data-theme="dark"] .num img { filter: brightness(0) invert(.88); }
+@keyframes corre { from { transform: translateX(-6px) rotate(-4deg); } to { transform: translateX(6px) rotate(3deg); } }
+h1 { margin: 10px 0 8px; font: 500 clamp(24px, 4vw, 34px)/1.15 'Fredoka', sans-serif; }
+p { margin: 0 auto 26px; max-width: 40ch; color: var(--apoio); }
+.acoes { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+a { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 0 22px; border-radius: 12px; font: 500 16px 'Fredoka', sans-serif; text-decoration: none; }
+.prim { background: var(--verde); color: #fff; }
+.sec { background: var(--dourado); color: #0E1F16; }
+@media (max-width: 480px) { .acoes { grid-auto-flow: row; width: 100%; } }
 @media (prefers-reduced-motion: reduce) { .num img { animation: none; } }
 </style>
 </head>
@@ -680,7 +497,7 @@ html[data-theme="dark"] .num img { filter: brightness(0) invert(.88); }
 <main>
   <p class="num" aria-hidden="true">4<img src="/assets/img/rosto.png" alt="">4</p>
   <h1>O John passou correndo e levou essa página junto.</h1>
-  <p>O endereço que você abriu não existe ou mudou de lugar. A empada, essa continua quentinha no cardápio.</p>
+  <p>O endereço não existe ou mudou de lugar. A empada continua quentinha no cardápio.</p>
   <div class="acoes">
     <a class="prim" href="/">Voltar ao início</a>
     <a class="sec" href="/#cardapio">Ver o cardápio</a>
@@ -697,7 +514,7 @@ fs.writeFileSync(path.join(OUT, '404.html'), html404);
 fs.copyFileSync(path.join(__dirname, 'style.css'), path.join(OUT, 'assets', 'style.css'));
 fs.writeFileSync(path.join(OUT, 'assets', 'app.js'), fs.readFileSync(path.join(__dirname, 'app.js'), 'utf8') + T.js(TEMA_KEY));
 for (const f of fs.readdirSync(path.join(__dirname, 'img'))) {
-  if (/\.(webp|jpg|png)$/.test(f)) fs.copyFileSync(path.join(__dirname, 'img', f), path.join(OUT, 'assets', 'img', f));
+  if (/\.(webp|jpg|png|mp4)$/.test(f)) fs.copyFileSync(path.join(__dirname, 'img', f), path.join(OUT, 'assets', 'img', f));
 }
 fs.writeFileSync(path.join(OUT, 'robots.txt'), 'User-agent: *\nDisallow: /\n');
 console.log('ok', path.relative(process.cwd(), OUT));

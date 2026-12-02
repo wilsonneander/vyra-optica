@@ -17,6 +17,7 @@ module.exports = {
     instagram: 'https://www.instagram.com/empajohn/', // [PREENCHER] conferir o perfil
     instagramUser: '@empajohn', // [PREENCHER]
     cardapioDigital: 'https://empajohn.menudino.com/',
+    ifood: 'https://www.ifood.com.br/', // [PREENCHER] link da loja da Empajohn no iFood
     grupoVip: '', // [PREENCHER] link do grupo VIP do WhatsApp
     endereco: 'CLS 209, Asa Sul', // [PREENCHER] bloco e loja
     cidade: 'Brasília, DF',

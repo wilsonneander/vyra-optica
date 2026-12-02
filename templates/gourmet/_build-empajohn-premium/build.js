@@ -49,6 +49,8 @@ const prato = (it, i) => `
 
 const palavra = [...M.nome.toUpperCase()].map((l, i) => `<span style="--l:${i}">${l}</span>`).join('');
 const logo = `<img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122">`;
+// logo oficial do iFood (Wikimedia Commons, marca/ifood.svg) pintado com currentColor para ficar branco no card
+const logoIfood = fs.readFileSync(path.join(__dirname, 'marca', 'ifood.svg'), 'utf8').replace(/<title>.*?<\/title>/, '').replace(/fill="#ea1d2c"/g, 'fill="currentColor"').replace('<svg ', '<svg class="ifood-logo" role="img" aria-label="iFood" ');
 // avatar animado do John: rosto sem olhos, os dois olhos abertos em CSS e a piscadela da logo por cima
 const rostoVivo = `<div class="rosto-vivo"><img class="rv-base" src="assets/img/rosto-sem-olhos.png" alt="" width="520" height="520"><i class="rv-olho rv-olho-e"></i><i class="rv-olho rv-olho-d"></i><img class="rv-piscada" src="assets/img/piscada.png" alt="" width="56" height="25"></div>`;
 
@@ -280,6 +282,16 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
           <a class="btn btn-dourado" href="#cardapio" data-ir="cardapio" data-magnetic><span>Montar meu pedido</span></a>
         </div>
       </div>
+
+      <!-- card do iFood: logo oficial em branco sobre o vermelho do iFood e a motinha levando a empada pela rua -->
+      <a class="ifood" href="${M.ifood}" target="_blank" rel="noopener" data-cursor="Pedir" aria-label="Pedir a Empajohn no iFood">
+        ${logoIfood}
+        <span class="ifood-txt"><b>Também entregamos pelo iFood</b><span>A mesma Empajohn, quentinha, com o app que você já usa.</span></span>
+        <span class="ifood-btn">Pedir no iFood ${I.seta}</span>
+        <span class="ifood-rua" aria-hidden="true">
+          <svg class="ifood-moto" viewBox="0 0 120 70"><circle cx="24" cy="54" r="12"/><circle cx="96" cy="54" r="12"/><circle class="aro" cx="24" cy="54" r="5"/><circle class="aro" cx="96" cy="54" r="5"/><path class="quadro" d="M24 54h30l14-20h18l10 20M60 34l-6-12h-8M86 34l4-10h10"/><rect class="bau" x="8" y="14" width="34" height="28" rx="5"/><g transform="translate(25 28) scale(.2)">${I.empada(46)}</g></svg>
+        </span>
+      </a>
 
       <section class="regras" id="politicas" aria-labelledby="t-regras">
         <div class="sec-cab"><h2 id="t-regras">Pagamento <em>e combinados</em></h2></div>

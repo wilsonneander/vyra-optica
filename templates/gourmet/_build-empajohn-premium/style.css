@@ -935,3 +935,31 @@ html[data-theme="dark"] .aval-pessoas button[aria-selected="true"] { background:
 @media (prefers-reduced-motion: reduce) {
   .rosto-vivo, .rv-olho, .rv-piscada { animation: none !important; }
 }
+
+/* ---------- card do iFood: vermelho do iFood, logo oficial em branco e a motinha da entrega ---------- */
+.ifood { --ifood: #EA1D2C; position: relative; display: grid; grid-template-columns: auto minmax(0, 1fr) auto; align-items: center; gap: 18px 28px; margin-top: 40px; padding: 26px 30px 64px; border-radius: 12px; overflow: hidden; background: var(--ifood); color: #FFFFFF; text-decoration: none; rotate: -1deg; box-shadow: 0 8px 0 #A8121E; transition: rotate .6s var(--mola), box-shadow .3s; }
+.ifood:hover { rotate: 0deg; box-shadow: 0 12px 0 #A8121E; }
+.ifood-logo { display: block; width: clamp(110px, 10vw, 150px); height: auto; color: #FFFFFF; }
+.ifood-txt { display: grid; gap: 4px; }
+.ifood-txt b { font: 500 clamp(21px, 1.9vw, 28px)/1.15 var(--f-t); }
+.ifood-txt span { font-size: 15px; opacity: .92; }
+.ifood-btn { display: inline-flex; align-items: center; gap: 8px; min-height: 46px; padding: 0 20px; border-radius: 12px; background: #FFFFFF; color: var(--ifood); font: 500 16px var(--f-t); white-space: nowrap; transition: transform .35s var(--mola); }
+.ifood-btn .ico { width: 18px; height: 18px; transition: transform .4s var(--mola); }
+.ifood:hover .ifood-btn { transform: translateY(-2px); }
+.ifood:hover .ifood-btn .ico { transform: translateX(5px); }
+/* a rua tracejada no pé do card, com a moto atravessando de um lado ao outro */
+.ifood-rua { position: absolute; left: 0; right: 0; bottom: 14px; height: 34px; background: linear-gradient(90deg, rgba(255,255,255,.45) 50%, transparent 0) 0 100% / 26px 2px repeat-x; pointer-events: none; }
+.ifood-moto { position: absolute; bottom: 2px; left: 0; width: 58px; height: auto; animation: motoPassa 7s linear infinite; }
+.ifood-moto circle { fill: #2B0A0D; }
+.ifood-moto .aro { fill: #FFFFFF; }
+.ifood-moto .quadro { fill: none; stroke: #FFFFFF; stroke-width: 6; stroke-linecap: round; stroke-linejoin: round; }
+.ifood-moto .bau { fill: #FFFFFF; }
+.ifood-moto g { animation: none; }
+@keyframes motoPassa { from { translate: -70px 0; } to { translate: calc(100cqw + 70px) 0; } }
+.ifood-rua { container-type: inline-size; }
+.ifood:hover .ifood-moto { animation-duration: 3.5s; }
+@media (max-width: 760px) {
+  .ifood { grid-template-columns: 1fr; justify-items: start; padding: 24px 22px 62px; }
+  .ifood-btn { width: 100%; justify-content: center; }
+}
+@media (prefers-reduced-motion: reduce) { .ifood-moto { animation: none; left: 20px; } .ifood { rotate: 0deg; } }

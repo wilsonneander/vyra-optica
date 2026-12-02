@@ -607,6 +607,36 @@
     secoes.forEach((s, k) => { if (s && s.getBoundingClientRect().top < vh * 0.4) ativa = k; });
     links.forEach((a, k) => a.classList.toggle('ativo', k === ativa));
   };
+  /* capa com o mouse: as peças seguem o mouse de leve e, com o mouse no centro, a porta se entreabre */
+  if (fino && !calmo) {
+    const alvoM = { x: 0, y: 0, e: 0 }, atualM = { x: 0, y: 0, e: 0 };
+    let andandoM = false;
+    const passoM = () => {
+      let parado = true;
+      for (const k of ['x', 'y', 'e']) {
+        atualM[k] += (alvoM[k] - atualM[k]) * (k === 'e' ? 0.09 : 0.12);
+        if (Math.abs(alvoM[k] - atualM[k]) > 0.002) parado = false;
+      }
+      cena.style.setProperty('--mx', atualM.x.toFixed(3));
+      cena.style.setProperty('--my', atualM.y.toFixed(3));
+      cena.style.setProperty('--e', atualM.e.toFixed(3));
+      cena.classList.toggle('espia', atualM.e > 0.4);
+      if (parado) andandoM = false; else requestAnimationFrame(passoM);
+    };
+    const mexer = () => { if (!andandoM) { andandoM = true; requestAnimationFrame(passoM); } };
+    cena.addEventListener('pointermove', (e) => {
+      const r = cena.getBoundingClientRect();
+      const nx = (e.clientX - r.left) / r.width, ny = (e.clientY - r.top) / r.height;
+      alvoM.x = nx * 2 - 1;
+      alvoM.y = ny * 2 - 1;
+      // perto da fresta do meio (e longe do topo e do pé) a porta abre um pouco; quanto mais perto, mais abre
+      const perto = Math.max(0, 1 - Math.abs(nx - 0.5) / 0.16) * (ny > 0.08 && ny < 0.92 ? 1 : 0);
+      const fechada = 1 - (parseFloat(cena.style.getPropertyValue('--a')) || 0);
+      alvoM.e = perto * fechada;
+      mexer();
+    });
+    cena.addEventListener('pointerleave', () => { alvoM.x = alvoM.y = alvoM.e = 0; mexer(); });
+  }
   const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(rola); } };
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', pedir);

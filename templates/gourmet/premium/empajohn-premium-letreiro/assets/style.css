@@ -835,3 +835,22 @@ html[data-theme="dark"] .ass .rotulo, html[data-theme="dark"] .loja .rotulo { co
 html[data-theme="dark"] .ass-frase, html[data-theme="dark"] .ass-ing small, html[data-theme="dark"] .rodape h2 { color: #ECDDB0; }
 html[data-theme="dark"] .rodape-clube p, html[data-theme="dark"] .rodape-oi p { color: #C9D6CC; }
 html[data-theme="dark"] .btn-verde:hover > span { color: #10261A; }
+
+/* ---------- capa com o mouse ----------
+   --mx/--my (de -1 a 1): fotos e letreiro acompanham o mouse de leve, cada foto numa profundidade.
+   --e (de 0 a 1): com o mouse no centro, as duas folhas giram nas dobradiças e a porta fica entreaberta. */
+.fundo-foto { object-position: 50% 42%; }
+.cf { transform: translate(calc(var(--mx, 0) * var(--px, 14px)), calc(var(--my, 0) * var(--py, 10px))) rotate(calc(var(--mx, 0) * var(--pr, 2deg))); }
+.cf-1 { --px: 22px; --py: 16px; --pr: -2.5deg; }
+.cf-2 { --px: 30px; --py: 22px; --pr: 3deg; }
+.cf-3 { --px: 14px; --py: 12px; --pr: 2deg; }
+.cf-4 { --px: 26px; --py: 20px; --pr: -3deg; }
+.cf-5 { --px: 18px; --py: 14px; --pr: 2.5deg; }
+.letreiro-verde { transform: translate(calc(var(--mx, 0) * -8px), calc(var(--my, 0) * -5px)); }
+.porta-quadro { perspective: 1800px; }
+.folha-e { transform-origin: 0 50%; transform: rotateY(calc(var(--e, 0) * (1 - var(--a, 0)) * 16deg)); }
+.folha-d { transform-origin: 100% 50%; transform: rotateY(calc(var(--e, 0) * (1 - var(--a, 0)) * -16deg)); }
+.folha { box-shadow: 0 0 calc(var(--e, 0) * 60px) rgba(16, 38, 26, calc(var(--e, 0) * .45)); }
+.folha-d { box-shadow: inset 1px 0 0 rgba(5,84,52,.22), 0 0 calc(var(--e, 0) * 60px) rgba(16, 38, 26, calc(var(--e, 0) * .45)); }
+.porta-cena.espia .porta-dica { color: var(--papel); }
+@media (prefers-reduced-motion: reduce) { .cf, .letreiro-verde, .folha-e, .folha-d { transform: none; } }

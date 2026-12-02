@@ -162,7 +162,7 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
     <div class="porta-cena" data-porta-cena>
       <div class="porta-quadro">
         <div class="porta-fundo">
-          <img class="fundo-foto" src="assets/img/loja.webp" alt="MiniJohn, Empajohn e BigJohn lado a lado numa tábua de madeira" width="1600" height="900">
+          <img class="fundo-foto" src="assets/img/capa-aberta.webp" alt="Empajohn com o selo do John em primeiro plano e um empadão assado sobre a tábua de madeira, numa mesa de Natal" width="1440" height="1920">
           ${letreiro('letreiro-claro')}
           <div class="fundo-txt">
             <h1 id="t-capa"><span class="h1-grito">Empada não...</span><span class="h1-marca">Empajohn!</span></h1>

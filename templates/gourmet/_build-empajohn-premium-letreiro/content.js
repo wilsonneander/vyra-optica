@@ -32,10 +32,13 @@ module.exports = {
     frase: 'Massa que desmancha e recheio cremoso até a última garfada.',
   },
 
+  // foto do cardápio quando a do tamanho Empajohn não serve (a do Frango com Requeijão está borrada)
+  fotoCardapio: { 'frango-requeijao': 'bj-frango-requeijao' },
+
   loja: {
     titulo: 'Seu cantinho na 209 Sul.',
-    legenda: 'Toldo laranja, guarda-sol na calçada e cheiro de massa assando.',
-    itens: ['Mesas na calçada', 'Retirada no balcão', 'Entrega em 20 a 30 minutos'],
+    legenda: 'Toldo laranja, balcão aberto e cheiro de massa assando.',
+    itens: ['Banquinhos no balcão', 'Retirada no balcão', 'Entrega em 20 a 30 minutos'],
   },
 
   historia: {
@@ -53,7 +56,7 @@ module.exports = {
     { id: 'capa-mesa', cats: ['loja'], alta: true, leg: 'Empajohn na mesa.', alt: 'Empajohn servida na mesa, com suco e refrigerante' },
     { id: 'ej-carne-cerveja', cats: ['salgadas'], alt: 'Empajohn de Carne na Cerveja' },
     { id: 'capa-doce', cats: ['doces'], alta: true, leg: 'Tem doce também.', alt: 'Empada doce de brownie com creme e paçoca' },
-    { id: 'fachada', cats: ['loja'], alta: true, alt: 'Fachada da Empajohn na CLS 209 Sul, com toldo laranja e mesas na calçada' },
+    { id: 'fachada', cats: ['loja'], alta: true, alt: 'Fachada da Empajohn na CLS 209 Sul, com toldo laranja e o balcão aberto' },
     { id: 'capa-recheio', cats: ['salgadas'], alta: true, leg: 'Recheio até a borda.', alt: 'Garfada de empadão com recheio de carne desfiada' },
     { id: 'mj-cheesecake', cats: ['doces'], alt: 'MiniJohn de Cheesecake com calda' },
     { id: 'loja', cats: ['loja', 'salgadas'], alt: 'MiniJohn, Empajohn e BigJohn lado a lado numa tábua' },
@@ -69,7 +72,7 @@ module.exports = {
 
   rodape: {
     titulo: 'Uma paradinha na 209 Sul.',
-    texto: 'Passa pra buscar a sua, senta na calçada ou pede pra levar. O John separa uma quentinha.',
+    texto: 'Passa pra buscar a sua, senta no balcão ou pede pra levar. O John separa uma quentinha.',
     clube: 'Grupo VIP do John',
     clubeTexto: 'Fornada nova, sabor do dia e promoção primeiro pra quem está no grupo.', // [EXEMPLO]
   },

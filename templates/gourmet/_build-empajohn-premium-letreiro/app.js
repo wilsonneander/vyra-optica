@@ -333,13 +333,13 @@
       l.classList.remove('entra');
       if (!l.hidden && !calmo) { l.style.setProperty('--o', o++); void l.offsetWidth; l.classList.add('entra'); }
     });
-    quadro.classList.toggle('so-bebida', grupo === 'bebida');
   }
   abas.forEach((a) => a.addEventListener('click', () => {
     abas.forEach((x) => x.setAttribute('aria-selected', String(x === a)));
     moverAba();
     a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calmo ? 'auto' : 'smooth' });
     filtrar(a.dataset.grupo);
+    destacar(linhasCard.find((l) => !l.hidden));
     const topo = quadro.getBoundingClientRect().top + scrollY - 160;
     if (scrollY > topo) scrollTo({ top: topo, behavior: calmo ? 'auto' : 'smooth' });
   }));
@@ -348,29 +348,42 @@
   filtrar(abas[0].dataset.grupo);
   moverAba();
 
-  const flutua = $('[data-flutua]');
-  if (fino && !calmo) {
-    let fx = 0, fy = 0, ax = 0, ay = 0, andando = false;
-    const anda = () => {
-      ax += (fx - ax) * 0.18; ay += (fy - ay) * 0.18;
-      flutua.style.transform = `translate(${ax + 26}px, ${ay - 105}px)`;
-      if (flutua.classList.contains('on') || Math.abs(fx - ax) > 0.5) requestAnimationFrame(anda); else andando = false;
-    };
+  /* palco: mostra o recheio sob o mouse ou, rolando, o que está mais perto do meio da tela */
+  const palcoFigura = $('.palco-foto');
+  const palcoFotos = $$('[data-palco]');
+  let palcoAtual = null, palcoZ = 1, mouseNaLista = false;
+  function destacar(l) {
+    if (!l || l === palcoAtual) return;
+    palcoAtual = l;
+    linhasCard.forEach((x) => x.classList.toggle('ativa', x === l));
+    const nova = palcoFotos.find((x) => x.dataset.palco === l.dataset.chave);
+    nova.loading = 'eager';
+    nova.style.zIndex = ++palcoZ;
+    nova.classList.add('on');
+    clearTimeout(destacar.t);
+    destacar.t = setTimeout(() => palcoFotos.forEach((x) => { if (x !== nova) x.classList.remove('on'); }), calmo ? 0 : 800);
+    $('[data-palco-nome]').textContent = l.dataset.nome;
+    $('[data-palco-det]').textContent = l.dataset.det;
+    palcoFigura.classList.remove('troca'); void palcoFigura.offsetWidth; palcoFigura.classList.add('troca');
+  }
+  function destacarPelaRolagem() {
+    if (mouseNaLista) return;
+    const q = quadro.getBoundingClientRect();
+    if (q.bottom < 0 || q.top > innerHeight) return;
+    let melhor = null, menor = Infinity;
     linhasCard.forEach((l) => {
-      l.addEventListener('pointerenter', (e) => {
-        if (flutua.getAttribute('src') !== l.dataset.foto) flutua.src = l.dataset.foto;
-        if (!flutua.classList.contains('on')) { ax = fx = e.clientX; ay = fy = e.clientY; }
-        flutua.classList.add('on');
-        if (!andando) { andando = true; requestAnimationFrame(anda); }
-      });
-      l.addEventListener('pointermove', (e) => { fx = e.clientX; fy = e.clientY; });
-      l.addEventListener('pointerleave', () => flutua.classList.remove('on'));
+      if (l.hidden) return;
+      const r = l.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * 0.45);
+      if (d < menor) { menor = d; melhor = l; }
     });
-    $$('.linha-tams').forEach((t) => {
-      t.addEventListener('pointerenter', () => flutua.classList.remove('on'));
-    });
-    addEventListener('scroll', () => flutua.classList.remove('on'), { passive: true });
-  } else flutua.remove();
+    destacar(melhor);
+  }
+  linhasCard.forEach((l) => {
+    if (fino) l.addEventListener('pointerenter', () => { mouseNaLista = true; destacar(l); });
+    l.addEventListener('focusin', () => destacar(l));
+  });
+  $('.vit-lista').addEventListener('pointerleave', () => { mouseNaLista = false; });
+  destacar(linhasCard.find((l) => !l.hidden));
 
   /* ---------- galeria por categoria e foto ampliada ---------- */
   const galItens = $$('.dia-item');
@@ -562,6 +575,8 @@
   const porta = $('[data-porta]');
   const cena = $('[data-porta-cena]');
   const lojaFoto = $('.loja-foto');
+  const hist = $('.hist');
+  const histFaixa = $('[data-hist-faixa]');
   const topo = $('[data-topo]');
   const links = $$('.nav a');
   const secoes = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
@@ -586,6 +601,17 @@
       const rl = lojaFoto.parentElement.getBoundingClientRect();
       if (rl.bottom > 0 && rl.top < vh) lojaFoto.style.setProperty('--par', `${((rl.top + rl.height / 2 - vh / 2) * -0.12).toFixed(1)}px`);
     }
+    // história: a faixa corre de lado e as fotos soltas sobem em ritmos diferentes
+    if (!calmo) {
+      const rh = hist.getBoundingClientRect();
+      if (rh.bottom > 0 && rh.top < vh) {
+        const d = rh.top + rh.height / 2 - vh / 2;
+        histFaixa.style.setProperty('--hx', `${(-420 + (rh.top - vh) * 0.35).toFixed(1)}px`);
+        hist.style.setProperty('--sa', `${(d * 0.14).toFixed(1)}px`);
+        hist.style.setProperty('--sb', `${(d * -0.1).toFixed(1)}px`);
+      }
+    }
+    destacarPelaRolagem();
     // --p: entrada pela borda de baixo; --q: saída pela borda de cima (nos dois sentidos)
     const leituras = cenas.map(({ el, atraso }) => { const r = el.getBoundingClientRect(); return [el, r.top, r.bottom, atraso, r.width === 0 && r.height === 0]; });
     for (const [el, top, bottom, atraso, oculto] of leituras) {

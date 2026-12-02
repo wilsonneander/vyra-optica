@@ -41,7 +41,8 @@ for (const it of C.itens) {
   const chave = it.sabor || it.id;
   if (linhas.some((l) => l.chave === chave)) continue;
   const tams = it.sabor ? C.itens.filter((x) => x.sabor === it.sabor).sort((a, b) => ORDEM.indexOf(a.cat) - ORDEM.indexOf(b.cat)) : [it];
-  linhas.push({ chave, tams, capa: tams.find((x) => x.cat === 'empajohn') || tams[0] });
+  const capa = tams.find((x) => x.cat === 'empajohn') || tams[0];
+  linhas.push({ chave, tams, capa, foto: C.fotoCardapio[chave] || capa.id });
 }
 const curta = (t) => t.replace('Massa podre especial do John, recheada', 'Recheada').replace('Massa podre doce especial do John, recheada', 'Doce, recheada');
 const resumo = (l) => lista(l.tams.map((x) => `${ORDEM.includes(x.cat) ? NOME_CAT[x.cat] + ' ' : ''}${brl(x.preco)}`));
@@ -50,7 +51,7 @@ const linha = (l) => {
   const tagsLinha = [...new Set(l.tams.flatMap((x) => x.tags))];
   return `
           <article class="linha" data-grupos="${grupos(c).join(' ')}" data-chave="${l.chave}" data-nome="${esc(c.nome)}" data-det="${esc(resumo(l))}">
-            <button class="linha-foto" type="button" data-abrir="${c.id}" data-cursor="Ver" aria-label="Ver ${esc(c.nome)}"><img src="${img(c.id)}" alt="" width="760" height="760" loading="lazy"></button>
+            <button class="linha-foto" type="button" data-abrir="${c.id}" data-cursor="Ver" aria-label="Ver ${esc(c.nome)}"><img src="${img(l.foto)}" alt="" width="760" height="760" loading="lazy"></button>
             <div class="linha-txt">
               <h3>${esc(c.nome)}${tagsTxt(tagsLinha)}</h3>
               <p>${esc(curta(c.desc))}</p>
@@ -287,7 +288,7 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
         <p class="rotulo">Todo dia na Empajohn</p>
         <h2 id="t-dia" class="tit">Empada boa, sem pressa.</h2>
       </div>
-      <p class="cab-frase">Massa aberta de manhã, forno ligado à tarde e a calçada cheia de gente boa.</p>
+      <p class="cab-frase">Massa aberta de manhã, forno ligado à tarde e o balcão cheio de gente boa.</p>
     </div>
     <div class="dia-filtro" role="tablist" aria-label="Categorias da galeria">
       ${C.galeriaCats.map(([id, t], k) => `<button type="button" role="tab" aria-selected="${!k}" data-gal-cat="${id}">${t}<small>${id === 'tudo' ? C.galeria.length : C.galeria.filter((g) => g.cats.includes(id)).length}</small></button>`).join('\n      ')}
@@ -339,7 +340,7 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
     </div>
     <div class="vitrine" data-quadro>
       <figure class="palco-foto" aria-hidden="true">
-        <div class="pf-fotos">${linhas.map((l, k) => `<img src="${img(l.capa.id)}" alt="" width="760" height="760" data-palco="${l.chave}"${k ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div>
+        <div class="pf-fotos">${linhas.map((l, k) => `<img src="${img(l.foto)}" alt="" width="760" height="760" data-palco="${l.chave}"${k ? ' loading="lazy"' : ' class="on"'}>`).join('')}</div>
         <figcaption><b data-palco-nome>${esc(linhas[0].capa.nome)}</b><small data-palco-det>${esc(resumo(linhas[0]))}</small></figcaption>
       </figure>
       <div class="vit-lista">${linhas.map(linha).join('')}
@@ -601,7 +602,6 @@ a { display: inline-flex; align-items: center; justify-content: center; min-heig
 </html>
 `;
 
-fs.rmSync(OUT, { recursive: true, force: true });
 fs.mkdirSync(path.join(OUT, 'assets', 'img'), { recursive: true });
 fs.writeFileSync(path.join(OUT, 'index.html'), html);
 fs.writeFileSync(path.join(OUT, '404.html'), html404);

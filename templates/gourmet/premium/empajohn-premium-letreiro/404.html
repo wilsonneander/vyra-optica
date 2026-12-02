@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Página não encontrada | Empajohn Empadaria Artesanal</title>
+<meta name="description" content="Essa página não existe. Volte ao início da Empajohn.">
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#F4ECD6" data-escuro="#0B1912">
+<script>(function(){try{var q=/[?&]tema=(escuro|claro)/.exec(location.search),t=q?(q[1]==='escuro'?'dark':'light'):localStorage.getItem('empajohn-letreiro-tema');if(q)localStorage.setItem('empajohn-letreiro-tema',t);if(t==='dark')document.documentElement.setAttribute('data-theme','dark');}catch(e){}})();</script>
+<link rel="icon" href="/assets/img/favicon.png" type="image/png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Figtree:ital,wght@0,400;0,500;0,600;1,500&display=swap" rel="stylesheet">
+<style>
+:root { --verde: #055434; --creme: #F4ECD6; --painel: #ECDDB0; --breu: #10261A; --apoio: #4E5F53; }
+html[data-theme="dark"] { --creme: #0B1912; --painel: #13271C; --breu: #F4ECD6; --apoio: #B5C4B9; color-scheme: dark; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100dvh; display: grid; place-items: center; padding: 20px; background: var(--creme); color: var(--breu); font: 400 17px/1.5 'Figtree', 'Segoe UI', sans-serif; text-align: center; overflow-x: hidden; }
+main { width: min(760px, 100%); }
+.porta { position: relative; display: grid; grid-template-columns: 1fr 1fr; height: clamp(180px, 34vw, 260px); border-radius: 14px; overflow: hidden; }
+.porta span { display: grid; place-items: center; background: var(--painel); font: 800 clamp(90px, 20vw, 170px)/1 'Bricolage Grotesque', sans-serif; color: var(--verde); letter-spacing: -.04em; }
+html[data-theme="dark"] .porta span { color: #7FD3A6; }
+.porta span:first-child { justify-items: end; padding-right: .1em; border-right: 1px solid rgba(5,84,52,.25); }
+.porta span:last-child { justify-items: start; padding-left: .1em; }
+.porta img { position: absolute; left: 50%; top: 50%; width: clamp(70px, 13vw, 110px); translate: -50% -50%; animation: espia 2.4s ease-in-out infinite; }
+html[data-theme="dark"] .porta img { filter: brightness(0) invert(.9); }
+@keyframes espia { 0%, 100% { rotate: -6deg; } 50% { rotate: 6deg; } }
+h1 { margin: 26px 0 8px; font: 700 clamp(26px, 4vw, 38px)/1.1 'Bricolage Grotesque', sans-serif; letter-spacing: -.02em; }
+p { margin: 0 auto 26px; max-width: 42ch; color: var(--apoio); }
+.acoes { display: inline-grid; grid-auto-flow: column; grid-auto-columns: 1fr; gap: 12px; }
+a { display: inline-flex; align-items: center; justify-content: center; min-height: 50px; padding: 0 24px; border-radius: 12px; font: 600 16px 'Figtree', sans-serif; text-decoration: none; }
+.prim { background: var(--verde); color: #fff; }
+.sec { box-shadow: inset 0 0 0 2px currentColor; color: var(--breu); }
+@media (max-width: 480px) { .acoes { grid-auto-flow: row; width: 100%; } }
+@media (prefers-reduced-motion: reduce) { .porta img { animation: none; } }
+</style>
+</head>
+<body>
+<main>
+  <div class="porta" aria-hidden="true"><span>4</span><span>4</span><img src="/assets/img/rosto.png" alt=""></div>
+  <h1>Essa porta não abre.</h1>
+  <p>O endereço não existe ou mudou de lugar. O John segura a porta da frente pra você.</p>
+  <div class="acoes">
+    <a class="prim" href="/">Voltar ao início</a>
+    <a class="sec" href="/#cardapio">Ver o cardápio</a>
+  </div>
+</main>
+</body>
+</html>

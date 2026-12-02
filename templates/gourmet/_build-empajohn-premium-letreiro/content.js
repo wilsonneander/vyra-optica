@@ -38,7 +38,7 @@ module.exports = {
   loja: {
     titulo: 'Seu cantinho na 209 Sul.',
     legenda: 'Toldo laranja, balcão aberto e cheiro de massa assando.',
-    itens: ['Banquinhos no balcão', 'Retirada no balcão', 'Entrega em 20 a 30 minutos'],
+    itens: ['Vitrine cheia pra escolher', 'Retirada no balcão', 'Entrega em 20 a 30 minutos'],
   },
 
   historia: {
@@ -72,7 +72,7 @@ module.exports = {
 
   rodape: {
     titulo: 'Uma paradinha na 209 Sul.',
-    texto: 'Passa pra buscar a sua, senta no balcão ou pede pra levar. O John separa uma quentinha.',
+    texto: 'Passa pra buscar a sua, escolhe na vitrine ou pede pra levar. O John separa uma quentinha.',
     clube: 'Grupo VIP do John',
     clubeTexto: 'Fornada nova, sabor do dia e promoção primeiro pra quem está no grupo.', // [EXEMPLO]
   },

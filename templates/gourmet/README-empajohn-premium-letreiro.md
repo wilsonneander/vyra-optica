@@ -24,22 +24,23 @@ NODE_PATH=<pasta com node_modules> node templates/gourmet/_build-empajohn-premiu
 
 ## Como é
 
-- **Carregando**: o John pisca como na logo e a cortina verde abre o site (o mesmo avatar animado do primeiro modelo)
+- **Carregando**: a logo padrão (nome em cima do avatar) em fundo verde; o John pisca e a cortina abre o site
 - **Capa, a porta que abre**: quadro palha com o letreiro EMPAJOHN em verde de ponta a ponta e cinco fotos de empada inclinadas por cima, dividido por uma fresta no meio. Ao rolar, as duas folhas correm para os lados como a porta da loja, as fotos voam para fora e aparece a foto do cliente (Empajohn com o selo do John e o empadão na tábua, `fotos/capa-aberta.png`) com o letreiro em creme, "Empada não... Empajohn!", o horário de hoje e os botões. Com o mouse, as fotos e o letreiro acompanham de leve (cada foto numa profundidade) e, com o mouse perto da fresta do meio, as duas folhas giram nas dobradiças e a porta fica entreaberta. O letreiro é um SVG com `textLength`, então ocupa a largura exata em qualquer tela
 - **Mais pedidos**: quatro cards desencontrados e inclinados, que se alinham conforme a rolagem; foto abre o produto, o + põe na sacola
 - **Assinatura do John**: bloco verde com a garfada da Carne na Cerveja, a troca MiniJohn/Empajohn/BigJohn com o preço e a foto de cada tamanho, os ingredientes em linha pontilhada e "Pôr na sacola"
-- **A loja**: painel palha com a fachada nova em pé (sem guarda-sol e cadeiras, `img/fachada.webp` do primeiro modelo) e o cartão "Senta, pede e fica à vontade"
+- **A loja**: metade foto horizontal da fachada (`fotos/fachada-horizontal.png`), metade cartão com título, lista e botão
 - **Nossa história**: bloco verde-escuro com uma faixa de letras gigantes que corre com a rolagem, o vídeo do John inclinado no centro com o selo girando, duas fotos soltas em volta e os três fatos ao lado
 - **Galeria por categoria** (Tudo, Salgadas, Doces, A loja): fotos em degraus com legenda em itálico, ampliadas no centro da tela
 - **Avaliações**: as avaliações reais do Google em duas fitas que correm em sentidos opostos (pausam com o mouse)
 - **Instagram** em faixa inclinada
 - **Cardápio em vitrine**: à esquerda, uma foto grande que troca como uma cortina conforme o mouse ou a rolagem; à direita, cada recheio com a própria foto e um botão de preço para cada tamanho. A foto abre o produto. No celular fica só a lista com fotos. `fotoCardapio` no `content.js` troca a foto de um recheio
 - **Visite**: comanda de papel com o status da loja, horários com o dia de hoje, endereço, entrega, pagamento e o carimbo "Aberto até 20h" (ou "Forno descansando")
-- Card do iFood, perguntas com os combinados ao lado, mapa padrão do OpenStreetMap com "Onde entregamos", rodapé verde com o Grupo VIP do John
-- **Premium**: cursor de empada com a ação, botões magnéticos com o preenchimento que escorre, títulos que sobem palavra por palavra, fotos reveladas por máscara e rolagem com direção (monta descendo e desfaz subindo)
+- Card do iFood; "Antes de pedir" em conversa (a pergunta escolhida sobe, o John digita e responde) com os três combinados embaixo; mapa padrão do OpenStreetMap com "Onde entregamos", rodapé verde baixo com logo, navegação, Grupo VIP e contato
+- **Premium**: cursor padrão do sistema (pedido do cliente), botões magnéticos com o preenchimento que escorre, títulos que sobem palavra por palavra, fotos reveladas por máscara e rolagem com direção (monta descendo e desfaz subindo)
 
 ## Identidade
 
+- Logo: sempre o nome em cima do avatar preto e branco com contorno branco (`rosto-logo.png`), no topo, no carregando e no rodapé
 - Mesmas cores do cliente (verde `#055434`, `#2A5237` e branco) com creme `#F4ECD6`, palha `#ECDDB0`, dourado da massa `#E9A94B` e o laranja do toldo `#E0661F` só em detalhes (status e carimbo)
 - Fontes: **Bricolage Grotesque** (títulos e letreiro) + **Figtree** (texto), diferentes do primeiro modelo
 - Tema claro e escuro com o botão do forno na lateral (`_comum/tema-lanches.js`), escolha salva em `empajohn-letreiro-tema`

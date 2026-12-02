@@ -6,6 +6,8 @@ const fs = require('fs');
 const path = require('path');
 
 const FOTOS = [
+  // fachada horizontal, sem guarda-sol e cadeiras, enviada pelo cliente: metade da seção "A loja"
+  ['fachada-horizontal.png', 'fachada-horizontal.webp', 1672],
   // Empajohn e empadão na mesa de Natal, enviada pelo cliente: o fundo que aparece quando a porta da capa abre
   ['capa-aberta.png', 'capa-aberta.webp', 1600],
 ];

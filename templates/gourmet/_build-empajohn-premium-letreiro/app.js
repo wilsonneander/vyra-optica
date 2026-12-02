@@ -446,6 +446,31 @@
     });
   })();
 
+  /* ---------- antes de pedir: a pergunta sobe na conversa, o John digita e responde ---------- */
+  (() => {
+    const corpo = $('[data-conversa]');
+    const botoes = $$('[data-faq]');
+    let espera;
+    const balao = (cls, txt) => {
+      const p = document.createElement('p');
+      p.className = `balao ${cls}`;
+      p.textContent = txt;
+      corpo.append(p);
+      corpo.scrollTo({ top: corpo.scrollHeight, behavior: calmo ? 'auto' : 'smooth' });
+      return p;
+    };
+    botoes.forEach((bt) => bt.addEventListener('click', () => {
+      clearTimeout(espera);
+      botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === bt)));
+      corpo.replaceChildren();
+      balao('balao-eu entra', $('span', bt).textContent);
+      const dig = balao('balao-john digita entra', '');
+      dig.innerHTML = '<i></i><i></i><i></i>';
+      dig.setAttribute('aria-hidden', 'true');
+      espera = setTimeout(() => { dig.remove(); balao('balao-john entra', bt.dataset.resposta); }, calmo ? 0 : 850);
+    }));
+  })();
+
   /* ---------- janelas legais e cookies ---------- */
   const legal = $('[data-legal-janela]');
   const TITULOS = { termos: 'Termos de uso', privacidade: 'Política de privacidade', politicas: 'Encomendas, atraso e cancelamento' };
@@ -493,30 +518,8 @@
     else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
   });
 
-  /* ---------- camada premium: cursor e botões magnéticos ---------- */
-  const cursor = $('[data-cursor-el]');
+  /* ---------- camada premium: botões magnéticos (o cursor é o padrão do sistema) ---------- */
   if (fino && !calmo) {
-    raiz.classList.add('com-cursor');
-    const txt = $('.cursor-txt', cursor);
-    let cx = innerWidth / 2, cy = innerHeight / 2, ax = cx, ay = cy;
-    addEventListener('pointermove', (e) => {
-      cx = e.clientX; cy = e.clientY;
-      const alvo = e.target.closest('[data-cursor], a, button, label, input, select, textarea, summary');
-      const palavra = alvo && alvo.closest('[data-cursor]') ? alvo.closest('[data-cursor]').dataset.cursor : '';
-      cursor.classList.toggle('sobre', !!alvo);
-      cursor.classList.toggle('palavra', !!palavra);
-      if (txt.textContent !== palavra) txt.textContent = palavra;
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => cursor.classList.add('fora'));
-    document.addEventListener('pointerenter', () => cursor.classList.remove('fora'));
-    addEventListener('pointerdown', () => cursor.classList.add('aperta'));
-    addEventListener('pointerup', () => cursor.classList.remove('aperta'));
-    const anda = () => {
-      ax += (cx - ax) * 0.2; ay += (cy - ay) * 0.2;
-      cursor.style.transform = `translate(${ax}px, ${ay}px)`;
-      requestAnimationFrame(anda);
-    };
-    anda();
     $$('[data-magnetic]').forEach((el) => {
       const forca = el.classList.contains('whats-flut') ? 0.25 : 0.35;
       el.addEventListener('pointermove', (e) => {
@@ -526,7 +529,7 @@
       });
       el.addEventListener('pointerleave', () => { el.style.translate = ''; el.classList.remove('puxado'); });
     });
-  } else cursor.remove();
+  }
 
   /* ---------- títulos: cada palavra num trilho, sobe quando o título entra na tela ---------- */
   const titulos = $$('.tit, .tit-m');
@@ -560,8 +563,8 @@
 
   /* ---------- a história na rolagem: a porta abre, os blocos montam descendo e desfazem subindo ---------- */
   const CENAS = [
-    ['.cab-apoio > *, .cab-frase, .fav, .ass-txt > :not(.tit), .loja-cartao, .loja-leg, .hist-p, .hist-fatos > div, .dia-filtro, .aval-nota, .insta-cab, .quadro-cab, .com-dados, .combinados > div, .faq details, .parada-p, .onde, .rodape-cols > *', 'cena'],
-    ['.hist-video, .comanda, .ifood, .map-box', 'cena-zoom'],
+    ['.cab-apoio > *, .cab-frase, .fav, .ass-txt > :not(.tit), .loja-cartao > :not(.tit), .hist-p, .hist-fatos > div, .dia-filtro, .aval-nota, .insta-cab, .quadro-cab, .com-dados, .combinados > div, .faq-perguntas button, .parada-p, .onde', 'cena'],
+    ['.conversa, .hist-video, .comanda, .ifood, .map-box', 'cena-zoom'],
     ['.ass-grande, .dia-item button, .insta-post, .vis-foto', 'cena-mascara'],
   ];
   const cenas = [];
@@ -574,7 +577,6 @@
   }
   const porta = $('[data-porta]');
   const cena = $('[data-porta-cena]');
-  const lojaFoto = $('.loja-foto');
   const hist = $('.hist');
   const histFaixa = $('[data-hist-faixa]');
   const topo = $('[data-topo]');
@@ -597,9 +599,6 @@
       cena.style.setProperty('--b', b.toFixed(3));
       cena.style.setProperty('--c', c.toFixed(3));
       cena.style.setProperty('--clique', c > 0.5 ? 'auto' : 'none');
-      // a fachada da loja corre um pouco mais devagar que a página
-      const rl = lojaFoto.parentElement.getBoundingClientRect();
-      if (rl.bottom > 0 && rl.top < vh) lojaFoto.style.setProperty('--par', `${((rl.top + rl.height / 2 - vh / 2) * -0.12).toFixed(1)}px`);
     }
     // história: a faixa corre de lado e as fotos soltas sobem em ritmos diferentes
     if (!calmo) {
@@ -666,7 +665,6 @@
   const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(rola); } };
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', pedir);
-  $$('details').forEach((d) => d.addEventListener('toggle', pedir));
   if (calmo) cena.style.setProperty('--clique', 'auto');
 
   /* ---------- começo ---------- */

@@ -56,8 +56,8 @@ h1 em, h2 em { font-style: normal; }
 .painel { position: sticky; top: 0; align-self: start; height: 100vh; height: 100dvh; background: var(--verde); color: var(--papel); padding: 26px var(--gut) 0; display: grid; grid-template-rows: auto auto 1fr auto; gap: 26px; overflow: hidden; isolation: isolate; }
 .painel::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: .14; background-image: radial-gradient(rgba(14,31,22,.9) 1px, transparent 1.4px); background-size: 7px 7px; mask-image: linear-gradient(180deg, transparent 35%, #000); }
 .painel-topo { display: flex; flex-direction: column; align-items: flex-start; gap: 16px; }
-.logo { display: inline-flex; align-items: center; gap: 10px; padding: 6px 18px 6px 8px; background: #FFFFFF; border-radius: 14px; box-shadow: 0 4px 0 var(--dourado); text-decoration: none; transition: transform .5s var(--mola), box-shadow .3s; }
-.logo:hover { transform: rotate(-2deg) scale(1.03); box-shadow: 0 6px 0 var(--dourado); }
+.logo { display: inline-flex; align-items: center; gap: 10px; padding: 0; background: none; border-radius: 10px; text-decoration: none; transition: transform .5s var(--mola), box-shadow .3s; }
+.logo:hover { transform: rotate(-2deg) scale(1.03); }
 @keyframes brasa { 40% { transform: translateY(-2px) rotate(-4deg); } 70% { transform: translateY(0) rotate(2deg); } }
 
 .nav { position: relative; display: flex; gap: 4px; padding: 5px; background: var(--verde-esc); border-radius: 14px; }
@@ -311,7 +311,7 @@ h1 em, h2 em { font-style: normal; }
   .painel { position: relative; height: auto; padding-top: 18px; gap: 20px; grid-template-rows: none; }
   .painel-topo { display: none; }
   .barra { justify-content: space-between; margin-bottom: 0; background: var(--verde); box-shadow: 0 4px 0 var(--verde-esc); }
-  .logo-mini { display: inline-flex; padding: 4px; border-radius: 11px; box-shadow: 0 3px 0 var(--dourado); }
+  .logo-mini { display: inline-flex; padding: 0; }
   .sacola-btn { height: 44px; padding: 0 10px; }
   .sacola-btn span { display: none; }
   .palco { padding-top: 0; }
@@ -855,7 +855,7 @@ html[data-theme="dark"] .aval-pessoas button[aria-selected="true"] { background:
 }
 
 /* ---------- rodapé enxuto: faixa do WhatsApp, mapa, colunas curtas ---------- */
-.rodape { margin-top: 90px; padding: clamp(24px, 3vw, 40px) var(--gut) 20px; border-radius: 16px 16px 0 0; }
+.rodape { margin: 90px 0 24px; padding: clamp(24px, 3vw, 40px) var(--gut) 20px; border-radius: 16px; }
 .contato { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--breu-2); }
 .contato h2 { font-size: clamp(26px, 2.4vw, 36px); color: var(--papel); }
 .contato h2 em { color: var(--dourado); }
@@ -953,14 +953,16 @@ html[data-theme="dark"] .aval-pessoas button[aria-selected="true"] { background:
 
 /* ---------- logo como a da fachada: o nome em arco em cima do rosto, e a navegação na mesma linha ---------- */
 .painel-topo { flex-direction: row; align-items: center; justify-content: space-between; flex-wrap: wrap; gap: 14px 18px; }
-.logo { padding: 8px 16px 6px; }
+.logo { padding: 0; }
+/* logo branca direto no fundo verde (painel, barra do celular e rodapé), sem a placa branca */
+.logo-pilha img { filter: brightness(0) invert(1); }
 .logo-pilha { display: flex; flex-direction: column; align-items: center; }
 .logo-pilha .logo-nome { width: auto; height: 30px; margin-bottom: -1px; }
 .logo-pilha .logo-rosto { width: 58px; height: 58px; }
 .rodape .logo-pilha .logo-nome { height: 26px; }
 .rodape .logo-pilha .logo-rosto { width: 52px; height: 52px; }
 @media (max-width: 1000px) {
-  .logo-mini { padding: 4px 10px 3px; }
-  .logo-mini .logo-pilha .logo-nome { height: 13px; }
-  .logo-mini .logo-pilha .logo-rosto { width: 30px; height: 30px; }
+  .logo-mini { padding: 0; }
+  .logo-mini .logo-pilha .logo-nome { height: 16px; }
+  .logo-mini .logo-pilha .logo-rosto { width: 34px; height: 34px; }
 }

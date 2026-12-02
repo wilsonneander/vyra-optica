@@ -154,7 +154,7 @@
     }
   });
   window.addEventListener('popstate', () => mostrar(location.hash.slice(1), true, true));
-  window.addEventListener('resize', () => { moverLuz(); moverAba(); ajustarLetreiro(); });
+  window.addEventListener('resize', () => { moverLuz(); moverAba(); });
 
   /* ---------- menu do celular ---------- */
   const menuBtn = $('[data-menu]');
@@ -202,39 +202,6 @@
     const tr = $(`.horarios tr[data-dia="${D.linhaDoDia[dia]}"]`);
     if (tr) tr.classList.add('hoje');
   })();
-
-  /* ---------- letreiro gigante: cada letra estica com o mouse (eixo de largura da Fredoka) ---------- */
-  const letreiro = $('[data-marca]');
-  const letras = letreiro ? $$('span', letreiro) : [];
-  const BASE = 100;
-  function ajustarLetreiro() {
-    if (!letreiro) return;
-    letras.forEach((l) => l.style.setProperty('--w', BASE));
-    letreiro.style.setProperty('--tam', '100px');
-    const larg = letreiro.parentElement.clientWidth - parseFloat(getComputedStyle(letreiro.parentElement).paddingLeft) * 2;
-    const atual = letras.reduce((s, l) => s + l.offsetWidth, 0);
-    if (atual) letreiro.style.setProperty('--tam', Math.min(220, (100 * larg * 1.02) / atual) + 'px');
-  }
-  if (letreiro) {
-    document.fonts && document.fonts.ready.then(ajustarLetreiro);
-    ajustarLetreiro();
-    letreiro.addEventListener('pointermove', (e) => {
-      if (calmo) return;
-      const pesos = letras.map((l) => {
-        const r = l.getBoundingClientRect();
-        const d = (e.clientX - (r.left + r.width / 2)) / r.width;
-        return 0.6 + 1.4 * Math.exp(-d * d / 1.6);
-      });
-      const soma = pesos.reduce((a, b) => a + b, 0);
-      letras.forEach((l, i) => l.style.setProperty('--w', Math.max(75, Math.min(125, BASE * letras.length * pesos[i] / soma)).toFixed(1)));
-    });
-    letreiro.addEventListener('pointerleave', () => letras.forEach((l) => l.style.setProperty('--w', BASE)));
-    letreiro.addEventListener('click', (e) => {
-      const l = e.target.closest('span');
-      if (!l) return;
-      letras.forEach((x, i) => setTimeout(() => { x.classList.remove('pula'); void x.offsetWidth; x.classList.add('pula'); }, Math.abs(i - letras.indexOf(l)) * 60));
-    });
-  }
 
   /* ---------- cardápio: abas Salgadas, Doces, Vegetarianas e Bebidas ---------- */
   const pratos = $$('.prato');

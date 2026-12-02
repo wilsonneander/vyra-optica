@@ -47,7 +47,6 @@ const prato = (it, i) => `
           <button class="prato-mais" type="button" data-rapido="${it.id}" aria-label="Pôr ${esc(it.nome)} na sacola">${I.mais}</button>
         </article>`;
 
-const palavra = [...M.nome.toUpperCase()].map((l, i) => `<span style="--l:${i}">${l}</span>`).join('');
 // logo igual à da fachada: o nome em arco (branco) em cima do rosto do John em preto e branco com contorno branco
 const logo = `<span class="logo-pilha"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122"><img class="logo-rosto" src="assets/img/rosto-logo.png" alt="" width="260" height="316"></span>`;
 // logo oficial do iFood (Wikimedia Commons, marca/ifood.svg) pintado com currentColor para ficar branco no card
@@ -173,7 +172,10 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
       </video>
     </figure>
 
-    <div class="marca-gigante" data-marca aria-hidden="true">${palavra}</div>
+    <!-- tira que corre sem parar com os sabores mais vendidos, no pé do painel -->
+    <div class="fita" role="img" aria-label="Mais vendidos: ${esc(MAIS_VENDIDOS.join(', '))}">
+      <div class="fita-trilho" aria-hidden="true">${fitaGrupo.repeat(2)}</div>
+    </div>
   </aside>
 
   <main class="palco" id="palco">
@@ -194,11 +196,6 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
           <div class="capa-pontos" data-pontos>${CAPA.map((_, k) => `<button type="button" aria-label="Ver foto ${k + 1}"${k ? '' : ' aria-current="true"'}><i></i></button>`).join('')}</div>
           <button type="button" class="capa-seta" data-slide="1" aria-label="Próxima foto">${I.seta}</button>
         </div>
-      </div>
-
-      <!-- tira que corre sem parar com os sabores mais vendidos -->
-      <div class="fita" role="img" aria-label="Mais vendidos: ${esc(MAIS_VENDIDOS.join(', '))}">
-        <div class="fita-trilho" aria-hidden="true">${fitaGrupo.repeat(2)}</div>
       </div>
 
       <!-- quem somos: faixa verde com o John desenhado ao fundo e o vídeo inclinado saindo da faixa -->

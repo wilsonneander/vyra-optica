@@ -23,11 +23,13 @@ Medidas: celular 390 × 844, tablet 768 × 1024 (1024 × 768 deitado), computado
 
 ## Dentro de cada site do catálogo
 
-As cópias dos sites que ficam nas vitrines também recebem o adaptador (`adaptador.js`): um controle discreto, só com ícones, no canto inferior esquerdo com Celular, Tablet e Computador. Ele **fica sempre no mesmo lugar**: com o aparelho aberto o seletor não se mexe, só ganha à direita o botão de girar e a medida.
+As cópias dos sites que ficam nas vitrines também recebem o adaptador (`adaptador.js`): um controle discreto, só com ícones, com Celular, Tablet e Computador. Ele começa no canto inferior esquerdo e com o aparelho aberto o seletor não se mexe, só ganha à direita o botão de girar e a medida.
+
+**Controle móvel:** a alça de pontinhos à esquerda do controle arrasta ele para qualquer lugar da tela (no toque também; ou setas do teclado com a alça em foco, Shift para passos maiores). A posição fica guardada no navegador (`localStorage` `previa-aparelhos-posicao`, em fração da tela), vale nas outras páginas e vitrines e ao recarregar. Dois toques rápidos na alça devolvem o controle ao canto. Enquanto está numa posição escolhida, ele não desvia sozinho.
 
 - **Celular** ou **Tablet** abre o próprio site por cima, na mesma página, dentro do aparelho e com a medida real. Trocar entre os dois não recarrega, e o botão de girar deita o aparelho.
 - **Computador** ou a tecla Esc voltam ao site normal.
-- O controle desvia sozinho de elementos fixos pequenos no mesmo canto: sobe acima do aviso de cookies enquanto ele está aberto e vai para o lado de uma barra lateral estreita.
+- No canto (sem posição escolhida), o controle desvia sozinho de elementos fixos pequenos: sobe acima do aviso de cookies enquanto ele está aberto e vai para o lado de uma barra lateral estreita.
 - Fica isolado num shadow DOM, então o CSS do site não muda o controle e o controle não muda o site. Some em telas com menos de 620 px, onde a pessoa já está num celular.
 - Os modelos originais em `templates/<nicho>/` **não** recebem o adaptador: ele entra só nas cópias das vitrines, então um site copiado para cliente nunca o leva junto.
 

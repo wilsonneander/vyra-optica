@@ -10,10 +10,10 @@ module.exports = {
   // capa: fotos espalhadas sobre o letreiro EMPAJOHN (id da foto, texto alternativo, lado da porta)
   capaFotos: [
     { id: 'capa-recheio', alt: 'Garfada de empadão com recheio de carne desfiada', lado: 'e' },
-    { id: 'mj-caipira', alt: 'MiniJohn Caipira na forminha', lado: 'e' },
-    { id: 'capa-doce', alt: 'Empada doce de brownie com creme e paçoca', lado: 'd' },
-    { id: 'ej-carne-cerveja', alt: 'Empajohn de Carne na Cerveja assada na forma', lado: 'd' },
-    { id: 'capa-torta', alt: 'Torta de massa podre com tomate e queijo gratinado', lado: 'd' },
+    { id: 'foto-sacola', alt: 'Três Empajohns com o selo do John e a sacola da loja', lado: 'e' },
+    { id: 'foto-brownie', alt: 'Empada doce de brownie com paçoca, cortada', lado: 'd' },
+    { id: 'ej-frango-requeijao', alt: 'Empajohn assada sobre a tábua de madeira', lado: 'd' },
+    { id: 'ej-caprese', alt: 'Empajohn Caprese com brócolis e tomate-cereja antes de fechar', lado: 'd' },
   ],
 
   // os mais pedidos (itens marcados com fav no cardápio)
@@ -34,8 +34,8 @@ module.exports = {
 
   loja: {
     titulo: 'Seu cantinho na 209 Sul.',
-    legenda: 'Toldo laranja, guarda-sol na calçada e cheiro de massa assando.',
-    itens: ['Mesas na calçada', 'Retirada no balcão', 'Entrega em 20 a 30 minutos'],
+    legenda: 'Toldo laranja, balcão aberto e cheiro de massa assando.',
+    itens: ['Vitrine cheia pra escolher', 'Retirada no balcão', 'Entrega em 20 a 30 minutos'],
   },
 
   historia: {
@@ -50,26 +50,29 @@ module.exports = {
 
   // galeria por categoria; `alta` = foto em retrato; `leg` = legenda curta embaixo
   galeria: [
+    { id: 'foto-cliente', cats: ['loja'], alta: true, leg: 'Cliente feliz é assim.', alt: 'Cliente rindo com uma garfada de empadão' },
+    { id: 'ej-frango-caipira', cats: ['salgadas'], alta: true, leg: 'Recheio até a borda.', alt: 'Empadão de frango caipira aberto, com o recheio aparecendo' },
+    { id: 'foto-brownie', cats: ['doces'], alta: true, leg: 'Tem doce também.', alt: 'Empada doce de brownie com paçoca, cortada' },
+    { id: 'fachada', cats: ['loja'], alta: true, alt: 'Fachada da Empajohn na CLS 209 Sul, com toldo laranja e o balcão aberto' },
+    { id: 'ej-caprese', cats: ['salgadas'], alta: true, alt: 'Empajohn Caprese com brócolis e tomate-cereja antes de fechar' },
+    { id: 'foto-tortas', cats: ['salgadas'], alta: true, leg: 'Feito na casa.', alt: 'Três tortas de massa podre, uma fechada e duas com queijo gratinado' },
+    { id: 'foto-variadas', cats: ['salgadas', 'doces'], alta: true, alt: 'Empadas salgadas e doces em vários tamanhos sobre a mesa' },
     { id: 'capa-mesa', cats: ['loja'], alta: true, leg: 'Empajohn na mesa.', alt: 'Empajohn servida na mesa, com suco e refrigerante' },
-    { id: 'ej-carne-cerveja', cats: ['salgadas'], alt: 'Empajohn de Carne na Cerveja' },
-    { id: 'capa-doce', cats: ['doces'], alta: true, leg: 'Tem doce também.', alt: 'Empada doce de brownie com creme e paçoca' },
-    { id: 'fachada', cats: ['loja'], alta: true, alt: 'Fachada da Empajohn na CLS 209 Sul, com toldo laranja e mesas na calçada' },
-    { id: 'capa-recheio', cats: ['salgadas'], alta: true, leg: 'Recheio até a borda.', alt: 'Garfada de empadão com recheio de carne desfiada' },
-    { id: 'mj-cheesecake', cats: ['doces'], alt: 'MiniJohn de Cheesecake com calda' },
-    { id: 'loja', cats: ['loja', 'salgadas'], alt: 'MiniJohn, Empajohn e BigJohn lado a lado numa tábua' },
-    { id: 'capa-torta', cats: ['salgadas'], alta: true, leg: 'Feito na casa.', alt: 'Torta de massa podre com tomate e queijo gratinado' },
-    { id: 'ej-johnnybrown', cats: ['doces'], alt: 'Empajohn JohnnyBrown, de brownie com caramelo' },
-    { id: 'bj-caipira', cats: ['salgadas'], alt: 'BigJohn Caipira, de 1,5kg' },
-    { id: 'avaliacao', cats: ['loja'], leg: 'Cliente feliz é assim.', alt: 'Cliente sorrindo com uma Empajohn na mão' },
-    { id: 'mj-johnnybrown', cats: ['doces'], alt: 'MiniJohn JohnnyBrown' },
+    { id: 'foto-sacola', cats: ['salgadas'], alta: true, leg: 'Pronta pra viagem.', alt: 'Três Empajohns com o selo do John e a sacola da loja' },
+    { id: 'capa-recheio', cats: ['salgadas'], alta: true, alt: 'Garfada de empadão com recheio de carne desfiada' },
+    { id: 'capa-doce', cats: ['doces'], alta: true, alt: 'Empada doce de brownie com creme e paçoca' },
+    { id: 'ej-frango-requeijao', cats: ['salgadas'], alta: true, alt: 'Empajohn assada sobre a tábua de madeira' },
   ],
   galeriaCats: [['tudo', 'Tudo'], ['salgadas', 'Salgadas'], ['doces', 'Doces'], ['loja', 'A loja']],
 
-  insta: ['ej-carne-cerveja', 'mj-cheesecake', 'fachada', 'ej-funghi', 'mj-caipira', 'ej-johnnybrown'],
+  insta: [
+    ['foto-brownie', 'empada doce de brownie com paçoca'], ['ej-caprese', 'Caprese com brócolis'], ['fachada', 'a fachada da loja'],
+    ['foto-sacola', 'empadas prontas pra viagem'], ['ej-frango-caipira', 'frango caipira por dentro'], ['foto-cliente', 'cliente provando'],
+  ],
 
   rodape: {
     titulo: 'Uma paradinha na 209 Sul.',
-    texto: 'Passa pra buscar a sua, senta na calçada ou pede pra levar. O John separa uma quentinha.',
+    texto: 'Passa pra buscar a sua, escolhe na vitrine ou pede pra levar. O John separa uma quentinha.',
     clube: 'Grupo VIP do John',
     clubeTexto: 'Fornada nova, sabor do dia e promoção primeiro pra quem está no grupo.', // [EXEMPLO]
   },

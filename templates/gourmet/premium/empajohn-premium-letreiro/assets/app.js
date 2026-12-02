@@ -333,13 +333,13 @@
       l.classList.remove('entra');
       if (!l.hidden && !calmo) { l.style.setProperty('--o', o++); void l.offsetWidth; l.classList.add('entra'); }
     });
-    quadro.classList.toggle('so-bebida', grupo === 'bebida');
   }
   abas.forEach((a) => a.addEventListener('click', () => {
     abas.forEach((x) => x.setAttribute('aria-selected', String(x === a)));
     moverAba();
     a.scrollIntoView({ block: 'nearest', inline: 'center', behavior: calmo ? 'auto' : 'smooth' });
     filtrar(a.dataset.grupo);
+    destacar(linhasCard.find((l) => !l.hidden));
     const topo = quadro.getBoundingClientRect().top + scrollY - 160;
     if (scrollY > topo) scrollTo({ top: topo, behavior: calmo ? 'auto' : 'smooth' });
   }));
@@ -348,29 +348,42 @@
   filtrar(abas[0].dataset.grupo);
   moverAba();
 
-  const flutua = $('[data-flutua]');
-  if (fino && !calmo) {
-    let fx = 0, fy = 0, ax = 0, ay = 0, andando = false;
-    const anda = () => {
-      ax += (fx - ax) * 0.18; ay += (fy - ay) * 0.18;
-      flutua.style.transform = `translate(${ax + 26}px, ${ay - 105}px)`;
-      if (flutua.classList.contains('on') || Math.abs(fx - ax) > 0.5) requestAnimationFrame(anda); else andando = false;
-    };
+  /* palco: mostra o recheio sob o mouse ou, rolando, o que está mais perto do meio da tela */
+  const palcoFigura = $('.palco-foto');
+  const palcoFotos = $$('[data-palco]');
+  let palcoAtual = null, palcoZ = 1, mouseNaLista = false;
+  function destacar(l) {
+    if (!l || l === palcoAtual) return;
+    palcoAtual = l;
+    linhasCard.forEach((x) => x.classList.toggle('ativa', x === l));
+    const nova = palcoFotos.find((x) => x.dataset.palco === l.dataset.chave);
+    nova.loading = 'eager';
+    nova.style.zIndex = ++palcoZ;
+    nova.classList.add('on');
+    clearTimeout(destacar.t);
+    destacar.t = setTimeout(() => palcoFotos.forEach((x) => { if (x !== nova) x.classList.remove('on'); }), calmo ? 0 : 800);
+    $('[data-palco-nome]').textContent = l.dataset.nome;
+    $('[data-palco-det]').textContent = l.dataset.det;
+    palcoFigura.classList.remove('troca'); void palcoFigura.offsetWidth; palcoFigura.classList.add('troca');
+  }
+  function destacarPelaRolagem() {
+    if (mouseNaLista) return;
+    const q = quadro.getBoundingClientRect();
+    if (q.bottom < 0 || q.top > innerHeight) return;
+    let melhor = null, menor = Infinity;
     linhasCard.forEach((l) => {
-      l.addEventListener('pointerenter', (e) => {
-        if (flutua.getAttribute('src') !== l.dataset.foto) flutua.src = l.dataset.foto;
-        if (!flutua.classList.contains('on')) { ax = fx = e.clientX; ay = fy = e.clientY; }
-        flutua.classList.add('on');
-        if (!andando) { andando = true; requestAnimationFrame(anda); }
-      });
-      l.addEventListener('pointermove', (e) => { fx = e.clientX; fy = e.clientY; });
-      l.addEventListener('pointerleave', () => flutua.classList.remove('on'));
+      if (l.hidden) return;
+      const r = l.getBoundingClientRect(), d = Math.abs(r.top + r.height / 2 - innerHeight * 0.45);
+      if (d < menor) { menor = d; melhor = l; }
     });
-    $$('.linha-tams').forEach((t) => {
-      t.addEventListener('pointerenter', () => flutua.classList.remove('on'));
-    });
-    addEventListener('scroll', () => flutua.classList.remove('on'), { passive: true });
-  } else flutua.remove();
+    destacar(melhor);
+  }
+  linhasCard.forEach((l) => {
+    if (fino) l.addEventListener('pointerenter', () => { mouseNaLista = true; destacar(l); });
+    l.addEventListener('focusin', () => destacar(l));
+  });
+  $('.vit-lista').addEventListener('pointerleave', () => { mouseNaLista = false; });
+  destacar(linhasCard.find((l) => !l.hidden));
 
   /* ---------- galeria por categoria e foto ampliada ---------- */
   const galItens = $$('.dia-item');
@@ -418,6 +431,17 @@
     mostrarFoto();
   }));
 
+  /* ---------- vídeo da capa: só toca com a capa na tela ---------- */
+  (() => {
+    const v = $('[data-video-capa]');
+    if (calmo || (navigator.connection && navigator.connection.saveData) || !('IntersectionObserver' in window)) return;
+    new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) { v.pause(); return; }
+      const p = v.play();
+      if (p && p.catch) p.catch(() => {});
+    }).observe(v);
+  })();
+
   /* ---------- vídeo do John: toca quando aparece na tela ---------- */
   (() => {
     const economia = navigator.connection && navigator.connection.saveData;
@@ -431,6 +455,31 @@
       som.setAttribute('aria-pressed', String(!v.muted));
       som.textContent = v.muted ? 'Ouvir o John' : 'Tirar o som';
     });
+  })();
+
+  /* ---------- antes de pedir: a pergunta sobe na conversa, o John digita e responde ---------- */
+  (() => {
+    const corpo = $('[data-conversa]');
+    const botoes = $$('[data-faq]');
+    let espera;
+    const balao = (cls, txt) => {
+      const p = document.createElement('p');
+      p.className = `balao ${cls}`;
+      p.textContent = txt;
+      corpo.append(p);
+      corpo.scrollTo({ top: corpo.scrollHeight, behavior: calmo ? 'auto' : 'smooth' });
+      return p;
+    };
+    botoes.forEach((bt) => bt.addEventListener('click', () => {
+      clearTimeout(espera);
+      botoes.forEach((x) => x.setAttribute('aria-pressed', String(x === bt)));
+      corpo.replaceChildren();
+      balao('balao-eu entra', $('span', bt).textContent);
+      const dig = balao('balao-john digita entra', '');
+      dig.innerHTML = '<i></i><i></i><i></i>';
+      dig.setAttribute('aria-hidden', 'true');
+      espera = setTimeout(() => { dig.remove(); balao('balao-john entra', bt.dataset.resposta); }, calmo ? 0 : 850);
+    }));
   })();
 
   /* ---------- janelas legais e cookies ---------- */
@@ -480,30 +529,8 @@
     else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
   });
 
-  /* ---------- camada premium: cursor e botões magnéticos ---------- */
-  const cursor = $('[data-cursor-el]');
+  /* ---------- camada premium: botões magnéticos (o cursor é o padrão do sistema) ---------- */
   if (fino && !calmo) {
-    raiz.classList.add('com-cursor');
-    const txt = $('.cursor-txt', cursor);
-    let cx = innerWidth / 2, cy = innerHeight / 2, ax = cx, ay = cy;
-    addEventListener('pointermove', (e) => {
-      cx = e.clientX; cy = e.clientY;
-      const alvo = e.target.closest('[data-cursor], a, button, label, input, select, textarea, summary');
-      const palavra = alvo && alvo.closest('[data-cursor]') ? alvo.closest('[data-cursor]').dataset.cursor : '';
-      cursor.classList.toggle('sobre', !!alvo);
-      cursor.classList.toggle('palavra', !!palavra);
-      if (txt.textContent !== palavra) txt.textContent = palavra;
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => cursor.classList.add('fora'));
-    document.addEventListener('pointerenter', () => cursor.classList.remove('fora'));
-    addEventListener('pointerdown', () => cursor.classList.add('aperta'));
-    addEventListener('pointerup', () => cursor.classList.remove('aperta'));
-    const anda = () => {
-      ax += (cx - ax) * 0.2; ay += (cy - ay) * 0.2;
-      cursor.style.transform = `translate(${ax}px, ${ay}px)`;
-      requestAnimationFrame(anda);
-    };
-    anda();
     $$('[data-magnetic]').forEach((el) => {
       const forca = el.classList.contains('whats-flut') ? 0.25 : 0.35;
       el.addEventListener('pointermove', (e) => {
@@ -513,7 +540,7 @@
       });
       el.addEventListener('pointerleave', () => { el.style.translate = ''; el.classList.remove('puxado'); });
     });
-  } else cursor.remove();
+  }
 
   /* ---------- títulos: cada palavra num trilho, sobe quando o título entra na tela ---------- */
   const titulos = $$('.tit, .tit-m');
@@ -547,8 +574,8 @@
 
   /* ---------- a história na rolagem: a porta abre, os blocos montam descendo e desfazem subindo ---------- */
   const CENAS = [
-    ['.cab-apoio > *, .cab-frase, .fav, .ass-txt > :not(.tit), .loja-cartao, .loja-leg, .hist-p, .hist-fatos > div, .dia-filtro, .aval-nota, .insta-cab, .quadro-cab, .com-dados, .combinados > div, .faq details, .parada-p, .onde, .rodape-cols > *', 'cena'],
-    ['.hist-video, .comanda, .ifood, .map-box', 'cena-zoom'],
+    ['.cab-apoio > *, .cab-frase, .fav, .ass-txt > :not(.tit), .loja-cartao > :not(.tit), .hist-p, .hist-fatos > div, .dia-filtro, .aval-nota, .insta-cab, .quadro-cab, .com-dados, .combinados > div, .faq-perguntas button, .parada-p, .onde', 'cena'],
+    ['.conversa, .hist-video, .comanda, .ifood, .map-box', 'cena-zoom'],
     ['.ass-grande, .dia-item button, .insta-post, .vis-foto', 'cena-mascara'],
   ];
   const cenas = [];
@@ -561,7 +588,8 @@
   }
   const porta = $('[data-porta]');
   const cena = $('[data-porta-cena]');
-  const lojaFoto = $('.loja-foto');
+  const hist = $('.hist');
+  const histFaixa = $('[data-hist-faixa]');
   const topo = $('[data-topo]');
   const links = $$('.nav a');
   const secoes = links.map((a) => document.getElementById(a.getAttribute('href').slice(1)));
@@ -570,22 +598,28 @@
   const rola = () => {
     pedido = false;
     const vh = innerHeight;
-    // capa: a = quanto a porta abriu; b = o letreiro claro aparece; c = textos e botões da foto
+    // capa: a = quanto a porta abriu; c = textos e botões da foto
     if (!calmo) {
       const r = porta.getBoundingClientRect();
       const t = limita(-r.top / Math.max(1, r.height - vh));
       const a = limita((t - 0.04) / 0.62);
       const aS = a < 0.5 ? 4 * a * a * a : 1 - Math.pow(-2 * a + 2, 3) / 2;
-      const b = limita((t - 0.4) / 0.35);
       const c = limita((t - 0.6) / 0.3);
       cena.style.setProperty('--a', aS.toFixed(4));
-      cena.style.setProperty('--b', b.toFixed(3));
       cena.style.setProperty('--c', c.toFixed(3));
       cena.style.setProperty('--clique', c > 0.5 ? 'auto' : 'none');
-      // a fachada da loja corre um pouco mais devagar que a página
-      const rl = lojaFoto.parentElement.getBoundingClientRect();
-      if (rl.bottom > 0 && rl.top < vh) lojaFoto.style.setProperty('--par', `${((rl.top + rl.height / 2 - vh / 2) * -0.12).toFixed(1)}px`);
     }
+    // história: a faixa corre de lado e as fotos soltas sobem em ritmos diferentes
+    if (!calmo) {
+      const rh = hist.getBoundingClientRect();
+      if (rh.bottom > 0 && rh.top < vh) {
+        const d = rh.top + rh.height / 2 - vh / 2;
+        histFaixa.style.setProperty('--hx', `${(-420 + (rh.top - vh) * 0.35).toFixed(1)}px`);
+        hist.style.setProperty('--sa', `${(d * 0.14).toFixed(1)}px`);
+        hist.style.setProperty('--sb', `${(d * -0.1).toFixed(1)}px`);
+      }
+    }
+    destacarPelaRolagem();
     // --p: entrada pela borda de baixo; --q: saída pela borda de cima (nos dois sentidos)
     const leituras = cenas.map(({ el, atraso }) => { const r = el.getBoundingClientRect(); return [el, r.top, r.bottom, atraso, r.width === 0 && r.height === 0]; });
     for (const [el, top, bottom, atraso, oculto] of leituras) {
@@ -603,8 +637,8 @@
       ultimoY = scrollY;
     }
     // link da seção visível marcado no menu
-    let ativa = -1;
-    secoes.forEach((s, k) => { if (s && s.getBoundingClientRect().top < vh * 0.4) ativa = k; });
+    let ativa = -1, maior = -Infinity;
+    secoes.forEach((s, k) => { const y = s.getBoundingClientRect().top; if (y < vh * 0.4 && y > maior) { maior = y; ativa = k; } });
     links.forEach((a, k) => a.classList.toggle('ativo', k === ativa));
   };
   /* capa com o mouse: as peças seguem o mouse de leve e, com o mouse no centro, a porta se entreabre */
@@ -640,7 +674,6 @@
   const pedir = () => { if (!pedido) { pedido = true; requestAnimationFrame(rola); } };
   addEventListener('scroll', pedir, { passive: true });
   addEventListener('resize', pedir);
-  $$('details').forEach((d) => d.addEventListener('toggle', pedir));
   if (calmo) cena.style.setProperty('--clique', 'auto');
 
   /* ---------- começo ---------- */

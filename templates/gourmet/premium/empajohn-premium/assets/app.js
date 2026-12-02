@@ -155,6 +155,7 @@
   });
   window.addEventListener('popstate', () => mostrar(location.hash.slice(1), true, true));
   window.addEventListener('resize', () => { moverLuz(); moverAba(); });
+  if (document.fonts) document.fonts.ready.then(() => { moverLuz(); moverAba(); }); // a largura muda quando a fonte chega
 
   /* ---------- menu do celular ---------- */
   const menuBtn = $('[data-menu]');

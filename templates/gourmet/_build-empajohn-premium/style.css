@@ -611,7 +611,7 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .cursor.palavra .cursor-txt { opacity: 1; }
 
 /* ---------- carregando: o rosto do John pisca o olho direito ---------- */
-.abertura { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; align-content: center; gap: 18px; background: var(--creme); overflow: hidden; cursor: pointer; }
+.abertura { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; align-content: center; gap: 18px; background: var(--creme); overflow: hidden; }
 .carregando .abertura { display: grid; }
 .carregando body { overflow: hidden; }
 .ab-nome { width: clamp(200px, 26vw, 320px); height: auto; animation: sobeNome .7s .9s var(--mola) both; }
@@ -921,13 +921,14 @@ html[data-theme="dark"] .aval-pessoas button[aria-selected="true"] { background:
 @keyframes rvOlha { 0%, 30% { scale: 1 1; } 33% { scale: 1.2 .15; } 36%, 100% { scale: 1 1; } }
 .ab-nome { animation-delay: 1.35s; }
 
-/* na cortina verde da troca de tela o John fica branco e faz a mesma piscadela, mais rápida */
-.troca .rosto-vivo { width: 120px; }
+/* transição entre páginas: na cortina verde só o avatar, branco, com a piscadela inteira (1,6s) antes de a cortina sair */
+.troca .rosto-vivo { width: clamp(140px, 14vw, 180px); }
 .troca .rv-base, .troca .rv-piscada { filter: brightness(0) invert(1); }
 .troca .rv-olho { background: #FFFFFF; }
-.troca.entra .rosto-vivo, .troca.sai .rosto-vivo { animation: rvMexe 1.1s var(--suave) both; }
-.troca.entra .rv-olho-e, .troca.sai .rv-olho-e { animation: rvFecha 1.1s linear both; }
-.troca.entra .rv-piscada, .troca.sai .rv-piscada { animation: rvPisca 1.1s linear both; }
+.troca.entra .rosto-vivo { animation: rvMexe 1.6s .25s var(--suave) both; }
+.troca.entra .rv-olho-e { animation: rvFecha 1.6s .25s linear both; }
+.troca.entra .rv-olho-d { animation: rvOlha 1.6s .25s ease-in-out both; }
+.troca.entra .rv-piscada { animation: rvPisca 1.6s .25s linear both; }
 .troca.sai .rosto-vivo { animation: none; opacity: 1; rotate: 3deg; translate: 0 -30px; transition: translate .6s var(--suave); }
 .troca.sai .rv-olho-e { animation: none; scale: 1.3 0; }
 .troca.sai .rv-piscada { animation: none; opacity: 1; }

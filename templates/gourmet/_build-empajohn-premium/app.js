@@ -42,7 +42,9 @@
   window.addEventListener('load', igualar);
   igualar();
 
-  /* ---------- carregando: o John pisca o olho direito e a cortina verde sobe ---------- */
+  /* ---------- carregando (toda vez que a página abre ou recarrega): logo com o nome e o avatar piscando ----------
+     Só sai depois que a animação inteira terminou (ANIMACAO_MS) e a página carregou; sem atalho para pular. */
+  const ANIMACAO_MS = 2900; // avatar 2s + nome entrando até 2,05s + uma pausa para a piscadela ser vista
   (() => {
     const ab = $('[data-abertura]');
     if (!raiz.classList.contains('carregando')) { ab.remove(); return; }
@@ -50,15 +52,12 @@
     const termina = () => {
       if (fim) return;
       fim = true;
-      try { sessionStorage.setItem('empajohn-abertura', '1'); } catch (e) { /* sem armazenamento */ }
       ab.classList.add('sai');
       setTimeout(() => { raiz.classList.remove('carregando'); ab.remove(); }, 900);
     };
-    ab.addEventListener('click', termina);
-    addEventListener('keydown', termina, { once: true });
     const pronto = new Promise((ok) => (document.readyState === 'complete' ? ok() : addEventListener('load', ok)));
-    Promise.all([pronto, new Promise((ok) => setTimeout(ok, 2400))]).then(termina);
-    setTimeout(termina, 4500); // nunca prende o visitante
+    Promise.all([pronto, new Promise((ok) => setTimeout(ok, ANIMACAO_MS))]).then(termina);
+    setTimeout(termina, 8000); // rede muito lenta: não prende o visitante
   })();
 
   /* ---------- capa: carrossel de fotos com setas, pontos, arraste e pausa ---------- */
@@ -118,14 +117,19 @@
     if (!VISTAS.includes(v)) v = 'inicio';
     if (v === vistaAtual) { if (rolar) window.scrollTo({ top: 0, behavior: calmo ? 'auto' : 'smooth' }); return; }
     if (!animar || calmo || vistaAtual === null) { trocar(v, rolar); return; }
+    if (trocando) return;
+    // transição: a cortina cobre (0,5s), o avatar faz a piscadela inteira (1,6s, começa em 0,25s)
+    // e só depois a cortina sai; a página nova é montada por baixo enquanto ela cobre a tela
+    trocando = true;
     cortina.classList.remove('sai');
     cortina.classList.add('entra');
+    setTimeout(() => trocar(v, rolar), 600);
     setTimeout(() => {
-      trocar(v, rolar);
       cortina.classList.replace('entra', 'sai');
-      setTimeout(() => cortina.classList.remove('sai'), 650);
-    }, 520);
+      setTimeout(() => { cortina.classList.remove('sai'); trocando = false; }, 650);
+    }, 2050);
   };
+  let trocando = false;
   document.addEventListener('click', (e) => {
     const ir = e.target.closest('[data-ir]');
     if (ir) {
@@ -553,7 +557,7 @@
   const cookies = $('[data-cookies-aviso]');
   const escolha = guarda.ler('empajohn-cookies', null);
   const abrirCookies = () => { cookies.hidden = false; requestAnimationFrame(igualar); };
-  if (!escolha) setTimeout(abrirCookies, raiz.classList.contains('carregando') ? 2600 : 600);
+  if (!escolha) setTimeout(abrirCookies, raiz.classList.contains('carregando') ? ANIMACAO_MS + 1200 : 600);
   $$('[data-cookies-escolha]').forEach((b) => b.addEventListener('click', () => {
     guarda.gravar('empajohn-cookies', { escolha: b.dataset.cookiesEscolha, data: new Date().toISOString() });
     cookies.hidden = true;

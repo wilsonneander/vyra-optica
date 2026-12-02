@@ -118,7 +118,7 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
 <meta property="og:title" content="${M.completo}">
 <meta property="og:description" content="${esc(M.slogan + ' ' + M.frase)}">
 <meta property="og:image" content="assets/img/og.jpg">
-<script>(function(){try{if(sessionStorage.getItem('empajohn-abertura')||matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.remove('carregando');}catch(e){}})();</script>
+<script>(function(){try{if(matchMedia('(prefers-reduced-motion: reduce)').matches)document.documentElement.classList.remove('carregando');}catch(e){}})();</script>
 <link rel="preload" as="image" href="assets/img/fachada.webp">
 <link rel="stylesheet" href="assets/style.css">
 <script type="application/ld+json">${JSON.stringify(ld)}</script>

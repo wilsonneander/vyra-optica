@@ -41,6 +41,7 @@
   <div class="barra">
     <a class="logo logo-mini" href="#inicio" data-ir="inicio" aria-label="Empajohn Empadaria Artesanal, início"><img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"></a>
     <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="menu-cel"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 7h16M4 12h11M4 17h16"/></svg><span>Menu</span></button>
+    <p class="forno" data-forno>Conferindo o horário...</p>
     <button class="sacola-btn" type="button" data-sacola data-magnetic aria-label="Abrir sacola"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M5 8.5h14l-1.2 11.2a1.6 1.6 0 0 1-1.6 1.4H7.8a1.6 1.6 0 0 1-1.6-1.4z"/><path d="M8.8 10.8V7.2a3.2 3.2 0 0 1 6.4 0v3.6"/></svg><b data-qtd>0</b><span data-total>Sacola</span></button>
   </div>
 
@@ -57,7 +58,6 @@
     <div class="painel-meio">
       <p class="painel-grito">Empada não... EMPAJOHN!</p>
       <p class="painel-frase">Empadões artesanais de massa leve, recheio generoso e muito carinho. O melhor da nossa cozinha direto para você.</p>
-      <p class="forno" data-forno>Conferindo o forno...</p>
     </div>
 
     <!-- no Início, a fachada da loja; no Cardápio, o vídeo da fachada -->
@@ -77,10 +77,10 @@
     <section class="vista" id="inicio" data-vista="inicio" aria-label="Início">
       <div class="capa sobe" data-carrossel aria-roledescription="carrossel" aria-label="Empadas da casa">
         <div class="capa-slides" data-slides data-cursor="Arrastar">
-          <figure class="slide ativo" aria-roledescription="slide" aria-label="1 de 4: Empajohn Carne na Cerveja"><img src="assets/img/ej-carne-cerveja.webp" alt="Empajohn Carne na Cerveja" width="760" height="760"><figcaption>Empajohn Carne na Cerveja</figcaption></figure>
-          <figure class="slide" aria-roledescription="slide" aria-label="2 de 4: MiniJohn, Empajohn e BigJohn" aria-hidden="true"><img src="assets/img/loja.webp" alt="MiniJohn, Empajohn e BigJohn" width="1600" height="900" loading="lazy"><figcaption>MiniJohn, Empajohn e BigJohn</figcaption></figure>
-          <figure class="slide" aria-roledescription="slide" aria-label="3 de 4: JohnnyBrown, a doce da casa" aria-hidden="true"><img src="assets/img/ej-johnnybrown.webp" alt="JohnnyBrown, a doce da casa" width="760" height="760" loading="lazy"><figcaption>JohnnyBrown, a doce da casa</figcaption></figure>
-          <figure class="slide" aria-roledescription="slide" aria-label="4 de 4: MiniJohn Carne de Sol com Nata" aria-hidden="true"><img src="assets/img/mj-carne-sol.webp" alt="MiniJohn Carne de Sol com Nata" width="760" height="760" loading="lazy"><figcaption>MiniJohn Carne de Sol com Nata</figcaption></figure>
+          <figure class="slide ativo" aria-roledescription="slide" aria-label="1 de 4: Empajohn na mesa"><img src="assets/img/capa-mesa.webp" alt="Empajohn servida na mesa, com suco e refrigerante" width="1000" height="1250"><figcaption>Empajohn na mesa</figcaption></figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="2 de 4: Recheio até a borda" aria-hidden="true"><img src="assets/img/capa-recheio.webp" alt="Garfada de empadão com recheio de carne desfiada" width="1000" height="1250" loading="lazy"><figcaption>Recheio até a borda</figcaption></figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="3 de 4: Tem doce também" aria-hidden="true"><img src="assets/img/capa-doce.webp" alt="Empada doce de brownie com creme e paçoca por cima" width="1000" height="1250" loading="lazy"><figcaption>Tem doce também</figcaption></figure>
+          <figure class="slide" aria-roledescription="slide" aria-label="4 de 4: Feito na casa" aria-hidden="true"><img src="assets/img/capa-torta.webp" alt="Torta de massa podre com recheio de tomate e queijo gratinado" width="1000" height="1250" loading="lazy"><figcaption>Feito na casa</figcaption></figure>
         </div>
         <div class="capa-txt">
           <p class="capa-grito">Empada não...</p>
@@ -94,41 +94,31 @@
         </div>
       </div>
 
+      <!-- quem somos: faixa verde com o John desenhado ao fundo e o vídeo inclinado saindo da faixa -->
       <section class="quem" id="quem-somos" aria-labelledby="t-quem">
-        <figure class="quem-video">
-          <video data-video-historia muted loop playsinline preload="none" poster="assets/img/video-historia.webp" aria-label="O John conta a história da Empajohn na cozinha da loja">
-            <source src="assets/img/video-historia.mp4" type="video/mp4">
-          </video>
-          <button type="button" class="som" data-som aria-pressed="false" data-cursor="Ouvir">Ouvir o John</button>
-        </figure>
+        <img class="quem-fundo" src="assets/img/mascote.png" alt="" width="720" height="656" aria-hidden="true" loading="lazy">
         <div class="quem-txt">
           <p class="rotulo">Quem somos</p>
           <h2 id="t-quem">Empada não... <em>Empajohn!</em></h2>
           <p>A Empajohn nasceu de uma teimosia boa: fazer o empadão do jeito que a gente gosta de comer. Massa podre que desmancha e recheio cremoso até a borda, tudo feito na casa, na CLS 209 Sul.</p>
           <ul class="quem-fatos">
-            <li><b>Massa da casa</b>aberta na mão todo dia</li>
-            <li><b>Três tamanhos</b>200g, 700g e 1,5kg</li>
-            <li><b>Salgadas e doces</b>do frango ao brownie</li>
+            <li><svg class="empada-mini" viewBox="-60 -60 120 120" aria-hidden="true"><g class="emp-borda"><circle cx="46.0" cy="0.0" r="6.0"/><circle cx="44.1" cy="13.0" r="6.0"/><circle cx="38.7" cy="24.9" r="6.0"/><circle cx="30.1" cy="34.8" r="6.0"/><circle cx="19.1" cy="41.8" r="6.0"/><circle cx="6.5" cy="45.5" r="6.0"/><circle cx="-6.5" cy="45.5" r="6.0"/><circle cx="-19.1" cy="41.8" r="6.0"/><circle cx="-30.1" cy="34.8" r="6.0"/><circle cx="-38.7" cy="24.9" r="6.0"/><circle cx="-44.1" cy="13.0" r="6.0"/><circle cx="-46.0" cy="0.0" r="6.0"/><circle cx="-44.1" cy="-13.0" r="6.0"/><circle cx="-38.7" cy="-24.9" r="6.0"/><circle cx="-30.1" cy="-34.8" r="6.0"/><circle cx="-19.1" cy="-41.8" r="6.0"/><circle cx="-6.5" cy="-45.5" r="6.0"/><circle cx="6.5" cy="-45.5" r="6.0"/><circle cx="19.1" cy="-41.8" r="6.0"/><circle cx="30.1" cy="-34.8" r="6.0"/><circle cx="38.7" cy="-24.9" r="6.0"/><circle cx="44.1" cy="-13.0" r="6.0"/></g><circle class="emp-massa" r="46"/><g class="emp-trelica"><path d="M-27.599999999999998 -13.799999999999999L13.799999999999999 27.599999999999998M-13.799999999999999 -27.599999999999998L27.599999999999998 13.799999999999999M-27.599999999999998 13.799999999999999L13.799999999999999 -27.599999999999998M-13.799999999999999 27.599999999999998L27.599999999999998 -13.799999999999999"/></g></svg><span><b>Massa da casa</b>aberta na mão todo dia</span></li>
+            <li><svg class="empada-mini" viewBox="-60 -60 120 120" aria-hidden="true"><g class="emp-borda"><circle cx="46.0" cy="0.0" r="6.0"/><circle cx="44.1" cy="13.0" r="6.0"/><circle cx="38.7" cy="24.9" r="6.0"/><circle cx="30.1" cy="34.8" r="6.0"/><circle cx="19.1" cy="41.8" r="6.0"/><circle cx="6.5" cy="45.5" r="6.0"/><circle cx="-6.5" cy="45.5" r="6.0"/><circle cx="-19.1" cy="41.8" r="6.0"/><circle cx="-30.1" cy="34.8" r="6.0"/><circle cx="-38.7" cy="24.9" r="6.0"/><circle cx="-44.1" cy="13.0" r="6.0"/><circle cx="-46.0" cy="0.0" r="6.0"/><circle cx="-44.1" cy="-13.0" r="6.0"/><circle cx="-38.7" cy="-24.9" r="6.0"/><circle cx="-30.1" cy="-34.8" r="6.0"/><circle cx="-19.1" cy="-41.8" r="6.0"/><circle cx="-6.5" cy="-45.5" r="6.0"/><circle cx="6.5" cy="-45.5" r="6.0"/><circle cx="19.1" cy="-41.8" r="6.0"/><circle cx="30.1" cy="-34.8" r="6.0"/><circle cx="38.7" cy="-24.9" r="6.0"/><circle cx="44.1" cy="-13.0" r="6.0"/></g><circle class="emp-massa" r="46"/><g class="emp-trelica"><path d="M-27.599999999999998 -13.799999999999999L13.799999999999999 27.599999999999998M-13.799999999999999 -27.599999999999998L27.599999999999998 13.799999999999999M-27.599999999999998 13.799999999999999L13.799999999999999 -27.599999999999998M-13.799999999999999 27.599999999999998L27.599999999999998 -13.799999999999999"/></g></svg><span><b>Três tamanhos</b>200g, 700g e 1,5kg</span></li>
+            <li><svg class="empada-mini" viewBox="-60 -60 120 120" aria-hidden="true"><g class="emp-borda"><circle cx="46.0" cy="0.0" r="6.0"/><circle cx="44.1" cy="13.0" r="6.0"/><circle cx="38.7" cy="24.9" r="6.0"/><circle cx="30.1" cy="34.8" r="6.0"/><circle cx="19.1" cy="41.8" r="6.0"/><circle cx="6.5" cy="45.5" r="6.0"/><circle cx="-6.5" cy="45.5" r="6.0"/><circle cx="-19.1" cy="41.8" r="6.0"/><circle cx="-30.1" cy="34.8" r="6.0"/><circle cx="-38.7" cy="24.9" r="6.0"/><circle cx="-44.1" cy="13.0" r="6.0"/><circle cx="-46.0" cy="0.0" r="6.0"/><circle cx="-44.1" cy="-13.0" r="6.0"/><circle cx="-38.7" cy="-24.9" r="6.0"/><circle cx="-30.1" cy="-34.8" r="6.0"/><circle cx="-19.1" cy="-41.8" r="6.0"/><circle cx="-6.5" cy="-45.5" r="6.0"/><circle cx="6.5" cy="-45.5" r="6.0"/><circle cx="19.1" cy="-41.8" r="6.0"/><circle cx="30.1" cy="-34.8" r="6.0"/><circle cx="38.7" cy="-24.9" r="6.0"/><circle cx="44.1" cy="-13.0" r="6.0"/></g><circle class="emp-massa" r="46"/><g class="emp-trelica"><path d="M-27.599999999999998 -13.799999999999999L13.799999999999999 27.599999999999998M-13.799999999999999 -27.599999999999998L27.599999999999998 13.799999999999999M-27.599999999999998 13.799999999999999L13.799999999999999 -27.599999999999998M-13.799999999999999 27.599999999999998L27.599999999999998 -13.799999999999999"/></g></svg><span><b>Salgadas e doces</b>do frango ao brownie</span></li>
           </ul>
         </div>
-      </section>
-
-      <section class="tamanhos" aria-labelledby="t-tam">
-        <div class="sec-cab"><h2 id="t-tam">Escolha o tamanho <em>da fome</em></h2></div>
-        <div class="escada">
-          <a class="degrau degrau-mini" href="#cardapio" data-ir="cardapio" data-cursor="Ver" style="--k:0">
-            <span class="degrau-foto"><img src="assets/img/mj-carne-sol.webp" alt="MiniJohn de 200g" width="760" height="760" loading="lazy"></span>
-            <span class="degrau-txt"><b>MiniJohn</b><span class="degrau-peso">200g</span><span class="degrau-desc">A individual. Pra matar a vontade no meio da tarde.</span><span class="degrau-preco">a partir de R$ 16</span></span>
-          </a>
-          <a class="degrau degrau-empajohn" href="#cardapio" data-ir="cardapio" data-cursor="Ver" style="--k:1">
-            <span class="degrau-foto"><img src="assets/img/ej-frango-requeijao.webp" alt="Empajohn de 700g" width="760" height="760" loading="lazy"></span>
-            <span class="degrau-txt"><b>Empajohn</b><span class="degrau-peso">700g</span><span class="degrau-desc">O empadão que dá nome à casa. Pra dividir na mesa.</span><span class="degrau-preco">a partir de R$ 49</span></span>
-          </a>
-          <a class="degrau degrau-big" href="#cardapio" data-ir="cardapio" data-cursor="Ver" style="--k:2">
-            <span class="degrau-foto"><img src="assets/img/bj-carne-cerveja.webp" alt="BigJohn de 1,5kg" width="760" height="760" loading="lazy"></span>
-            <span class="degrau-txt"><b>BigJohn</b><span class="degrau-peso">1,5kg</span><span class="degrau-desc">Pra festa, almoço de família e reunião que promete.</span><span class="degrau-preco">a partir de R$ 100</span></span>
-          </a>
-        </div>
+        <figure class="quem-video">
+          <video data-video-historia muted loop playsinline preload="none" poster="assets/img/video-historia.webp" aria-label="O John conta a história da Empajohn na cozinha da loja">
+            <source src="assets/img/video-historia.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="som" data-som aria-pressed="false" data-cursor="Ouvir">Ouvir o John</button>
+          <svg class="selo" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="giro" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
+            <circle cx="100" cy="100" r="97"/>
+            <text><textPath href="#giro" textLength="470" lengthAdjust="spacing">a empada mais amada de bsb   a empada mais amada de bsb   </textPath></text>
+            <image href="assets/img/rosto.png" x="58" y="58" width="84" height="84"/>
+          </svg>
+        </figure>
       </section>
 
       <section class="galeria" id="galeria" aria-labelledby="t-gal">

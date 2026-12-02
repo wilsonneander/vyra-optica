@@ -188,7 +188,7 @@
     const el = $('[data-forno]');
     const turno = (D.horarios[dia] || []).find(([a, b]) => h >= a && h < b);
     if (turno) {
-      el.innerHTML = `Loja <b>aberta</b> agora, até as ${hFmt(turno[1])}.`;
+      el.innerHTML = `Loja <b>aberta</b> até ${hFmt(turno[1])}`;
     } else {
       let txt = '';
       for (let k = 0; k < 8 && !txt; k++) {
@@ -197,7 +197,7 @@
         if (prox) txt = `${k === 0 ? 'hoje' : k === 1 ? 'amanhã' : DIAS[d]} às ${hFmt(prox[0])}`;
       }
       el.classList.add('apagado');
-      el.innerHTML = `Loja <b>fechada</b> agora. Abre ${txt}.`;
+      el.innerHTML = `Loja <b>fechada</b>, abre ${txt}`;
     }
     const tr = $(`.horarios tr[data-dia="${D.linhaDoDia[dia]}"]`);
     if (tr) tr.classList.add('hoje');
@@ -621,7 +621,7 @@
   // a história na rolagem: cada bloco segue a posição da página, nos dois sentidos
   const CENAS = [
     ['.sec-cab > *, .quem-txt > *, .hora > div > *, .entrega > *, .regras-grade > *, .faq details, .contato-txt > *, .contato-form > *, .onde > *, .rodape-cols > div, .insta > .link-seta', 'cena'],
-    ['.degrau, .gal-item, .insta-post', 'cena'],
+    ['.gal-item, .insta-post', 'cena'],
     ['.quem-video, .map-box, .pilha', 'cena-zoom'],
   ];
   const cenas = [];

@@ -51,12 +51,6 @@ module.exports = {
     ['Lago Sul', false], ['Cruzeiro', false],
   ],
 
-  tamanhos: [
-    { id: 'mini', nome: 'MiniJohn', peso: '200g', texto: 'A individual. Pra matar a vontade no meio da tarde.' },
-    { id: 'empajohn', nome: 'Empajohn', peso: '700g', texto: 'O empadão que dá nome à casa. Pra dividir na mesa.' },
-    { id: 'big', nome: 'BigJohn', peso: '1,5kg', texto: 'Pra festa, almoço de família e reunião que promete.' },
-  ],
-
   // tamanho de cada categoria de empada (o cardápio é filtrado pelos grupos abaixo, não pelo tamanho)
   categorias: [
     { id: 'empajohn', nome: 'Empajohn' },

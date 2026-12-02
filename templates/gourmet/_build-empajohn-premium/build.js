@@ -47,7 +47,6 @@ const prato = (it, i) => `
           <button class="prato-mais" type="button" data-rapido="${it.id}" data-cursor="Pôr" aria-label="Pôr ${esc(it.nome)} na sacola">${I.mais}</button>
         </article>`;
 
-const menorPreco = (cat) => Math.min(...C.itens.filter((i) => i.cat === cat).map((i) => i.preco));
 const palavra = [...M.nome.toUpperCase()].map((l, i) => `<span style="--l:${i}">${l}</span>`).join('');
 const logo = `<img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122">`;
 
@@ -64,11 +63,12 @@ const FOTO_LOJA = {
 };
 const galeria = GALERIA.flatMap(([cat, , ids]) => ids.map((id) => ({ cat, ...(FOTO_LOJA[id] || { src: img(id), alt: `${item(id).nome} ${tamanhoDe(item(id))}` }) })));
 
+// fotos do carrossel da capa, enviadas pelo cliente (fotos/capa-*.png, convertidas por imagens.js)
 const CAPA = [
-  ['ej-carne-cerveja', 'Empajohn Carne na Cerveja'],
-  ['loja', 'MiniJohn, Empajohn e BigJohn'],
-  ['ej-johnnybrown', 'JohnnyBrown, a doce da casa'],
-  ['mj-carne-sol', 'MiniJohn Carne de Sol com Nata'],
+  ['capa-mesa', 'Empajohn servida na mesa, com suco e refrigerante', 'Empajohn na mesa'],
+  ['capa-recheio', 'Garfada de empadão com recheio de carne desfiada', 'Recheio até a borda'],
+  ['capa-doce', 'Empada doce de brownie com creme e paçoca por cima', 'Tem doce também'],
+  ['capa-torta', 'Torta de massa podre com recheio de tomate e queijo gratinado', 'Feito na casa'],
 ];
 
 const dados = {
@@ -136,6 +136,7 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
   <div class="barra">
     <a class="logo logo-mini" href="#inicio" data-ir="inicio" aria-label="${M.completo}, início"><img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"></a>
     <button class="menu-btn" type="button" data-menu aria-expanded="false" aria-controls="menu-cel">${I.menu}<span>Menu</span></button>
+    <p class="forno" data-forno>Conferindo o horário...</p>
     <button class="sacola-btn" type="button" data-sacola data-magnetic aria-label="Abrir sacola">${I.sacola}<b data-qtd>0</b><span data-total>Sacola</span></button>
   </div>
 
@@ -151,7 +152,6 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
     <div class="painel-meio">
       <p class="painel-grito">${esc(M.grito)}</p>
       <p class="painel-frase">${esc(M.frase)}</p>
-      <p class="forno" data-forno>Conferindo o forno...</p>
     </div>
 
     <!-- no Início, a fachada da loja; no Cardápio, o vídeo da fachada -->
@@ -171,7 +171,7 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
     <section class="vista" id="inicio" data-vista="inicio" aria-label="Início">
       <div class="capa sobe" data-carrossel aria-roledescription="carrossel" aria-label="Empadas da casa">
         <div class="capa-slides" data-slides data-cursor="Arrastar">
-          ${CAPA.map(([id, leg], k) => `<figure class="slide${k ? '' : ' ativo'}" aria-roledescription="slide" aria-label="${k + 1} de ${CAPA.length}: ${esc(leg)}"${k ? ' aria-hidden="true"' : ''}><img src="${id === 'loja' ? 'assets/img/loja.webp' : img(id)}" alt="${esc(leg)}" width="${id === 'loja' ? 1600 : 760}" height="${id === 'loja' ? 900 : 760}"${k ? ' loading="lazy"' : ''}><figcaption>${esc(leg)}</figcaption></figure>`).join('\n          ')}
+          ${CAPA.map(([id, alt, leg], k) => `<figure class="slide${k ? '' : ' ativo'}" aria-roledescription="slide" aria-label="${k + 1} de ${CAPA.length}: ${esc(leg)}"${k ? ' aria-hidden="true"' : ''}><img src="${img(id)}" alt="${esc(alt)}" width="1000" height="1250"${k ? ' loading="lazy"' : ''}><figcaption>${esc(leg)}</figcaption></figure>`).join('\n          ')}
         </div>
         <div class="capa-txt">
           <p class="capa-grito">Empada não...</p>
@@ -185,36 +185,31 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
         </div>
       </div>
 
+      <!-- quem somos: faixa verde com o John desenhado ao fundo e o vídeo inclinado saindo da faixa -->
       <section class="quem" id="quem-somos" aria-labelledby="t-quem">
-        <figure class="quem-video">
-          <video data-video-historia muted loop playsinline preload="none" poster="assets/img/video-historia.webp" aria-label="O John conta a história da Empajohn na cozinha da loja">
-            <source src="assets/img/video-historia.mp4" type="video/mp4">
-          </video>
-          <button type="button" class="som" data-som aria-pressed="false" data-cursor="Ouvir">Ouvir o John</button>
-        </figure>
+        <img class="quem-fundo" src="assets/img/mascote.png" alt="" width="720" height="656" aria-hidden="true" loading="lazy">
         <div class="quem-txt">
           <p class="rotulo">Quem somos</p>
           <h2 id="t-quem">Empada não... <em>Empajohn!</em></h2>
           <p>A Empajohn nasceu de uma teimosia boa: fazer o empadão do jeito que a gente gosta de comer. Massa podre que desmancha e recheio cremoso até a borda, tudo feito na casa, na CLS 209 Sul.</p>
           <ul class="quem-fatos">
-            <li><b>Massa da casa</b>aberta na mão todo dia</li>
-            <li><b>Três tamanhos</b>200g, 700g e 1,5kg</li>
-            <li><b>Salgadas e doces</b>do frango ao brownie</li>
+            <li>${I.empadaMini}<span><b>Massa da casa</b>aberta na mão todo dia</span></li>
+            <li>${I.empadaMini}<span><b>Três tamanhos</b>200g, 700g e 1,5kg</span></li>
+            <li>${I.empadaMini}<span><b>Salgadas e doces</b>do frango ao brownie</span></li>
           </ul>
         </div>
-      </section>
-
-      <section class="tamanhos" aria-labelledby="t-tam">
-        <div class="sec-cab"><h2 id="t-tam">Escolha o tamanho <em>da fome</em></h2></div>
-        <div class="escada">
-          ${C.tamanhos.map((t, k) => {
-            const foto = { mini: 'mj-carne-sol', empajohn: 'ej-frango-requeijao', big: 'bj-carne-cerveja' }[t.id];
-            return `<a class="degrau degrau-${t.id}" href="#cardapio" data-ir="cardapio" data-cursor="Ver" style="--k:${k}">
-            <span class="degrau-foto"><img src="${img(foto)}" alt="${esc(t.nome)} de ${t.peso}" width="760" height="760" loading="lazy"></span>
-            <span class="degrau-txt"><b>${t.nome}</b><span class="degrau-peso">${t.peso}</span><span class="degrau-desc">${t.texto}</span><span class="degrau-preco">a partir de ${brl(menorPreco(t.id))}</span></span>
-          </a>`;
-          }).join('\n          ')}
-        </div>
+        <figure class="quem-video">
+          <video data-video-historia muted loop playsinline preload="none" poster="assets/img/video-historia.webp" aria-label="O John conta a história da Empajohn na cozinha da loja">
+            <source src="assets/img/video-historia.mp4" type="video/mp4">
+          </video>
+          <button type="button" class="som" data-som aria-pressed="false" data-cursor="Ouvir">Ouvir o John</button>
+          <svg class="selo" viewBox="0 0 200 200" aria-hidden="true">
+            <defs><path id="giro" d="M100 100m-76 0a76 76 0 1 1 152 0a76 76 0 1 1-152 0"/></defs>
+            <circle cx="100" cy="100" r="97"/>
+            <text><textPath href="#giro" textLength="470" lengthAdjust="spacing">a empada mais amada de bsb   a empada mais amada de bsb   </textPath></text>
+            <image href="assets/img/rosto.png" x="58" y="58" width="84" height="84"/>
+          </svg>
+        </figure>
       </section>
 
       <section class="galeria" id="galeria" aria-labelledby="t-gal">

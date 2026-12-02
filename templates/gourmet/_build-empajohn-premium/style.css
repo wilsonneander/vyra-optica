@@ -551,8 +551,6 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .faq details p { margin: 0; padding: 0 20px 20px; color: var(--apoio); max-width: 70ch; animation: entra .4s var(--suave); }
 
 /* ---------- encomenda ---------- */
-.lgpd { display: flex; gap: 10px; align-items: flex-start; font: 400 14px/1.4 var(--f-c); color: var(--apoio); cursor: pointer; }
-.lgpd input { flex: none; width: 20px; height: 20px; margin: 1px 0 0; accent-color: var(--verde); }
 .link-legal { padding: 0; border: 0; background: none; color: var(--verde); font: inherit; font-weight: 500; text-decoration: underline 1.5px; text-underline-offset: 3px; }
 
 /* ---------- cardápio: peso ao lado do nome e selos sem ícone ---------- */
@@ -564,20 +562,6 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .seg span { line-height: 1.15; }
 
 /* ---------- contato no rodapé ---------- */
-.contato { display: grid; grid-template-columns: .85fr 1.15fr; gap: clamp(20px, 3vw, 44px); align-items: start; margin-bottom: 50px; padding-bottom: 46px; border-bottom: 2px dashed var(--breu-2); }
-.contato h2 { font-size: clamp(36px, 3.8vw, 60px); color: var(--papel); }
-.contato h2 em { color: var(--dourado); }
-.contato-txt p { color: var(--creme-esc); max-width: 40ch; }
-.contato-john { width: 120px; height: auto; margin-top: 10px; animation: balanca 3.2s ease-in-out infinite; }
-.contato-form { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
-.contato-form label { display: grid; gap: 6px; font: 500 14px var(--f-c); color: var(--creme); }
-.contato-form .largo { grid-column: 1 / -1; }
-.contato-form input, .contato-form select, .contato-form textarea { width: 100%; padding: 13px 14px; border: 2px solid var(--breu-2); border-radius: 10px; background: #15291E; color: var(--papel); font: 400 16px var(--f-c); }
-.contato-form input:focus, .contato-form select:focus, .contato-form textarea:focus { outline: 0; border-color: var(--dourado); }
-.contato-form .invalido { border-color: var(--dourado); animation: treme .4s; }
-.contato-form .lgpd { color: var(--creme-esc); }
-.contato-form .link-legal { color: var(--dourado); }
-.contato-form .erro { color: var(--dourado); margin: 0; }
 .rodape .logo-nome { height: 34px; }
 .legais { display: flex; flex-wrap: wrap; gap: 6px 16px; }
 .legais button { padding: 0; border: 0; background: none; color: inherit; font: inherit; text-decoration: underline 1px; text-underline-offset: 3px; }
@@ -676,7 +660,6 @@ h1 em, h2 em, h3 em { font-style: normal; }
   .slide figcaption { display: none; }
   .capa-ctrl { left: 18px; right: 18px; justify-content: space-between; bottom: 18px; }
   .capa-txt { bottom: 82px; }
-  .contato-form, .enc-linha { grid-template-columns: 1fr; }
   .cookies { left: 10px; right: 10px; bottom: 80px; width: auto; }
   .cookies-btns { display: grid; grid-template-columns: 1fr 1fr; }
   .cookies-btns.medido > * { width: auto; }
@@ -689,7 +672,7 @@ html[data-theme="dark"] .btn-contorno { color: var(--creme); }
 html[data-theme="dark"] .btn-contorno { --encher: var(--creme); }
 html[data-theme="dark"] .btn-contorno:hover > span { color: var(--breu); }
 html[data-theme="dark"] .sec-cab h2 em, html[data-theme="dark"] .combinados dt, html[data-theme="dark"] .legal-caixa h2, html[data-theme="dark"] .link-legal, html[data-theme="dark"] .comanda-total dt, html[data-theme="dark"] .comanda .comanda-total dd, html[data-theme="dark"] .ab-frase { color: #7FD3A6; }
-html[data-theme="dark"] .sec-cab p, html[data-theme="dark"] .combinados dd, html[data-theme="dark"] .faq details p, html[data-theme="dark"] .legal-texto p, html[data-theme="dark"] .cookies p, html[data-theme="dark"] .lgpd, html[data-theme="dark"] .prato h3 small { color: #B5C4B9; }
+html[data-theme="dark"] .sec-cab p, html[data-theme="dark"] .combinados dd, html[data-theme="dark"] .faq details p, html[data-theme="dark"] .legal-texto p, html[data-theme="dark"] .cookies p, html[data-theme="dark"] .prato h3 small { color: #B5C4B9; }
 html[data-theme="dark"] .faq summary i { background: #1C3428; }
 html[data-theme="dark"] .faq summary i::before, html[data-theme="dark"] .faq summary i::after { background: var(--creme); }
 html[data-theme="dark"] .faq details[open] summary i::before, html[data-theme="dark"] .faq details[open] summary i::after { background: var(--breu); }
@@ -701,7 +684,6 @@ html[data-theme="dark"] .casa-a { background: var(--verde-esc); }
 html[data-theme="dark"] .pagar { background: #13271C; }
 html[data-theme="dark"] .pagar-lista li { background: #1C3428; }
 html[data-theme="dark"] .cookies { box-shadow: 0 6px 0 var(--dourado), 0 24px 40px -18px rgba(0,0,0,.8); }
-html[data-theme="dark"] .contato-form input, html[data-theme="dark"] .contato-form select, html[data-theme="dark"] .contato-form textarea { background: #0B1912; }
 
 @media (prefers-reduced-motion: reduce) {
   .cena, .cena-lado, .cena-zoom { opacity: 1 !important; translate: none !important; scale: none !important; }
@@ -889,4 +871,29 @@ html[data-theme="dark"] .aval-pessoas button[aria-selected="true"] { background:
 @media (prefers-reduced-motion: reduce) {
   .gal-item { rotate: 0deg; }
   .aval-tempo { display: none; }
+}
+
+/* ---------- rodapé enxuto: faixa do WhatsApp, mapa, colunas curtas ---------- */
+.rodape { margin-top: 90px; padding: clamp(24px, 3vw, 40px) var(--gut) 20px; border-radius: 16px 16px 0 0; }
+.contato { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 18px 28px; margin-bottom: 30px; padding-bottom: 30px; border-bottom: 1px solid var(--breu-2); }
+.contato h2 { font-size: clamp(26px, 2.4vw, 36px); color: var(--papel); }
+.contato h2 em { color: var(--dourado); }
+.contato-txt p { margin: 6px 0 0; font-size: 15px; color: var(--creme-esc); }
+.contato-btn { flex: none; }
+.rodape .onde h2 { font-size: clamp(24px, 2.2vw, 32px); }
+.map-box { height: 230px; }
+.rodape-cols { grid-template-columns: 1.3fr 1fr 1fr 1fr; gap: 22px; margin-top: 30px; padding-top: 26px; border-top: 1px solid var(--breu-2); }
+.rodape h3 { font-size: 16px; margin-bottom: 10px; }
+.rodape-marca p { margin-top: 10px; font-size: 13.5px; }
+.redes a { background: var(--dourado); color: var(--breu); box-shadow: 0 3px 0 var(--verde-esc); }
+.redes a .ico { width: 24px; height: 24px; }
+.redes a:hover { background: var(--papel); }
+.rodape-fim { margin-top: 22px; color: #A9BBAE; }
+@media (max-width: 640px) {
+  .contato-btn { width: 100%; }
+  .map-box { height: 300px; }
+  .rodape-cols { grid-template-columns: 1fr 1fr; gap: 22px 16px; }
+  .rodape-marca { grid-column: 1 / -1; }
+  .rodape .bairros { display: grid; grid-template-columns: 1fr 1fr; }
+  .rodape .bairros.medido > * { width: auto; }
 }

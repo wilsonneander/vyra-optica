@@ -15,10 +15,6 @@
     gravar(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) { /* sem armazenamento */ } },
   };
   const abrirWhats = (txt) => window.open(`https://wa.me/${D.marca.whatsapp}?text=${encodeURIComponent(txt)}`, '_blank', 'noopener');
-  const mascaraFone = (inp) => inp.addEventListener('input', () => {
-    const d = inp.value.replace(/\D/g, '').slice(0, 11);
-    inp.value = d.length > 6 ? `(${d.slice(0, 2)}) ${d.slice(2, d.length - 4)}-${d.slice(-4)}` : d.length > 2 ? `(${d.slice(0, 2)}) ${d.slice(2)}` : d;
-  });
 
   /* ---------- aviso ---------- */
   const aviso = $('[data-aviso]');
@@ -536,25 +532,6 @@
     });
   })();
 
-  /* ---------- contato com consentimento ---------- */
-  const fc = $('[data-contato]');
-  mascaraFone(fc.fone);
-  fc.addEventListener('submit', (e) => {
-    e.preventDefault();
-    const erro = $('[data-erro-contato]');
-    $$('.invalido', fc).forEach((x) => x.classList.remove('invalido'));
-    let msg = '';
-    if (fc.nome.value.trim().length < 2) { msg = 'Conta seu nome pra gente.'; fc.nome.classList.add('invalido'); fc.nome.focus(); }
-    else if (fc.fone.value.replace(/\D/g, '').length < 10) { msg = 'Confere o WhatsApp com DDD.'; fc.fone.classList.add('invalido'); fc.fone.focus(); }
-    else if (fc.msg.value.trim().length < 4) { msg = 'Escreve a sua mensagem.'; fc.msg.classList.add('invalido'); fc.msg.focus(); }
-    else if (!fc.lgpd.checked) msg = 'Para enviar, aceite a Política de privacidade.';
-    erro.textContent = msg;
-    if (msg) return;
-    abrirWhats([`Oi, Empajohn! Vim pelo site. Assunto: ${fc.assunto.value}`, '', fc.msg.value.trim(), '', `Nome: ${fc.nome.value.trim()}`, `WhatsApp: ${fc.fone.value}`].join('\n'));
-    fc.reset();
-    avisar('Mensagem pronta no WhatsApp. É só enviar!');
-  });
-
   /* ---------- janelas legais e cookies ---------- */
   const legal = $('[data-legal-janela]');
   const TITULOS = { termos: 'Termos de uso', privacidade: 'Política de privacidade', politicas: 'Encomendas, atraso e cancelamento' };
@@ -646,12 +623,12 @@
 
   // a história na rolagem: cada bloco segue a posição da página, nos dois sentidos
   const CENAS = [
-    ['.sec-cab > *, .quem-txt > *, .hora > div > *, .entrega > *, .regras-grade > *, .faq details, .contato-txt > *, .contato-form > *, .onde > *, .rodape-cols > div, .insta > .link-seta', 'cena'],
+    ['.sec-cab > *, .quem-txt > *, .hora > div > *, .entrega > *, .regras-grade > *, .faq details, .contato > *, .onde > *, .rodape-cols > div, .insta > .link-seta', 'cena'],
     ['.insta-post, .aval-txt > *', 'cena'],
     ['.quem-video, .map-box, .aval-foto', 'cena-zoom'],
   ];
   const cenas = [];
-  const titulosGrandes = calmo ? [] : $$('.sec-cab h2, .quem h2, .hora h2, .onde h2, .contato h2');
+  const titulosGrandes = calmo ? [] : $$('.sec-cab h2, .quem h2, .hora h2');
   titulosGrandes.forEach((el, k) => { el.dataset.lado = k % 2 ? '-1' : '1'; });
   const montarCenas = () => {
     cenas.length = 0;

@@ -91,7 +91,6 @@ const ld = {
   hasMenu: M.url + '#cardapio',
 };
 
-const consentimento = `<label class="lgpd"><input type="checkbox" name="lgpd" required><span>Li e aceito a <button type="button" class="link-legal" data-legal="privacidade">Política de privacidade</button> e autorizo o contato pelo WhatsApp.</span></label>`;
 const navLinks = (extra = '') => `<a href="#inicio" data-ir="inicio">Início</a>
         <a href="#cardapio" data-ir="cardapio">Cardápio</a>${extra}`;
 
@@ -320,18 +319,9 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
       <div class="contato" id="contato">
         <div class="contato-txt">
           <h2>Fala com <em>o John</em></h2>
-          <p>Pedido grande, evento ou parceria. A gente responde pelo WhatsApp.</p>
-          <img class="contato-john" src="assets/img/rosto-branco.png" alt="" width="260" height="260" loading="lazy">
+          <p>Encomenda, pedido grande, evento ou parceria. A gente responde pelo WhatsApp.</p>
         </div>
-        <form class="contato-form" data-contato novalidate>
-          <label>Nome<input name="nome" autocomplete="name" required></label>
-          <label>WhatsApp<input name="fone" type="tel" inputmode="tel" autocomplete="tel" placeholder="(61) 90000-0000" required></label>
-          <label>Assunto<select name="assunto"><option>Encomenda ou pedido grande</option><option>Dúvida sobre o cardápio</option><option>Parceria</option><option>Outro assunto</option></select></label>
-          <label class="largo">Mensagem<textarea name="msg" rows="3" required></textarea></label>
-          <div class="largo">${consentimento}</div>
-          <button class="btn btn-dourado largo" type="submit" data-magnetic><span>${I.whats}Enviar pelo WhatsApp</span></button>
-          <p class="erro largo" data-erro-contato role="alert"></p>
-        </form>
+        <a class="btn btn-dourado contato-btn" href="${wa('Oi, Empajohn! Vim pelo site e quero conversar.')}" target="_blank" rel="noopener" data-magnetic><span>${I.whats}Chamar no WhatsApp</span></a>
       </div>
       <div class="mapa-onde">
         <div class="map-box">

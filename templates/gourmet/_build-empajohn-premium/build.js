@@ -50,18 +50,23 @@ const prato = (it, i) => `
 const palavra = [...M.nome.toUpperCase()].map((l, i) => `<span style="--l:${i}">${l}</span>`).join('');
 const logo = `<img class="logo-rosto" src="assets/img/rosto.png" alt="" width="260" height="260"><img class="logo-nome" src="assets/img/nome.png" alt="" width="380" height="122">`;
 
-// galeria por categoria: fotos reais do cardápio e da loja
-const GALERIA = [
-  ['empadao', 'Empadões', ['ej-carne-cerveja', 'ej-frango-requeijao', 'ej-funghi', 'bj-caipira']],
-  ['mini', 'MiniJohn', ['mj-caipira', 'mj-carne-sol', 'mj-palmijohn']],
-  ['doce', 'Doces', ['ej-johnnybrown', 'mj-cheesecake']],
-  ['loja', 'A loja', ['fachada', 'loja']],
-];
+// galeria: faixa de fotos reais (cardápio, loja e as fotos enviadas pelo cliente); `alta` = foto em retrato
 const FOTO_LOJA = {
-  fachada: { src: 'assets/img/fachada.webp', alt: 'Fachada da Empajohn na CLS 209 Sul, com toldo laranja e mesas na calçada' },
+  fachada: { src: 'assets/img/fachada.webp', alt: 'Fachada da Empajohn na CLS 209 Sul, com toldo laranja e mesas na calçada', alta: true },
   loja: { src: 'assets/img/loja.webp', alt: 'MiniJohn, Empajohn e BigJohn lado a lado numa tábua' },
+  'capa-mesa': { src: 'assets/img/capa-mesa.webp', alt: 'Empajohn servida na mesa, com suco e refrigerante', alta: true },
+  'capa-recheio': { src: 'assets/img/capa-recheio.webp', alt: 'Garfada de empadão com recheio de carne desfiada', alta: true },
+  'capa-doce': { src: 'assets/img/capa-doce.webp', alt: 'Empada doce de brownie com creme e paçoca', alta: true },
+  'capa-torta': { src: 'assets/img/capa-torta.webp', alt: 'Torta de massa podre com tomate e queijo gratinado', alta: true },
 };
-const galeria = GALERIA.flatMap(([cat, , ids]) => ids.map((id) => ({ cat, ...(FOTO_LOJA[id] || { src: img(id), alt: `${item(id).nome} ${tamanhoDe(item(id))}` }) })));
+const GALERIA = ['capa-mesa', 'ej-carne-cerveja', 'fachada', 'mj-caipira', 'capa-recheio', 'bj-caipira', 'capa-doce', 'ej-johnnybrown', 'capa-torta'];
+const galeria = GALERIA.map((id) => FOTO_LOJA[id] || { src: img(id), alt: `${item(id).nome} ${tamanhoDe(item(id))}` });
+
+// avaliações: o trecho em destaque ganha o sublinhado dourado; estrelas desenhadas em SVG próprio
+const estrela = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg>';
+const estrelas = `<span class="estrelas" aria-label="5 de 5 estrelas" role="img">${estrela.repeat(5)}</span>`;
+const iniciais = (n) => n.split(' ').filter(Boolean).slice(0, 2).map((p) => p[0]).join('');
+const comDestaque = (a) => esc(a.texto).replace(esc(a.destaque), `<mark>${esc(a.destaque)}</mark>`);
 
 // fotos do carrossel da capa, enviadas pelo cliente (fotos/capa-*.png, convertidas por imagens.js)
 const CAPA = [
@@ -212,31 +217,47 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
         </figure>
       </section>
 
+      <!-- galeria: no computador a faixa anda de lado conforme a página desce; no celular, arrasta com o dedo -->
       <section class="galeria" id="galeria" aria-labelledby="t-gal">
-        <div class="sec-cab"><h2 id="t-gal">Direto do <em>forno</em></h2></div>
-        <div class="gal-filtros" role="group" aria-label="Filtrar galeria" data-iguais>
-          <button type="button" data-gal="todas" aria-pressed="true">Todas</button>
-          ${GALERIA.map(([id, nome]) => `<button type="button" data-gal="${id}" aria-pressed="false">${nome}</button>`).join('')}
-        </div>
-        <div class="gal-grade" data-gal-grade>
-          ${galeria.map((g, k) => `<button type="button" class="gal-item" data-cat="${g.cat}" data-foto="${k}" data-cursor="Ver" aria-label="Ampliar: ${esc(g.alt)}"><img src="${g.src}" alt="${esc(g.alt)}" width="760" height="760" loading="lazy"></button>`).join('\n          ')}
+        <div class="gal-pista" data-gal-pista>
+          <div class="gal-cola">
+            <div class="gal-cab">
+              <h2 id="t-gal">Galeria</h2>
+              <p class="gal-dica">Toque numa foto para ver de perto.</p>
+            </div>
+            <div class="gal-janela" data-gal-janela>
+              <div class="gal-trilho" data-gal-trilho>
+                ${galeria.map((g, k) => `<button type="button" class="gal-item${g.alta ? ' alta' : ''}" data-foto="${k}" data-cursor="Ver" aria-label="Ampliar: ${esc(g.alt)}"><img src="${g.src}" alt="${esc(g.alt)}" width="${g.alta ? 800 : 760}" height="${g.alta ? 1000 : 760}" loading="lazy"></button>`).join('\n                ')}
+              </div>
+            </div>
+            <div class="gal-barra" aria-hidden="true"><i data-gal-prog></i></div>
+          </div>
         </div>
       </section>
 
-      <section class="depo" aria-labelledby="t-depo">
-        <div class="sec-cab">
-          <h2 id="t-depo">Quem prova, <em>volta</em></h2>
-          <p class="nota-exemplo">Depoimentos de exemplo para aprovação: entram as avaliações reais dos clientes.</p>
-        </div>
-        <div class="pilha" data-pilha data-cursor="Arrastar">
-          ${C.depoimentos.map((d, k) => `<figure class="bilhete" style="--k:${k}">
-            ${I.aspas}
-            <blockquote>${esc(d.texto)}</blockquote>
-            <figcaption><img src="${img(d.item)}" alt="" width="56" height="56" loading="lazy"><span><b>${esc(d.nome)}</b><small>pediu ${esc(item(d.item).nome)} ${tamanhoDe(item(d.item))}</small></span></figcaption>
-          </figure>`).join('\n          ')}
-        </div>
-        <div class="pilha-ctrl">
-          <button type="button" class="btn btn-verde" data-pilha-prox data-magnetic><span>Próximo bilhete</span></button>
+      <!-- avaliações: a foto da cliente com o placar do Google e, ao lado, o que os clientes escreveram -->
+      <section class="aval" id="avaliacoes" aria-labelledby="t-aval">
+        <figure class="aval-foto">
+          <img src="assets/img/avaliacao.webp" alt="Cliente sorrindo e mordendo a bandeja de uma Empajohn" width="900" height="806" loading="lazy">
+          <figcaption class="aval-placar">
+            <span class="aval-nota">${C.google.nota}</span>
+            <span class="aval-meta">${estrelas}<small>${C.google.total} avaliações no Google</small></span>
+            <a class="aval-link" href="${C.google.link}" target="_blank" rel="noopener" data-cursor="Abrir">Ver no Google ${I.seta}</a>
+          </figcaption>
+        </figure>
+        <div class="aval-txt">
+          <p class="rotulo">Avaliações</p>
+          <h2 id="t-aval">Quem prova, <em>volta</em></h2>
+          <div class="aval-palco" data-aval aria-live="polite">
+            ${C.avaliacoes.map((a, k) => `<figure class="aval-item${k ? '' : ' ativa'}" data-aval-item${k ? ' hidden' : ''}>
+              ${estrelas}
+              <blockquote>${comDestaque(a)}</blockquote>
+              <figcaption><b>${esc(a.nome)}</b><small>no Google, ${esc(a.quando)}</small></figcaption>
+            </figure>`).join('\n            ')}
+          </div>
+          <div class="aval-pessoas" role="tablist" aria-label="Escolher avaliação">
+            ${C.avaliacoes.map((a, k) => `<button type="button" role="tab" aria-selected="${!k}" data-aval-ir="${k}" aria-label="Avaliação de ${esc(a.nome)}"><span>${iniciais(a.nome)}</span><i class="aval-tempo"></i></button>`).join('')}
+          </div>
         </div>
       </section>
 

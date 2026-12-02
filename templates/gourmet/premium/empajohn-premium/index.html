@@ -121,51 +121,75 @@
         </figure>
       </section>
 
+      <!-- galeria: no computador a faixa anda de lado conforme a página desce; no celular, arrasta com o dedo -->
       <section class="galeria" id="galeria" aria-labelledby="t-gal">
-        <div class="sec-cab"><h2 id="t-gal">Direto do <em>forno</em></h2></div>
-        <div class="gal-filtros" role="group" aria-label="Filtrar galeria" data-iguais>
-          <button type="button" data-gal="todas" aria-pressed="true">Todas</button>
-          <button type="button" data-gal="empadao" aria-pressed="false">Empadões</button><button type="button" data-gal="mini" aria-pressed="false">MiniJohn</button><button type="button" data-gal="doce" aria-pressed="false">Doces</button><button type="button" data-gal="loja" aria-pressed="false">A loja</button>
-        </div>
-        <div class="gal-grade" data-gal-grade>
-          <button type="button" class="gal-item" data-cat="empadao" data-foto="0" data-cursor="Ver" aria-label="Ampliar: Carne na Cerveja Empajohn 700g"><img src="assets/img/ej-carne-cerveja.webp" alt="Carne na Cerveja Empajohn 700g" width="760" height="760" loading="lazy"></button>
-          <button type="button" class="gal-item" data-cat="empadao" data-foto="1" data-cursor="Ver" aria-label="Ampliar: Frango com Requeijão Empajohn 700g"><img src="assets/img/ej-frango-requeijao.webp" alt="Frango com Requeijão Empajohn 700g" width="760" height="760" loading="lazy"></button>
-          <button type="button" class="gal-item" data-cat="empadao" data-foto="2" data-cursor="Ver" aria-label="Ampliar: Funghi Empajohn 700g"><img src="assets/img/ej-funghi.webp" alt="Funghi Empajohn 700g" width="760" height="760" loading="lazy"></button>
-          <button type="button" class="gal-item" data-cat="empadao" data-foto="3" data-cursor="Ver" aria-label="Ampliar: Caipira BigJohn 1,5kg"><img src="assets/img/bj-caipira.webp" alt="Caipira BigJohn 1,5kg" width="760" height="760" loading="lazy"></button>
-          <button type="button" class="gal-item" data-cat="mini" data-foto="4" data-cursor="Ver" aria-label="Ampliar: Caipira MiniJohn 200g"><img src="assets/img/mj-caipira.webp" alt="Caipira MiniJohn 200g" width="760" height="760" loading="lazy"></button>
-          <button type="button" class="gal-item" data-cat="mini" data-foto="5" data-cursor="Ver" aria-label="Ampliar: Carne de Sol com Nata MiniJohn 200g"><img src="assets/img/mj-carne-sol.webp" alt="Carne de Sol com Nata MiniJohn 200g" width="760" height="760" loading="lazy"></button>
-          <button type="button" class="gal-item" data-cat="mini" data-foto="6" data-cursor="Ver" aria-label="Ampliar: PalmiJohn MiniJohn 200g"><img src="assets/img/mj-palmijohn.webp" alt="PalmiJohn MiniJohn 200g" width="760" height="760" loading="lazy"></button>
-          <button type="button" class="gal-item" data-cat="doce" data-foto="7" data-cursor="Ver" aria-label="Ampliar: JohnnyBrown Empajohn 700g"><img src="assets/img/ej-johnnybrown.webp" alt="JohnnyBrown Empajohn 700g" width="760" height="760" loading="lazy"></button>
-          <button type="button" class="gal-item" data-cat="doce" data-foto="8" data-cursor="Ver" aria-label="Ampliar: Cheesecake MiniJohn 200g"><img src="assets/img/mj-cheesecake.webp" alt="Cheesecake MiniJohn 200g" width="760" height="760" loading="lazy"></button>
-          <button type="button" class="gal-item" data-cat="loja" data-foto="9" data-cursor="Ver" aria-label="Ampliar: Fachada da Empajohn na CLS 209 Sul, com toldo laranja e mesas na calçada"><img src="assets/img/fachada.webp" alt="Fachada da Empajohn na CLS 209 Sul, com toldo laranja e mesas na calçada" width="760" height="760" loading="lazy"></button>
-          <button type="button" class="gal-item" data-cat="loja" data-foto="10" data-cursor="Ver" aria-label="Ampliar: MiniJohn, Empajohn e BigJohn lado a lado numa tábua"><img src="assets/img/loja.webp" alt="MiniJohn, Empajohn e BigJohn lado a lado numa tábua" width="760" height="760" loading="lazy"></button>
+        <div class="gal-pista" data-gal-pista>
+          <div class="gal-cola">
+            <div class="gal-cab">
+              <h2 id="t-gal">Galeria</h2>
+              <p class="gal-dica">Toque numa foto para ver de perto.</p>
+            </div>
+            <div class="gal-janela" data-gal-janela>
+              <div class="gal-trilho" data-gal-trilho>
+                <button type="button" class="gal-item alta" data-foto="0" data-cursor="Ver" aria-label="Ampliar: Empajohn servida na mesa, com suco e refrigerante"><img src="assets/img/capa-mesa.webp" alt="Empajohn servida na mesa, com suco e refrigerante" width="800" height="1000" loading="lazy"></button>
+                <button type="button" class="gal-item" data-foto="1" data-cursor="Ver" aria-label="Ampliar: Carne na Cerveja Empajohn 700g"><img src="assets/img/ej-carne-cerveja.webp" alt="Carne na Cerveja Empajohn 700g" width="760" height="760" loading="lazy"></button>
+                <button type="button" class="gal-item alta" data-foto="2" data-cursor="Ver" aria-label="Ampliar: Fachada da Empajohn na CLS 209 Sul, com toldo laranja e mesas na calçada"><img src="assets/img/fachada.webp" alt="Fachada da Empajohn na CLS 209 Sul, com toldo laranja e mesas na calçada" width="800" height="1000" loading="lazy"></button>
+                <button type="button" class="gal-item" data-foto="3" data-cursor="Ver" aria-label="Ampliar: Caipira MiniJohn 200g"><img src="assets/img/mj-caipira.webp" alt="Caipira MiniJohn 200g" width="760" height="760" loading="lazy"></button>
+                <button type="button" class="gal-item alta" data-foto="4" data-cursor="Ver" aria-label="Ampliar: Garfada de empadão com recheio de carne desfiada"><img src="assets/img/capa-recheio.webp" alt="Garfada de empadão com recheio de carne desfiada" width="800" height="1000" loading="lazy"></button>
+                <button type="button" class="gal-item" data-foto="5" data-cursor="Ver" aria-label="Ampliar: Caipira BigJohn 1,5kg"><img src="assets/img/bj-caipira.webp" alt="Caipira BigJohn 1,5kg" width="760" height="760" loading="lazy"></button>
+                <button type="button" class="gal-item alta" data-foto="6" data-cursor="Ver" aria-label="Ampliar: Empada doce de brownie com creme e paçoca"><img src="assets/img/capa-doce.webp" alt="Empada doce de brownie com creme e paçoca" width="800" height="1000" loading="lazy"></button>
+                <button type="button" class="gal-item" data-foto="7" data-cursor="Ver" aria-label="Ampliar: JohnnyBrown Empajohn 700g"><img src="assets/img/ej-johnnybrown.webp" alt="JohnnyBrown Empajohn 700g" width="760" height="760" loading="lazy"></button>
+                <button type="button" class="gal-item alta" data-foto="8" data-cursor="Ver" aria-label="Ampliar: Torta de massa podre com tomate e queijo gratinado"><img src="assets/img/capa-torta.webp" alt="Torta de massa podre com tomate e queijo gratinado" width="800" height="1000" loading="lazy"></button>
+              </div>
+            </div>
+            <div class="gal-barra" aria-hidden="true"><i data-gal-prog></i></div>
+          </div>
         </div>
       </section>
 
-      <section class="depo" aria-labelledby="t-depo">
-        <div class="sec-cab">
-          <h2 id="t-depo">Quem prova, <em>volta</em></h2>
-          <p class="nota-exemplo">Depoimentos de exemplo para aprovação: entram as avaliações reais dos clientes.</p>
-        </div>
-        <div class="pilha" data-pilha data-cursor="Arrastar">
-          <figure class="bilhete" style="--k:0">
-            <svg class="aspas" viewBox="0 0 48 36" aria-hidden="true"><path d="M2 34V20C2 9 8 3 19 1l2 5c-6 2-9 6-9 12h8v16zm26 0V20c0-11 6-17 17-19l2 5c-6 2-9 6-9 12h8v16z"/></svg>
-            <blockquote>A Carne na Cerveja é absurda. A massa desmancha e o recheio vem até a borda.</blockquote>
-            <figcaption><img src="assets/img/ej-carne-cerveja.webp" alt="" width="56" height="56" loading="lazy"><span><b>Cliente da Asa Sul</b><small>pediu Carne na Cerveja Empajohn 700g</small></span></figcaption>
-          </figure>
-          <figure class="bilhete" style="--k:1">
-            <svg class="aspas" viewBox="0 0 48 36" aria-hidden="true"><path d="M2 34V20C2 9 8 3 19 1l2 5c-6 2-9 6-9 12h8v16zm26 0V20c0-11 6-17 17-19l2 5c-6 2-9 6-9 12h8v16z"/></svg>
-            <blockquote>Levei uma BigJohn pro aniversário da minha mãe e não sobrou nem farelo.</blockquote>
-            <figcaption><img src="assets/img/bj-frango-requeijao.webp" alt="" width="56" height="56" loading="lazy"><span><b>Cliente do Sudoeste</b><small>pediu Frango com Requeijão BigJohn 1,5kg</small></span></figcaption>
-          </figure>
-          <figure class="bilhete" style="--k:2">
-            <svg class="aspas" viewBox="0 0 48 36" aria-hidden="true"><path d="M2 34V20C2 9 8 3 19 1l2 5c-6 2-9 6-9 12h8v16zm26 0V20c0-11 6-17 17-19l2 5c-6 2-9 6-9 12h8v16z"/></svg>
-            <blockquote>Passo na 209 toda semana pra pegar uma MiniJohn de Caipira. Virou ritual.</blockquote>
-            <figcaption><img src="assets/img/mj-caipira.webp" alt="" width="56" height="56" loading="lazy"><span><b>Cliente da Asa Norte</b><small>pediu Caipira MiniJohn 200g</small></span></figcaption>
-          </figure>
-        </div>
-        <div class="pilha-ctrl">
-          <button type="button" class="btn btn-verde" data-pilha-prox data-magnetic><span>Próximo bilhete</span></button>
+      <!-- avaliações: a foto da cliente com o placar do Google e, ao lado, o que os clientes escreveram -->
+      <section class="aval" id="avaliacoes" aria-labelledby="t-aval">
+        <figure class="aval-foto">
+          <img src="assets/img/avaliacao.webp" alt="Cliente sorrindo e mordendo a bandeja de uma Empajohn" width="900" height="806" loading="lazy">
+          <figcaption class="aval-placar">
+            <span class="aval-nota">5,0</span>
+            <span class="aval-meta"><span class="estrelas" aria-label="5 de 5 estrelas" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg></span><small>22 avaliações no Google</small></span>
+            <a class="aval-link" href="https://www.google.com/maps?cid=16129628864695017539" target="_blank" rel="noopener" data-cursor="Abrir">Ver no Google <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/></svg></a>
+          </figcaption>
+        </figure>
+        <div class="aval-txt">
+          <p class="rotulo">Avaliações</p>
+          <h2 id="t-aval">Quem prova, <em>volta</em></h2>
+          <div class="aval-palco" data-aval aria-live="polite">
+            <figure class="aval-item ativa" data-aval-item>
+              <span class="estrelas" aria-label="5 de 5 estrelas" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg></span>
+              <blockquote>Eu nunca comi um empadão tão bom! <mark>Aliás, empadão, não. Empajohn!</mark> Tanto os doces quanto os salgados são muito saborosos.</blockquote>
+              <figcaption><b>Matheus Villela</b><small>no Google, 2 meses atrás</small></figcaption>
+            </figure>
+            <figure class="aval-item" data-aval-item hidden>
+              <span class="estrelas" aria-label="5 de 5 estrelas" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg></span>
+              <blockquote><mark>Massa que dissolve na boca</mark> e recheio suculento. As 4 pessoas que comeram no evento elogiaram e perguntaram se eu havia feito!</blockquote>
+              <figcaption><b>Amanda Dairel Braga</b><small>no Google, 3 meses atrás</small></figcaption>
+            </figure>
+            <figure class="aval-item" data-aval-item hidden>
+              <span class="estrelas" aria-label="5 de 5 estrelas" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg></span>
+              <blockquote>Um preço justo por <mark>uma empada com gosto de casa</mark>. Na sobremesa vale o ponto positivo pela combinação de empada e brownie de caramelo, me surpreendeu!</blockquote>
+              <figcaption><b>Samuel Barbosa</b><small>no Google, 2 meses atrás</small></figcaption>
+            </figure>
+            <figure class="aval-item" data-aval-item hidden>
+              <span class="estrelas" aria-label="5 de 5 estrelas" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg></span>
+              <blockquote>Tudo perfeito! João tem um atendimento excepcional todas as vezes em que fiz algum pedido. E o sabor então… incomparável!!!! <mark>Nota mil</mark></blockquote>
+              <figcaption><b>Julia Rezende</b><small>no Google, 4 semanas atrás</small></figcaption>
+            </figure>
+            <figure class="aval-item" data-aval-item hidden>
+              <span class="estrelas" aria-label="5 de 5 estrelas" role="img"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2.8l2.7 5.9 6.4.7-4.8 4.3 1.3 6.3L12 16.8 6.4 20l1.3-6.3L2.9 9.4l6.4-.7z"/></svg></span>
+              <blockquote>Gostei da localização, do atendimento e dos tamanhos. Preço mais barato a gente até encontra, mas tá difícil achar <mark>fartura</mark>.</blockquote>
+              <figcaption><b>Ana Claudia</b><small>no Google, 3 semanas atrás</small></figcaption>
+            </figure>
+          </div>
+          <div class="aval-pessoas" role="tablist" aria-label="Escolher avaliação">
+            <button type="button" role="tab" aria-selected="true" data-aval-ir="0" aria-label="Avaliação de Matheus Villela"><span>MV</span><i class="aval-tempo"></i></button><button type="button" role="tab" aria-selected="false" data-aval-ir="1" aria-label="Avaliação de Amanda Dairel Braga"><span>AD</span><i class="aval-tempo"></i></button><button type="button" role="tab" aria-selected="false" data-aval-ir="2" aria-label="Avaliação de Samuel Barbosa"><span>SB</span><i class="aval-tempo"></i></button><button type="button" role="tab" aria-selected="false" data-aval-ir="3" aria-label="Avaliação de Julia Rezende"><span>JR</span><i class="aval-tempo"></i></button><button type="button" role="tab" aria-selected="false" data-aval-ir="4" aria-label="Avaliação de Ana Claudia"><span>AC</span><i class="aval-tempo"></i></button>
+          </div>
         </div>
       </section>
 

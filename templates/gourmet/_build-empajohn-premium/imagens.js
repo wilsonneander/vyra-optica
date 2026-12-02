@@ -90,6 +90,8 @@ async function recortarBranco(arq, { extrair, largura, saida, apagar }) {
   for (const f of fs.readdirSync(path.join(__dirname, 'fotos')).filter((x) => /^capa-.*\.png$/.test(x))) {
     await sharp(path.join(__dirname, 'fotos', f)).resize({ width: 1000 }).webp({ quality: 80 }).toFile(path.join(OUT, f.replace('.png', '.webp')));
   }
+  // foto das avaliações (fotos/avaliacao.png): só a parte de cima; as métricas do Google são refeitas em HTML
+  await sharp(path.join(__dirname, 'fotos', 'avaliacao.png')).extract({ left: 120, top: 0, width: 1200, height: 1075 }).resize({ width: 900 }).webp({ quality: 80 }).toFile(path.join(OUT, 'avaliacao.webp'));
   // foto da fachada enviada pelo cliente (marca/fachada.png)
   await sharp(path.join(MARCA, 'fachada.png')).resize({ width: 900 }).webp({ quality: 80 }).toFile(path.join(OUT, 'fachada.webp'));
 

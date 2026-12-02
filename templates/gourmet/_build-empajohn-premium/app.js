@@ -440,16 +440,43 @@
     }
   });
 
-  /* ---------- galeria por categoria e foto ampliada no centro da tela ---------- */
+  /* ---------- galeria: faixa que anda de lado com a rolagem (computador) ou com o dedo (celular) ---------- */
   const galItens = $$('.gal-item');
-  $$('[data-gal]').forEach((b) => b.addEventListener('click', () => {
-    $$('[data-gal]').forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
-    galItens.forEach((g) => { g.hidden = b.dataset.gal !== 'todas' && g.dataset.cat !== b.dataset.gal; });
-  }));
+  const galPista = $('[data-gal-pista]');
+  const galJanela = $('[data-gal-janela]');
+  const galTrilho = $('[data-gal-trilho]');
+  const galProg = $('[data-gal-prog]');
+  const galLargo = matchMedia('(min-width: 1001px)');
+  let galDist = 0;
+  function medirGaleria() {
+    if (calmo || !galLargo.matches || vistaAtual !== 'inicio') { galPista.style.height = ''; galTrilho.style.translate = ''; galDist = 0; return; }
+    galDist = Math.max(0, galTrilho.scrollWidth - galJanela.clientWidth);
+    galPista.style.height = `calc(100vh + ${galDist}px)`;
+    andarGaleria();
+  }
+  function andarGaleria() {
+    let p;
+    if (galDist) {
+      const r = galPista.getBoundingClientRect();
+      p = Math.max(0, Math.min(1, -r.top / Math.max(1, r.height - innerHeight)));
+      galTrilho.style.translate = `${(-p * galDist).toFixed(1)}px 0`;
+    } else {
+      const resto = galJanela.scrollWidth - galJanela.clientWidth;
+      p = resto > 0 ? galJanela.scrollLeft / resto : 0;
+    }
+    galProg.style.transform = `scaleX(${Math.max(0.04, p).toFixed(3)})`;
+  }
+  addEventListener('scroll', () => { if (galDist) requestAnimationFrame(andarGaleria); }, { passive: true });
+  galJanela.addEventListener('scroll', () => requestAnimationFrame(andarGaleria), { passive: true });
+  addEventListener('resize', () => { clearTimeout(medirGaleria.t); medirGaleria.t = setTimeout(medirGaleria, 150); });
+  galLargo.addEventListener('change', medirGaleria);
+  addEventListener('load', medirGaleria);
+  document.addEventListener('empajohn:tela', () => requestAnimationFrame(medirGaleria));
+
+  // foto ampliada no centro da tela, com setas para as vizinhas
   const luzEl = $('[data-luz]');
   const luzImg = $('[data-luz-img]');
   let luzI = 0;
-  const visiveis = () => galItens.filter((g) => !g.hidden);
   const mostrarFoto = (g) => {
     const im = $('img', g);
     luzImg.src = im.src;
@@ -457,9 +484,9 @@
     $('[data-luz-leg]').textContent = im.alt;
     luzImg.style.animation = 'none'; void luzImg.offsetWidth; luzImg.style.animation = '';
   };
-  galItens.forEach((g) => g.addEventListener('click', () => {
+  galItens.forEach((g, k) => g.addEventListener('click', () => {
     focoAntes = document.activeElement;
-    luzI = visiveis().indexOf(g);
+    luzI = k;
     mostrarFoto(g);
     luzEl.hidden = false;
     travar(true);
@@ -468,24 +495,23 @@
   const fecharLuz = () => { if (luzEl.hidden) return; luzEl.hidden = true; travar(false); focoAntes && focoAntes.focus && focoAntes.focus(); };
   $$('[data-luz-fechar]').forEach((b) => b.addEventListener('click', fecharLuz));
   $$('[data-luz-ir]').forEach((b) => b.addEventListener('click', () => {
-    const v = visiveis();
-    luzI = (luzI + +b.dataset.luzIr + v.length) % v.length;
-    mostrarFoto(v[luzI]);
+    luzI = (luzI + +b.dataset.luzIr + galItens.length) % galItens.length;
+    mostrarFoto(galItens[luzI]);
   }));
 
-  /* ---------- depoimentos: bilhetes empilhados, o de cima vai para o fundo ---------- */
+  /* ---------- avaliações: uma por vez; o anel da pessoa enche e passa para a próxima (pausa com o mouse em cima) ---------- */
   (() => {
-    const pilha = $('[data-pilha]');
-    const prox = () => {
-      const cartas = $$('.bilhete', pilha);
-      const topo = cartas.at(-1);
-      topo.classList.add('voa');
-      setTimeout(() => { topo.classList.remove('voa'); pilha.prepend(topo); $$('.bilhete', pilha).forEach((c, k) => c.style.setProperty('--k', k)); }, calmo ? 0 : 420);
+    const itens = $$('[data-aval-item]');
+    const botoes = $$('[data-aval-ir]');
+    const ir = (n) => {
+      const k = (n + itens.length) % itens.length;
+      itens.forEach((x, i) => { x.hidden = i !== k; x.classList.toggle('ativa', i === k); });
+      botoes.forEach((b, i) => b.setAttribute('aria-selected', String(i === k)));
     };
-    $('[data-pilha-prox]').addEventListener('click', prox);
-    let x0 = null;
-    pilha.addEventListener('pointerdown', (e) => { x0 = e.clientX; });
-    pilha.addEventListener('pointerup', (e) => { if (x0 !== null && Math.abs(e.clientX - x0) > 40) prox(); x0 = null; });
+    botoes.forEach((b, i) => {
+      b.addEventListener('click', () => ir(i));
+      $('.aval-tempo', b).addEventListener('animationend', () => { if (b.getAttribute('aria-selected') === 'true') ir(i + 1); });
+    });
   })();
 
   /* ---------- vídeos: o do painel toca só no Cardápio; o da história toca quando aparece na tela ---------- */
@@ -621,8 +647,8 @@
   // a história na rolagem: cada bloco segue a posição da página, nos dois sentidos
   const CENAS = [
     ['.sec-cab > *, .quem-txt > *, .hora > div > *, .entrega > *, .regras-grade > *, .faq details, .contato-txt > *, .contato-form > *, .onde > *, .rodape-cols > div, .insta > .link-seta', 'cena'],
-    ['.gal-item, .insta-post', 'cena'],
-    ['.quem-video, .map-box, .pilha', 'cena-zoom'],
+    ['.insta-post, .aval-txt > *', 'cena'],
+    ['.quem-video, .map-box, .aval-foto', 'cena-zoom'],
   ];
   const cenas = [];
   const titulosGrandes = calmo ? [] : $$('.sec-cab h2, .quem h2, .hora h2, .onde h2, .contato h2');
@@ -671,7 +697,6 @@
   addEventListener('resize', pedir);
   document.addEventListener('empajohn:tela', () => requestAnimationFrame(rola));
   $$('details').forEach((d) => d.addEventListener('toggle', pedir));
-  $$('[data-gal]').forEach((b) => b.addEventListener('click', () => requestAnimationFrame(rola)));
 
   /* ---------- começo ---------- */
   $$('[data-ano]').forEach((el) => { el.textContent = new Date().getFullYear(); });

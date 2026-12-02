@@ -152,10 +152,24 @@ module.exports = {
   ],
 
   // [EXEMPLO] trocar pelas avaliações reais (Google ou Instagram) antes de publicar
-  depoimentos: [
-    { nome: 'Cliente da Asa Sul', texto: 'A Carne na Cerveja é absurda. A massa desmancha e o recheio vem até a borda.', item: 'ej-carne-cerveja' },
-    { nome: 'Cliente do Sudoeste', texto: 'Levei uma BigJohn pro aniversário da minha mãe e não sobrou nem farelo.', item: 'bj-frango-requeijao' },
-    { nome: 'Cliente da Asa Norte', texto: 'Passo na 209 toda semana pra pegar uma MiniJohn de Caipira. Virou ritual.', item: 'mj-caipira' },
+  // avaliações reais do Google Maps (lidas em 2026-12-02). Trechos fiéis ao texto de cada pessoa;
+  // `destaque` é a parte do trecho que ganha o sublinhado dourado. Atualizar nota e total quando mudarem.
+  google: {
+    nota: '5,0',
+    total: 22,
+    link: 'https://www.google.com/maps?cid=16129628864695017539',
+  },
+  avaliacoes: [
+    { nome: 'Matheus Villela', quando: '2 meses atrás', destaque: 'Aliás, empadão, não. Empajohn!',
+      texto: 'Eu nunca comi um empadão tão bom! Aliás, empadão, não. Empajohn! Tanto os doces quanto os salgados são muito saborosos.' },
+    { nome: 'Amanda Dairel Braga', quando: '3 meses atrás', destaque: 'Massa que dissolve na boca',
+      texto: 'Massa que dissolve na boca e recheio suculento. As 4 pessoas que comeram no evento elogiaram e perguntaram se eu havia feito!' },
+    { nome: 'Samuel Barbosa', quando: '2 meses atrás', destaque: 'uma empada com gosto de casa',
+      texto: 'Um preço justo por uma empada com gosto de casa. Na sobremesa vale o ponto positivo pela combinação de empada e brownie de caramelo, me surpreendeu!' },
+    { nome: 'Julia Rezende', quando: '4 semanas atrás', destaque: 'Nota mil',
+      texto: 'Tudo perfeito! João tem um atendimento excepcional todas as vezes em que fiz algum pedido. E o sabor então… incomparável!!!! Nota mil' },
+    { nome: 'Ana Claudia', quando: '3 semanas atrás', destaque: 'fartura',
+      texto: 'Gostei da localização, do atendimento e dos tamanhos. Preço mais barato a gente até encontra, mas tá difícil achar fartura.' },
   ],
 
   faq: [ // [EXEMPLO] confirmar as respostas com o cliente

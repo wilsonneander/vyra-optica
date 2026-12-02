@@ -610,16 +610,12 @@ h1 em, h2 em, h3 em { font-style: normal; }
 .cursor-txt { position: absolute; left: 0; top: 0; translate: -50% -50%; font: 500 13px var(--f-t); color: var(--breu); white-space: nowrap; opacity: 0; transition: opacity .2s; }
 .cursor.palavra .cursor-txt { opacity: 1; }
 
-/* ---------- carregando: o John atravessa a tela ---------- */
+/* ---------- carregando: o rosto do John pisca o olho direito ---------- */
 .abertura { position: fixed; inset: 0; z-index: 200; display: none; place-items: center; align-content: center; gap: 18px; background: var(--creme); overflow: hidden; cursor: pointer; }
 .carregando .abertura { display: grid; }
 .carregando body { overflow: hidden; }
-.ab-pista { width: 100%; overflow: hidden; }
-.ab-john { width: clamp(180px, 24vw, 300px); height: auto; margin: 0 auto; animation: atravessa 1.9s cubic-bezier(.3, .1, .3, 1) both, correndo .28s ease-in-out infinite alternate; }
-@keyframes atravessa { 0% { translate: -70vw 0; } 55% { translate: 0 0; } 100% { translate: 0 0; } }
 .ab-nome { width: clamp(200px, 26vw, 320px); height: auto; animation: sobeNome .7s .9s var(--mola) both; }
 @keyframes sobeNome { from { opacity: 0; transform: translateY(30px) scale(.8); } }
-.ab-frase { margin: 0; font: 600 18px var(--f-t); color: var(--verde); animation: sobeNome .6s 1.2s var(--suave) both; }
 .ab-cortina { position: absolute; inset: 0; background: var(--verde); clip-path: inset(100% 0 0 0); }
 .abertura.sai .ab-cortina { animation: cortinaSobe .9s var(--suave) both; }
 .abertura.sai { animation: some .3s .7s both; }
@@ -671,7 +667,7 @@ html[data-theme="dark"] .faq details { box-shadow: 0 4px 0 #050D09; }
 html[data-theme="dark"] .btn-contorno { color: var(--creme); }
 html[data-theme="dark"] .btn-contorno { --encher: var(--creme); }
 html[data-theme="dark"] .btn-contorno:hover > span { color: var(--breu); }
-html[data-theme="dark"] .sec-cab h2 em, html[data-theme="dark"] .combinados dt, html[data-theme="dark"] .legal-caixa h2, html[data-theme="dark"] .link-legal, html[data-theme="dark"] .comanda-total dt, html[data-theme="dark"] .comanda .comanda-total dd, html[data-theme="dark"] .ab-frase { color: #7FD3A6; }
+html[data-theme="dark"] .sec-cab h2 em, html[data-theme="dark"] .combinados dt, html[data-theme="dark"] .legal-caixa h2, html[data-theme="dark"] .link-legal, html[data-theme="dark"] .comanda-total dt, html[data-theme="dark"] .comanda .comanda-total dd { color: #7FD3A6; }
 html[data-theme="dark"] .sec-cab p, html[data-theme="dark"] .combinados dd, html[data-theme="dark"] .faq details p, html[data-theme="dark"] .legal-texto p, html[data-theme="dark"] .cookies p, html[data-theme="dark"] .prato h3 small { color: #B5C4B9; }
 html[data-theme="dark"] .faq summary i { background: #1C3428; }
 html[data-theme="dark"] .faq summary i::before, html[data-theme="dark"] .faq summary i::after { background: var(--creme); }
@@ -679,7 +675,8 @@ html[data-theme="dark"] .faq details[open] summary i::before, html[data-theme="d
 html[data-theme="dark"] .combinados div { border-color: #1C3428; }
 html[data-theme="dark"] .enc-sabor select { border-color: #2A4636; }
 html[data-theme="dark"] .abertura { background: #0B1912; }
-html[data-theme="dark"] .ab-john, html[data-theme="dark"] .ab-nome { filter: brightness(0) invert(.92); }
+html[data-theme="dark"] .ab-rosto img, html[data-theme="dark"] .ab-nome { filter: brightness(0) invert(.92); }
+html[data-theme="dark"] .ab-olho { background: #EBEBEB; }
 html[data-theme="dark"] .casa-a { background: var(--verde-esc); }
 html[data-theme="dark"] .pagar { background: #13271C; }
 html[data-theme="dark"] .pagar-lista li { background: #1C3428; }
@@ -897,3 +894,14 @@ html[data-theme="dark"] .aval-pessoas button[aria-selected="true"] { background:
   .rodape .bairros { display: grid; grid-template-columns: 1fr 1fr; }
   .rodape .bairros.medido > * { width: auto; }
 }
+
+/* ---------- carregando: o rosto entra, pisca o olho direito duas vezes e o nome sobe ---------- */
+.ab-rosto { position: relative; width: clamp(170px, 20vw, 240px); animation: rostoEntra .8s var(--mola) both, rostoPisca 2.2s ease-in-out both; transform-origin: 50% 80%; }
+.ab-rosto img { display: block; width: 100%; height: auto; }
+/* olho direito do John (à direita de quem olha), desenhado por cima do rosto sem olho */
+.ab-olho { position: absolute; left: 69.5%; top: 55.4%; width: 3.6%; height: 4.4%; border-radius: 50%; background: var(--verde); translate: -50% -50%; animation: olhoPisca 2.2s ease-in-out both; }
+@keyframes rostoEntra { from { opacity: 0; transform: scale(.7) rotate(-8deg); } }
+@keyframes olhoPisca { 0%, 40% { scale: 1 1; } 46%, 58% { scale: 1.3 .12; } 64%, 74% { scale: 1 1; } 79%, 84% { scale: 1.3 .12; } 89%, 100% { scale: 1 1; } }
+@keyframes rostoPisca { 0%, 40% { rotate: 0deg; } 50% { rotate: 4deg; } 64%, 100% { rotate: 0deg; } }
+.ab-nome { animation-delay: 1.1s; }
+@media (prefers-reduced-motion: reduce) { .ab-rosto, .ab-olho { animation: none; } }

@@ -124,10 +124,11 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
 <body data-vista="inicio">
 <a class="pular" href="#palco">Pular para o conteúdo</a>
 
-<!-- carregando: o John atravessa a tela com a empada quentinha -->
+<!-- carregando: o John pisca o olho direito e a cortina verde abre o site -->
 <div class="abertura" data-abertura aria-hidden="true">
-  <div class="ab-pista">
-    <img class="ab-john" src="assets/img/mascote.png" alt="" width="720" height="656">
+  <div class="ab-rosto">
+    <img src="assets/img/rosto-abertura.png" alt="" width="520" height="520">
+    <i class="ab-olho"></i>
   </div>
   <img class="ab-nome" src="assets/img/nome.png" alt="" width="380" height="122">
   <span class="ab-cortina"></span>

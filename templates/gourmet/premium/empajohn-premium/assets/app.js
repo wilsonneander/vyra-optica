@@ -42,7 +42,7 @@
   window.addEventListener('load', igualar);
   igualar();
 
-  /* ---------- carregando: o John atravessa a tela e a cortina verde sobe ---------- */
+  /* ---------- carregando: o John pisca o olho direito e a cortina verde sobe ---------- */
   (() => {
     const ab = $('[data-abertura]');
     if (!raiz.classList.contains('carregando')) { ab.remove(); return; }
@@ -57,7 +57,7 @@
     ab.addEventListener('click', termina);
     addEventListener('keydown', termina, { once: true });
     const pronto = new Promise((ok) => (document.readyState === 'complete' ? ok() : addEventListener('load', ok)));
-    Promise.all([pronto, new Promise((ok) => setTimeout(ok, 2100))]).then(termina);
+    Promise.all([pronto, new Promise((ok) => setTimeout(ok, 2400))]).then(termina);
     setTimeout(termina, 4500); // nunca prende o visitante
   })();
 

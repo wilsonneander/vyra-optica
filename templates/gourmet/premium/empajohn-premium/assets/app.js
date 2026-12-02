@@ -585,32 +585,7 @@
     else if (!e.shiftKey && document.activeElement === f.at(-1)) { e.preventDefault(); f[0].focus(); }
   });
 
-  /* ---------- camada premium: cursor, magnetismo e a história na rolagem ---------- */
-  // cursor: anel em forma de empada que cresce e mostra uma palavra sobre o que dá para fazer
-  const cursor = $('[data-cursor-el]');
-  if (fino && !calmo) {
-    raiz.classList.add('com-cursor');
-    const txt = $('.cursor-txt', cursor);
-    let cx = innerWidth / 2, cy = innerHeight / 2, ax = cx, ay = cy;
-    addEventListener('pointermove', (e) => {
-      cx = e.clientX; cy = e.clientY;
-      const alvo = e.target.closest('[data-cursor], a, button, label, input, select, textarea, summary');
-      const palavra = alvo && alvo.closest('[data-cursor]') ? alvo.closest('[data-cursor]').dataset.cursor : '';
-      cursor.classList.toggle('sobre', !!alvo);
-      cursor.classList.toggle('palavra', !!palavra);
-      if (txt.textContent !== palavra) txt.textContent = palavra;
-    }, { passive: true });
-    document.addEventListener('pointerleave', () => cursor.classList.add('fora'));
-    document.addEventListener('pointerenter', () => cursor.classList.remove('fora'));
-    addEventListener('pointerdown', () => cursor.classList.add('aperta'));
-    addEventListener('pointerup', () => cursor.classList.remove('aperta'));
-    const anda = () => {
-      ax += (cx - ax) * 0.2; ay += (cy - ay) * 0.2;
-      cursor.style.transform = `translate(${ax}px, ${ay}px)`;
-      requestAnimationFrame(anda);
-    };
-    anda();
-  } else cursor.remove();
+  /* ---------- camada premium: magnetismo e a história na rolagem (o cursor é o padrão do sistema) ---------- */
 
   // botões magnéticos: puxam na direção do mouse quando ele chega perto e voltam com mola
   if (fino && !calmo) {

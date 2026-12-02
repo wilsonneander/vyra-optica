@@ -353,7 +353,7 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
         <div class="rodape-marca"><span class="logo" role="img" aria-label="${M.completo}">${logo}</span><p>${esc(M.slogan)}</p></div>
         <div><h3>Navegue</h3><ul><li><a href="#inicio" data-ir="inicio">Início</a></li><li><a href="#cardapio" data-ir="cardapio">Cardápio</a></li><li><a href="#quem-somos">Quem somos</a></li><li><a href="#faq">Perguntas</a></li></ul></div>
         <div><h3>Fale com a gente</h3><ul><li>WhatsApp ${M.whatsappTexto}</li><li>${M.endereco}</li><li>${M.cidade}</li></ul></div>
-        <div><h3>Siga o John</h3><div class="redes"><a href="${M.instagram}" target="_blank" rel="noopener" aria-label="Instagram">${I.insta}</a><a href="${wa('Oi, Empajohn! Tudo bem?')}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.whats}</a></div><p class="user">${M.instagramUser}</p></div>
+        <div><h3>Siga o John</h3><div class="redes"><a href="${M.instagram}" target="_blank" rel="noopener" aria-label="Instagram da Empajohn">${I.insta}</a><a href="${M.facebook}" target="_blank" rel="noopener" aria-label="Facebook da Empajohn">${I.facebook}</a><a href="${wa('Oi, Empajohn! Tudo bem?')}" target="_blank" rel="noopener" aria-label="WhatsApp">${I.whats}</a></div><p class="user">${M.instagramUser}</p></div>
       </div>
       <div class="rodape-fim">
         <span>© <span data-ano>2026</span> ${esc(M.razao)}. CNPJ ${M.cnpj}.</span>

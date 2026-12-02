@@ -27,6 +27,7 @@ module.exports = {
   doce: ico('<path d="M4 9.5l8-4 8 4v8.5l-8 3-8-3z"/><path d="M4 9.5l8 3 8-3M12 12.5v8.5"/><path d="M7 11v2.4M16.5 11.2v3"/>'),
   menu: ico('<path d="M4 7h16M4 12h11M4 17h16"/>'),
   whats: ico('<path d="M4.2 20l1.2-3.8A8.4 8.4 0 1 1 8.6 19z"/><path d="M9.2 8.6c-.4 2.4 2 5.8 5.6 6.4l1.2-1.6-2-1.2-.9.9c-1-.4-1.9-1.3-2.4-2.4l.9-.9-1.2-2z"/>'),
+  facebook: ico('<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M13.4 20v-7.2h2.3M13.4 20v-8.6c0-1.8.9-2.8 2.7-2.8h.9M10.8 12.8h2.6"/>'),
   insta: ico('<rect x="4" y="4" width="16" height="16" rx="5"/><path d="M8.6 12a3.4 3.4 0 1 0 6.8 0 3.4 3.4 0 1 0-6.8 0"/><path d="M16.6 7.4h.01"/>'),
   aspas: '<svg class="aspas" viewBox="0 0 48 36" aria-hidden="true"><path d="M2 34V20C2 9 8 3 19 1l2 5c-6 2-9 6-9 12h8v16zm26 0V20c0-11 6-17 17-19l2 5c-6 2-9 6-9 12h8v16z"/></svg>',
 

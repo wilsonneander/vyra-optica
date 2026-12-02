@@ -55,7 +55,7 @@ Mesma estrutura do Fornalha: painel fixo verde da marca à esquerda e duas telas
 
 ## Pendências com o cliente
 
-- Link da loja da Empajohn no iFood (`marca.ifood` no `content.js`; hoje aponta para a página inicial do iFood). WhatsApp, telefone, e-mail, domínio, perfil do Instagram, link do Grupo VIP e do Clube do John, bloco e loja na CLS 209, razão social e CNPJ real (`content.js`, marcados `[PREENCHER]`)
+- Links da loja no iFood e da página no Facebook (`marca.ifood` e `marca.facebook` no `content.js`; hoje apontam para as páginas iniciais). WhatsApp, telefone, e-mail, domínio, perfil do Instagram, link do Grupo VIP e do Clube do John, bloco e loja na CLS 209, razão social e CNPJ real (`content.js`, marcados `[PREENCHER]`)
 - Confirmar o sábado fechado e a sexta das 10h às 17h (vieram assim nas informações)
 - Área e taxa de entrega, formas de pagamento, regras de encomenda e cancelamento, respostas do FAQ (marcados `[EXEMPLO]`)
 - Avaliações: trechos reais do Google Maps lidos em 2026-12-02 (`content.js`, `google` e `avaliacoes`); atualizar a nota e o total quando mudarem. A seção de equipe saiu na versão leve; o vídeo do John faz esse papel

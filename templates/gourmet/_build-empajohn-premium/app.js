@@ -627,9 +627,9 @@
 
   // a história na rolagem: cada bloco segue a posição da página, nos dois sentidos
   const CENAS = [
-    ['.sec-cab > *, .quem-txt > *, .hora > div > *, .entrega > *, .regras-grade > *, .faq details, .contato > *, .onde > *, .rodape-cols > div, .insta > .link-seta', 'cena'],
+    ['.sec-cab > *, .quem-txt > *, .hora > div > *, .entrega > *, .regras-grade > *, .faq details, .insta > .link-seta', 'cena'],
     ['.insta-post, .aval-txt > *', 'cena'],
-    ['.quem-video, .map-box, .aval-foto', 'cena-zoom'],
+    ['.quem-video, .aval-foto', 'cena-zoom'],
   ];
   const cenas = [];
   const titulosGrandes = calmo ? [] : $$('.sec-cab h2, .quem h2, .hora h2');

@@ -598,16 +598,14 @@
   const rola = () => {
     pedido = false;
     const vh = innerHeight;
-    // capa: a = quanto a porta abriu; b = o letreiro claro aparece; c = textos e botões da foto
+    // capa: a = quanto a porta abriu; c = textos e botões da foto
     if (!calmo) {
       const r = porta.getBoundingClientRect();
       const t = limita(-r.top / Math.max(1, r.height - vh));
       const a = limita((t - 0.04) / 0.62);
       const aS = a < 0.5 ? 4 * a * a * a : 1 - Math.pow(-2 * a + 2, 3) / 2;
-      const b = limita((t - 0.4) / 0.35);
       const c = limita((t - 0.6) / 0.3);
       cena.style.setProperty('--a', aS.toFixed(4));
-      cena.style.setProperty('--b', b.toFixed(3));
       cena.style.setProperty('--c', c.toFixed(3));
       cena.style.setProperty('--clique', c > 0.5 ? 'auto' : 'none');
     }
@@ -639,8 +637,8 @@
       ultimoY = scrollY;
     }
     // link da seção visível marcado no menu
-    let ativa = -1;
-    secoes.forEach((s, k) => { if (s && s.getBoundingClientRect().top < vh * 0.4) ativa = k; });
+    let ativa = -1, maior = -Infinity;
+    secoes.forEach((s, k) => { const y = s.getBoundingClientRect().top; if (y < vh * 0.4 && y > maior) { maior = y; ativa = k; } });
     links.forEach((a, k) => a.classList.toggle('ativo', k === ativa));
   };
   /* capa com o mouse: as peças seguem o mouse de leve e, com o mouse no centro, a porta se entreabre */

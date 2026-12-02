@@ -115,8 +115,6 @@ html[data-theme="dark"] .topo .logo-nome { filter: brightness(0) invert(1); }
 .letreiro { position: absolute; left: 4%; right: 4%; top: 50%; width: 92%; height: auto; aspect-ratio: 1000 / 176; translate: 0 -58%; overflow: visible; }
 .letreiro text { font: 800 200px var(--f-t); letter-spacing: -.02em; }
 .letreiro-verde text { fill: var(--verde); }
-.letreiro-claro { z-index: 1; opacity: var(--b, 0); translate: 0 calc(-58% + (1 - var(--b, 0)) * 60px); }
-.letreiro-claro text { fill: rgba(255, 251, 239, .92); }
 .fundo-txt { position: absolute; z-index: 2; left: clamp(20px, 3vw, 44px); bottom: clamp(20px, 3vw, 40px); max-width: 560px; opacity: var(--c, 0); translate: 0 calc((1 - var(--c, 0)) * 40px); }
 .fundo-txt h1 { display: grid; font-size: clamp(36px, 4.4vw, 64px); line-height: .98; }
 .h1-grito { font-weight: 500; font-size: .62em; letter-spacing: -.02em; }
@@ -709,7 +707,6 @@ html[data-theme="dark"] .aviso { background: #8FD9B0; color: #0B1912; }
   .fundo-info b { justify-content: flex-start; }
   .fundo-btns { display: grid; grid-template-columns: 1fr; gap: 12px; justify-items: center; }
   .fundo-btns .btn { width: 100%; }
-  .letreiro-claro { top: 52%; }
   .cab-lado { display: grid; }
   .cab-apoio { max-width: none; }
   .favs-varal { display: flex; gap: 14px; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 20px; scrollbar-width: none; }
@@ -759,7 +756,7 @@ html[data-theme="dark"] .aviso { background: #8FD9B0; color: #0B1912; }
   .porta { height: auto; }
   .porta-cena { position: relative; height: 100svh; }
   .folha, .porta-dica { display: none; }
-  .porta-fundo { --a: 1; --b: 1; --c: 1; --clique: auto; }
+  .porta-fundo { --a: 1; --c: 1; --clique: auto; }
   .cena, .cena-zoom { opacity: 1 !important; translate: none !important; scale: none !important; }
   .cena-mascara { clip-path: none !important; }
   .palavra > span { translate: none !important; }

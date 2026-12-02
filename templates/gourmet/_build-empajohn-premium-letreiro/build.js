@@ -110,7 +110,7 @@ const ld = {
   hasMenu: M.url + '#cardapio',
 };
 
-const NAV = [['#cardapio', 'Cardápio'], ['#loja', 'A loja'], ['#historia', 'História'], ['#avaliacoes', 'Avaliações'], ['#visite', 'Visite']];
+const NAV = [['#cardapio', 'Cardápio'], ['#historia', 'História'], ['#loja', 'A loja'], ['#avaliacoes', 'Avaliações'], ['#visite', 'Visite']];
 
 const head = (titulo, desc, raiz = '') => `<meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
@@ -167,7 +167,6 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
       <div class="porta-quadro">
         <div class="porta-fundo">
           <video class="fundo-foto" data-video-capa muted loop playsinline preload="none" poster="assets/img/video-capa.webp" width="1280" height="720" aria-label="Vídeo: mãos pegam a MiniJohn, a Empajohn e a BigJohn, uma de cada vez, sobre a tábua de madeira"><source src="assets/img/video-capa.mp4" type="video/mp4"></video>
-          ${letreiro('letreiro-claro')}
           <div class="fundo-txt">
             <h1 id="t-capa"><span class="h1-grito">Empada não...</span><span class="h1-marca">Empajohn!</span></h1>
             <p>${esc(M.slogan)} Massa que desmancha, recheio até a borda.</p>
@@ -212,42 +211,6 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
     </div>
   </section>
 
-  <!-- ASSINATURA: o mesmo recheio nos três tamanhos -->
-  <section class="ass" id="assinatura" aria-labelledby="t-ass">
-    <div class="ass-fotos">
-      <img class="ass-grande" src="${img(ass.foto)}" alt="Garfada de Empajohn de carne na cerveja, com o recheio aparecendo" width="1000" height="1252" loading="lazy">
-      <figure class="ass-tam"><img data-ass-img src="${img(assPadrao.id)}" alt="${esc(`${assPadrao.nome} ${tamanhoDe(assPadrao)}`)}" width="760" height="760" loading="lazy"><figcaption data-ass-leg>${tamanhoDe(assPadrao)}</figcaption></figure>
-    </div>
-    <div class="ass-txt">
-      <p class="rotulo">Assinatura do John</p>
-      <h2 id="t-ass" class="tit">${esc(ass.titulo)}</h2>
-      <div class="ass-tams" role="radiogroup" aria-label="Tamanho">
-        ${assTams.map((x) => `<button type="button" role="radio" aria-checked="${x === assPadrao}" data-ass-tam="${x.id}">${NOME_CAT[x.cat]}<small>${x.peso}</small></button>`).join('\n        ')}
-        <i class="ass-luz" aria-hidden="true"></i>
-      </div>
-      <p class="ass-nome"><b data-ass-nome>${esc(`${NOME_CAT[assPadrao.cat]} ${assPadrao.nome}`)}</b><i class="pontos" aria-hidden="true"></i><span data-ass-preco>${brl(assPadrao.preco)}</span></p>
-      <ul class="ass-ing">
-        ${ass.ingredientes.map(([a, b]) => `<li><span>+ ${a}</span><i class="pontos" aria-hidden="true"></i><small>${b}</small></li>`).join('\n        ')}
-      </ul>
-      <p class="ass-frase">${esc(ass.frase)}</p>
-      <button class="btn-seta" type="button" data-ass-add data-magnetic><span>Pôr na sacola</span><i>${I.mais}</i></button>
-    </div>
-  </section>
-
-  <!-- A LOJA: metade foto da fachada, metade cartão -->
-  <section class="loja" id="loja" aria-labelledby="t-loja">
-    <figure class="loja-foto">
-      <img src="assets/img/fachada-horizontal.webp" alt="Fachada da Empajohn na CLS 209 Sul: letreiro verde com o John, toldo laranja e o balcão com a vitrine de empadas" width="1672" height="941" loading="lazy">
-    </figure>
-    <div class="loja-cartao">
-      <p class="rotulo">A loja</p>
-      <h2 id="t-loja" class="tit">${esc(C.loja.titulo)}</h2>
-      <p class="loja-leg">${esc(C.loja.legenda)}</p>
-      <ul>${C.loja.itens.map((x) => `<li>${I.empadaMini}${x}</li>`).join('')}</ul>
-      <a class="btn-seta btn-seta-verde" href="#visite" data-magnetic><span>Planejar a visita</span><i>${setaBaixo}</i></a>
-    </div>
-  </section>
-
   <!-- HISTÓRIA: faixa "feito à mão" que corre com a rolagem, o vídeo do John no meio com duas fotos soltas e os fatos ao lado -->
   <section class="hist" id="historia" aria-labelledby="t-hist">
     <div class="hist-faixa" aria-hidden="true"><div class="hist-faixa-trilho" data-hist-faixa>${Array.from({ length: 6 }, () => `<span>Feito à mão</span>${I.empadaMini}<span>Massa da casa</span>${I.empadaMini}<span>Recheio até a borda</span>${I.empadaMini}`).join('')}</div></div>
@@ -276,6 +239,42 @@ ${head(`${M.completo} | ${M.slogan} CLS 209 Sul, Brasília`, `${M.grito} ${M.fra
       <dl class="hist-fatos">
         ${C.historia.fatos.map(([a, b]) => `<div>${I.empadaMini}<dt>${a}</dt><dd>${b}</dd></div>`).join('\n        ')}
       </dl>
+    </div>
+  </section>
+
+  <!-- A LOJA: metade foto da fachada, metade cartão -->
+  <section class="loja" id="loja" aria-labelledby="t-loja">
+    <figure class="loja-foto">
+      <img src="assets/img/fachada-horizontal.webp" alt="Fachada da Empajohn na CLS 209 Sul: letreiro verde com o John, toldo laranja e o balcão com a vitrine de empadas" width="1672" height="941" loading="lazy">
+    </figure>
+    <div class="loja-cartao">
+      <p class="rotulo">A loja</p>
+      <h2 id="t-loja" class="tit">${esc(C.loja.titulo)}</h2>
+      <p class="loja-leg">${esc(C.loja.legenda)}</p>
+      <ul>${C.loja.itens.map((x) => `<li>${I.empadaMini}${x}</li>`).join('')}</ul>
+      <a class="btn-seta btn-seta-verde" href="#visite" data-magnetic><span>Planejar a visita</span><i>${setaBaixo}</i></a>
+    </div>
+  </section>
+
+  <!-- ASSINATURA: o mesmo recheio nos três tamanhos -->
+  <section class="ass" id="assinatura" aria-labelledby="t-ass">
+    <div class="ass-fotos">
+      <img class="ass-grande" src="${img(ass.foto)}" alt="Garfada de Empajohn de carne na cerveja, com o recheio aparecendo" width="1000" height="1252" loading="lazy">
+      <figure class="ass-tam"><img data-ass-img src="${img(assPadrao.id)}" alt="${esc(`${assPadrao.nome} ${tamanhoDe(assPadrao)}`)}" width="760" height="760" loading="lazy"><figcaption data-ass-leg>${tamanhoDe(assPadrao)}</figcaption></figure>
+    </div>
+    <div class="ass-txt">
+      <p class="rotulo">Assinatura do John</p>
+      <h2 id="t-ass" class="tit">${esc(ass.titulo)}</h2>
+      <div class="ass-tams" role="radiogroup" aria-label="Tamanho">
+        ${assTams.map((x) => `<button type="button" role="radio" aria-checked="${x === assPadrao}" data-ass-tam="${x.id}">${NOME_CAT[x.cat]}<small>${x.peso}</small></button>`).join('\n        ')}
+        <i class="ass-luz" aria-hidden="true"></i>
+      </div>
+      <p class="ass-nome"><b data-ass-nome>${esc(`${NOME_CAT[assPadrao.cat]} ${assPadrao.nome}`)}</b><i class="pontos" aria-hidden="true"></i><span data-ass-preco>${brl(assPadrao.preco)}</span></p>
+      <ul class="ass-ing">
+        ${ass.ingredientes.map(([a, b]) => `<li><span>+ ${a}</span><i class="pontos" aria-hidden="true"></i><small>${b}</small></li>`).join('\n        ')}
+      </ul>
+      <p class="ass-frase">${esc(ass.frase)}</p>
+      <button class="btn-seta" type="button" data-ass-add data-magnetic><span>Pôr na sacola</span><i>${I.mais}</i></button>
     </div>
   </section>
 

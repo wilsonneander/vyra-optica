@@ -83,7 +83,7 @@ const CAPA = [
 
 // tira dos mais vendidos (itens com fav no content.js): dois grupos iguais, e o trilho anda metade para o laço não dar salto
 const MAIS_VENDIDOS = [...new Set(C.itens.filter((i) => i.fav).map((i) => i.nome))];
-const fitaGrupo = `<div class="fita-grupo">${Array(2).fill([['Mais vendidos', ' class="fita-rotulo"'], ...MAIS_VENDIDOS.map((n) => [n, ''])]).flat().map(([t, classe]) => `<span${classe}>${esc(t)}</span>${I.empadaMini}`).join('')}</div>`;
+const fitaGrupo = `<div class="fita-grupo">${Array(3).fill([['Mais vendidos', ' class="fita-rotulo"'], ...MAIS_VENDIDOS.map((n) => [n, ''])]).flat().map(([t, classe]) => `<span${classe}>${esc(t)}</span>${I.empadaMini}`).join('')}</div>`;
 
 const dados = {
   marca: { nome: M.nome, whatsapp: M.whatsapp, minimo: M.entregaMinima },

@@ -74,7 +74,7 @@ module.exports = {
   // sabor: liga o mesmo recheio nos três tamanhos (o prato aberto troca de tamanho)
   // foto: arquivo no cardápio digital do cliente (files.menudino.com/.../items/images/large/<foto>.webp)
   itens: [
-    { id: 'ej-frango-caipira', cat: 'empajohn', sabor: 'caipira', nome: 'Frango Caipira', peso: '700g', preco: 49, tags: ['semporco'],
+    { id: 'ej-frango-caipira', cat: 'empajohn', sabor: 'caipira', nome: 'Frango Caipira', peso: '700g', preco: 49, tags: ['semporco'], fav: true,
       foto: '1e04916b-2280-41e0-9752-ca51d1ec0bfa_20260823124336',
       desc: 'Massa podre especial do John, recheada de frango desfiado com tempero à base de açafrão da terra, milho e cubos de linguicinha de frango defumada.' },
     { id: 'ej-frango-requeijao', cat: 'empajohn', sabor: 'frango-requeijao', nome: 'Frango com Requeijão', peso: '700g', preco: 49, tags: [], fav: true,
@@ -83,7 +83,7 @@ module.exports = {
     { id: 'ej-carne-sol', cat: 'empajohn', sabor: 'carne-sol', nome: 'Carne de Sol com Nata', peso: '700g', preco: 60, tags: [],
       foto: 'cf8b49c6-5648-48ef-8128-36b6d6a03cf4_20260715030043',
       desc: 'Massa podre especial do John, recheada com carne de sol desfiada num molho à base de nata.' },
-    { id: 'ej-carne-cerveja', cat: 'empajohn', sabor: 'carne-cerveja', nome: 'Carne na Cerveja', peso: '700g', preco: 60, tags: [], fav: true,
+    { id: 'ej-carne-cerveja', cat: 'empajohn', sabor: 'carne-cerveja', nome: 'Carne na Cerveja', peso: '700g', preco: 60, tags: [],
       foto: 'a1fa99c3-433d-4453-8abd-72f1a7be04c8_20260714232335',
       desc: 'Massa podre especial do John, recheada com carne cozida na cerveja preta e requeijão tipo Catupiry.' },
     { id: 'ej-funghi', cat: 'empajohn', sabor: 'funghi', nome: 'Funghi', peso: '700g', preco: 60, tags: [],
@@ -108,7 +108,7 @@ module.exports = {
     { id: 'mj-carne-cerveja', cat: 'mini', sabor: 'carne-cerveja', nome: 'Carne na Cerveja', peso: '200g', preco: 19, tags: [],
       foto: 'cf770406-0240-4387-9cdb-35c1ea54e231_20260823124338',
       desc: 'Massa podre especial do John, recheada com carne cozida na cerveja preta e requeijão tipo Catupiry.' },
-    { id: 'mj-caipira', cat: 'mini', sabor: 'caipira', nome: 'Caipira', peso: '200g', preco: 16, tags: ['semporco'], fav: true,
+    { id: 'mj-caipira', cat: 'mini', sabor: 'caipira', nome: 'Caipira', peso: '200g', preco: 16, tags: ['semporco'],
       foto: 'c38cd9e1-4c7e-4b88-812f-c556a79ed01d_20260823124337',
       desc: 'Massa podre especial do John, recheada de frango desfiado com tempero à base de açafrão da terra, milho e cubos de linguicinha de frango defumada.' },
     { id: 'mj-palmijohn', cat: 'mini', sabor: 'palmijohn', nome: 'PalmiJohn', peso: '200g', preco: 16, tags: ['veg'],

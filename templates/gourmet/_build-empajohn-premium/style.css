@@ -969,7 +969,7 @@ html[data-theme="dark"] .aval-pessoas button[aria-selected="true"] { background:
 
 /* ---------- tira inclinada que corre com os sabores mais vendidos, logo abaixo da capa ---------- */
 .fita { --fita-dir: var(--gut); margin: 26px calc(var(--fita-dir) * -1 - 12px) 0 calc(var(--gut) * -1 - 12px); padding: 14px 0; overflow: hidden; background: var(--breu); color: var(--creme); transform: rotate(-1.4deg); }
-.fita-trilho { display: flex; width: max-content; animation: fitaCorre 40s linear infinite; }
+.fita-trilho { display: flex; width: max-content; animation: fitaCorre 52s linear infinite; }
 .fita-grupo { display: flex; align-items: center; gap: 24px; padding-right: 24px; font: 500 clamp(21px, 2vw, 30px)/1.1 var(--f-t); white-space: nowrap; }
 .fita-rotulo { color: var(--dourado); }
 .fita .empada-mini { width: 32px; height: 32px; flex: none; animation: fitaGira 6s linear infinite; }

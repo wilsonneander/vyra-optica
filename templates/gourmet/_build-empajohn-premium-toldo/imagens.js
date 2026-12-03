@@ -63,7 +63,37 @@ async function recortar(id) {
   console.log('ok', path.basename(saida), `${m.width}x${m.height}`, Math.round(fs.statSync(saida).size / 1024) + 'KB');
 }
 
+// latas enviadas com fundo branco: o branco ligado à borda sai e entra a cor da carta
+const LATAS = [['pepsi-black', '#12306E'], ['sprite', '#0A5A2C']];
+async function lata(id, cor) {
+  const W = 760;
+  const base = sharp(path.join(__dirname, 'fotos', `${id}.png`)).flatten({ background: '#fff' });
+  const recorte = await sharp(await base.trim({ background: '#fff', threshold: 12 }).extend({ top: 4, bottom: 4, left: 4, right: 4, background: '#fff' }).toBuffer())
+    .resize({ height: 560 }).removeAlpha().raw().toBuffer({ resolveWithObject: true });
+  const { data, info: { width: w, height: h } } = recorte;
+  const fora = new Uint8Array(w * h), fila = [0];
+  fora[0] = 1;
+  while (fila.length) {
+    const k = fila.pop(), x = k % w;
+    for (const v of [x > 0 ? k - 1 : -1, x < w - 1 ? k + 1 : -1, k - w, k + w]) {
+      if (v < 0 || v >= w * h || fora[v] || Math.min(data[v * 3], data[v * 3 + 1], data[v * 3 + 2]) < 238) continue;
+      fora[v] = 1;
+      fila.push(v);
+    }
+  }
+  const alfa = Buffer.from(fora.map((v) => (v ? 0 : 255)));
+  // encolhe a borda um pouco para não sobrar contorno branco
+  const suave = await sharp(alfa, { raw: { width: w, height: h, channels: 1 } }).blur(1.4).linear(2.4, -230).toColourspace('b-w').raw().toBuffer();
+  const rgba = Buffer.alloc(w * h * 4);
+  for (let k = 0; k < w * h; k++) { data.copy(rgba, k * 4, k * 3, k * 3 + 3); rgba[k * 4 + 3] = suave[k]; }
+  const solta = await sharp(rgba, { raw: { width: w, height: h, channels: 4 } }).png().toBuffer();
+  await sharp({ create: { width: W, height: W, channels: 3, background: cor } }).composite([{ input: solta, left: Math.round((W - w) / 2), top: 62 }])
+    .webp({ quality: 86 }).toFile(path.join(__dirname, 'img', `${id}.webp`));
+  console.log('ok', id);
+}
+
 (async () => {
+  for (const [id, cor] of LATAS) await lata(id, cor);
   await sharp(path.join(__dirname, 'fotos', 'perfil-instagram.png')).webp({ quality: 84 }).toFile(path.join(__dirname, 'img', 'perfil-instagram.webp'));
   for (const id of RECORTES) await recortar(id);
 })();

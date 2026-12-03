@@ -4,8 +4,15 @@
 // [PREENCHER] = dado real que o cliente ainda precisa passar. [EXEMPLO] = texto provisório para aprovação.
 const base = require('../_build-empajohn-premium-letreiro/content');
 
+// bebidas que só este modelo troca: as duas latas sem foto dão lugar às que o cliente mandou
+const BEBIDAS = {
+  'coca-zero': { id: 'pepsi-black', cat: 'bebida', nome: 'Pepsi Black', peso: '350ml', preco: 7, tags: [], desc: 'Lata de 350ml, gelada, sem açúcares.' }, // [EXEMPLO] confirmar o preço
+  'guarana-zero': { id: 'sprite', cat: 'bebida', nome: 'Sprite', peso: '350ml', preco: 7, tags: [], desc: 'Lata de 350ml, gelada, sabor limão.' }, // [EXEMPLO] confirmar o preço
+};
+
 module.exports = {
   ...base,
+  itens: base.itens.map((it) => BEBIDAS[it.id] || it),
 
   // fitas cruzadas abaixo da capa
   fitas: ['Massa podre da casa', 'Recheio até a borda', 'Assada todo dia', 'Salgadas e doces'],

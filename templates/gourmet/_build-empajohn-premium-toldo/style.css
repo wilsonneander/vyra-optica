@@ -344,10 +344,10 @@ main { overflow-x: clip; }
 .banco-assento { fill: #F26A21; }
 .capa-sombra { position: absolute; inset: 0; background: linear-gradient(180deg, rgba(4, 22, 14, .55) 0, rgba(4, 22, 14, 0) 26%, rgba(4, 22, 14, 0) 42%, rgba(4, 22, 14, .86) 100%); opacity: calc(1 - var(--a, 0) * 2.6); pointer-events: none; }
 .capa-grito { position: absolute; left: var(--gut); right: var(--gut); bottom: clamp(70px, 10vh, 110px); color: #FFFDF6; pointer-events: none; }
-.capa-grito h1 { font-size: clamp(74px, 14.6vw, 250px); line-height: .78; }
+.capa-grito h1 { font-size: clamp(60px, 8vw, 140px); line-height: .82; }
 .capa-grito h1 span { display: block; translate: calc(var(--a, 0) * -130vw + var(--mx, 0) * -10px) 0; }
 .capa-grito .grito-2 { color: var(--laranja); translate: calc(var(--a, 0) * 110vw + var(--mx, 0) * 16px) 0; }
-.capa-grito p { max-width: 34ch; margin: max(30px, 3.4vw) 0 0; font-size: clamp(17px, 1.45vw, 22px); opacity: calc(1 - var(--a, 0) * 5); }
+.capa-grito p { max-width: 34ch; margin: max(22px, 2vw) 0 0; font-size: clamp(17px, 1.45vw, 22px); opacity: calc(1 - var(--a, 0) * 5); }
 .capa-dica { position: absolute; left: 50%; bottom: 26px; display: inline-flex; align-items: center; gap: 8px; margin: 0; translate: -50% 0; color: #FFFDF6; font: 500 15px var(--f-c); white-space: nowrap; opacity: calc(1 - var(--a, 0) * 8); pointer-events: none; }
 .capa-dica .ico { width: 17px; height: 17px; animation: dica 1.6s ease-in-out infinite; }
 @keyframes dica { 50% { translate: 0 5px; } }
@@ -744,7 +744,7 @@ html[data-theme="dark"] .banco-pe { stroke: #8FA598; }
   .sacola-btn span { display: none; }
   .sacola-btn { padding: 0 12px; }
   .capa { height: 240vh; }
-  .capa-grito h1 { font-size: 23.5vw; }
+  .capa-grito h1 { font-size: 16.5vw; }
   .capa-grito { bottom: 92px; }
   .filtro { display: flex; justify-content: space-between; width: 100%; gap: 4px 12px; }
   .filtro button { font-size: min(23px, 5.7vw); }

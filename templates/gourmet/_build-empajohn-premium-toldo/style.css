@@ -852,3 +852,8 @@ html[data-theme="dark"] .banco-pe { stroke: #8FA598; }
   .ass-tela { --x: 1; }
   .palavra > span { translate: none !important; }
 }
+
+/* menu do celular aberto em cima da capa: o topo volta a ser a faixa normal, para não cobrir os links */
+html:has(.menu-cel:not([hidden])) .topo.sobre { color: var(--breu); translate: 0 0; }
+html:has(.menu-cel:not([hidden])) .topo.sobre::before { translate: 0 0; }
+html:not([data-theme="dark"]):has(.menu-cel:not([hidden])) .topo.sobre .logo-nome { filter: none; }

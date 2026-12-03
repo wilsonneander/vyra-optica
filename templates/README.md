@@ -42,6 +42,7 @@ O nome segue a ordem **marca, nível, título**: `vyra-standard`, `vyra-standard
 | [escritorios/](escritorios/) | `vilela-standard` (advocacia), `vilela-standard-atendimento` (advocacia, página única) | `ortiva-premium` (contabilidade), `cotavia-premium` (consultoria e planejamento) | `node templates/escritorios/_build-<pasta do modelo>/build.js` |
 | [academias/](academias/) | `carga-standard` (página única, Black Friday), `arranque-standard` (página única, capa em carrossel) | `cerne-premium` (seções liga/desliga, IMC, antes e depois, painel; + Área do Cliente), `florada-premium` (clube feminino, capa guiada pela rolagem, Monte o seu dia, pausa de respiração) | `node templates/academias/_build-<pasta do modelo>/build.js` |
 | [gourmet/](gourmet/) | | `empajohn-premium` (empadaria, cliente real Empajohn; base Fornalha, fachada e vídeos do cliente, cardápio por Salgadas/Doces/Vegetarianas/Bebidas, tamanhos Mini/Empajohn/Big) | `node templates/gourmet/_build-empajohn-premium/build.js` |
+| | | `empajohn-premium-toldo` (mesma Empajohn; o vídeo vira a vitrine da loja, embaixo do toldo laranja; pratos em telas, trilha do John, empada 3D e cardápio em leque) | `node templates/gourmet/_build-empajohn-premium-toldo/build.js` |
 
 **Gourmet é um caso à parte**: nicho só de Premium (três modelos previstos), fora da regra de 4 templates com Standard e Premium da mesma empresa fictícia.
 

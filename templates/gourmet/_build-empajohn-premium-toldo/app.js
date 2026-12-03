@@ -549,7 +549,8 @@
         const d = k - pos, ad = Math.abs(d);
         c.style.transform = `rotate(${(d * largura).toFixed(2)}deg) scale(${(1.04 - Math.min(ad, 1) * 0.1).toFixed(3)})`;
         c.style.zIndex = 100 - Math.round(ad * 10);
-        c.style.visibility = ad > 5 ? 'hidden' : 'visible';
+        c.style.visibility = ad > 3.6 ? 'hidden' : 'visible';
+        c.style.opacity = limita((3.6 - ad) / 0.5).toFixed(2);
         c.style.filter = `brightness(${(1 - Math.min(ad, 1) * 0.14).toFixed(3)})`;
       });
     };

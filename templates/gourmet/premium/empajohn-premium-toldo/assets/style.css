@@ -413,7 +413,7 @@ main { overflow-x: clip; }
 .prato-add { position: absolute; right: calc(var(--gut) + 90px); bottom: 12vh; --fundo: var(--laranja); --txt: #0C2418; --encher: var(--txt-p); --txt-2: var(--fundo-p); }
 
 /* ---------- história: a trilha do John ---------- */
-.hist { position: relative; z-index: 2; padding: clamp(90px, 10vw, 170px) var(--gut) clamp(70px, 8vw, 130px); background: var(--creme); }
+.hist { position: relative; z-index: 2; padding: clamp(40px, 4vw, 70px) var(--gut) clamp(40px, 5vw, 80px); background: var(--creme); }
 .hist-mapa { position: relative; width: min(1320px, 100%); aspect-ratio: 1200 / 1560; margin: 0 auto; }
 .trilha { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; }
 .trilha-fina { display: none; }
@@ -423,7 +423,7 @@ main { overflow-x: clip; }
 .trilha mask path { stroke: #fff; stroke-width: 22; }
 .hist-txt { position: absolute; left: 0; top: 0; width: 56%; }
 .hist-txt .tit { font-size: clamp(50px, 7vw, 112px); }
-.hist-txt p { max-width: 46ch; margin: 24px 0 0; font-size: clamp(16px, 1.35vw, 20px); color: var(--apoio); }
+.hist-txt p { max-width: 38ch; margin: 24px 0 0; font-size: clamp(16px, 1.35vw, 20px); color: var(--apoio); }
 .pausa, .hist-video { position: absolute; margin: 0; }
 .pausa img { width: 100%; aspect-ratio: 4 / 3.4; object-fit: cover; border-radius: 10px; rotate: var(--giro); transition: rotate .7s var(--mola), scale .7s var(--mola); }
 .pausa:hover img { rotate: 0deg; scale: 1.03; }
@@ -440,6 +440,8 @@ main { overflow-x: clip; }
 
 /* ---------- a loja: porta de enrolar ---------- */
 .loja { position: relative; height: 210vh; background: var(--noite); }
+/* toldo laranja entre a última queridinha (verde) e a porta (verde) */
+.loja::before { --m: linear-gradient(#000 0 0) 0 0 / 100% calc(100% - 39px) no-repeat, radial-gradient(circle 40px at 50% 0, #000 98%, transparent) 50% 100% / 80px 40px repeat-x; content: ""; position: absolute; z-index: 3; inset: 0 0 auto; height: 76px; background: var(--laranja); -webkit-mask: var(--m); mask: var(--m); }
 .loja-tela { position: sticky; top: 0; height: 100vh; height: 100svh; overflow: hidden; background: #0C2418; }
 .loja-foto { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; scale: calc(1.18 - var(--o, 0) * .18); }
 .loja-tela::after { content: ""; position: absolute; inset: 0; background: linear-gradient(transparent 46%, rgba(4, 22, 14, .5) 64%, rgba(4, 22, 14, .94)); pointer-events: none; opacity: var(--o, 0); }
@@ -548,7 +550,7 @@ main { overflow-x: clip; }
 .pf-f { left: 15%; bottom: 60px; --r: 58deg; --b: 3px; --prof: 20px; scale: .6; --at: -5s; }
 
 /* ---------- cardápio em leque ---------- */
-.cardapio { padding: clamp(50px, 6vw, 100px) 0 60px; overflow: clip; }
+.cardapio { padding: clamp(50px, 6vw, 100px) 0 130px; overflow: clip; }
 .leque { isolation: isolate; --lc: clamp(250px, 23vw, 350px); position: relative; height: calc(var(--lc) * 1.98); touch-action: pan-y; cursor: grab; user-select: none; }
 .leque:active { cursor: grabbing; }
 .carta { position: absolute; left: 50%; top: 14px; width: var(--lc); aspect-ratio: 1 / 1.42; margin-left: calc(var(--lc) / -2); perspective: 1400px; transform-origin: 50% 320%; }

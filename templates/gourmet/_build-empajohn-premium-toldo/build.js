@@ -254,15 +254,6 @@ ${SELO_DEF}
     <div class="leque-pe"><button type="button" class="seta-btn seta-volta" data-leque-ir="-1" aria-label="Recheio anterior">${I.seta}</button><p>Arraste para escolher. Toque na carta para ver os preços.</p><button type="button" class="seta-btn" data-leque-ir="1" aria-label="Próximo recheio">${I.seta}</button></div>
   </section>
 
-  <!-- AS QUERIDINHAS: uma tela por recheio, que sobe por cima da anterior -->
-  <section class="queridinhas" id="favoritos" aria-labelledby="t-favs">
-    <div class="cab">
-      <h2 id="t-favs" class="tit">As <u class="onda">queridinhas</u> da casa.</h2>
-      <p class="cab-frase">Escolha o tamanho e veja a empada crescer. Assadas todo dia na CLS 209 Sul.</p>
-    </div>
-    ${C.pratos.map(prato).join('')}
-  </section>
-
   <!-- HISTÓRIA: o John corre pelo caminho tracejado conforme a rolagem -->
   <section class="hist" id="historia" aria-labelledby="t-hist">
     <div class="hist-mapa" data-hist>
@@ -279,6 +270,15 @@ ${SELO_DEF}
       <figure class="pausa pausa-fim"><img src="${img(C.historia.chegada.foto)}" alt="${esc(C.historia.chegada.alt)}" width="1200" height="1600" loading="lazy"><figcaption><b>${esc(C.historia.chegada.texto)}</b></figcaption></figure>
       <img class="corredor" data-corredor src="assets/img/mascote.png" alt="" width="720" height="656">
     </div>
+  </section>
+
+  <!-- AS QUERIDINHAS: uma tela por recheio, que sobe por cima da anterior -->
+  <section class="queridinhas" id="favoritos" aria-labelledby="t-favs">
+    <div class="cab">
+      <h2 id="t-favs" class="tit">As <u class="onda">queridinhas</u> da casa.</h2>
+      <p class="cab-frase">Escolha o tamanho e veja a empada crescer. Assadas todo dia na CLS 209 Sul.</p>
+    </div>
+    ${C.pratos.map(prato).join('')}
   </section>
 
   <!-- A LOJA: a porta de enrolar sobe e mostra a fachada -->

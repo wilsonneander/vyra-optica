@@ -323,6 +323,27 @@
     <div class="leque-pe"><button type="button" class="seta-btn seta-volta" data-leque-ir="-1" aria-label="Recheio anterior"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/></svg></button><p>Arraste para escolher. Toque na carta para ver os preços.</p><button type="button" class="seta-btn" data-leque-ir="1" aria-label="Próximo recheio"><svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4.5 12h14M13 6.5l5.5 5.5-5.5 5.5"/></svg></button></div>
   </section>
 
+  <!-- HISTÓRIA: o John corre pelo caminho tracejado conforme a rolagem -->
+  <section class="hist" id="historia" aria-labelledby="t-hist">
+    <div class="hist-mapa" data-hist>
+      <svg class="trilha trilha-larga" viewBox="0 0 1200 1560" aria-hidden="true"><path class="trilha-base" d="M430 330C640 330 600 470 560 620S470 860 560 1000 420 1110 250 1120 100 1240 130 1370 420 1530 600 1500 700 1440 735 1380"/><mask id="m-larga" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="2300"><path data-trilha d="M430 330C640 330 600 470 560 620S470 860 560 1000 420 1110 250 1120 100 1240 130 1370 420 1530 600 1500 700 1440 735 1380"/></mask><path class="trilha-viva" d="M430 330C640 330 600 470 560 620S470 860 560 1000 420 1110 250 1120 100 1240 130 1370 420 1530 600 1500 700 1440 735 1380" mask="url(#m-larga)"/></svg>
+      <svg class="trilha trilha-fina" viewBox="0 0 360 2300" aria-hidden="true"><path class="trilha-base" d="M60 420C330 430 340 470 330 560S40 780 30 900 330 1120 335 1260 30 1500 30 1640 320 1830 330 1930 260 2010 200 2030"/><mask id="m-fina" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="2300"><path data-trilha d="M60 420C330 430 340 470 330 560S40 780 30 900 330 1120 335 1260 30 1500 30 1640 320 1830 330 1930 260 2010 200 2030"/></mask><path class="trilha-viva" d="M60 420C330 430 340 470 330 560S40 780 30 900 330 1120 335 1260 30 1500 30 1640 320 1830 330 1930 260 2010 200 2030" mask="url(#m-fina)"/></svg>
+      <div class="hist-txt">
+        <h2 id="t-hist" class="tit">Da nossa massa até a <u class="onda">sua mesa</u>.</h2>
+        <p>A Empajohn nasceu de uma teimosia boa: fazer o empadão do jeito que a gente gosta de comer. Massa podre que desmancha e recheio cremoso até a borda, tudo feito na casa.</p>
+      </div>
+      <figure class="pausa pausa-1"><img src="assets/img/foto-tortas.webp" alt="Três tortas de massa podre, uma fechada e duas com queijo gratinado" width="1200" height="1500" loading="lazy"><figcaption><b>Massa da casa</b>Aberta na mão todo dia, salgada ou doce.</figcaption></figure>
+      <figure class="pausa pausa-2"><img src="assets/img/foto-variadas.webp" alt="Empadas salgadas e doces em vários tamanhos sobre a mesa" width="1200" height="1500" loading="lazy"><figcaption><b>Três tamanhos</b>MiniJohn 200g, Empajohn 700g e BigJohn 1,5kg.</figcaption></figure>
+      <figure class="pausa pausa-3"><img src="assets/img/foto-brownie.webp" alt="Empada doce de brownie com paçoca, cortada" width="1200" height="1500" loading="lazy"><figcaption><b>Salgadas e doces</b>Do frango caipira ao JohnnyBrown.</figcaption></figure>
+      <figure class="hist-video">
+        <video data-video-historia muted loop playsinline preload="none" poster="assets/img/video-historia.webp" aria-label="O John conta a história da Empajohn na cozinha da loja"><source src="assets/img/video-historia.mp4" type="video/mp4"></video>
+        <button type="button" class="som" data-som aria-pressed="false">Ouvir o John</button>
+      </figure>
+      <figure class="pausa pausa-fim"><img src="assets/img/foto-cliente.webp" alt="Cliente rindo com uma garfada de empadão" width="1200" height="1600" loading="lazy"><figcaption><b>E aí é com você.</b></figcaption></figure>
+      <img class="corredor" data-corredor src="assets/img/mascote.png" alt="" width="720" height="656">
+    </div>
+  </section>
+
   <!-- AS QUERIDINHAS: uma tela por recheio, que sobe por cima da anterior -->
   <section class="queridinhas" id="favoritos" aria-labelledby="t-favs">
     <div class="cab">
@@ -390,27 +411,6 @@
         <button class="btn prato-add" type="button" data-prato-add data-magnetic><span>Pôr na sacola <svg class="ico" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 5.5v13M5.5 12h13"/></svg></span></button>
       </div>
     </article>
-  </section>
-
-  <!-- HISTÓRIA: o John corre pelo caminho tracejado conforme a rolagem -->
-  <section class="hist" id="historia" aria-labelledby="t-hist">
-    <div class="hist-mapa" data-hist>
-      <svg class="trilha trilha-larga" viewBox="0 0 1200 1560" aria-hidden="true"><path class="trilha-base" d="M430 330C640 330 600 470 560 620S470 860 560 1000 420 1110 250 1120 100 1240 130 1370 420 1530 600 1500 700 1440 735 1380"/><mask id="m-larga" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="2300"><path data-trilha d="M430 330C640 330 600 470 560 620S470 860 560 1000 420 1110 250 1120 100 1240 130 1370 420 1530 600 1500 700 1440 735 1380"/></mask><path class="trilha-viva" d="M430 330C640 330 600 470 560 620S470 860 560 1000 420 1110 250 1120 100 1240 130 1370 420 1530 600 1500 700 1440 735 1380" mask="url(#m-larga)"/></svg>
-      <svg class="trilha trilha-fina" viewBox="0 0 360 2300" aria-hidden="true"><path class="trilha-base" d="M60 420C330 430 340 470 330 560S40 780 30 900 330 1120 335 1260 30 1500 30 1640 320 1830 330 1930 260 2010 200 2030"/><mask id="m-fina" maskUnits="userSpaceOnUse" x="0" y="0" width="1200" height="2300"><path data-trilha d="M60 420C330 430 340 470 330 560S40 780 30 900 330 1120 335 1260 30 1500 30 1640 320 1830 330 1930 260 2010 200 2030"/></mask><path class="trilha-viva" d="M60 420C330 430 340 470 330 560S40 780 30 900 330 1120 335 1260 30 1500 30 1640 320 1830 330 1930 260 2010 200 2030" mask="url(#m-fina)"/></svg>
-      <div class="hist-txt">
-        <h2 id="t-hist" class="tit">Da nossa massa até a <u class="onda">sua mesa</u>.</h2>
-        <p>A Empajohn nasceu de uma teimosia boa: fazer o empadão do jeito que a gente gosta de comer. Massa podre que desmancha e recheio cremoso até a borda, tudo feito na casa.</p>
-      </div>
-      <figure class="pausa pausa-1"><img src="assets/img/foto-tortas.webp" alt="Três tortas de massa podre, uma fechada e duas com queijo gratinado" width="1200" height="1500" loading="lazy"><figcaption><b>Massa da casa</b>Aberta na mão todo dia, salgada ou doce.</figcaption></figure>
-      <figure class="pausa pausa-2"><img src="assets/img/foto-variadas.webp" alt="Empadas salgadas e doces em vários tamanhos sobre a mesa" width="1200" height="1500" loading="lazy"><figcaption><b>Três tamanhos</b>MiniJohn 200g, Empajohn 700g e BigJohn 1,5kg.</figcaption></figure>
-      <figure class="pausa pausa-3"><img src="assets/img/foto-brownie.webp" alt="Empada doce de brownie com paçoca, cortada" width="1200" height="1500" loading="lazy"><figcaption><b>Salgadas e doces</b>Do frango caipira ao JohnnyBrown.</figcaption></figure>
-      <figure class="hist-video">
-        <video data-video-historia muted loop playsinline preload="none" poster="assets/img/video-historia.webp" aria-label="O John conta a história da Empajohn na cozinha da loja"><source src="assets/img/video-historia.mp4" type="video/mp4"></video>
-        <button type="button" class="som" data-som aria-pressed="false">Ouvir o John</button>
-      </figure>
-      <figure class="pausa pausa-fim"><img src="assets/img/foto-cliente.webp" alt="Cliente rindo com uma garfada de empadão" width="1200" height="1600" loading="lazy"><figcaption><b>E aí é com você.</b></figcaption></figure>
-      <img class="corredor" data-corredor src="assets/img/mascote.png" alt="" width="720" height="656">
-    </div>
   </section>
 
   <!-- A LOJA: a porta de enrolar sobe e mostra a fachada -->

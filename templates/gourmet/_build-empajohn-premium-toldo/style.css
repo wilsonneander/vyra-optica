@@ -379,7 +379,8 @@ main { overflow-x: clip; }
 .fita-laranja .selo-forma { color: #FFFDF6; }
 
 /* ---------- queridinhas: telas que sobem uma por cima da outra, com a borda em ondas ---------- */
-.queridinhas { padding-top: clamp(50px, 6vw, 100px); }
+.queridinhas { padding-top: clamp(60px, 7vw, 120px); }
+.queridinhas .cab { margin-bottom: 110px; }
 .prato { position: relative; height: 245vh; }
 .prato:last-child { height: 135vh; }
 .prato-tela { position: sticky; top: 0; height: 100vh; height: 100svh; background: var(--fundo-p); color: var(--txt-p); }
@@ -547,7 +548,7 @@ main { overflow-x: clip; }
 .pf-f { left: 15%; bottom: 60px; --r: 58deg; --b: 3px; --prof: 20px; scale: .6; --at: -5s; }
 
 /* ---------- cardápio em leque ---------- */
-.cardapio { padding-top: clamp(90px, 11vw, 180px); overflow: clip; }
+.cardapio { padding: clamp(50px, 6vw, 100px) 0 60px; overflow: clip; }
 .leque { isolation: isolate; --lc: clamp(250px, 23vw, 350px); position: relative; height: calc(var(--lc) * 1.98); touch-action: pan-y; cursor: grab; user-select: none; }
 .leque:active { cursor: grabbing; }
 .carta { position: absolute; left: 50%; top: 14px; width: var(--lc); aspect-ratio: 1 / 1.42; margin-left: calc(var(--lc) / -2); perspective: 1400px; transform-origin: 50% 320%; }

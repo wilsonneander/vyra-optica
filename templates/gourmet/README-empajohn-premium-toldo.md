@@ -17,7 +17,7 @@ node templates/gourmet/_build-empajohn-premium-toldo/build.js
 ## Como é
 
 - **Capa**: o vídeo das três empadas em tela cheia. Na rolagem a câmera recua e ele vira a vitrine da fachada desenhada, com placa, toldo e balcão. As abas do toldo balançam com o mouse, o mouse nas bordas faz a câmera recuar e os adesivos se arrastam
-- **Fitas cruzadas** que correm com a rolagem
+- **Fitas cruzadas** que correm com a rolagem, e logo depois o **cardápio** (segunda seção)
 - **Queridinhas**: uma tela por recheio, que sobe por cima da anterior com a borda em ondas; a empada gira na rolagem e cresce com o tamanho escolhido. A foto é sempre a da MiniJohn
 - **História**: o John corre por um caminho tracejado; o vídeo e as fotos são as paradas
 - **A loja**: porta de enrolar que sobe com a rolagem (ou com um toque) e mostra a fachada

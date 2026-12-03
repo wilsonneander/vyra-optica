@@ -243,6 +243,17 @@ ${SELO_DEF}
   <!-- FITAS que se cruzam e correm com a rolagem -->
   <div class="fitas" data-fitas>${fita('fita-verde')}${fita('fita-laranja')}</div>
 
+  <!-- CARDÁPIO em leque: arraste as cartas; a do meio vira e mostra os preços -->
+  <section class="cardapio" id="cardapio" aria-labelledby="t-card">
+    <div class="cab">
+      <h2 id="t-card" class="tit">O cardápio <u class="onda">inteiro</u>.</h2>
+      <div class="filtro" role="tablist" aria-label="Categorias do cardápio">${C.grupos.map((g, k) => `<button type="button" role="tab" aria-selected="${!k}" data-grupo="${g.id}">${g.nome}</button>`).join('')}</div>
+    </div>
+    <div class="leque" data-leque>${cartas.map(carta).join('')}
+    </div>
+    <div class="leque-pe"><button type="button" class="seta-btn seta-volta" data-leque-ir="-1" aria-label="Recheio anterior">${I.seta}</button><p>Arraste para escolher. Toque na carta para ver os preços.</p><button type="button" class="seta-btn" data-leque-ir="1" aria-label="Próximo recheio">${I.seta}</button></div>
+  </section>
+
   <!-- AS QUERIDINHAS: uma tela por recheio, que sobe por cima da anterior -->
   <section class="queridinhas" id="favoritos" aria-labelledby="t-favs">
     <div class="cab">
@@ -335,17 +346,6 @@ ${SELO_DEF}
       <p>${esc(C.perfil.texto)}</p>
       <a class="btn btn-laranja" href="${M.instagram}" target="_blank" rel="noopener" data-magnetic><span>${esc(C.perfil.botao)} ${seta45}</span></a>
     </div>
-  </section>
-
-  <!-- CARDÁPIO em leque: arraste as cartas; a do meio vira e mostra os preços -->
-  <section class="cardapio" id="cardapio" aria-labelledby="t-card">
-    <div class="cab">
-      <h2 id="t-card" class="tit">O cardápio <u class="onda">inteiro</u>.</h2>
-      <div class="filtro" role="tablist" aria-label="Categorias do cardápio">${C.grupos.map((g, k) => `<button type="button" role="tab" aria-selected="${!k}" data-grupo="${g.id}">${g.nome}</button>`).join('')}</div>
-    </div>
-    <div class="leque" data-leque>${cartas.map(carta).join('')}
-    </div>
-    <div class="leque-pe"><button type="button" class="seta-btn seta-volta" data-leque-ir="-1" aria-label="Recheio anterior">${I.seta}</button><p>Arraste para escolher. Toque na carta para ver os preços.</p><button type="button" class="seta-btn" data-leque-ir="1" aria-label="Próximo recheio">${I.seta}</button></div>
   </section>
 
   <!-- VISITE: a plaquinha pendurada e a régua da semana -->
